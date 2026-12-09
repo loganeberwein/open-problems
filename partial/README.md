@@ -32,11 +32,13 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | 699 | Erdős #699 | – | [Proved] j = n/2 case except i a prime ≥ 7 |
 | 711 | Erdős #711(i) | ₹1000 | [Reduction] CRT/Hall form; [Computed] the natural length-5 path encoding grows like N^3 |
 | 835 | Erdős #835 | – | [Proved] symmetry-matching lemma; 176 symmetry types at k = 16 |
-| 850 | Erdős #850 | – | [Reduction] to rad((n−1)n(n+1)) ≥ n−1 |
+| 850 | Erdős #850 (Erdős–Woods, three shifts) | – | [Proved] no solution when x(x+2), y(y+2) share a squarefree part, or when a shift is a prime power; [Reduction] equivalent to the level-{1,2,4} case of the Erdős support problem; [Computed] none with y ≤ 10^9 |
 | 891 | Erdős #891 (intervals of length p₁⋯p_k contain an n with ω(n) > k) | – (conjectures.io bounty target) | [Proved] anchor reduction: every failing window sits around a p_k-smooth multiple of p₁⋯p_k; [Computed] k = 2 holds for 4373 ≤ n ≤ 10^100 |
 | 985 | Erdős #985 | – | follows from the literature under GRH (not our theorem) |
 | 1094 | Erdős #1094 (least prime factor of C(n,k)) | – (conjectures.io bounty target) | [Proved] anchor lemma (n ≥ k² exceptions sit at divisors of k!); [Computed] exception list complete for k ≤ 48 |
 | 1196 | Erdős #1196 (blind control, solved 2026) | – | Blind shrink-to-kernel run vs the known von Mangoldt chain proof: kernel matched the expert hard step |
+| abc-cluster | Erdős #850, #364, #366, #367/#935, #936 | – | Catalog of abc reductions with novelty status and the finite check each needs if the announced abc is effective |
+| prize-triage-2026-12 | 56 Left to Solve cash-prize problems | various | Triage of all 56; [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
 | althofer-9n1 | Althöfer 9n+1 prize | €50 | [Computed] no positive cycle with minimum < 4·10^6 and length ≤ 300 |
 | althofer-stochastic-collatz | Althöfer stochastic Collatz prize | €300 | [Reduction] prize ⇐ block-drift lemma; [Computed] the lemma holds with margin on every start tested |
 
