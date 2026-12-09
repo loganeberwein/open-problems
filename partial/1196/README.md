@@ -2,7 +2,7 @@
 
 **Problem** ([erdosproblems.com/1196](https://www.erdosproblems.com/1196)). Let A ⊂ [x, ∞) be a primitive set of integers (no element divides another). Is Σ_{a∈A} 1/(a log a) < 1 + o(1) as x → ∞?
 
-**Why this folder exists.** This is the control problem of a 10-problem benchmark of the shrink-to-kernel method. The problem was solved in 2026, so it is not a bounty target. The run below used only the problem statement; the known solution was read only after the blind section was written. The comparison is at the end. Caveat: we knew the problem had been solved and by whom, but not how.
+**Why this folder exists.** This is the control problem of a 10-problem pilot of the shrink-to-kernel method (not a benchmark: one control, graded by the same model family that ran the method). The problem was solved in 2026, so it is not a bounty target. The run below used only the problem statement; the known solution was read only after the blind section was written. The comparison is at the end. Caveat: we knew the problem had been solved and by whom, but not how.
 
 ## Blind run (written before reading the solution)
 
