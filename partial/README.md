@@ -23,6 +23,7 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | 364 | Erdős #364 (three consecutive powerful numbers) | – (conjectures.io bounty target) | [Computed] no triple with middle < 10^5000 whose outer terms' cube parts multiply to ≤ 10^6 (all Pell families B ≤ 10^6) |
 | 366 | Erdős #366 (2-full n, 3-full n+1) | – (conjectures.io bounty target) | [Computed] none with n < 10^24; none of any size on 655 of 671 shape curves (b ≤ 100, K ≤ 3888) |
 | 396 | Erdős #396 (n(n−1)⋯(n−k) divides C(2n,n)) | – (conjectures.io bounty target) | [Proved] block must be √(2n)-smooth; [Computed] exact counts to 10^8 (slowly rising densities); kernel: lower bound for k+1 consecutive smooth integers + digit equidistribution |
+| 461 | Erdős #461 (distinct smooth parts of t consecutive integers) | – | [Proved] D ≥ c√t, anchor-deficiency and small-prime anchoring theorems; [Reduction] to Conjecture Z (primes ≤ √t only); [Computed] Z exact for t ≤ 100 |
 | 458 | Erdős #458 | – | [Computed] no counterexample below 2^64; [Proved] conditional theorem |
 | 488 | Erdős #488 | – | [Proved] max A ≤ n < 4·min A |
 | 634 | Erdős #634 (triangles cut into N congruent triangles) | $25 | [Computed] structure of the open cases |
@@ -35,12 +36,16 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | 850 | Erdős #850 (Erdős–Woods, three shifts) | – | [Proved] no solution when x(x+2), y(y+2) share a squarefree part, or when a shift is a prime power; [Reduction] equivalent to the level-{1,2,4} case of the Erdős support problem; [Computed] none with y ≤ 10^9 |
 | 891 | Erdős #891 (intervals of length p₁⋯p_k contain an n with ω(n) > k) | – (conjectures.io bounty target) | [Proved] anchor reduction: every failing window sits around a p_k-smooth multiple of p₁⋯p_k; [Computed] k = 2 holds for 4373 ≤ n ≤ 10^100 |
 | 985 | Erdős #985 | – | follows from the literature under GRH (not our theorem) |
-| 1094 | Erdős #1094 (least prime factor of C(n,k)) | – (conjectures.io bounty target) | [Proved] anchor lemma (n ≥ k² exceptions sit at divisors of k!); [Computed] exception list complete for k ≤ 48 |
+| 1094 | Erdős #1094 (least prime factor of C(n,k)) | – (conjectures.io bounty target) | [Proved] anchor lemma (n ≥ k² exceptions sit at divisors of k!); [Computed] exception list complete for k ≤ 46 |
 | 1196 | Erdős #1196 (blind control, solved 2026) | – | Blind shrink-to-kernel run vs the known von Mangoldt chain proof: kernel matched the expert hard step |
 | abc-cluster | Erdős #850, #364, #366, #367/#935, #936 | – | Catalog of abc reductions with novelty status and the finite check each needs if the announced abc is effective |
-| prize-triage-2026-12 | 56 Left to Solve cash-prize problems | various | Triage of all 56; [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
 | althofer-9n1 | Althöfer 9n+1 prize | €50 | [Computed] no positive cycle with minimum < 4·10^6 and length ≤ 300 |
 | althofer-stochastic-collatz | Althöfer stochastic Collatz prize | €300 | [Reduction] prize ⇐ block-drift lemma; [Computed] the lemma holds with margin on every start tested |
+| erdos-sos-alternative-proof | Erdős–Sós conjecture (proved by Riordan–Scott, Sept 2026) | – | An independent short proof via a weighted random-ordering statement; AI-refereed, not yet read by a human expert |
+| green-harper | Green–Harper conjecture (composite in A + B) | – | Barrier map: count-only sieves stop at √N (squares fake); toy lemma on squares (known special case) |
+| prize-triage-2026-12 | 56 Left to Solve cash-prize problems | various | Triage of all 56; [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
+| roots-erdos-turan-squarefree | Roots of #28/#40/#66 and #208/#145 | – | [Reduction] finite form of Erdős–Turán; [Computed] K-bounded bases exist up to N = 5 (K = 1), 55 (K = 2) |
+| shub-smale | P_C vs NP_C via multiples of k! (Shub–Smale) | – | [Proved] one addition costs ≥ c·k^0.6687 (via Fouvry); [Computed] two-addition lattices balanced up to k = 2000 |
 
 AI use: Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
 
