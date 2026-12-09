@@ -2,7 +2,7 @@
 
 **Problem** ([erdosproblems.com/1141](https://www.erdosproblems.com/1141), OEIS [A214583](https://oeis.org/A214583)). Call $n$ *good* if $n-k^2$ is prime for every $k$ with $k^2<n$ and $\gcd(k,n)=1$. Erdős asked whether a specific number is the largest good $n$; the number he named (968) is wrong, and the known good numbers end at 1722. Alexeev–Putterman–Sawhney–Sellke–Valiant (arXiv:2604.06609) proved there are only finitely many, but their argument is ineffective (it goes through Siegel's theorem).
 
-**Result.** Assuming GRH for Dirichlet L-functions (now proved by Alpöge, 2026), the good $n \ge 2$ are exactly the 41 terms of A214583, so **1722 is the largest**.
+**Result.** Assuming GRH for Dirichlet L-functions (announced by Alpöge, Nov 2026: Lean-certified, not yet refereed), the good $n \ge 2$ are exactly the 41 terms of A214583, so **1722 is the largest**.
 
 **Proof in plain terms.**
 1. Every good $n>4$ is even and not a perfect square (look at $k=1$).
