@@ -22,7 +22,7 @@ recorded too, so nobody has to repeat them.
 
 ## Partial results
 
-See [`partial/README.md`](partial/README.md) for the index: 34 folders so far, including
+See [`partial/README.md`](partial/README.md) for the index: 33 folders so far, including
 the Althöfer Collatz-variant prizes. Apart from one unrefereed, AI-checked note (`erdos-sos-alternative-proof`), nothing in `partial/` claims to solve the problem it
 is filed under.
 
