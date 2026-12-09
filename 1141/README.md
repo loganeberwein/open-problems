@@ -14,7 +14,7 @@
 
 **Files** (`code/`)
 - `s.c`: exhaustive search. Build with `gcc -O3 -o s s.c`, run with `./s LO HI`.
-- `lemA2.py`, `final2.py`: interval verification of Lemmas A and B. They import `n0.py` and `final.py`; run `python3 final2.py`.
+- `lemA2.py`, `final2.py`: floating-point verification of Lemmas A and B (mpmath at 50 digits; no interval arithmetic). They import `n0.py` and `final.py`; run `python3 final2.py`.
 - `tail.py`: sanity check of the tail inequalities ($n\ge10^{20050}$).
 - `search_logs.txt`: search output for $[2,1.18\cdot10^{12})$, with no gaps.
 
