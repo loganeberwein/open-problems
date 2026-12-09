@@ -72,9 +72,9 @@ lake exe cache get
 lake build
 ```
 
-A local build takes roughly 20 to 60 minutes after the Mathlib cache is downloaded. The
+A local build should take a few minutes after the Mathlib cache is downloaded. The
 GitHub Actions workflow [`lean-1139.yml`](../.github/workflows/lean-1139.yml) runs the same
-build on GitHub's runners and may take over an hour. It fails if `sorry`, `admit` or
+build on GitHub's runners and finishes in about 3 minutes. It fails if `sorry`, `admit` or
 `native_decide` appears in `LongGapsBetweenPrimes.lean`.
 
 ## AI assistance
