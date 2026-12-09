@@ -3,7 +3,7 @@
 **Status of the problem.** The Erdős–Sós conjecture (every graph with average degree greater than k − 2 contains every tree on k vertices) was proved by Riordan and Scott in September 2026 ([arXiv:2609.15893](https://arxiv.org/abs/2609.15893)). This folder is **not** a claim of priority. It records an independent, much shorter argument found with Claude in December 2026, via a weighted statement about random vertex orderings. Its gluing and planting arguments differ from Riordan–Scott's.
 
 **Verification status.**
-- [Proved] in the sense of the repository: a complete written argument, checked line by line by a separate Claude instance (no error found; two exposition gaps flagged and fixed below) and by a third independent check.
+- [Unrefereed claim] A complete written argument, checked line by line by a separate Claude instance (no error found; two exposition gaps flagged and fixed below) and by a third check that was also AI. This is NOT [Proved] in the human-expert sense. Provenance: found in a fresh chat running a /breakthrough skill that had been patched over about 39 earlier runs with knowledge of the Riordan–Scott proof, so some of its rules encode the skeleton of the proof (the two hard lemmas were not themselves in any rule). Do not cite as a proof until an expert has read it or it is formalised.
 - [Computed] Every lemma was checked by exact computation on small cases (details at the end).
 - **Not yet read by a human expert.** For an argument this short on a problem this famous, an error is a real possibility. An expert should start with Lemma P's reduction (each vertex picks a uniformly random earlier neighbour), where all graph-specific content sits.
 
