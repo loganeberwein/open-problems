@@ -1,21 +1,22 @@
 # Partial results
 
-Partial results, reductions, verified computations and documented dead ends from an AI-assisted research program on open problems with cash prizes, mostly Erdős problems (erdosproblems.com). Complete solutions live in the numbered folders at the top level of this repository (for example 1139/, 1141/). Nothing here claims to solve the problem it is filed under.
+Partial results, reductions, verified computations and documented dead ends from an AI-assisted research program on open problems with cash prizes, mostly Erdős problems (erdosproblems.com). Complete solutions live in the numbered folders at the top level of this repository (for example 1139/, 1141/). Nothing here claims to solve the problem it is filed under, with one exception: `erdos-sos-alternative-proof` is an unrefereed, AI-checked claim of a full proof.
 
 Every item in every folder carries exactly one label:
 - **[Proved]**: full argument given, plus how it was checked (by hand, by a fresh adversarial AI referee, or by brute force on small cases).
 - **[Reduction]**: an exact equivalence or implication, with proof.
 - **[Computed]**: exact range and method, and whether the search was exhaustive or sampled.
 - **[Heuristic]** or **[Conjecture]**: evidence only.
+- **[Unreproduced]**: the work was done in a past session but the code or logs are missing, so it cannot be re-run from this repository.
 
 Each folder also lists the routes that were tried and why they failed. They are recorded so nobody has to repeat them.
 
 | Folder | Problem | Prize | Strongest item |
 |---|---|---|---|
-| 25 | Erdős #25 (log density after removing one residue class per modulus) | – | [Proved] Lemma 2 (residue-0 case at every finite x); counterexample family to two natural targets |
+| 25 | Erdős #25 (log density after removing one residue class per modulus) | – | [Proved by hand, no referee; may be folklore] Lemma 2 (residue-0 case at every finite x); counterexample family to two natural targets |
 | 64 | Erdős #64 (cycle of length 2^k at min degree 3) | $1000 | [Reduction] conjecture ⇔ f(k) ≥ 2^(k+1) |
 | 124 | Erdős #124 (BEGL conjecture) | – | [Computed] bases {3,4,5} satisfy k = 1, 2, 3 |
-| 203 | Erdős #203 | – | [Computed] no covering with period ≤ 120,000 |
+| 203 | Erdős #203 | – | [Unreproduced] no covering with period ≤ 120,000 (sweep script lost; single periods 5040 and 720720 reproduced by `verify203.py`) |
 | 261 | Erdős #261 (sums of a/2^a) | – | [Reduction] continuum question for x = 1 ⇔ infinitely many zeros of e_{n+1} = \|2e_n − n\|; 17 zeros to 2.3×10^11; zeros forced into 6 residues mod 64 |
 | 273 | Erdős #273 (coverings by moduli p−1) | – | [Reduction] parity reduction and 2-adic path reframing |
 | 288 | Erdős #288 (harmonic sums of two intervals) | – | [Proved] no prime in (N/2, N]; [Computed] all endpoints ≤ 7000 |
@@ -35,15 +36,15 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | 835 | Erdős #835 | – | [Proved] symmetry-matching lemma; 176 symmetry types at k = 16 |
 | 850 | Erdős #850 (Erdős–Woods, three shifts) | – | [Proved] no solution when x(x+2), y(y+2) share a squarefree part, or when a shift is a prime power; [Reduction] equivalent to the level-{1,2,4} case of the Erdős support problem; [Computed] none with y ≤ 10^9 |
 | 891 | Erdős #891 (intervals of length p₁⋯p_k contain an n with ω(n) > k) | – (conjectures.io bounty target) | [Proved] anchor reduction: every failing window sits around a p_k-smooth multiple of p₁⋯p_k; [Computed] k = 2 holds for 4373 ≤ n ≤ 10^100 |
-| 985 | Erdős #985 | – | follows from the literature under GRH (not our theorem) |
+| 985 | Erdős #985 | – | follows from the literature plus Alpöge's GRH (announced Nov 2026, Lean-certified, not yet refereed); not our theorem |
 | 1094 | Erdős #1094 (least prime factor of C(n,k)) | – (conjectures.io bounty target) | [Proved] anchor lemma (n ≥ k² exceptions sit at divisors of k!); [Computed] exception list complete for k ≤ 46 |
 | 1196 | Erdős #1196 (blind control, solved 2026) | – | Blind shrink-to-kernel run vs the known von Mangoldt chain proof: kernel matched the expert hard step |
 | abc-cluster | Erdős #850, #364, #366, #367/#935, #936 | – | Catalog of abc reductions with novelty status and the finite check each needs if the announced abc is effective |
 | althofer-9n1 | Althöfer 9n+1 prize | €50 | [Computed] no positive cycle with minimum < 4·10^6 and length ≤ 300 |
 | althofer-stochastic-collatz | Althöfer stochastic Collatz prize | €300 | [Reduction] prize ⇐ block-drift lemma; [Computed] the lemma holds with margin on every start tested |
-| erdos-sos-alternative-proof | Erdős–Sós conjecture (proved by Riordan–Scott, Sept 2026) | – | An independent short proof via a weighted random-ordering statement; AI-refereed, not yet read by a human expert |
+| erdos-sos-alternative-proof | Erdős–Sós conjecture (proved by Riordan–Scott, Sept 2026) | – | UNREFEREED claim of a full proof, checked only by AI and found with a skill written knowing the answer; do not cite until an expert has read it |
 | green-harper | Green–Harper conjecture (composite in A + B) | – | Barrier map: count-only sieves stop at √N (squares fake); toy lemma on squares (known special case) |
-| prize-triage-2026-12 | 56 Left to Solve cash-prize problems | various | Triage of all 56; [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
+| prize-triage-2026-12 | 56 Left to Solve cash-prize problems | various | Provisional triage of all 56 (one short subagent run each, some sources blocked); [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
 | roots-erdos-turan-squarefree | Roots of #28/#40/#66 and #208/#145 | – | [Reduction] finite form of Erdős–Turán; [Computed] K-bounded bases exist up to N = 5 (K = 1), 55 (K = 2) |
 | shub-smale | P_C vs NP_C via multiples of k! (Shub–Smale) | – | [Proved] one addition costs ≥ c·k^0.6687 (via Fouvry); [Computed] two-addition lattices balanced up to k = 2000 |
 
