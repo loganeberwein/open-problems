@@ -312,3 +312,61 @@ open Hypergraph
 #print axioms HypergraphK.exists_reduced
 #check HypergraphK.theoremR
 #print axioms HypergraphK.theoremR
+
+-- Target 17: every new theorem
+#check Hypergraph.T17.noTr_sound
+#print axioms Hypergraph.T17.noTr_sound
+#check Hypergraph.T17.le_τ_of_noTr
+#print axioms Hypergraph.T17.le_τ_of_noTr
+#check Hypergraph.T17.TauCert.tau
+#print axioms Hypergraph.T17.TauCert.tau
+#check Hypergraph.T17.connected_of_grow
+#print axioms Hypergraph.T17.connected_of_grow
+#check Hypergraph.T17.Cert.spec
+#print axioms Hypergraph.T17.Cert.spec
+#check Hypergraph.T17.J_cert
+#print axioms Hypergraph.T17.J_cert
+#check Hypergraph.T17.J_connected_critical
+#print axioms Hypergraph.T17.J_connected_critical
+#check Hypergraph.T17.J_degrees
+#print axioms Hypergraph.T17.J_degrees
+#check Hypergraph.T17.J_pairs
+#print axioms Hypergraph.T17.J_pairs
+#check Hypergraph.T17.Jv_cert
+#print axioms Hypergraph.T17.Jv_cert
+#check Hypergraph.T17.J_delV
+#print axioms Hypergraph.T17.J_delV
+#check Hypergraph.T17.Hstar_cert
+#print axioms Hypergraph.T17.Hstar_cert
+#check Hypergraph.T17.Hstar_connected_critical
+#print axioms Hypergraph.T17.Hstar_connected_critical
+#check Hypergraph.T17.Hstar_degrees
+#print axioms Hypergraph.T17.Hstar_degrees
+#check Hypergraph.T17.Hstar0_cert
+#print axioms Hypergraph.T17.Hstar0_cert
+#check Hypergraph.T17.Hstar_delV_zero
+#print axioms Hypergraph.T17.Hstar_delV_zero
+#check Hypergraph.T17.A_τ
+#print axioms Hypergraph.T17.A_τ
+#check Hypergraph.T17.A_regular
+#print axioms Hypergraph.T17.A_regular
+#check Hypergraph.T17.B_τ
+#print axioms Hypergraph.T17.B_τ
+#check Hypergraph.T17.T_τ
+#print axioms Hypergraph.T17.T_τ
+#check Hypergraph.T17.weight_eq
+#print axioms Hypergraph.T17.weight_eq
+#check Hypergraph.T17.weight_Hstar
+#print axioms Hypergraph.T17.weight_Hstar
+#check Hypergraph.T17.weight_Hstar0
+#print axioms Hypergraph.T17.weight_Hstar0
+#check Hypergraph.T17.weight_F
+#print axioms Hypergraph.T17.weight_F
+#check Hypergraph.T17.weight_A
+#print axioms Hypergraph.T17.weight_A
+#check Hypergraph.T17.weight_B
+#print axioms Hypergraph.T17.weight_B
+#check Hypergraph.T17.certificate
+#print axioms Hypergraph.T17.certificate
+#check Hypergraph.T17.no_weight
+#print axioms Hypergraph.T17.no_weight

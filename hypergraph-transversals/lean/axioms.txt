@@ -395,3 +395,90 @@ HypergraphK.theoremR (k : ℕ) (hk : 0 < k) (H : HypergraphK k) (hΔ : ∀ v ∈
         K.Connected ∧
           K.Critical ∧ (∀ v ∈ K.V, 0 < K.deg v) ∧ K.E.card + 1 = 2 * K.τ ∧ 3 * ↑K.V.card - ↑k * ↑K.E.card ≤ ↑k
 'HypergraphK.theoremR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.noTr_sound (k : ℕ) (L : List (List ℕ)) (S : Finset ℕ) :
+  T17.noTr L k = true → (∀ e ∈ L, ∃ x ∈ e, x ∈ S) → k < S.card
+'Hypergraph.T17.noTr_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.le_τ_of_noTr {H : Hypergraph} {L : List (List ℕ)} {k : ℕ} (hL : ∀ e ∈ L, e.toFinset ∈ H.E)
+  (h : T17.noTr L k = true) : k + 1 ≤ H.τ
+'Hypergraph.T17.le_τ_of_noTr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.TauCert.tau {H : Hypergraph} {L : List (List ℕ)} {k : ℕ} {S : Finset ℕ} (h : T17.TauCert H L k S) :
+  H.τ = k
+'Hypergraph.T17.TauCert.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.connected_of_grow {H : Hypergraph} (d : ℕ) (hV : H.V.Nonempty)
+  (h : ∀ s ∈ H.V, H.V ⊆ (T17.grow H)^[d] {s}) : H.Connected
+'Hypergraph.T17.connected_of_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Cert.spec {H : Hypergraph} {L : List (List ℕ)} {k : ℕ} {S : Finset ℕ} {ws : List (Finset ℕ)}
+  (h : T17.Cert H L k S ws) : H.Connected ∧ H.Critical ∧ H.τ = k
+'Hypergraph.T17.Cert.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_cert :
+  T17.Cert T17.J T17.JL 4 {0, 1, 4, 5}
+    [{2, 4, 5}, {2, 3, 4}, {1, 4, 5}, {0, 5, 8}, {0, 4, 5}, {0, 3, 8}, {0, 2, 10}, {0, 2, 8}, {1, 5, 7}, {1, 3, 11}]
+'Hypergraph.T17.J_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_connected_critical : T17.J.Connected ∧ T17.J.Critical ∧ T17.J.τ = 4
+'Hypergraph.T17.J_connected_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_degrees :
+  T17.J.V.card = 13 ∧
+    T17.J.E.card = 10 ∧ T17.J.deg 0 = 3 ∧ T17.J.deg 4 = 3 ∧ ∀ v ∈ T17.J.V, v ≠ 0 → v ≠ 4 → T17.J.deg v = 4
+'Hypergraph.T17.J_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_pairs (a : ℕ) :
+  a ∈ T17.J.V → ∀ b ∈ T17.J.V, T17.J.deg a = 4 → T17.J.deg b = 4 → a ≠ b → ∃ e ∈ T17.J.E, a ∈ e ∧ b ∈ e
+'Hypergraph.T17.J_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Jv_cert (v : ℕ) :
+  v ∈ T17.J.V →
+    T17.J.deg v = 4 →
+      T17.Cert (T17.J.delV v) (List.filter (fun e => !e.contains v) T17.JL) 3 (T17.JvT v) (T17.JvW v) ∧
+        ∀ u ∈ (T17.J.delV v).V, (T17.J.delV v).deg u ≠ 4
+'Hypergraph.T17.Jv_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_delV (v : ℕ) (hv : v ∈ T17.J.V) (hd : T17.J.deg v = 4) :
+  (T17.J.delV v).Connected ∧
+    (T17.J.delV v).Critical ∧ (T17.J.delV v).τ = 3 ∧ ∀ u ∈ (T17.J.delV v).V, (T17.J.delV v).deg u ≠ 4
+'Hypergraph.T17.J_delV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_cert :
+  T17.Cert T17.Hstar T17.HstarL 5 {0, 1, 2, 3, 5}
+    [{5, 6, 10, 16}, {1, 4, 11, 13}, {2, 3, 7, 14}, {1, 3, 5, 10}, {0, 5, 6, 10}, {0, 2, 6, 7}, {0, 8, 13, 14},
+      {0, 5, 6, 8}, {0, 5, 9, 10}, {0, 10, 15, 16}, {0, 7, 9, 11}, {0, 3, 8, 14}, {0, 1, 4, 11}, {0, 2, 5, 6}]
+'Hypergraph.T17.Hstar_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_connected_critical : T17.Hstar.Connected ∧ T17.Hstar.Critical ∧ T17.Hstar.τ = 5
+'Hypergraph.T17.Hstar_connected_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_degrees :
+  T17.Hstar.V.card = 18 ∧ T17.Hstar.E.card = 14 ∧ (∀ v ∈ Finset.range 17, T17.Hstar.deg v = 4) ∧ T17.Hstar.deg 17 = 2
+'Hypergraph.T17.Hstar_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar0_cert :
+  T17.Cert (T17.Hstar.delV 0) (List.filter (fun e => !e.contains 0) T17.HstarL) 4 {1, 2, 3, 5}
+    [{5, 6, 10}, {2, 6, 7}, {8, 13, 14}, {5, 6, 8}, {5, 9, 10}, {10, 15, 16}, {7, 9, 11}, {3, 8, 14}, {1, 4, 11},
+      {2, 5, 6}]
+'Hypergraph.T17.Hstar0_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_delV_zero : (T17.Hstar.delV 0).Connected ∧ (T17.Hstar.delV 0).Critical ∧ (T17.Hstar.delV 0).τ = 4
+'Hypergraph.T17.Hstar_delV_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.A_τ : T17.A.τ = 3
+'Hypergraph.T17.A_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.A_regular (v : ℕ) : v ∈ T17.A.V → T17.A.deg v = 4
+'Hypergraph.T17.A_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.B_τ : T17.B.τ = 4
+'Hypergraph.T17.B_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.T_τ : T17.T.τ = 2
+'Hypergraph.T17.T_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_eq (H : Hypergraph) (f g : ℕ → ℝ) (a b : Multiset ℕ) (ha : Multiset.map H.deg H.V.val = a)
+  (hb : Multiset.map (fun e => {v ∈ e | H.deg v = 4}.card) H.E.val = b) :
+  T17.weight H f g = (Multiset.map f a).sum + (Multiset.map g b).sum
+'Hypergraph.T17.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_Hstar (f g : ℕ → ℝ) : T17.weight T17.Hstar f g = 17 * f 4 + f 2 + 12 * g 5 + 2 * g 4
+'Hypergraph.T17.weight_Hstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_Hstar0 (f g : ℕ → ℝ) : T17.weight (T17.Hstar.delV 0) f g = 16 * f 3 + f 2 + 10 * g 0
+'Hypergraph.T17.weight_Hstar0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_F (f g : ℕ → ℝ) : T17.weight F f g = 10 * f 3 + 6 * g 0
+'Hypergraph.T17.weight_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_A (f g : ℕ → ℝ) : T17.weight T17.A f g = 10 * f 4 + 8 * g 5
+'Hypergraph.T17.weight_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_B (f g : ℕ → ℝ) : T17.weight T17.B f g = 13 * f 4 + f 3 + 3 * g 4 + 8 * g 5
+'Hypergraph.T17.weight_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.certificate (f₀ f₁ f₂ f₃ f₄ g₀ g₁ g₂ g₃ g₄ g₅ : ℝ) :
+  ¬(44 ≤ 17 * f₄ - 16 * f₃ + 12 * g₅ + 2 * g₄ - 10 * g₀ ∧
+      132 ≤ 10 * f₃ + 6 * g₀ ∧ 10 * f₄ + 8 * g₅ ≤ 146 ∧ 13 * f₄ + f₃ + 3 * g₄ + 8 * g₅ ≤ 203)
+'Hypergraph.T17.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.no_weight (f g : ℕ → ℝ) :
+  ¬(44 * (↑T17.Hstar.τ - ↑(T17.Hstar.delV 0).τ) ≤ T17.weight T17.Hstar f g - T17.weight (T17.Hstar.delV 0) f g ∧
+      44 * ↑F.τ ≤ T17.weight F f g ∧
+        T17.weight T17.A f g ≤ 9 * ↑T17.A.V.card + 7 * ↑T17.A.E.card ∧
+          T17.weight T17.B f g ≤ 9 * ↑T17.B.V.card + 7 * ↑T17.B.E.card)
+'Hypergraph.T17.no_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

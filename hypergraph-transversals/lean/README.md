@@ -11,7 +11,7 @@ The saved output of the second command is in `axioms.txt`.
 
 ## Status
 
-All targets 1–16 are formalized. No `sorry`, `admit`, new axiom, `unsafe` or `native_decide`
+All targets 1–17 are formalized. No `sorry`, `admit`, new axiom, `unsafe` or `native_decide`
 is used anywhere. Finite facts about fixed objects use kernel `decide`, including Target 13.
 Every listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (or a
 subset of these).
@@ -54,6 +54,17 @@ denominators cleared.
   as `corollary2`).
 - Every new theorem, including the library lemmas, has its `#print axioms` in `axioms.txt`.
 
+## Target 17 (small hypergraphs and the H* certificate)
+
+- The hypergraphs are explicit edge lists in `Hypergraph5/Target17.lean` (namespace
+  `Hypergraph.T17`). Finite facts are checked with `decide +kernel`: lower bounds on `τ` by a
+  branching search with a proved soundness lemma, upper bounds and criticality by explicit
+  transversals.
+- `certificate` is the statement over the eleven real numbers. `weight_Hstar`, `weight_Hstar0`,
+  `weight_F`, `weight_A`, `weight_B` prove that its four left-hand sides are the weights of those
+  hypergraphs, and `no_weight` restates it on them. `F` is the hypergraph of Target 2.
+- `J` and `T` do not appear in the certificate.
+
 ## Not done
 
 The optional sanity check (no 5-uniform hypergraph on at most 9 vertices violates Theorem 1,
@@ -75,6 +86,7 @@ enumerated directly, and no reduction small enough for `decide` was built.
 | `Hypergraph5/Uniform.lean` | Target 14: `HypergraphK` |
 | `Hypergraph5/UniformBasic.lean`, `UniformCritical.lean` | basic facts and Lemmas A, B, C, k-uniform |
 | `Hypergraph5/Target15.lean`, `Target16.lean` | Targets 15 and 16 |
+| `Hypergraph5/Target17.lean` | Target 17 |
 | `AxiomCheck.lean`, `axioms.txt` | axiom check and its output |
 
 ## Definitions
@@ -462,6 +474,143 @@ def Fodd (j : ℕ) : HypergraphK (5 + 2 * j) where
 
 ```lean
 def Ψ (H : HypergraphK k) : ℤ := 6 * H.V.card + H.E.card - 2 * (2 * k + 1) * H.τ
+```
+
+### `Hypergraph5/Target17.lean`
+
+```lean
+def noTr : List (List ℕ) → ℕ → Bool
+  | [], _ => false
+  | _ :: _, 0 => true
+  | e :: L, k + 1 => e.all fun v => noTr ((e :: L).filter fun f => !f.contains v) k
+
+def TauCert (H : Hypergraph) (L : List (List ℕ)) (k : ℕ) (S : Finset ℕ) : Prop :=
+  (∀ e ∈ L, e.toFinset ∈ H.E) ∧ noTr L (k - 1) = true ∧ 0 < k ∧ H.IsTransversal S ∧ S.card = k
+
+def grow (H : Hypergraph) (U : Finset ℕ) : Finset ℕ :=
+  U ∪ (H.E.filter fun e => (e ∩ U).Nonempty).biUnion id
+
+def Cert (H : Hypergraph) (L : List (List ℕ)) (k : ℕ) (S : Finset ℕ) (ws : List (Finset ℕ)) :
+    Prop :=
+  TauCert H L k S ∧ (∀ e ∈ H.E, ∃ W ∈ ws, (H.delE e).IsTransversal W ∧ W.card < k) ∧
+    H.V.Nonempty ∧ ∀ s ∈ H.V, H.V ⊆ (grow H)^[5] {s}
+
+def JL : List (List ℕ) :=
+  [[0, 1, 3, 11, 12],
+   [0, 1, 5, 6, 9],
+   [0, 2, 6, 7, 11],
+   [1, 2, 3, 4, 7],
+   [1, 2, 8, 9, 10],
+   [2, 5, 9, 11, 12],
+   [3, 5, 6, 8, 12],
+   [3, 5, 7, 9, 10],
+   [4, 6, 8, 10, 11],
+   [4, 7, 8, 10, 12]]
+
+def J : Hypergraph where
+  V := Finset.range 13
+  E := (JL.map List.toFinset).toFinset
+  subset := by decide
+  uniform := by decide
+
+def HstarL : List (List ℕ) :=
+  [[0, 1, 2, 3, 4],
+   [0, 5, 6, 7, 8],
+   [0, 9, 10, 11, 12],
+   [0, 13, 14, 15, 16],
+   [1, 2, 8, 9, 16],
+   [5, 11, 14, 15, 17],
+   [3, 4, 6, 9, 15],
+   [2, 10, 11, 14, 17],
+   [3, 6, 11, 13, 16],
+   [1, 6, 9, 12, 14],
+   [2, 4, 8, 10, 12],
+   [4, 5, 7, 13, 16],
+   [3, 5, 7, 13, 15],
+   [1, 7, 8, 10, 12]]
+
+def Hstar : Hypergraph where
+  V := Finset.range 18
+  E := (HstarL.map List.toFinset).toFinset
+  subset := by decide
+  uniform := by decide
+
+def AL : List (List ℕ) :=
+  [[0, 1, 2, 3, 4],
+   [0, 1, 2, 5, 7],
+   [0, 1, 3, 5, 8],
+   [0, 1, 3, 6, 9],
+   [2, 4, 5, 6, 9],
+   [2, 4, 6, 7, 8],
+   [3, 6, 7, 8, 9],
+   [4, 5, 7, 8, 9]]
+
+def A : Hypergraph where
+  V := Finset.range 10
+  E := (AL.map List.toFinset).toFinset
+  subset := by decide
+  uniform := by decide
+
+def BL : List (List ℕ) :=
+  [[0, 1, 2, 3, 4],
+   [0, 1, 5, 12, 13],
+   [0, 1, 6, 8, 11],
+   [0, 6, 7, 8, 10],
+   [1, 4, 8, 10, 12],
+   [2, 3, 5, 12, 13],
+   [2, 5, 6, 7, 11],
+   [2, 7, 9, 10, 13],
+   [3, 4, 5, 9, 13],
+   [3, 7, 9, 11, 12],
+   [4, 6, 9, 10, 11]]
+
+def B : Hypergraph where
+  V := Finset.range 14
+  E := (BL.map List.toFinset).toFinset
+  subset := by decide
+  uniform := by decide
+
+def TL : List (List ℕ) :=
+  [[0, 2, 4, 6, 7],
+   [0, 1, 3, 5, 6],
+   [1, 2, 3, 5, 7]]
+
+def T : Hypergraph where
+  V := Finset.range 8
+  E := (TL.map List.toFinset).toFinset
+  subset := by decide
+  uniform := by decide
+
+def JvT : ℕ → Finset ℕ
+  | 1 => {0, 4, 5}
+  | 2 => {0, 3, 4}
+  | 3 => {0, 2, 4}
+  | 5 => {0, 1, 4}
+  | 6 => {0, 2, 7}
+  | 7 => {0, 2, 6}
+  | 8 => {0, 1, 5}
+  | 9 => {0, 1, 8}
+  | 10 => {0, 1, 5}
+  | 11 => {0, 3, 8}
+  | 12 => {0, 1, 10}
+  | _ => ∅
+
+def JvW : ℕ → List (Finset ℕ)
+  | 1 => [{4, 5}, {6, 7}, {2, 10}, {2, 8}, {5, 7}, {3, 11}]
+  | 2 => [{4, 5}, {3, 4}, {0, 10}, {0, 8}, {5, 12}, {3, 6}]
+  | 3 => [{2, 4}, {4, 9}, {6, 12}, {0, 8}, {7, 9}, {1, 11}]
+  | 5 => [{2, 4}, {1, 4}, {0, 8}, {0, 4}, {1, 7}, {1, 6}]
+  | 6 => [{2, 7}, {9, 12}, {3, 12}, {1, 7}, {1, 12}, {1, 5}]
+  | 7 => [{2, 6}, {8, 11}, {5, 11}, {0, 8}, {1, 11}, {1, 5}]
+  | 8 => [{2, 5}, {2, 3}, {1, 5}, {0, 5}, {0, 3}, {0, 2}]
+  | 9 => [{2, 8}, {1, 8}, {0, 8}, {0, 4}, {2, 12}, {1, 6}]
+  | 10 => [{2, 5}, {2, 3}, {1, 5}, {0, 5}, {0, 3}, {0, 2}]
+  | 11 => [{3, 8}, {5, 8}, {4, 5}, {1, 7}, {1, 8}, {1, 3}]
+  | 12 => [{2, 10}, {1, 10}, {0, 10}, {3, 6}, {1, 6}, {1, 7}]
+  | _ => []
+
+def weight (H : Hypergraph) (f g : ℕ → ℝ) : ℝ :=
+  ∑ v ∈ H.V, f (H.deg v) + ∑ e ∈ H.E, g (e.filter fun v => H.deg v = 4).card
 ```
 
 # Theorems
@@ -1267,6 +1416,166 @@ HypergraphK.theoremR (k : ℕ) (hk : 0 < k) (H : HypergraphK k) (hΔ : ∀ v ∈
       K.E ⊆ H.E ∧
         K.Connected ∧
           K.Critical ∧ (∀ v ∈ K.V, 0 < K.deg v) ∧ K.E.card + 1 = 2 * K.τ ∧ 3 * ↑K.V.card - ↑k * ↑K.E.card ≤ ↑k
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Target 17: the small hypergraphs — `Hypergraph5/Target17.lean`
+
+### `T17.J_connected_critical` — fully proved
+
+```lean
+Hypergraph.T17.J_connected_critical : T17.J.Connected ∧ T17.J.Critical ∧ T17.J.τ = 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.J_degrees` — fully proved
+
+```lean
+Hypergraph.T17.J_degrees :
+  T17.J.V.card = 13 ∧
+    T17.J.E.card = 10 ∧ T17.J.deg 0 = 3 ∧ T17.J.deg 4 = 3 ∧ ∀ v ∈ T17.J.V, v ≠ 0 → v ≠ 4 → T17.J.deg v = 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.J_pairs` — fully proved
+
+```lean
+Hypergraph.T17.J_pairs (a : ℕ) :
+  a ∈ T17.J.V → ∀ b ∈ T17.J.V, T17.J.deg a = 4 → T17.J.deg b = 4 → a ≠ b → ∃ e ∈ T17.J.E, a ∈ e ∧ b ∈ e
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.J_delV` — fully proved
+
+```lean
+Hypergraph.T17.J_delV (v : ℕ) (hv : v ∈ T17.J.V) (hd : T17.J.deg v = 4) :
+  (T17.J.delV v).Connected ∧
+    (T17.J.delV v).Critical ∧ (T17.J.delV v).τ = 3 ∧ ∀ u ∈ (T17.J.delV v).V, (T17.J.delV v).deg u ≠ 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.Hstar_connected_critical` — fully proved
+
+```lean
+Hypergraph.T17.Hstar_connected_critical : T17.Hstar.Connected ∧ T17.Hstar.Critical ∧ T17.Hstar.τ = 5
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.Hstar_degrees` — fully proved
+
+```lean
+Hypergraph.T17.Hstar_degrees :
+  T17.Hstar.V.card = 18 ∧ T17.Hstar.E.card = 14 ∧ (∀ v ∈ Finset.range 17, T17.Hstar.deg v = 4) ∧ T17.Hstar.deg 17 = 2
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.Hstar_delV_zero` — fully proved
+
+```lean
+Hypergraph.T17.Hstar_delV_zero : (T17.Hstar.delV 0).Connected ∧ (T17.Hstar.delV 0).Critical ∧ (T17.Hstar.delV 0).τ = 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.A_τ` — fully proved
+
+```lean
+Hypergraph.T17.A_τ : T17.A.τ = 3
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.A_regular` — fully proved
+
+```lean
+Hypergraph.T17.A_regular (v : ℕ) : v ∈ T17.A.V → T17.A.deg v = 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.B_τ` — fully proved
+
+```lean
+Hypergraph.T17.B_τ : T17.B.τ = 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.T_τ` — fully proved
+
+```lean
+Hypergraph.T17.T_τ : T17.T.τ = 2
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Target 17: the H* certificate — `Hypergraph5/Target17.lean`
+
+### `T17.weight_Hstar` — fully proved
+
+```lean
+Hypergraph.T17.weight_Hstar (f g : ℕ → ℝ) : T17.weight T17.Hstar f g = 17 * f 4 + f 2 + 12 * g 5 + 2 * g 4
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.weight_Hstar0` — fully proved
+
+```lean
+Hypergraph.T17.weight_Hstar0 (f g : ℕ → ℝ) : T17.weight (T17.Hstar.delV 0) f g = 16 * f 3 + f 2 + 10 * g 0
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.weight_F` — fully proved
+
+```lean
+Hypergraph.T17.weight_F (f g : ℕ → ℝ) : T17.weight F f g = 10 * f 3 + 6 * g 0
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.weight_A` — fully proved
+
+```lean
+Hypergraph.T17.weight_A (f g : ℕ → ℝ) : T17.weight T17.A f g = 10 * f 4 + 8 * g 5
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.weight_B` — fully proved
+
+```lean
+Hypergraph.T17.weight_B (f g : ℕ → ℝ) : T17.weight T17.B f g = 13 * f 4 + f 3 + 3 * g 4 + 8 * g 5
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.certificate` — fully proved
+
+```lean
+Hypergraph.T17.certificate (f₀ f₁ f₂ f₃ f₄ g₀ g₁ g₂ g₃ g₄ g₅ : ℝ) :
+  ¬(44 ≤ 17 * f₄ - 16 * f₃ + 12 * g₅ + 2 * g₄ - 10 * g₀ ∧
+      132 ≤ 10 * f₃ + 6 * g₀ ∧ 10 * f₄ + 8 * g₅ ≤ 146 ∧ 13 * f₄ + f₃ + 3 * g₄ + 8 * g₅ ≤ 203)
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `T17.no_weight` — fully proved
+
+```lean
+Hypergraph.T17.no_weight (f g : ℕ → ℝ) :
+  ¬(44 * (↑T17.Hstar.τ - ↑(T17.Hstar.delV 0).τ) ≤ T17.weight T17.Hstar f g - T17.weight (T17.Hstar.delV 0) f g ∧
+      44 * ↑F.τ ≤ T17.weight F f g ∧
+        T17.weight T17.A f g ≤ 9 * ↑T17.A.V.card + 7 * ↑T17.A.E.card ∧
+          T17.weight T17.B f g ≤ 9 * ↑T17.B.V.card + 7 * ↑T17.B.E.card)
 ```
 
 Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
