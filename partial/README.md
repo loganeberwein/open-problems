@@ -46,6 +46,8 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | prize-triage-2026-12 | 56 Left to Solve cash-prize problems | various | Provisional triage of all 56 (one short subagent run each, some sources blocked); [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
 | roots-erdos-turan-squarefree | Roots of #28/#40/#66 and #208/#145 | – | [Reduction] finite form of Erdős–Turán; [Computed] K-bounded bases exist up to N = 5 (K = 1), 55 (K = 2) |
 | shub-smale | P_C vs NP_C via multiples of k! (Shub–Smale) | – | [Proved] one addition costs ≥ c·k^0.6687 (via Fouvry); [Computed] two-addition lattices balanced up to k = 2000 |
+| book-ramsey-3-11 | Book Ramsey number R(B3, B11) = 28 | – | [Computed] independent SAT confirmation of a value already on Leaps in Bounds (PR 392, merged 2026-12-10); Lean check uses `native_decide` |
+| stembridge-three-row | Stembridge immanant positivity, three-row experiments | – | [Computed] drift identity holds and drifts are nonnegative on random words; conjecture open. Claimed injection for λ = (kb, b, …, b) (positivity already known; written proof not in the folder) |
 
 AI use: Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
 

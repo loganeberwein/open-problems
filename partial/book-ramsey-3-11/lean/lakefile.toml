@@ -1,0 +1,5 @@
+name = "bookramsey"
+defaultTargets = ["Book"]
+
+[[lean_lib]]
+name = "Book"

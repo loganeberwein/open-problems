@@ -1,0 +1,2 @@
+angles 22  points 716  max weight in an open unit square 988 <= 1000  total 26100  total/W = 26.1
+VERIFIED: 26 unit squares cannot cover a square of side > 5

@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{prop}{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\La}{\Lambda}
+\title{$k^2+1$ unit squares cannot cover a square of side greater than $k$}\author{}\date{22 December 2026; revised 23 December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+Let $S(n)$ be the supremum of the sides of squares that can be covered by $n$ closed unit squares, freely rotated and translated. We prove $S(k^2+1)=k$ for every $k\ge 3$. This is new for $k\ge5$, in particular $S(26)=5$; for $k=3,4$ it gives new proofs of known results. With the known values for $k=1,2$ this gives all $k\ge1$. The proof puts on $[0,k]^2$ a measure of total mass $k^2+1.02$ that gives every open unit square mass at most $1$. The measure is Lebesgue measure, thinned in the unit bands along the sides and compensated by line masses on short segments standing at the integer boundary points. Validity is proved by hand for tilt at most $0.06$ and by a short interval-arithmetic computation, repeated in exact rational arithmetic, for larger tilt. A second, independent proof of $S(26)=5$ uses 716 weighted points and integer arithmetic only.
+\end{abstract}
+
+\section*{Introduction}
+Let $\Pi(k)$ be the smallest number of unit squares that can cover a square of side $k+\eps$ for some $\eps>0$. Soifer~\cite{soifer} raised the problem of determining $\Pi(k)$, showed that $k^2+o(k)+O(1)$ squares suffice, and conjectured that $k^2+O(1)$ squares do not (see~\cite{sris}). The first case of that conjecture is whether $k^2+1$ unit squares can cover a square of side greater than $k$, that is, whether $S(k^2+1)=k$, or $\Pi(k)\ge k^2+2$. For $k=1$ this is classical ($S(2)=1$). Januszewski~\cite{janu} proved it for $k=2,3$; see also D\'osa, L\'angi and Tuza~\cite{dlt} for another proof of $S(5)=2$. Sriswasdi~\cite{sris} proved the case $k=4$; despite its title, that paper proves only $k=4$ and states that its method would fail for $k\ge5$. Here we prove the statement for every $k\ge3$. The cases $k\ge5$ are new; for $k=3,4$ these are new proofs of known results. The stronger conjecture, that $\Pi(k)-k^2$ is unbounded, is not addressed here.
+
+\section{Reduction to a measure}
+\begin{lemma}\label{dual}Let $\mu$ be a finite Borel measure on $K=[0,k]^2$ with $\mu(Q)\le 1$ for every open unit square $Q$ (any position, any tilt). If $n$ closed unit squares cover a square of side $L>k$, then $n\ge\mu(K)$.\end{lemma}
+\begin{proof}Scale by $k/L<1$. Now $K$ is covered by $n$ closed squares of side $<1$, and each lies in an open unit square $Q_i$. So $\mu(K)\le\sum\mu(Q_i)\le n$.\end{proof}
+
+\paragraph{The measure $\mu_k$.} Define step functions on $[0,1]$, with values on the four quarters:
+\begin{center}\begin{tabular}{lcccc}\toprule & $(0,\frac14)$ & $(\frac14,\frac12)$ & $(\frac12,\frac34)$ & $(\frac34,1)$\\\midrule
+$\lambda$ & $.53$&$.45$&$.28$&$0$\\ $\lambda^c$ & $.41$&$.45$&$.28$&$0$\\ $w$&$0$&$.5$&$.5$&$.26$\\\bottomrule\end{tabular}\end{center}
+All vanish outside $[0,1]$. Put $a=\int\lambda=\int w=.315$ and $a^c=\int\lambda^c=.285$. The measure $\mu_k$ consists of
+\begin{itemize}\itemsep1pt
+\item area with density $1-w(x)-w(k-x)-w(y)-w(k-y)$ on $K$. This is $\ge0$, since $w\le\frac12$ and $k\ge2$;
+\item for each side of $K$ and each integer point $j\in\{0,\dots,k\}$ on it, the unit segment going inwards from that point perpendicular to the side, with linear density $\lambda$ (as a function of distance from the side) if $1\le j\le k-1$, and $\lambda^c$ if $j\in\{0,k\}$.
+\end{itemize}
+Total mass: $k^2-4ka+4\big((k-1)a+2a^c\big)=k^2-4a+8a^c=k^2+1.02.$
+
+\begin{theorem}\label{main}For $k\ge3$, $\mu_k(Q)\le1$ for every open unit square $Q$. Hence covering a square of side $>k$ takes at least $k^2+2$ unit squares, and $S(k^2+1)=k$.\end{theorem}
+
+The second sentence follows from Lemma~\ref{dual}, since $n\ge k^2+1.02$, together with $S(k^2+1)\ge S(k^2)=k$.
+
+\section{Two local inequalities}
+For an open unit square $Q$ let $\La(I)=\int_I\lambda$ and set
+$$A_b=|Q\cap\{y<0\}|,\quad E_b=\int_Q w(y)\,dA,\quad A_l=|Q\cap\{x<0\}|,\quad E_l=\int_Q w(x)\,dA .$$
+\textbf{(S)} Let $T$ be the $\lambda$-mass of $Q$ on the segments $\{j\}\times[0,1]$, over all $j\in\mathbb Z$. Then $T\le A_b+E_b$.
+
+\noindent\textbf{(C)} Let $T_1$ be the mass of $Q$ on $\{j\}\times[0,1]$, $j\ge0$, and $T_2$ its mass on $[0,1]\times\{i\}$, $i\ge0$, with density $\lambda^c$ on the line $0$ and $\lambda$ on the others. If $T_1,T_2>0$, then
+$$T_1+T_2\le |Q\setminus\{x,y>0\}|+\int_{Q\cap\{x,y>0\}}(w(x)+w(y))\,dA .$$
+
+\begin{lemma}(S) and (C) imply Theorem~\ref{main}.\end{lemma}
+\begin{proof}The segments carry mass only within distance $\frac34$ of their side. For $k\ge3$ those belonging to opposite sides are at distance $\ge k-\frac32\ge\frac32>\sqrt2$, so $Q$ meets segments of at most one horizontal and at most one vertical side; say bottom and left. Then
+$1-\mu_k(Q)\ge |Q\setminus K|+\int_{Q\cap K}(w(x)+w(y))-T_1-T_2$. Replacing $K$ by the quadrant can only decrease the right side, because $w(x)+w(y)\le1$ and points of the quadrant outside $K$ are counted with weight $1$ in $|Q\setminus K|$. If $T_1,T_2>0$, use (C). If, say, $T_2=0$, then
+$|Q\setminus K|+\int_{Q\cap K}w(y)\ge A_b+E_b$, as $w\le1$, and $\lambda^c\le\lambda$, so (S) suffices.\end{proof}
+
+\begin{lemma}\label{split}Always $|Q\setminus\{x,y>0\}|+\int_{Q\cap\{x,y>0\}}(w(x)+w(y))\ \ge\ (\tfrac12A_b+E_b)+(\tfrac12A_l+E_l).$\end{lemma}
+\begin{proof}Let $P,R,Z$ be the areas of $Q$ in $\{x<0<y\}$, $\{y<0<x\}$, $\{x,y<0\}$. The left side is $P+R+Z+E_b-\int_{x<0}w(y)+E_l-\int_{y<0}w(x)\ge P+R+Z-\frac12P-\frac12R+E_b+E_l$, because $w\le\frac12$ and $w(y)=0$ for $y<0$. Finally $\frac12P+\frac12R+Z=\frac12(A_b+A_l)$.\end{proof}
+If $Q\subset\{x,y>0\}$, then (C) is just (S) applied to both sides. So in (C) we may assume that $Q$ meets $\{x<0\}$ or $\{y<0\}$, and it suffices to prove
+$$\textbf{(C$'$)}\qquad T_1+T_2\le(\tfrac12A_b+E_b)+(\tfrac12A_l+E_l).$$
+
+\paragraph{Symmetry.} (S) is invariant under $x\mapsto-x$ and (C$'$) under $x\leftrightarrow y$. So we may take $Q$ rotated counterclockwise by $\theta\in[0,\pi/4]$. The case $\theta=0$ follows from $\theta\downarrow0$: the right sides are continuous in $Q$, and the mass of an open set on segments is lower semicontinuous. So let $\theta>0$ and write
+$$c=\cos\theta,\ s=\sin\theta,\ m=s/c,\ q=\tan(\theta/2)=\tfrac{1-c}s=\tfrac{s}{1+c},\ r=(1-s)m-q .$$
+Let $b$ be the height of the lowest vertex and $x_l$ the abscissa of the leftmost vertex. The vertical line at offset $u\in(0,c+s)$ from the leftmost vertex cuts $Q$ in heights $(b+\ell(u),b+h(u))$ with
+\begin{equation}\label{chord}\ell(u)=\max\{c-uc/s,\,(u-s)m\},\qquad h(u)=\min\{c+um,\ c+s-(u-c)c/s\}.\end{equation}
+The length of $Q\cap\{y=b+z\}$ is the trapezoid function $\chi(z)$, equal to $z/(sc)$ on $[0,s]$, $1/c$ on $[s,c]$ and $(c+s-z)/(sc)$ on $[c,c+s]$. Let $N(z)=\int_{-\infty}^z\chi$. Then $A_b=N(-b)$ and
+\begin{equation}\label{E}E_b=.26\,N(1-b)+.24\,N(\tfrac34-b)-.5\,N(\tfrac14-b).\end{equation}
+
+\section{Small tilt: $0<\theta\le0.06$}
+Here $s\le.06$, $c\ge.998$, $m\le.0601$, $q\le.0301$, $q\le .501\,s$. Also $m=2q/(1-q^2)\ge2q$ gives $r\ge m(\frac12-s)\ge.44\,s$. Write $t=-b$ when $b<0$.
+
+\begin{lemma}\label{L1}Let $T$ be as in (S). (i) If $b\ge0$, then $T\le\La(b,\infty)$. (ii) If $t=-b\ge0$, then $T\le a+.53\min(q,(t-r)^+)$. (iii) If $t\ge0$ and two of the vertical lines meet $Q$, then $T\le a+.53\min(q,t-r)$ (which may be less than $a$). (iv) If $b\ge 0$, or if only one line meets $Q$, then $T\le a$.\end{lemma}
+\begin{proof}A single line gives at most $\La(b,\infty)\le a$. As $c+s<2$, at most two lines meet $Q$, at offsets $u$ and $u+1$ with $0<u<c+s-1\le s$. Let their chords be $I_1=(l_1,h_1)$, $I_2=(l_2,h_2)$. By \eqref{chord}, $l_1=b+c-uc/s$, $l_2=b+(u+1-s)m>b+(1-s)m=b+r+q$, $h_2=b+c+s-(u+1-c)c/s$. So $h_2-l_1=s-(1-c)c/s=q$. Now $T=\La(I_1\cup I_2)+\La(I_1\cap I_2)$, where $I_1\cup I_2\subset(\min(l_1,l_2),\infty)$ and $I_1\cap I_2\subset(\max(l_1,l_2),l_1+q)$. Also $l_1>b$, and $\lambda$ is nonincreasing on $[0,\infty)$ with maximum $.53$.
+
+\emph{Case $l_2\le l_1$.} Then $T\le\La(b+r+q,\infty)+\La(l_1,l_1+q)$. If $b\ge0$, the second term is $\le\La(b,b+q)$, and the first is $\le\La(b+q,\infty)$ because $r\ge0$ (recall $r\ge.44\,s$); this gives (i). If $t\ge0$, put $\ell=r+q-t\le m<\frac14$. Then $T\le a-.53\,\ell^++.53q=a+.53\min(q,t-r)$.
+
+\emph{Case $l_2>l_1$.} The intersection has length at most $l_1+q-l_2\le l_1-b-r$ and lies above $l_1$; it is not empty, because $l_2<h_2$ and $l_2<b+m<h_1$. So $l_1-b-r>0$. For $b\ge0$: $T\le\La(l_1,\infty)+\La(b,l_1)=\La(b,\infty)$. For $t\ge0$: here $l_1<l_2\le b+m<\frac14$. If $l_1\ge0$, then $T\le a-.53\,l_1+.53(l_1+t-r)$. If $l_1<0$, the length is at most $t-r$ and $T\le a+.53(t-r)$. The bound $T\le a+.53q$ is clear, as the length is at most $q$. This proves (iii), and (ii) follows.\end{proof}
+
+\begin{lemma}\label{L2}(i) $E_b\ge\La(b,\infty)$ for $0\le b\le\frac34$. (ii) For $0\le t<c+s$: $A_b+E_b\ge a+.53\min(q,(t-r)^+)$. (iii) $\frac12A_b+E_b\ge a$ for $0\le t<c+s$, and $\frac12A_b+E_b\ge a+.24A_b$ for $0\le t\le c-\frac34$.\end{lemma}
+\begin{proof}(i) Compare $\chi$ with $1/c$. The deficit near the lowest vertex has area $m/2$. The deficit at heights $y\le1$ near the top has area at most $\frac{(1-c)^2}{2sc}=\frac{q(1-c)}{2c}=:\delta<3\cdot10^{-5}$, and there $w=.26$, since $b+c>\frac34$. If $b\le\frac14-s$, the lower deficit lies where $w=0$, so $E_b\ge a/c-.26\,\delta\ge a\ge\La(b,\infty)$. Here $a/c-.26\,\delta\ge a$ because $a/c-a=.315\,\frac{1-c}{c}\ge .26\,\frac{q(1-c)}{2c}=.26\,\delta$, as $q<1$. If $b\ge\frac14-s\ge.19$, then $E_b-\La(b,\infty)\ge\Phi(b)-\frac m4-\delta$ with $\Phi(b)=\int_0^b(\lambda-w)$. This $\Phi$ is piecewise linear with $\Phi(.19)>.1$, $\Phi(\frac14)=.1325$, $\Phi(\frac12)=.12$, $\Phi(\frac34)=.065$. So the difference is at least $.065-.0151-.0001>0$.
+
+(ii),(iii) \emph{Range $0\le t\le c-\frac34$.} Heights $y\in[\frac14,\frac34]$ lie in the plateau of $\chi$. With $U(t)=\frac{((c+s-1-t)^+)^2}{2sc}$, the area of $Q$ above $y=1$, equation \eqref{E} gives
+\begin{equation}\label{K}A_b+E_b-a=A_b+(\tfrac14-\tfrac34\cdot.26)(\tfrac1c-1)+.26\,B,\qquad B=\frac{s}{2c}-\frac tc-U(t).\end{equation}
+The middle term is $\ge0$. Note $c+s-1=s(1-q)$.
+\begin{itemize}\itemsep2pt
+\item $t\le s(1-q)$: $2sc\,B=s^2(2q-q^2)-2sqt-t^2\ge-t^2$, so $B\ge-A_b$ (here $A_b=\frac{t^2}{2sc}$). Hence $A_b+E_b-a\ge.74A_b$ and $\frac12A_b+E_b-a\ge.24A_b$. Moreover $.74\frac{t^2}{2sc}\ge.53(t-r)$ for all $t$, because the discriminant condition $1.06\,sc\le2.96\,r$ holds by $r\ge.44s$.
+\item $s(1-q)\le t\le s$: put $x=t/s\in[1-q,1]$. Then $A_b=\frac s{2c}x^2$ and $B=-\frac s{2c}(2x-1)$. First, $\frac12A_b+.26B-.24A_b=\frac{s}{2c}\cdot.26(1-x)^2\ge0$. Second, $A_b+.26B=\frac s{2c}(x^2-.52x+.26)\ge\frac{s}{2c}\cdot.69\ge .53q$, since $q\cdot\frac{2c}{s}=\frac{2c}{1+c}\le1$.
+\item $s\le t\le c-\frac34$: $A_b=\frac1c(t-\frac s2)=-B$. So the two left sides are $\ge.74A_b\ge.37s\ge.53q$ and $\ge.24A_b$.
+\end{itemize}
+\emph{Range $c-\frac34\le t\le c$.} By \eqref{E}, $\frac{d}{dt}(\frac12A_b+E_b)\ge\frac12\chi(t)-\frac12\chi(\frac14+t)\ge0$, since $\chi(t)=\frac1c$ is the maximum of $\chi$. The same holds with $A_b$ for $\frac12A_b$. So the bounds at $t=c-\frac34$ persist. \emph{Range $t\ge c$.} Here $A_b\ge1-\frac{s}{2c}\ge.96$, so $\frac12A_b\ge.48>a+.53q$.\end{proof}
+
+If $b\ge\frac34$ or $t\ge c+s$, then $T=0$. So Lemmas~\ref{L1} and~\ref{L2} prove \textbf{(S) for $\theta\le.06$}. By reflection both lemmas also hold for the left side, with $x_l$ in place of $b$. Write $t'=-x_l$ when $x_l<0$.
+
+\begin{prop}(C$'$) holds for $\theta\le.06$ when $T_1,T_2>0$ and $\min(b,x_l)<0$.\end{prop}
+\begin{proof}Positivity gives $b,x_l<\frac34$, so $b+c+s<2$ and $x_l+c+s<2$. Recall $\lambda^c\le\lambda$.
+
+\emph{Case $b\ge0>x_l$.} Among the horizontal lines $y=i\ge0$ only $y=1$ can meet $Q$, so $T_2\le a\le\frac12A_l+E_l$, and $T_1\le\La(b,\infty)\le E_b$. The case $x_l\ge0>b$ is the same with the sides exchanged.
+
+\emph{Case $t,t'>0$, and $t'\ge s(1-q)$ or $t\ge s(1-q)$.} In the first subcase $1+t'\ge c+s$, so only the line $x=0$ meets $Q$ and $T_1\le a^c=a-.03$. As $T_2\le a+.53q\le a+.016$, Lemma~\ref{L2}(iii) finishes. The second is symmetric.
+
+\emph{Case $0<t,t'<s(1-q)$.} Now both lines $x=0,1$ and both lines $y=0,1$ meet $Q$. Put $\beta(t)=.53\min(q,t-r)$. By Lemma~\ref{L1}(iii), $T_1\le a+\beta(t)$ and $T_2\le a+\beta(t')-.12\,\sigma$, where $\sigma$ is the length of $\{y=0\}\cap Q\cap\{0\le x\le\frac14\}$, because there $\lambda-\lambda^c=.12$. That chord is $s-t'-tm<x<s-t'+t/m$. By Lemma~\ref{L2}(iii) it suffices that
+\begin{equation}\label{fin}h(t)+h(t')\le.12\,\sigma,\qquad h(t)=\beta(t)-.24\frac{t^2}{2sc}.\end{equation}
+The maximum of $h$ on $[0,s]$ is at $t=r+q=(1-s)m$ and is at most $.53\cdot.501s-.12(1-s)^2s\le.16\,s$. Also $h(t)\le0$ for $t\le r$. There are three possibilities.
+
+(1) $t,t'\le r$: the left side of \eqref{fin} is $\le0$.
+
+(2) $t>r$: then $t/m>\frac12-s\ge.44$ and $t'<s$, so the chord contains $(s,\frac14)$ and $.12\,\sigma\ge.12\cdot.19=.0228>.32\,s\ge h(t)+h(t')$.
+
+(3) $t\le r<t'$: here $h(t)\le-.53(r-t)$. We need $.16s\le .53(r-t)+.12\sigma$, where $\sigma\ge\min(\frac14,\frac tm)-s$. If $t\le.1s$, the first term is $\ge.53\cdot.34s>.18s$. If $t\ge.1s$ and $\frac tm\le\frac14$, then $.53(r-t)+.12(\frac tm-s)$ is increasing in $t$, as $.12/m>.53$. Its value at $t=.1s$ (where $\frac tm=.1c\ge.0998$) is $\ge.18s+.12(.0998-.06)>.16s$. If $\frac tm>\frac14$, then $.12\sigma\ge.0228>.16s$.\end{proof}
+
+\section{Larger tilt: $0.06\le\theta\le\pi/4$ (interval arithmetic)}
+The program \texttt{verify\_gadget.cpp} proves (S) and (C$'$) on this range. It uses only $+,-,\times,/,\sqrt{\ }$ in IEEE double precision with rounding mode ``upward'', and an interval $[x,y]$ is stored as $(-x,y)$, so every computed bound is rigorous provided the compiler respects the rounding mode: it must be built with \texttt{-frounding-math} and \texttt{-ffp-contract=off}. There are no trigonometric calls: $t=\tan(\theta/2)$, $c=\frac{1-t^2}{1+t^2}$, $s=\frac{2t}{1+t^2}$.
+
+\paragraph{Parameter region.} $(t,X,Y)$ with $(X,Y)$ the centre of $Q$; $t\in[\frac{61}{2048},\frac{849}{2048}]\supset[\tan.03,\tan\frac\pi8]$. For (S), $X\in[0,1]$ by periodicity. For (C$'$), $X\in[-\frac34,\frac32]$. In both, $Y\in[-\frac34,\frac32]$. Outside these ranges $T=0$ or $T_1T_2=0$, since the half-diagonal is $.7072$ and the segments carry mass only up to height $\frac34$.
+
+\paragraph{Covering.} The start grid has $394\times16\times36$ boxes for (S) and $394\times36\times36$ for (C$'$). All centres and half-widths are dyadic, and so are those of bisected boxes, so boxes cover the region exactly, with no rounding.
+
+\paragraph{Inequality tested on a box.} Let a box have centre $(t_0,X_0,Y_0)$ and half-widths $(\Delta t,\Delta X,\Delta Y)$, and put $\rho=\sqrt{\Delta X^2+\Delta Y^2}+\Delta t$. As $|\theta-\theta_0|\le2\Delta t$, a point of $Q$ has coordinates at most $\frac12(1+|\theta-\theta_0|)+\sqrt{\Delta X^2+\Delta Y^2}\le\frac12+\rho$ in the frame of $\theta_0$. So with $Q^\pm$ the square with centre $(X_0,Y_0)$, tilt $\theta_0$ and side $1\pm2\rho$, every $Q$ in the box satisfies $Q^-\subset Q\subset Q^+$. Both sides of (S) and (C$'$) are monotone in $Q$. A box is accepted if
+$$T(Q^+)\le (A_b+E_b)(Q^-),\qquad\text{resp. } (T_1+T_2)(Q^+)\le\big(\tfrac12A_b+E_b+\tfrac12A_l+E_l\big)(Q^-),$$
+with the left side rounded up and the right side rounded down. For (C$'$) it is also accepted if $T_1(Q^+)=0$, or $T_2(Q^+)=0$, or $Q^+\subset\{x,y\ge0\}$. Masses use \eqref{chord} and its horizontal analogue, scaled to side $1\pm2\rho$; areas use $N$. Other boxes are bisected along the widest side.
+
+\paragraph{Result.} Every box is accepted, in a few seconds:
+\begin{center}\begin{tabular}{lrrr}\toprule &boxes examined&accepted leaves&max.\ depth\\\midrule (C$'$)&1\,783\,348&1\,146\,986&16\\(S)&3\,913\,080&2\,070\,012&20\\\bottomrule\end{tabular}\end{center}
+\paragraph{Independent checks.} The result was reproduced box for box (the same numbers of boxes and leaves) by a separately written verifier in Python that works in exact rational arithmetic, with a rational upper bound for the one square root; it uses no floating point, so the theorem does not depend on any assumption about floating-point rounding. A third independent interval checker, which widens every operation outward with \texttt{nextafter} instead of changing the rounding mode, also accepts every box, both on the range above and for tilt down to $t=\frac{21}{2048}$ ($\theta\approx.0205$). Its box counts are somewhat larger, as its rounding is coarser.
+
+The slack explains the speed. By non-rigorous minimisation, the least value of right minus left is about $5.6\cdot10^{-4}$ for (S) (at $\theta=.06$, where it behaves like $.155\,\theta^2$) and $.016$ for (C$'$). This completes the proof of Theorem~\ref{main}.\qed
+
+\section{A second proof of $S(26)=5$, in integers}
+\texttt{cert\_k5.json} lists 716 points of $(\frac16\mathbb Z)^2\cap[0,5]^2$ with nonnegative integer weights, invariant under the symmetries of the square, of total weight $26\,100$. Every open unit square contains weight at most $988\le1000$. By Lemma~\ref{dual} with $\mu=\text{weight}/1000$, a cover needs more than $26$ squares.
+
+The check is finite. A set of points lies in an open unit square of tilt $\theta$ iff every difference $d$ of two of its points satisfies $|d\cdot e|<1$ and $|d\cdot e'|<1$, where $e,e'$ are the unit vectors along the sides. For $d\in\frac16\mathbb Z^2$ this relation changes only at critical angles, where $(i\cos\theta+j\sin\theta)=6$ for integers $i,j$ with $36\le i^2+j^2\le72$. At a critical angle the relation is contained in the relation on each side of it, because the conditions are strict. So one rational value of $\tan(\theta/2)$ in each of the 22 gaps in $(0,\frac\pi4)$ suffices, and there a sliding window over integer coordinates gives the maximum exactly. \texttt{verify\_k5\_exact.py} does this. (Critical values are roots of quadratics with integer coefficients of absolute value at most $18$. The program checks, at 60 digits, that two of them either agree to $10^{-40}$ or differ by more than $10^{-8}$; distinct roots of such small quadratics cannot agree to $10^{-40}$.)
+
+The same method gives total weights $10.6$ and $17.478$ for $k=3,4$, hence new proofs of the known results $S(10)=3$~\cite{janu} and $S(17)=4$~\cite{sris}.
+
+\section{Sriswasdi's argument for $k=4$, and what breaks at $k=5$}
+Source:~\cite{sris}. The target has side $k+\eps$. The \emph{grid} is the $2(k+1)$ equally spaced lines parallel to the sides, including the sides, with spacing $1+\eps/k>1$; its total length is $2(k+1)(k+\eps)>2k(k+1)$. Let $n_d$ and $n_s$ be the numbers of squares meeting two sides and exactly one side, and let $n_c$ be the number of corners served by at least two squares of the first kind; $n_d\ge4+n_c$.
+
+\paragraph{Per-square bounds.} \emph{Perimeter:} one-sided $\le\sqrt2$; a single corner square $\le2$; all squares at one corner together $\le2\sqrt2$. \emph{Grid:} one-sided $\le\frac32\sqrt2$; corner $\le2$; interior $\le2\sqrt2$. The last uses Januszewski's line-crossing inequality: a square meeting two parallel lines more than $1$ apart has total chord length $<1$ on them. \emph{Area outside:} a one-sided square meeting the side in length $\beta>1$ has area at least $\frac12\sqrt{\beta^2-1}\ge\frac{\beta-1}{2(\sqrt2-1)}$ outside.
+
+\paragraph{Counting with $k^2+1$ squares.}
+\begin{align}4k&<2(4-n_c)+2\sqrt2\,n_c+\sqrt2\,n_s,\tag{P}\\ 2k(k+1)&<2n_d+\tfrac32\sqrt2\,n_s+2\sqrt2\,(k^2+1-n_d-n_s).\tag{G}\end{align}
+\emph{For $k=4$:} (G) gives $n_s\le\lfloor(26\sqrt2-32)/(\frac12\sqrt2)\rfloor=\lfloor6.75\rfloor=6$. Adding (P) gives $n_s\ge5$. The value $5$ would force $2\le n_c\le1$. So $n_s=6$, $n_c=0$, $n_d=4$. The six one-sided squares then cover more than $16-8=8$, so $\sum(\beta_i-1)^+>2$ and the area outside exceeds $\frac{2}{2(\sqrt2-1)}\approx2.41$. But at most $17-16=1$ is available. The number $4$ enters through $26\sqrt2-32=4.77$, which is small enough to force $n_s\le6<4k-8$.
+
+\paragraph{For $k=5$ the inequality that fails is (G).} It gives only $n_s\le\lfloor(44\sqrt2-52)/(\frac12\sqrt2)\rfloor=\lfloor14.46\rfloor=14$. With $n_c=0$ the area step needs $\sum(\beta_i-1)^+>4k-8-n_s=12-n_s$ to be positive, and it is vacuous once $n_s\ge12$.
+
+\paragraph{Configuration that defeats the argument.} Take 4 axis-parallel corner squares, 12 (almost) axis-parallel one-sided squares, three per side, and 10 interior squares tilted by $45^\circ$ and centred at interior grid crossings. The perimeter count is $4\cdot2+12\cdot1=20$ and the grid count is $4\cdot2+12\cdot2+10\cdot2\sqrt2=60.28>60$. The area outside tends to $0$ as $\eps\to0$, because the one-sided squares need only $\sum(\beta_i-1)\approx4\eps$. So for small $\eps$ all of Sriswasdi's inequalities hold. This is not a cover; it only shows that the counts cannot exclude $k=5$. In general the grid term $2\sqrt2\,k^2$ outgrows $2k(k+1)$, so uniform weights on the grid lose for all larger $k$. The measure $\mu_k$ avoids this by keeping area as the main term, which costs nothing in the interior, and by using lines only within distance $\frac34$ of the sides.
+
+\section{Remarks}
+\begin{itemize}\itemsep2pt
+\item The theorem gives $\Pi(k)\ge k^2+2$ for all $k\ge3$. This is new for $k\ge5$. The cases $k=3$~\cite{janu} and $k=4$~\cite{sris} were known, as were $S(2)=1$ and $S(5)=2$~\cite{janu,dlt}.
+\item \emph{Numerical, not proved:} among step functions with $w\le\frac12$ the largest gain found is about $1.40$ in place of $1.02$. So this family alone does not reach $S(k^2+2)=k$.
+\item A gain confined to one corner is impossible: axis-parallel squares pushed out by $\delta\to0$ cover a corner region with no loss. The gain here comes from segments with period $1$ along a whole side, which detect that closed $[0,k]$ contains $k+1$ integers.
+\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{dlt} G.~D\'osa, Z.~L\'angi and Zs.~Tuza, Covering a square by congruent squares, arXiv:2601.16535 (2026).
+\bibitem{janu} J.~Januszewski, A note on covering a square of side length $2+\eps$ with unit squares, \emph{Amer.\ Math.\ Monthly} \textbf{116} (2009), 174--178.
+\bibitem{soifer} A.~Soifer, Covering a square of side $n+\eps$ with unit squares, \emph{J.\ Combin.\ Theory Ser.\ A} \textbf{113} (2006), 380--383.
+\bibitem{sris} S.~Sriswasdi, On the covering of $n+\eps$ square with $n^2+1$ unit squares for $n\ge4$, arXiv:2609.15876 (2026).
+\end{thebibliography}
+\end{document}

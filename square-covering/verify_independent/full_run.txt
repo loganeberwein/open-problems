@@ -1,0 +1,18 @@
+arithmetic: flint.fmpq, 10 processes
+  (C) 50/394 t-slices, 395406 boxes
+  (C) 100/394 t-slices, 642804 boxes
+  (C) 150/394 t-slices, 870652 boxes
+  (C) 200/394 t-slices, 1073946 boxes
+  (C) 250/394 t-slices, 1260834 boxes
+  (C) 300/394 t-slices, 1442050 boxes
+  (C) 350/394 t-slices, 1624270 boxes
+(C) VERIFIED: examined 1783348, accepted leaves 1146986, max depth 16, leaf volume equals region volume: True, 126 s
+  (S) 50/394 t-slices, 2840096 boxes
+  (S) 100/394 t-slices, 3183154 boxes
+  (S) 150/394 t-slices, 3367234 boxes
+  (S) 200/394 t-slices, 3497194 boxes
+  (S) 250/394 t-slices, 3604478 boxes
+  (S) 300/394 t-slices, 3707442 boxes
+  (S) 350/394 t-slices, 3814214 boxes
+(S) VERIFIED: examined 3913080, accepted leaves 2070012, max depth 20, leaf volume equals region volume: True, 84 s
+ALL VERIFIED

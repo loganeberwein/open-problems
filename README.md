@@ -21,10 +21,11 @@ recorded too, so nobody has to repeat them.
 | [#1141](https://www.erdosproblems.com/1141) | 1722 is the largest good number, assuming GRH for Dirichlet L-functions (announced by Alpöge, Nov 2026; Lean-certified, not yet refereed); not machine-checked | [`1141/paper/`](1141/paper/) | none |
 | [Hypergraph transversals](hypergraph-transversals/) (not an Erdős-site problem) | Henning–Yeo conjectures θ₃,₅ = 3/10 and θ₄,₅ ≤ 12/35 proved; Tuza constant 3/16 ≤ c₅ ≤ 491/2592; Erdős–Tuza constant 12/65 ≤ q(5) ≤ 491/2592. Complete Lean proof of every stated result; not yet refereed | in preparation | [`hypergraph-transversals/lean/`](hypergraph-transversals/lean/) |
 | [Clique factors](clique-factors/) (not an Erdős-site problem) | Exact case of the Balogh–Kostochka–Treglown conjecture for every r (at most one vertex of degree below (r−1)m), with the first Lean formalization of the Hajnal–Szemerédi theorem we know of. Complete Lean proof; not yet refereed | in preparation | [`clique-factors/lean/`](clique-factors/lean/) |
+| [Square covering](square-covering/) (Soifer's k² + 1 conjecture as listed on Open Problem Garden; not an Erdős-site problem) | **Claimed** proof that k² + 1 unit squares cannot cover a square of side greater than k: new for k ≥ 5, new proofs for k = 3, 4. Lean: weight principle and S(26) = 5. General k: conditional in Lean on two local inequalities, shown by computer outside Lean (large tilt) and by hand (small tilt). Not refereed | [`square-covering/proof.pdf`](square-covering/proof.pdf) | [`square-covering/lean/`](square-covering/lean/) |
 
 ## Partial results
 
-See [`partial/README.md`](partial/README.md) for the index: 33 folders so far, including
+See [`partial/README.md`](partial/README.md) for the index: 35 folders so far, including
 the Althöfer Collatz-variant prizes. Apart from one unrefereed, AI-checked note (`erdos-sos-alternative-proof`), nothing in `partial/` claims to solve the problem it
 is filed under.
 

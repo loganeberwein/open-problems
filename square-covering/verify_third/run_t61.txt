@@ -1,0 +1,6 @@
+C' t>=61/2048: boxes 1788424 leaves 1149524 depth 17 FAIL 0
+S  t>=61/2048: boxes 4346328 leaves 2286636 depth 20 FAIL 0
+
+real	0m15.423s
+user	0m0.015s
+sys	0m0.031s

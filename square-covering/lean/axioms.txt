@@ -1,0 +1,8 @@
+'SquareCover.weight_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.covers_box_of_covers_closedSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.covers_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.K5.not_covers_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.K5.not_covers_26'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.K5.S26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.Gen.not_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.Gen.S_sq_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
