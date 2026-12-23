@@ -146,3 +146,169 @@ open Hypergraph
 #print axioms Hypergraph.Y30_delV_critical
 #check Hypergraph.Y30_delV_connected
 #print axioms Hypergraph.Y30_delV_connected
+
+-- Targets 14–16: every new theorem
+#check Hypergraph.toK_τ
+#print axioms Hypergraph.toK_τ
+#check HypergraphK.ext'
+#print axioms HypergraphK.ext'
+#check HypergraphK.edge_nonempty
+#print axioms HypergraphK.edge_nonempty
+#check HypergraphK.mem_transversals
+#print axioms HypergraphK.mem_transversals
+#check HypergraphK.τ_le
+#print axioms HypergraphK.τ_le
+#check HypergraphK.exists_minT
+#print axioms HypergraphK.exists_minT
+#check HypergraphK.le_τ
+#print axioms HypergraphK.le_τ
+#check HypergraphK.τ_mono
+#print axioms HypergraphK.τ_mono
+#check HypergraphK.τ_delE_le
+#print axioms HypergraphK.τ_delE_le
+#check HypergraphK.τ_le_delV
+#print axioms HypergraphK.τ_le_delV
+#check HypergraphK.τ_le_delE
+#print axioms HypergraphK.τ_le_delE
+#check HypergraphK.τ_of_E_empty
+#print axioms HypergraphK.τ_of_E_empty
+#check HypergraphK.restrict_V
+#print axioms HypergraphK.restrict_V
+#check HypergraphK.mem_restrict_E
+#print axioms HypergraphK.mem_restrict_E
+#check HypergraphK.Closed.mono
+#print axioms HypergraphK.Closed.mono
+#check HypergraphK.Closed.sub_of_mem
+#print axioms HypergraphK.Closed.sub_of_mem
+#check HypergraphK.IsPartition.mem_part
+#print axioms HypergraphK.IsPartition.mem_part
+#check HypergraphK.IsPartition.part_subset
+#print axioms HypergraphK.IsPartition.part_subset
+#check HypergraphK.IsPartition.eq_of_mem
+#print axioms HypergraphK.IsPartition.eq_of_mem
+#check HypergraphK.IsPartition.edge_part
+#print axioms HypergraphK.IsPartition.edge_part
+#check HypergraphK.IsPartition.sum_card_V
+#print axioms HypergraphK.IsPartition.sum_card_V
+#check HypergraphK.IsPartition.sum_card_E
+#print axioms HypergraphK.IsPartition.sum_card_E
+#check HypergraphK.IsPartition.isTransversal_biUnion
+#print axioms HypergraphK.IsPartition.isTransversal_biUnion
+#check HypergraphK.IsPartition.isTransversal_inter
+#print axioms HypergraphK.IsPartition.isTransversal_inter
+#check HypergraphK.IsPartition.sum_card_inter_le
+#print axioms HypergraphK.IsPartition.sum_card_inter_le
+#check HypergraphK.IsPartition.sum_τ
+#print axioms HypergraphK.IsPartition.sum_τ
+#check HypergraphK.IsPartition.card_biUnion_le_τ
+#print axioms HypergraphK.IsPartition.card_biUnion_le_τ
+#check HypergraphK.Linked.symm'
+#print axioms HypergraphK.Linked.symm'
+#check HypergraphK.reach_symm
+#print axioms HypergraphK.reach_symm
+#check HypergraphK.mem_compOf
+#print axioms HypergraphK.mem_compOf
+#check HypergraphK.mem_compOf_self
+#print axioms HypergraphK.mem_compOf_self
+#check HypergraphK.compOf_subset
+#print axioms HypergraphK.compOf_subset
+#check HypergraphK.closed_compOf
+#print axioms HypergraphK.closed_compOf
+#check HypergraphK.compOf_subset_of_closed
+#print axioms HypergraphK.compOf_subset_of_closed
+#check HypergraphK.compOf_eq_of_mem
+#print axioms HypergraphK.compOf_eq_of_mem
+#check HypergraphK.mem_comps
+#print axioms HypergraphK.mem_comps
+#check HypergraphK.compOf_mem_comps
+#print axioms HypergraphK.compOf_mem_comps
+#check HypergraphK.comp_eq_compOf
+#print axioms HypergraphK.comp_eq_compOf
+#check HypergraphK.comp_nonempty
+#print axioms HypergraphK.comp_nonempty
+#check HypergraphK.comp_subset
+#print axioms HypergraphK.comp_subset
+#check HypergraphK.comp_closed
+#print axioms HypergraphK.comp_closed
+#check HypergraphK.comp_minimal
+#print axioms HypergraphK.comp_minimal
+#check HypergraphK.isPartition_comps
+#print axioms HypergraphK.isPartition_comps
+#check HypergraphK.connected_iff
+#print axioms HypergraphK.connected_iff
+#check HypergraphK.connected_restrict
+#print axioms HypergraphK.connected_restrict
+#check HypergraphK.comp_persists
+#print axioms HypergraphK.comp_persists
+#check HypergraphK.exists_edge_of_big
+#print axioms HypergraphK.exists_edge_of_big
+#check HypergraphK.lemmaA
+#print axioms HypergraphK.lemmaA
+#check HypergraphK.exists_critical
+#print axioms HypergraphK.exists_critical
+#check HypergraphK.critical_restrict
+#print axioms HypergraphK.critical_restrict
+#check HypergraphK.exists_setup
+#print axioms HypergraphK.exists_setup
+#check HypergraphK.Setup.E_sub_H
+#print axioms HypergraphK.Setup.E_sub_H
+#check HypergraphK.Setup.not_mem_V
+#print axioms HypergraphK.Setup.not_mem_V
+#check HypergraphK.Setup.no_choice
+#print axioms HypergraphK.Setup.no_choice
+#check HypergraphK.Setup.choice
+#print axioms HypergraphK.Setup.choice
+#check HypergraphK.lemmaB
+#print axioms HypergraphK.lemmaB
+#check HypergraphK.sum_big_τ
+#print axioms HypergraphK.sum_big_τ
+#check HypergraphK.sum_big_E
+#print axioms HypergraphK.sum_big_E
+#check HypergraphK.lemmaC
+#print axioms HypergraphK.lemmaC
+#check HypergraphK.length_oddTriples
+#print axioms HypergraphK.length_oddTriples
+#check HypergraphK.card_filter_getD
+#print axioms HypergraphK.card_filter_getD
+#check HypergraphK.card_oddEdge
+#print axioms HypergraphK.card_oddEdge
+#check HypergraphK.getD_oddTriples_base
+#print axioms HypergraphK.getD_oddTriples_base
+#check HypergraphK.getD_oddTriples_mem
+#print axioms HypergraphK.getD_oddTriples_mem
+#check HypergraphK.mem_oddEdge
+#print axioms HypergraphK.mem_oddEdge
+#check HypergraphK.oddEdge_injOn
+#print axioms HypergraphK.oddEdge_injOn
+#check HypergraphK.Fodd_card_V
+#print axioms HypergraphK.Fodd_card_V
+#check HypergraphK.Fodd_card_E
+#print axioms HypergraphK.Fodd_card_E
+#check HypergraphK.Fodd_uniform
+#print axioms HypergraphK.Fodd_uniform
+#check HypergraphK.Fodd_regular
+#print axioms HypergraphK.Fodd_regular
+#check HypergraphK.three_le_of_pairs
+#print axioms HypergraphK.three_le_of_pairs
+#check HypergraphK.Fodd_transversal
+#print axioms HypergraphK.Fodd_transversal
+#check HypergraphK.Fodd_pairs
+#print axioms HypergraphK.Fodd_pairs
+#check HypergraphK.Fodd_τ
+#print axioms HypergraphK.Fodd_τ
+#check HypergraphK.Fodd_sharp
+#print axioms HypergraphK.Fodd_sharp
+#check HypergraphK.sharp_every_odd
+#print axioms HypergraphK.sharp_every_odd
+#check HypergraphK.Fodd_one_check
+#print axioms HypergraphK.Fodd_one_check
+#check HypergraphK.Fodd_one_τ
+#print axioms HypergraphK.Fodd_one_τ
+#check HypergraphK.sum_deg
+#print axioms HypergraphK.sum_deg
+#check HypergraphK.IsPartition.sum_Ψ
+#print axioms HypergraphK.IsPartition.sum_Ψ
+#check HypergraphK.exists_reduced
+#print axioms HypergraphK.exists_reduced
+#check HypergraphK.theoremR
+#print axioms HypergraphK.theoremR

@@ -11,7 +11,7 @@ The saved output of the second command is in `axioms.txt`.
 
 ## Status
 
-All targets 1–13 are formalized. No `sorry`, `admit`, new axiom, `unsafe` or `native_decide`
+All targets 1–16 are formalized. No `sorry`, `admit`, new axiom, `unsafe` or `native_decide`
 is used anywhere. Finite facts about fixed objects use kernel `decide`, including Target 13.
 Every listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (or a
 subset of these).
@@ -42,6 +42,18 @@ denominators cleared.
   soundness proof, evaluated by the kernel.
 - **Target 6** statements hold for every `k`, including `k = 0`.
 
+## Targets 14–16 (k-uniform)
+
+- `HypergraphK.τ` is the minimum over `insert |V| {sizes of transversals}`, so that the type
+  is defined for every `k`. For `k ≥ 1` the vertex set is a transversal and this is the usual
+  minimum; `Hypergraph.toK_τ` shows it agrees with the 5-uniform `τ`.
+- `UniformBasic.lean` and `UniformCritical.lean` repeat `Basic.lean` and `Critical.lean` for
+  `k ≥ 1`. Stehlík's lemma is `HypergraphK.lemmaC`.
+- **Target 15** proves that equality `2 k τ = 3 n` is attained for every odd `k ≥ 5`. It does
+  not prove the upper bound `τ ≤ 3n/(2k)` for general `k` (here it is proved only for `k = 5`,
+  as `corollary2`).
+- Every new theorem, including the library lemmas, has its `#print axioms` in `axioms.txt`.
+
 ## Not done
 
 The optional sanity check (no 5-uniform hypergraph on at most 9 vertices violates Theorem 1,
@@ -60,6 +72,9 @@ enumerated directly, and no reduction small enough for `decide` was built.
 | `Hypergraph5/Theorems.lean` | Theorem 1 and Corollaries 1, 2 |
 | `Hypergraph5/Small.lean` | helpers for finite examples |
 | `Hypergraph5/Target2.lean` … `Target13.lean` | one file per target (`Target4Sup.lean` is the second part of Target 4) |
+| `Hypergraph5/Uniform.lean` | Target 14: `HypergraphK` |
+| `Hypergraph5/UniformBasic.lean`, `UniformCritical.lean` | basic facts and Lemmas A, B, C, k-uniform |
+| `Hypergraph5/Target15.lean`, `Target16.lean` | Targets 15 and 16 |
 | `AxiomCheck.lean`, `axioms.txt` | axiom check and its output |
 
 ## Definitions
@@ -360,6 +375,93 @@ def ChainCert (H : Hypergraph) : List (Finset ℕ) → Prop
 def ratios4 : Set ℝ :=
   {r | ∃ H : Hypergraph, H.V.Nonempty ∧ (∀ v ∈ H.V, H.deg v = 4) ∧
     r = (H.τ : ℝ) / H.V.card}
+```
+
+### `Hypergraph5/Uniform.lean`
+
+```lean
+structure HypergraphK (k : ℕ) where
+  /-- the vertex set -/
+  V : Finset ℕ
+  /-- the edge set -/
+  E : Finset (Finset ℕ)
+  /-- every edge is a subset of the vertex set -/
+  subset : ∀ e ∈ E, e ⊆ V
+  /-- every edge has exactly `k` elements -/
+  uniform : ∀ e ∈ E, e.card = k
+
+def IsTransversal (H : HypergraphK k) (T : Finset ℕ) : Prop :=
+  T ⊆ H.V ∧ ∀ e ∈ H.E, (e ∩ T).Nonempty
+
+def transversals (H : HypergraphK k) : Finset (Finset ℕ) :=
+  H.V.powerset.filter H.IsTransversal
+
+def τ (H : HypergraphK k) : ℕ :=
+  (insert H.V.card (H.transversals.image Finset.card)).min' (Finset.insert_nonempty _ _)
+
+def deg (H : HypergraphK k) (v : ℕ) : ℕ := (H.E.filter (fun e => v ∈ e)).card
+
+def maxDeg (H : HypergraphK k) : ℕ := H.V.sup H.deg
+
+def IsRegular (H : HypergraphK k) (d : ℕ) : Prop := ∀ v ∈ H.V, H.deg v = d
+
+def delV (H : HypergraphK k) (v : ℕ) : HypergraphK k where
+  V := H.V.erase v
+  E := H.E.filter (fun e => v ∉ e)
+  subset e he x hx := by
+    rw [Finset.mem_filter] at he
+    exact Finset.mem_erase.2 ⟨fun h => he.2 (h ▸ hx), H.subset e he.1 hx⟩
+  uniform e he := H.uniform e (Finset.mem_filter.1 he).1
+
+def delE (H : HypergraphK k) (e : Finset ℕ) : HypergraphK k where
+  V := H.V
+  E := H.E.erase e
+  subset f hf := H.subset f (Finset.mem_of_mem_erase hf)
+  uniform f hf := H.uniform f (Finset.mem_of_mem_erase hf)
+
+def Critical (H : HypergraphK k) : Prop := ∀ e ∈ H.E, (H.delE e).τ < H.τ
+
+def Linked (H : HypergraphK k) (u w : ℕ) : Prop := ∃ e ∈ H.E, u ∈ e ∧ w ∈ e
+
+noncomputable def compOf (H : HypergraphK k) (v : ℕ) : Finset ℕ :=
+  H.V.filter (fun w => Relation.ReflTransGen H.Linked v w)
+
+noncomputable def comps (H : HypergraphK k) : Finset (Finset ℕ) := H.V.image H.compOf
+
+def Connected (H : HypergraphK k) : Prop := H.comps.card = 1
+
+def Hypergraph.toK (H : Hypergraph) : HypergraphK 5 := ⟨H.V, H.E, H.subset, H.uniform⟩
+```
+
+### `Hypergraph5/Target15.lean`
+
+```lean
+def baseTriples : List (List ℕ) :=
+  [[2,4,6], [2,3,6], [1,2,5], [1,3,6], [1,2,4], [4,5,6], [1,3,4], [2,3,5], [3,4,5], [1,5,6]]
+
+def extraTriples : List (List ℕ) := [[2,4,6], [1,2,5], [1,3,6], [3,4,5]]
+
+def oddTriples (j : ℕ) : List (List ℕ) :=
+  baseTriples ++ (List.replicate j extraTriples).flatten
+
+def oddEdge (j ℓ : ℕ) : Finset ℕ :=
+  (Finset.range (10 + 4 * j)).filter (fun i => ℓ ∈ (oddTriples j).getD i [])
+
+def Fodd (j : ℕ) : HypergraphK (5 + 2 * j) where
+  V := Finset.range (10 + 4 * j)
+  E := (Finset.Icc 1 6).image (oddEdge j)
+  subset e he := by
+    obtain ⟨ℓ, _, rfl⟩ := Finset.mem_image.1 he
+    exact Finset.filter_subset _ _
+  uniform e he := by
+    obtain ⟨ℓ, hℓ, rfl⟩ := Finset.mem_image.1 he
+    exact card_oddEdge j hℓ
+```
+
+### `Hypergraph5/Target16.lean`
+
+```lean
+def Ψ (H : HypergraphK k) : ℤ := 6 * H.V.card + H.E.card - 2 * (2 * k + 1) * H.τ
 ```
 
 # Theorems
@@ -994,6 +1096,177 @@ Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ```lean
 Hypergraph.Y30_delV_connected (v : ℕ) : v ∈ Y30.V → (Y30.delV v).Connected
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Target 14: the bridge to the 5-uniform type — `Hypergraph5/Uniform.lean`
+
+### `toK_τ` — fully proved
+
+```lean
+Hypergraph.toK_τ (H : Hypergraph) : H.toK.τ = H.τ
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Target 14: Lemma C for k-uniform hypergraphs — `Hypergraph5/UniformCritical.lean`
+
+### `lemmaA` — fully proved
+
+```lean
+HypergraphK.lemmaA {k : ℕ} [NeZero k] {H : HypergraphK k} (hc : H.Critical) {e : Finset ℕ} (he : e ∈ H.E) {w : ℕ}
+  (hw : w ∈ e) : ∃ T, H.MinT T ∧ w ∈ T
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `lemmaB` — fully proved
+
+```lean
+HypergraphK.lemmaB {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} {K : HypergraphK k} (s : H.Setup v K)
+  (hcon : H.Connected) (hc : H.Critical) {U : Finset (Finset ℕ)} (hU : U ⊆ K.comps) (hbig : ∀ C ∈ U, K.Big C)
+  (hne : U.Nonempty) : U.card + 1 ≤ (H.touching K U).card
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `lemmaC` — fully proved
+
+```lean
+HypergraphK.lemmaC {k : ℕ} [NeZero k] (H : HypergraphK k) (hcon : H.Connected) (hc : H.Critical) :
+  2 * H.τ ≤ H.E.card + 1
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Target 15 — `Hypergraph5/Target15.lean`
+
+### `Fodd_uniform` — fully proved
+
+```lean
+HypergraphK.Fodd_uniform (j : ℕ) (e : Finset ℕ) : e ∈ (HypergraphK.Fodd j).E → e.card = 5 + 2 * j
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_card_V` — fully proved
+
+```lean
+HypergraphK.Fodd_card_V (j : ℕ) : (HypergraphK.Fodd j).V.card = 10 + 4 * j
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_card_E` — fully proved
+
+```lean
+HypergraphK.Fodd_card_E (j : ℕ) : (HypergraphK.Fodd j).E.card = 6
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_regular` — fully proved
+
+```lean
+HypergraphK.Fodd_regular (j : ℕ) : (HypergraphK.Fodd j).IsRegular 3
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_transversal` — fully proved
+
+```lean
+HypergraphK.Fodd_transversal (j : ℕ) : (HypergraphK.Fodd j).IsTransversal {4, 3, 5}
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_pairs` — fully proved
+
+```lean
+HypergraphK.Fodd_pairs (j a : ℕ) :
+  a ∈ (HypergraphK.Fodd j).V → ∀ b ∈ (HypergraphK.Fodd j).V, ∃ e ∈ (HypergraphK.Fodd j).E, a ∉ e ∧ b ∉ e
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_τ` — fully proved
+
+```lean
+HypergraphK.Fodd_τ (j : ℕ) : (HypergraphK.Fodd j).τ = 3
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_sharp` — fully proved
+
+```lean
+HypergraphK.Fodd_sharp (j : ℕ) : 2 * (5 + 2 * j) * (HypergraphK.Fodd j).τ = 3 * (HypergraphK.Fodd j).V.card
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `sharp_every_odd` — fully proved
+
+```lean
+HypergraphK.sharp_every_odd (k : ℕ) (hk : 5 ≤ k) (hodd : Odd k) :
+  ∃ H, H.V.Nonempty ∧ H.E.card = 6 ∧ H.IsRegular 3 ∧ H.τ = 3 ∧ 2 * k * H.τ = 3 * H.V.card
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_one_check` — fully proved
+
+```lean
+HypergraphK.Fodd_one_check :
+  (HypergraphK.Fodd 1).V.card = 14 ∧
+    (HypergraphK.Fodd 1).E.card = 6 ∧
+      (∀ e ∈ (HypergraphK.Fodd 1).E, e.card = 7) ∧
+        (∀ v ∈ (HypergraphK.Fodd 1).V, (HypergraphK.Fodd 1).deg v = 3) ∧
+          (HypergraphK.Fodd 1).IsTransversal {4, 3, 5} ∧
+            ∀ a ∈ (HypergraphK.Fodd 1).V, ∀ b ∈ (HypergraphK.Fodd 1).V, ∃ e ∈ (HypergraphK.Fodd 1).E, a ∉ e ∧ b ∉ e
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `Fodd_one_τ` — fully proved
+
+```lean
+HypergraphK.Fodd_one_τ : (HypergraphK.Fodd 1).τ = 3
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Target 16 (Theorem R) — `Hypergraph5/Target16.lean`
+
+### `sum_deg` — fully proved
+
+```lean
+HypergraphK.sum_deg {k : ℕ} (H : HypergraphK k) : ∑ x ∈ H.V, H.deg x = k * H.E.card
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `exists_reduced` — fully proved
+
+```lean
+HypergraphK.exists_reduced {k : ℕ} [NeZero k] (H : HypergraphK k) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 3) (hΨ : H.Ψ < 0) :
+  ∃ K, K.V ⊆ H.V ∧ K.E ⊆ H.E ∧ (∀ v ∈ K.V, K.deg v ≤ 3) ∧ K.Connected ∧ K.Critical ∧ (∀ v ∈ K.V, 0 < K.deg v) ∧ K.Ψ < 0
+```
+
+Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+
+### `theoremR` — fully proved
+
+```lean
+HypergraphK.theoremR (k : ℕ) (hk : 0 < k) (H : HypergraphK k) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 3)
+  (hviol : 6 * H.V.card + H.E.card < 2 * (2 * k + 1) * H.τ) :
+  ∃ K,
+    K.V ⊆ H.V ∧
+      K.E ⊆ H.E ∧
+        K.Connected ∧
+          K.Critical ∧ (∀ v ∈ K.V, 0 < K.deg v) ∧ K.E.card + 1 = 2 * K.τ ∧ 3 * ↑K.V.card - ↑k * ↑K.E.card ≤ ↑k
 ```
 
 Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]

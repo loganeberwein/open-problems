@@ -13,3 +13,8 @@ import Hypergraph5.Target10
 import Hypergraph5.Target11
 import Hypergraph5.Target12
 import Hypergraph5.Target13
+import Hypergraph5.Uniform
+import Hypergraph5.UniformBasic
+import Hypergraph5.UniformCritical
+import Hypergraph5.Target15
+import Hypergraph5.Target16
