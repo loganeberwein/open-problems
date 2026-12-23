@@ -1,0 +1,34 @@
+import CliqueFactors
+
+#print axioms CliqueFactors.mem_cls
+#print axioms CliqueFactors.rtg_mono
+#print axioms CliqueFactors.RA.start_mem
+#print axioms CliqueFactors.RA.reach
+#print axioms CliqueFactors.RA.suffix
+#print axioms CliqueFactors.RA.of_reach
+#print axioms CliqueFactors.RA.congr
+#print axioms CliqueFactors.shift
+#print axioms CliqueFactors.glue
+#print axioms CliqueFactors.deg_eq_sum
+#print axioms CliqueFactors.sum_nb_comm
+#print axioms CliqueFactors.core
+#print axioms CliqueFactors.hs_all
+#print axioms CliqueFactors.hasEquitable_of_equit
+#print axioms CliqueFactors.factor_of_hasEquitable
+#print axioms CliqueFactors.deg_univ
+#print axioms CliqueFactors.deg_compl
+#print axioms CliqueFactors.hajnal_szemeredi_complement
+#print axioms CliqueFactors.hajnal_szemeredi_cliqueFactor
+#print axioms CliqueFactors.hajnal_szemeredi_equitable
+#print axioms CliqueFactors.theorem_A
+#print axioms CliqueFactors.theorem_B_aux
+#print axioms CliqueFactors.theorem_B
+#print axioms CliqueFactors.joined_symm
+#print axioms CliqueFactors.card_sharpV
+#print axioms CliqueFactors.degree_formula
+#print axioms CliqueFactors.sharp_degree_A
+#print axioms CliqueFactors.sharp_degree_other
+#print axioms CliqueFactors.sharp_no_factor
+#print axioms CliqueFactors.sharp_degree_B_one
+#print axioms CliqueFactors.sharpness
+#print axioms CliqueFactors.m_one_factor
