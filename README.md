@@ -20,6 +20,7 @@ recorded too, so nobody has to repeat them.
 | [#1139](https://www.erdosproblems.com/1139) | Proof posted; complete Lean proof of the formal-conjectures statement (release [1139-v2.0](https://github.com/loganeberwein/open-problems/releases/tag/1139-v2.0)) | [`1139/paper/`](1139/paper/) | [`1139/lean/`](1139/lean/) |
 | [#1141](https://www.erdosproblems.com/1141) | 1722 is the largest good number, assuming GRH for Dirichlet L-functions (announced by Alpöge, Nov 2026; Lean-certified, not yet refereed); not machine-checked | [`1141/paper/`](1141/paper/) | none |
 | [Hypergraph transversals](hypergraph-transversals/) (not an Erdős-site problem) | Henning–Yeo conjectures θ₃,₅ = 3/10 and θ₄,₅ ≤ 12/35 proved; Tuza constant 3/16 ≤ c₅ ≤ 491/2592; Erdős–Tuza constant 12/65 ≤ q(5) ≤ 491/2592. Complete Lean proof of every stated result; not yet refereed | in preparation | [`hypergraph-transversals/lean/`](hypergraph-transversals/lean/) |
+| [Clique factors](clique-factors/) (not an Erdős-site problem) | Exact case of the Balogh–Kostochka–Treglown conjecture for every r (at most one vertex of degree below (r−1)m), with the first Lean formalization of the Hajnal–Szemerédi theorem we know of. Complete Lean proof; not yet refereed | in preparation | [`clique-factors/lean/`](clique-factors/lean/) |
 
 ## Partial results
 
