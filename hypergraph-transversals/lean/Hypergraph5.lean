@@ -19,3 +19,9 @@ import Hypergraph5.UniformCritical
 import Hypergraph5.Target15
 import Hypergraph5.Target16
 import Hypergraph5.Target17
+import Hypergraph5.Target18
+import Hypergraph5.LemmaE
+import Hypergraph5.Target19
+import Hypergraph5.Target20
+import Hypergraph5.Target21
+import Hypergraph5.Target22

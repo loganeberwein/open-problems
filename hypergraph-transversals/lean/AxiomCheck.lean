@@ -370,3 +370,117 @@ open Hypergraph
 #print axioms Hypergraph.T17.certificate
 #check Hypergraph.T17.no_weight
 #print axioms Hypergraph.T17.no_weight
+
+-- Target 18: every new theorem
+#check Hypergraph.F'_uniform
+#print axioms Hypergraph.F'_uniform
+#check Hypergraph.F'_cards
+#print axioms Hypergraph.F'_cards
+#check Hypergraph.F'_regular
+#print axioms Hypergraph.F'_regular
+#check Hypergraph.F'_cert
+#print axioms Hypergraph.F'_cert
+#check Hypergraph.F'_connected_critical
+#print axioms Hypergraph.F'_connected_critical
+#check Hypergraph.F'_sharp
+#print axioms Hypergraph.F'_sharp
+#check Hypergraph.HasMeet.map
+#print axioms Hypergraph.HasMeet.map
+#check Hypergraph.F'_not_iso_F
+#print axioms Hypergraph.F'_not_iso_F
+#check Hypergraph.τ_restrict_le
+#print axioms Hypergraph.τ_restrict_le
+#check Hypergraph.gadgetΦ_bounded
+#print axioms Hypergraph.gadgetΦ_bounded
+#check Hypergraph.section5_bounded
+#print axioms Hypergraph.section5_bounded
+#check Hypergraph.violator_bounds
+#print axioms Hypergraph.violator_bounds
+#check Hypergraph.minimal_violator
+#print axioms Hypergraph.minimal_violator
+#check Hypergraph.sixteen_of_τ_le_nine
+#print axioms Hypergraph.sixteen_of_τ_le_nine
+
+-- Targets 19–22: every new theorem
+#check LemmaE.mem_indeps
+#print axioms LemmaE.mem_indeps
+#check LemmaE.mem_maxIndeps
+#print axioms LemmaE.mem_maxIndeps
+#check LemmaE.maxIndeps_nonempty
+#print axioms LemmaE.maxIndeps_nonempty
+#check LemmaE.count
+#print axioms LemmaE.count
+#check LemmaE.lemmaE
+#print axioms LemmaE.lemmaE
+#check Hypergraph.five_mul_card_E_add_D₃
+#print axioms Hypergraph.five_mul_card_E_add_D₃
+#check Hypergraph.eighteen_of_indep4
+#print axioms Hypergraph.eighteen_of_indep4
+#check Hypergraph.henningYeo_of_indep4
+#print axioms Hypergraph.henningYeo_of_indep4
+#check Hypergraph.target19_one
+#print axioms Hypergraph.target19_one
+#check Hypergraph.deg_delV_le
+#print axioms Hypergraph.deg_delV_le
+#check Hypergraph.induct_delV
+#print axioms Hypergraph.induct_delV
+#check Hypergraph.henningYeo_noTwoBig
+#print axioms Hypergraph.henningYeo_noTwoBig
+#check Hypergraph.henningYeo_fewBig
+#print axioms Hypergraph.henningYeo_fewBig
+#check Hypergraph.eightyFive
+#print axioms Hypergraph.eightyFive
+#check Hypergraph.Clique14.filter_meeting
+#print axioms Hypergraph.Clique14.filter_meeting
+#check Hypergraph.Clique14.point_four
+#print axioms Hypergraph.Clique14.point_four
+#check Hypergraph.Clique14.through
+#print axioms Hypergraph.Clique14.through
+#check Hypergraph.Clique14.trace_ge_two
+#print axioms Hypergraph.Clique14.trace_ge_two
+#check Hypergraph.Clique14.sum_traces
+#print axioms Hypergraph.Clique14.sum_traces
+#check Hypergraph.Clique14.card_meeting
+#print axioms Hypergraph.Clique14.card_meeting
+#check Hypergraph.Clique14.hitting
+#print axioms Hypergraph.Clique14.hitting
+#check Hypergraph.sharper_of_no_clique
+#print axioms Hypergraph.sharper_of_no_clique
+#check Hypergraph.sharper
+#print axioms Hypergraph.sharper
+#check Hypergraph.twoSeventy_D₃
+#print axioms Hypergraph.twoSeventy_D₃
+#check Hypergraph.twoSeventy
+#print axioms Hypergraph.twoSeventy
+#check Hypergraph.twoFortyThree
+#print axioms Hypergraph.twoFortyThree
+#check HypergraphK.theta37_bound
+#print axioms HypergraphK.theta37_bound
+#check HypergraphK.sharp37
+#print axioms HypergraphK.sharp37
+#check HypergraphK.bddAbove_ratios37
+#print axioms HypergraphK.bddAbove_ratios37
+#check HypergraphK.theta37_ge
+#print axioms HypergraphK.theta37_ge
+#check HypergraphK.theta37_le
+#print axioms HypergraphK.theta37_le
+#check HypergraphK.SB_regular
+#print axioms HypergraphK.SB_regular
+#check HypergraphK.SB_transversal
+#print axioms HypergraphK.SB_transversal
+#check HypergraphK.SB_two
+#print axioms HypergraphK.SB_two
+#check HypergraphK.SB_τ
+#print axioms HypergraphK.SB_τ
+#check HypergraphK.T27_cards
+#print axioms HypergraphK.T27_cards
+#check HypergraphK.T27_maxDeg
+#print axioms HypergraphK.T27_maxDeg
+#check HypergraphK.T27_transversal
+#print axioms HypergraphK.T27_transversal
+#check HypergraphK.copy_two
+#print axioms HypergraphK.copy_two
+#check HypergraphK.T27_τ
+#print axioms HypergraphK.T27_τ
+#check HypergraphK.T27_obstruction
+#print axioms HypergraphK.T27_obstruction
