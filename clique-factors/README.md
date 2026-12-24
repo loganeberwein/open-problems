@@ -17,7 +17,7 @@ We found no earlier formalization of the Hajnal–Szemerédi theorem in Lean, Is
 
 ## Verification status
 
-Everything above is formalized in `lean/` (Lean 4.37.1, Mathlib v4.37.1). `lake build` succeeds with no `sorry`, `admit`, new axiom, `unsafe` or `native_decide`; every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (see `lean/axioms.txt`). The results have not been peer reviewed.
+Everything above is formalized in `lean/` (Lean 4.37.1, Mathlib v4.37.1). `lake build` succeeds with no `sorry`, `admit`, new axiom, `unsafe` or `native_decide`; every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (see `lean/axioms.txt`).
 
 ```
 cd lean

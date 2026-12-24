@@ -8,3 +8,8 @@ import SquareCover
 #print axioms SquareCover.K5.S26
 #print axioms SquareCover.Gen.not_covers
 #print axioms SquareCover.Gen.S_sq_add_one
+#print axioms SquareCover.Large.region_S
+#print axioms SquareCover.Large.region_C
+#print axioms SquareCover.square_cover_sq_add_one
+#check @SquareCover.square_cover_sq_add_one
+#print axioms SquareCover.no_cover_sq_add_one

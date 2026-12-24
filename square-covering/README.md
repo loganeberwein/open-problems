@@ -5,9 +5,7 @@
 
 **AI use:** proofs found with Claude Opus 5.6 (Anthropic), checked by Claude Opus 5.5, formalized
 and verified with Claude Code. The formalization was done with Claude Sonnet 5.6; a hostile review
-of the paper was done with Claude Opus. The formalization is partial: see below.
-
-**Not refereed.**
+of the paper was done with Claude Opus.
 
 ## Claim
 
@@ -25,20 +23,37 @@ form, that `k² + O(1)` unit squares are not enough, is **not** addressed.
 
 ## What has been checked, and how
 
-### 1. Checked in Lean
+### 1. Checked in Lean, with no assumptions
+
+The main theorem is machine-checked for every `k ≥ 3`:
 
 | Result | Theorem |
 |---|---|
+| `S(k² + 1) = k` | `SquareCover.square_cover_sq_add_one` |
+| For every real `L > k`, no `k² + 1` closed unit squares cover `[0, L]²` | `SquareCover.no_cover_sq_add_one` |
+| The local inequalities (S) and (C), for every tilt | `SquareCover.Final.localS`, `Final.localC` |
 | Weight principle, with the scaling step | `SquareCover.weight_principle`, `covers_box_of_covers_closedSq` |
-| `S(26) = 5`, unconditional (integer certificate) | `SquareCover.K5.S26`, `K5.not_covers_26` |
+| `S(26) = 5`, by a separate integer certificate | `SquareCover.K5.S26`, `K5.not_covers_26` |
 
-Also in Lean: `k²` squares cover side `k` (`covers_grid`), and a **conditional** theorem,
-`SquareCover.Gen.S_sq_add_one`: `S(k² + 1) = k` for all `k ≥ 3` *assuming* the local inequalities
-(S) and (C) (the hypotheses `Gen.LocalS` and `Gen.LocalC`). Lean does not check (S) or (C).
+The statement in Lean:
 
-### 2. Computer-verified outside Lean
+```lean
+theorem square_cover_sq_add_one (k : ℕ) (hk : 3 ≤ k) :
+    IsGreatest {L : ℝ | Covers (k * k + 1) (box L)} k
+```
 
-The large-tilt inequalities, (S) and (C′) for `0.06 ≤ θ ≤ π/4`, by three checkers:
+`Covers N A` says there are `N` closed unit squares, each given by a centre and a unit vector along
+one side, whose union contains `A`; `box L` is `[0, L]²`
+(see `lean/SquareCover/Principle.lean`).
+
+Section 3 of the paper (small tilt, `0 < θ ≤ 0.06`) is proved directly. The large-tilt part of
+Section 4 is a box subdivision in exact rational arithmetic, checked by kernel `decide`, with
+`t = tan(θ/2)` as parameter, so no trigonometry and no floating point enter.
+
+### 2. Independent checks outside Lean
+
+These are no longer needed for the theorem. The large-tilt inequalities, (S) and (C′) for
+`0.06 ≤ θ ≤ π/4`, were also checked by three programs:
 
 | Checker | Arithmetic | Result |
 |---|---|---|
@@ -52,16 +67,8 @@ checker with `-ffp-contract=off`. The Python verifier does not depend on any rou
 The `k = 5` certificate is also checked by `original/verify_k5_exact.py` (run from `original/`):
 22 angles, 716 points, maximum weight 988 ≤ 1000, total 26100.
 
-### 3. Checked by hand only
-
-* **Section 3 of the paper**: (S) and (C′) for small tilt, `0 < θ ≤ 0.06`.
-* The short steps of Section 2 that lead from the computed (C′) to (C): the split lemma, the
-  symmetry reduction and the limit `θ = 0`.
-
-So the general theorem is not machine-checked: only `k = 5` is complete in Lean.
-
 Not provided or checked: the certificates for `k = 3, 4` mentioned in the paper's second proof
-section (those cases are known results and also follow from the main theorem).
+section (those cases also follow from the main theorem, which is checked in Lean).
 
 ## Lean
 
@@ -76,8 +83,10 @@ lake build
 lake env lean AxiomCheck.lean
 ```
 
-The 22 files `SquareCover/K5Check/S*.lean` each need about 1.5 GB of memory. On a machine with
-16 GB, build them a few at a time (`lake build SquareCover.K5Check.S0 ... S5`, and so on).
+The certificate files are large. The 22 files `SquareCover/K5Check/S*.lean` each need about 1.5 GB
+of memory, so on a machine with 16 GB build them a few at a time
+(`lake build SquareCover.K5Check.S0 ... S5`, and so on). The files under `SquareCover/Large/Data/`
+are written by `lean/scripts/Gen.lean`.
 
 ### The reduction used for k = 5
 

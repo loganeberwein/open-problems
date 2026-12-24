@@ -2,16 +2,27 @@
 
 Lean 4.37.1 with Mathlib v4.37.1.
 
+The `TraceHitting` certificates (105 MB, `Hypergraph5/TH/Data`) are generated, not committed, so
+generate them before building:
+
 ```
+lake exe cache get
+python scripts/th_gen.py
+python scripts/th_hash.py
 lake build
 lake env lean AxiomCheck.lean
 ```
+
+`th_gen.py` uses the CaDiCaL shipped with the Lean toolchain (set `CADICAL` to use another).
+`th_hash.py` compares the files with `scripts/th_certificates.sha256`. The same files are also
+attached to the GitHub release. Some certificate modules need several GB of memory each; on a
+16 GB machine build them a few at a time.
 
 The saved output of the second command is in `axioms.txt`.
 
 ## Status
 
-All targets 1–19, 21 and 22 are formalized; Target 20 is formalized except one finite fact (below). No `sorry`, `admit`, new axiom, `unsafe` or `native_decide`
+All targets 1–22 are formalized. No `sorry`, `admit`, new axiom, `unsafe` or `native_decide`
 is used anywhere. Finite facts about fixed objects use kernel `decide`, including Target 13.
 Every listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (or a
 subset of these).
@@ -82,34 +93,64 @@ denominators cleared.
 
 ### Theorems by dependence on unproved hypotheses
 
-| Result | Theorem | External hypothesis |
+| Result | Theorem | Unproved hypothesis |
 |---|---|---|
 | 19 (1) | `Hypergraph.target19_one`, `henningYeo_of_indep4` | none |
 | 19 (2) | `Hypergraph.henningYeo_noTwoBig`, `henningYeo_fewBig` | none |
 | 19 (3) `85τ ≤ 18n + 14m` | `Hypergraph.eightyFive` | none |
 | 20 (a) Lemma E | `LemmaE.count`, `LemmaE.lemmaE` | none |
 | 20 reduction, no 14-clique | `Hypergraph.sharper_of_no_clique` | none |
-| 20 `270τ + n₄ ≤ 45n + 60m` (Δ ≤ 4) | `Hypergraph.sharper` | **`TraceHitting`** |
-| 20 `270τ ≤ 48n + 55m`, `243τ ≤ 46(n+m)` | `Hypergraph.twoSeventy`, `twoFortyThree` | **`TraceHitting`** |
-| 21 `294τ ≤ 67n`, `θ₃,₇ ≤ 67/294` | `HypergraphK.theta37_bound`, `theta37_le` | **`HY_Thm9_consequence`, `Furedi`** |
+| 20 `270τ + n₄ ≤ 45n + 60m` (Δ ≤ 4) | `Hypergraph.sharper_unconditional` | none |
+| 20 `270τ ≤ 48n + 55m`, `243τ ≤ 46(n+m)` | `Hypergraph.twoSeventy_unconditional`, `twoFortyThree_unconditional` | none |
+| 21 `294τ ≤ 67n`, `θ₃,₇ ≤ 67/294` | `HypergraphK.theta37_bound`, `theta37_le` | **`HY_Thm9`** (see below; `Furedi` is proved: `furedi_three`) |
 | 21 `θ₃,₇ ≥ 3/14` | `HypergraphK.sharp37`, `theta37_ge` | none |
 | 22 | `HypergraphK.T27_obstruction` | none |
 
-All other theorems in this repository have no external hypothesis. So `c₅ ≤ 46/243` is **not**
-unconditionally established here.
-
-### Target 20: the form proven, and the missing fact
+### `TraceHitting` and the constants
 
 `18τ ≤ 3n + 4m − n₄/15` is `270τ + n₄ ≤ 45n + 60m`. Since `5m = 3n + n₄ − D₃`, this is
 `270τ + D₃ ≤ 48n + 55m` (`twoSeventy_D₃`), which gives `270τ ≤ 48n + 55m`.
 
-`TraceHitting` is the step (b) hitting fact. It is **not proved in Lean**. It was checked outside
-Lean: a SAT encoding (14 points, `b` traces, lexicographic symmetry breaking) is reported
-unsatisfiable by cadical for `b = 12, 13, 14, 15`, in 16 to 31 s each. The LRAT proof is 155 MB
-(about 340,000 lines) for `b = 12` and 69 MB for `b = 15` (the other two were not measured),
-far beyond what the kernel can check. Listing symmetry classes instead also blows up
-(242,650 classes after 7 of 14 points at `b = 12`). The bounds `12 ≤ b ≤ 15` and `|trace| ≥ 2`
-are proved in Lean.
+The finite fact `TraceHitting` is proved as `TH.traceHitting` (`TH/Final.lean`). There are 31
+cases by the number of traces and the trace sizes. Each is encoded in CNF with a
+symmetry-breaking predicate, and an LRAT refutation is checked in the kernel with `decide`.
+
+| Result | Theorem (`TH/Corollaries.lean`) |
+|---|---|
+| `135τ ≤ 46n` for 4-regular `H` | `Hypergraph.fourRegular_fortySix`, `sSup_ratios4_le_fortySix` |
+| `c₅ ≤ 46/243` | `Hypergraph.c5_upper_fortySix` |
+
+The 105 MB of certificates in `Hypergraph5/TH/Data` are generated, not committed. To recreate
+and check them:
+
+```
+python scripts/th_gen.py
+python scripts/th_hash.py
+```
+
+### Further results
+
+| Result | Theorem | Unproved hypothesis |
+|---|---|---|
+| `18τ + |X| ≤ 3n + 4m`, `X` independent in `Q`, `Δ ≤ 4` | `Hypergraph.criterion` | none |
+| `84τ ≤ 15n + 17m` | `Hypergraph.theoremA` | **`NoTwelve`** |
+| `756τ ≤ 143(n+m)`, `420τ ≤ 143n` (4-regular) | `fiveUniform_143`, `fourRegular_143` | **`NoTwelve`** |
+| `66τ ≤ 12n + 13m`, no triangle on `Q` | `Hypergraph.theoremB` | none |
+| `16τ ≤ 3(n+m)`, no Berge cycle of length 2–10 on `Q` | `Hypergraph.theoremC_girth` (`TheoremC.lean`) | none |
+| `6τ ≤ n + m`, `θ₃,₇ ≤ 67/294` | `HypergraphK.six_τ_le_of_HY9`, `theta37_le_of_HY9` | **`HY_Thm9`** |
+
+`NoTwelve` is the finite fact that 12 pairwise-adjacent degree-4 vertices always contain a
+reducible set. It is **not proved in Lean**. `HY_Thm9` is Theorem 9 of Henning and Yeo, whose
+proof is not formalized.
+
+`Q` is the set of vertices of degree 4. `GreedyTables.lean` is written by
+`python scripts/greedy_tables.py`.
+
+### `q(5)` (`Q5.lean`)
+
+`Admissible q` says `τ ≤ (q + o(1))(n + m)` over connected hypergraphs, and `q5 = sInf`
+of the admissible `q`. Proved: `q5_lower` (`12/65 ≤ q5`), `q5_upper` (`q5 ≤ 46/243`),
+`q5_le_c5`, `q5_gt_of_violator` and `sixteen_of_q5_eq`.
 
 ### Other notes
 
@@ -1970,7 +2011,7 @@ Hypergraph.eightyFive (H : Hypergraph) : 85 * H.τ ≤ 18 * H.V.card + 14 * H.E.
 
 Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
 
-## Target 20 (Theorem E) — conditional results carry `TraceHitting` — `Hypergraph5/Target20.lean`
+## Target 20 (Theorem E) — relative to `TraceHitting`, proved in `TH/Final.lean` — `Hypergraph5/Target20.lean`
 
 ### `Hypergraph.Clique14.filter_meeting` — fully proved
 

@@ -98,8 +98,7 @@ rebuilt release 1139-v2.0 on 16 November 2026 and confirmed that `erdos_1139` de
 only on `propext`, `Classical.choice` and `Quot.sound`. They checked the statement against
 Formal Conjectures' statement compiled with only Mathlib in scope, and Lean rejected the
 proof at three altered statements. They called it the first complete Lean proof of #1139
-they know of that assumes nothing. Their check is a machine check. No human expert has
-refereed the paper.
+they know of that assumes nothing. Their check is a machine check.
 
 ## Prior work and credits
 

@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{Degree sequences and clique factors: one deficient vertex for all $r$,\\
+the case $r=3$, and an independent-set case for $r=4$}
+\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Balogh, Kostochka and Treglown conjectured that a graph on $rm$ vertices whose sorted
+degrees satisfy $d_i\ge (r-2)m+i$ for $i<m$ and $d_{m+1}\ge (r-1)m$ has a $K_r$-factor.
+We prove it when only one vertex has degree below $(r-1)m$: if $d_1\ge (r-2)m+1$ and
+$d_2\ge (r-1)m$ then there is a $K_r$-factor, for every $r\ge 2$. For $r=4$ the bound on
+$d_1$ cannot be lowered when $m\ge 2$. We also prove the conjecture for $r=4$ when the
+graph has an independent set of size $m$, and for $r=4$, $m=2$. The case $r=3$, used
+for the independent-set result, is a theorem of Li and Zhang; we include a proof, following
+theirs, because it is part of the machine-checked chain. All statements are verified in
+Lean~4 with Mathlib.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple. A \emph{$K_r$-factor} of $G$ is a set of disjoint
+$r$-cliques covering all vertices. The Hajnal--Szemer\'edi theorem \cite{HS} (for $r=3$,
+Corr\'adi--Hajnal \cite{CH}) says that $\delta(G)\ge (r-1)m$ forces a $K_r$-factor when
+$|G|=rm$.
+
+\begin{definition}\label{def:bkt}
+Let $G$ have $rm$ vertices with degrees listed in non-decreasing order
+$d_1\le\dots\le d_{rm}$. We say $G$ satisfies $\mathrm{BKT}(r,m)$ if
+$d_i\ge (r-2)m+i$ for every $i<m$ and $d_{m+1}\ge (r-1)m$.
+\end{definition}
+
+Balogh, Kostochka and Treglown \cite{BKT} conjectured that $\mathrm{BKT}(r,m)$ implies a
+$K_r$-factor. An asymptotic degree-sequence version is due to Treglown \cite{T}; see also
+\cite{HLT}. Li and Zhang \cite{LZ} proved the conjecture for $r=3$ in a directed form.
+In \cite{BKT} it is shown that the conjecture holds under the extra assumption that no
+vertex of low degree lies in a $K_{r+1}$, and constructions there show that each of the
+bounds is sharp.
+
+\paragraph{Results.}
+\begin{itemize}[nosep]
+\item \textbf{One deficient vertex} (Theorem~\ref{thm:B}): for all $r\ge2$, $m\ge1$,
+$d_1\ge (r-2)m+1$ and $d_2\ge (r-1)m$ imply a $K_r$-factor. We are not aware of an earlier
+statement of this for all $r$.
+\item \textbf{Sharpness} (Theorem~\ref{thm:sharp}): for $r=4$ and $m\ge2$ the bound on
+$d_1$ cannot be lowered; at $m=1$ it can.
+\item \textbf{$r=4$ with a large independent set} (Theorem~\ref{thm:C}): if $G$ satisfies
+$\mathrm{BKT}(4,m)$ and has an independent set of size $m$, then $G$ has a $K_4$-factor.
+\item \textbf{$r=4$, $m=2$} (Theorem~\ref{thm:D}).
+\item Sharpness examples for individual indices of $\mathrm{BKT}(4,m)$
+(Section~\ref{sec:sharp}); the phenomenon itself is in \cite{BKT}.
+\end{itemize}
+The general conjecture for $r=4$, including $m=3$, is not settled here.
+
+\section{The complement form}
+
+Put $F=\overline G$. A $K_r$-factor of $G$ is exactly a proper colouring of $F$ with $m$
+colour classes of size $r$; we call such a colouring \emph{equitable}. If $D(v)$ is the
+degree in $F$, then $D(v)=rm-1-d(v)$. Hence $\mathrm{BKT}(r,m)$ for $G$ is equivalent to
+the following condition, which needs no ordering of the vertices.
+
+\begin{definition}
+$F$ satisfies $\mathrm{Star}(m)$ if $\#\{v: D(v)\ge 2m-i\}<i$ for every $1\le i<m$, and
+$\#\{v: D(v)\ge m\}\le m$.
+\end{definition}
+
+Indeed, $d_i\ge(r-2)m+i$ says that the $i$-th largest value of $D$ is at most $2m-1-i$,
+and $d_{m+1}\ge(r-1)m$ says that the $(m+1)$-st largest is at most $m-1$. Note that
+$\mathrm{Star}(m)$ does not involve $r$.
+
+\section{The exchange theorem and Hajnal--Szemer\'edi}
+
+The argument of this section follows the short proof of the Hajnal--Szemer\'edi theorem
+by Kierstead and Kostochka \cite{KK}, in a form that allows a few vertices of large degree.
+Here $d(v)$ is the degree in $F$.
+
+\begin{theorem}[Theorem A]\label{thm:A}
+Let $F$ have $km$ vertices. Assume that every graph on $kq$ vertices, $q<m$, with maximum
+degree at most $q-1$ has an equitable $q$-colouring with classes of size $k$. Let $S$ be
+an independent set with $|S|=k-1$ and $x\notin S$, such that
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $F-(S\cup\{x\})$ has an equitable $(m-1)$-colouring with classes of size $k$;
+\item $d(v)\le m-1$ for all $v\notin S$;
+\item $\sum_{s\in S}d(s)\le k(m-1)$.
+\end{enumerate}
+Then $F$ has an equitable $m$-colouring with classes of size $k$.
+\end{theorem}
+
+\begin{proof}
+Suppose not. The vertex $x$ has a neighbour in $S$, since otherwise $S\cup\{x\}$ is a
+colour class. Then $x$ has at most $m-2$ neighbours outside $S$, so some class of the
+colouring in (i) contains no neighbour of $x$; add $x$ to it.
+
+A \emph{rooted colouring} is a proper colouring of $F$ with $m$ classes in which one class
+$r$ equals $S$ (size $k-1$), one other class $p$ has size $k+1$, and the rest have size
+$k$. We have just built one. Draw an arc $i\to j$ between classes if some vertex of class
+$i$ has no neighbour in class $j$; that vertex is a \emph{witness}. Let $\mathcal A$ be the
+set of classes with a directed path to $r$ (including $r$), and choose the rooted
+colouring (with the same $r=S$) so that $a=|\mathcal A|$ is maximal. We have
+$p\notin\mathcal A$: otherwise move one witness along each arc of a simple path from $p$
+to $r$, which produces an equitable colouring.
+
+Let $B$ be the union of the classes outside $\mathcal A$ and $q=m-a\ge1$; then $|B|=qk+1$.
+Every $y\in B$ has a neighbour in every class of $\mathcal A$, so $y$ has at most $q-1$
+neighbours in $B$. Hence, by the assumption,
+\[(\dagger)\qquad F[B-y]\text{ has an equitable $q$-colouring, for every }y\in B.\]
+
+\smallskip\noindent\textbf{1.} $a\ge2$. If $a=1$ then every $y\in B$ has a neighbour in
+$S$, so $(m-1)k+1=|B|\le\sum_{s\in S}d(s)\le k(m-1)$.
+
+\smallskip\noindent\textbf{2.} For $U\in\mathcal A$ let $T(U)$ be the set of classes in
+$\mathcal A\setminus\{U\}$ that have no path to $r$ avoiding $U$. Then
+$T(r)=\mathcal A\setminus\{r\}\ne\emptyset$. Choose $U\in\mathcal A$ with $T(U)\ne\emptyset$
+of minimum size, and let $\mathcal A'=T(U)$, $t=|\mathcal A'|$. Note $r,p\notin\mathcal A'$.
+(2a) A vertex $z$ in a class of $\mathcal A'$ has a neighbour in every
+$X\in\mathcal A\setminus(\{U\}\cup\mathcal A')$, because $X$ reaches $r$ avoiding $U$.
+(2b) For $W\in\mathcal A'$, every other $X\in\mathcal A$ reaches $r$ by a path avoiding $W$.
+First, every $X\in\mathcal A\setminus\mathcal A'$ reaches $r$ avoiding all of
+$\mathcal A'$: for $X\ne U$ a path avoiding $U$ cannot meet $\mathcal A'$; for $X=U$ take a
+simple path, which avoids $U$ after its first step. Hence $T(W)\subseteq
+\mathcal A'\setminus\{W\}$, and by minimality $T(W)=\emptyset$.
+
+\smallskip
+Say $z$ is \emph{solo} for $y\in B$ if $z$ is the only neighbour of $y$ in the class of $z$.
+
+\smallskip\noindent\textbf{3.} If $z$, in a class $W\in\mathcal A'$, is solo for $y$, then
+$z$ has a neighbour in every other class $X\in\mathcal A$. If not, take a path from $X$ to
+$r$ avoiding $W$. Move $z$ to $X$ and $y$ to $W$, and shift witnesses along the path. All
+classes of $\mathcal A$ now have size $k$, and $B-y$ can be recoloured by $(\dagger)$ with
+the remaining $q$ colours. This is an equitable colouring of $F$, a contradiction.
+Consequently $z$ has at least $a-1$ neighbours in $\mathcal A$-classes, so at most $q$
+neighbours in $B$.
+
+\smallskip\noindent\textbf{4.} $q<t$. Take $W\in\mathcal A'$, let $P$ be the vertices of
+$W$ that are solo for some $y\in B$, and $R=W\setminus P$. Let $B_P$ be the vertices of
+$B$ with a neighbour in $P$ and $B_R=B\setminus B_P$. By step 3, $|B_P|\le|P|q$. Each
+$y\in B_R$ has a neighbour in $W$, hence at least two neighbours in $R$. Each $z\in R$ has
+by (2a) a neighbour in each of the $a-t-1$ classes of
+$\mathcal A\setminus(\{U\}\cup\mathcal A')$, so at most $q+t$ neighbours in $B$. Thus
+$2|B_R|\le|R|(q+t)$. If $t\le q$ this gives $|B_R|\le|R|q$ and $|B|\le qk$, contradicting
+$|B|=qk+1$.
+
+\smallskip\noindent\textbf{5.} Let $S_y$ be the set of vertices in $\mathcal A'$-classes
+that are solo for $y$. Writing $e(y)$ for the number of neighbours of $y$ in $B$: $y$ has
+at least one neighbour in each of the $a-t$ classes of $\mathcal A\setminus\mathcal A'$,
+and at least two in each class of $\mathcal A'$ containing no vertex of $S_y$. So
+$m-1\ge d(y)\ge (a-t)+2t-|S_y|+e(y)$, that is $|S_y|\ge t+1+e(y)-q$.
+
+\smallskip\noindent\textbf{6.} Let $Z=\bigcup_yS_y$ and, for $z\in Z$, let $B(z)$ be the set
+of $y$ for which $z$ is solo. Some $B(z)$ contains two non-adjacent vertices. If all $B(z)$
+are cliques, note $|Z|\le tk$ and
+$\sum_{z\in Z}\sum_{y\in B(z)}q/|B(z)|=q|Z|$. For fixed $y$ choose $z_0\in S_y$ with
+$C=|B(z_0)|$ maximal. Then $C\le e(y)+1\le q$ and $|S_y|\ge t+C-q$, so
+\[\sum_{z\in S_y}\frac{q}{|B(z)|}\ge\frac{(t+C-q)q}{C}\ge t,\]
+the last step because $(t+C-q)q-tC=(t-q)(q-C)\ge0$. Summing over $y$ gives
+$t|B|\le q|Z|\le qtk$, contradicting $|B|=qk+1$.
+
+\smallskip\noindent\textbf{7.} So some $z$, in a class $W\in\mathcal A'$, is solo for two
+non-adjacent $y_1,y_2$. Take the equitable $q$-colouring of $B-y_1$ from $(\dagger)$. Since
+$z$ has at most $q$ neighbours in $B$, one of them being $y_1$, some colour class $n$
+contains no neighbour of $z$. Move $y_1$ into $W$, move $z$ into class $n$, and keep the
+other classes of $\mathcal A$. This is a rooted colouring with the same $r=S$. Every class
+of $\mathcal A\setminus\{W\}$ keeps a path to $r$ by (2b). The class $W$ does too: the
+witness of the first arc of its old path is not $z$ (step 3) and not $y_1$. Finally the new
+class of $y_2$ has an arc to the new $W$, since $y_2$'s only neighbour in the old $W$ was
+$z$ and $y_1y_2\notin E$. So $|\mathcal A|$ has increased, a contradiction.
+\end{proof}
+
+\begin{theorem}[Hajnal--Szemer\'edi]\label{thm:HS}
+A graph on $km$ vertices with maximum degree at most $m-1$ has an equitable $m$-colouring
+with classes of size $k$. Consequently a graph $G$ on $km$ vertices with
+$\delta(G)\ge(k-1)m$ has a $K_k$-factor, and every graph with maximum degree at most
+$\Delta$ has a proper $(\Delta+1)$-colouring whose class sizes differ by at most one.
+\end{theorem}
+
+\begin{proof}
+Induction on $m$ and, inside it, on the number of edges. With no edges there is nothing to
+prove. Otherwise delete an edge $ux$ and colour by induction. If $u,x$ receive different
+colours we are done. If they share a class, let $S$ be that class minus $x$. Then $S$ is
+independent of size $k-1$, the other $m-1$ classes colour $F-(S\cup\{x\})$, and
+$\sum_{s\in S}d(s)\le(k-1)(m-1)$. Apply Theorem~\ref{thm:A}. The second statement is the
+first applied to $\overline G$. For the third, let $n=|G|$, $k=\lceil n/(\Delta+1)\rceil$,
+add a disjoint clique on $k(\Delta+1)-n\le\Delta$ new vertices, apply the first statement,
+and delete the new vertices; each class contained at most one of them.
+\end{proof}
+
+\section{One deficient vertex}
+
+\begin{theorem}\label{thm:aux}
+Let $r\ge2$ and let $F$ have $rm$ vertices, one vertex $v$ of degree at most $2m-2$ and
+all others of degree at most $m-1$. Then $F$ has an equitable $m$-colouring with classes of
+size $r$.
+\end{theorem}
+
+\begin{proof}
+Induction on the number of edges. If $d(v)\le m-1$ use Theorem~\ref{thm:HS}. Otherwise
+delete an edge $vx$ and colour by induction. If $v,x$ have different colours we are done.
+If they share a class, let $S$ be that class minus $x$; so $v\in S$, $S$ is independent,
+$|S|=r-1$, the other classes colour $F-(S\cup\{x\})$, every vertex outside $S$ has degree
+at most $m-1$, and
+\[\sum_{s\in S}d(s)\le(2m-2)+(r-2)(m-1)=r(m-1).\]
+Apply Theorem~\ref{thm:A} with $k=r$; its assumption on smaller $q$ is Theorem~\ref{thm:HS}.
+\end{proof}
+
+\begin{theorem}[Theorem B]\label{thm:B}
+Let $r\ge2$, $m\ge1$, and let $G$ be a graph on $rm$ vertices with sorted degrees
+satisfying $d_1\ge(r-2)m+1$ and $d_2\ge(r-1)m$. Then $G$ has a $K_r$-factor.
+\end{theorem}
+
+\begin{proof}
+In $\overline G$ the first vertex has degree at most $rm-1-(r-2)m-1=2m-2$ and all others at
+most $m-1$. Apply Theorem~\ref{thm:aux}.
+\end{proof}
+
+\section{Sharpness}\label{sec:sharp}
+
+In each construction below, the vertex set is split into parts, and two different parts are
+\emph{joined} when every edge between them is present.
+
+\begin{theorem}\label{thm:sharp}
+Let $m\ge2$. There is a graph on $4m$ vertices with one vertex of degree $2m$, all others of
+degree at least $3m$, and no $K_4$-factor.
+\end{theorem}
+
+\begin{proof}
+Parts $A,B,C_1,C_2$ of sizes $1,\,2m-1,\,m,\,m$. The edges are: all pairs inside $B$, and
+all pairs between distinct parts except between $A$ and $B$. The vertex $a\in A$ has degree
+$2m$; vertices of $B$ have degree $4m-2\ge3m$; vertices of $C_1$ and $C_2$ have degree
+$3m$. A $K_4$ through $a$ has its other three vertices in $C_1\cup C_2$, but $C_1$ and $C_2$
+are independent, so it has at most two.
+\end{proof}
+
+\begin{remark}
+At $m=1$ the construction gives a $B$-vertex of degree $2<3$, and indeed the bound can then
+be lowered: a graph on four vertices in which all but one vertex have degree $3$ is $K_4$.
+\end{remark}
+
+\begin{proposition}\label{prop:index}
+Let $1\le k<m$. There is a graph on $4m$ vertices with no $K_4$-factor whose sorted degrees
+satisfy every inequality of $\mathrm{BKT}(4,m)$ except the one at index $k$, where
+$d_k=2m+k-1$.
+\end{proposition}
+
+\begin{proof}
+Parts $A,B,C_1,C_2,C_0$ of sizes $k,\,2m-2k+1,\,m,\,m,\,k-1$. The edges are all pairs
+inside $B$ and inside $C_0$, and all pairs between distinct parts except between $A$ and
+$B$. Degrees: $2m+k-1$ on $A$; $4m-k-1\ge3m$ on $B$; $3m$ on $C_1,C_2$; $4m-2\ge3m$ on
+$C_0$. As $3m\ge 2m+i$ for $i<m$, only index $k$ fails. A $K_4$ through $a\in A$ uses no
+other vertex of $A$ or $B$ and at most one of each of $C_1,C_2$, so it meets $C_0$. The $k$
+vertices of $A$ lie in $k$ different cliques, which would need $k$ vertices of $C_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:join}
+Let $m\ge1$, let $G$ have $4m$ vertices, and let $T$ be an independent set of size $m+1$,
+joined to all other vertices, such that each vertex outside $T$ has at most $m-1$
+non-neighbours outside $T$. Then $G$ has no $K_4$-factor, $d_i\ge2m+i$ for $i<m$, and
+$d_{m+1}=3m-1$. The complete multipartite graph $K_{m+1,m,m,m-1}$ is an example.
+\end{proposition}
+
+\begin{proof}
+A $K_4$-factor has $m$ cliques, each meeting $T$ at most once. Vertices of $T$ have degree
+$3m-1$. A vertex outside $T$ has $m+1$ neighbours in $T$ and at least $(3m-2)-(m-1)=2m-1$
+outside, so degree at least $3m$.
+\end{proof}
+
+\section{$r=4$ with $m=2$}
+
+\begin{theorem}[Theorem D]\label{thm:D}
+Every graph on $8$ vertices satisfying $\mathrm{BKT}(4,2)$ has a $K_4$-factor.
+\end{theorem}
+
+\begin{proof}
+In $F=\overline G$, $\mathrm{Star}(2)$ says that $\Delta(F)\le2$ and at most two vertices
+have degree $2$. We need a $4$-set $X$ with both $X$ and its complement independent. If at
+most one vertex has degree $2$, use Theorem~\ref{thm:aux}. Otherwise let $u,w$ have degree
+$2$; all others have degree at most $1$.
+
+If $uw\in E(F)$, there is a path $a,u,w,b$, and the remaining four vertices $R$ span a
+matching. Choose two non-adjacent $c,e\in R$ with $R\setminus\{c,e\}$ independent (one end
+of each matching edge, completed arbitrarily) and put $X=\{a,w,c,e\}$.
+
+If $uw\notin E(F)$, there are paths $a,u,b$ and $c,w,d$; let $R=\{e,f\}$ be the other two
+vertices and put $X=\{u,c,d,e\}$.
+\end{proof}
+
+\section{The case $r=3$ (after Li and Zhang)}\label{sec:LZ}
+
+\begin{theorem}[Li--Zhang \cite{LZ}]\label{thm:LZ}
+Every graph on $3m$ vertices satisfying $\mathrm{BKT}(3,m)$ has a triangle factor.
+\end{theorem}
+
+The proof below follows Li and Zhang; it is included because this is the version that was
+formalized.
+
+The degree condition implies the counting conditions
+$\#\{v:d(v)<m+i+1\}\le i$ for $0\le i\le m-2$, $\#\{v:d(v)<2m\}\le m$, and
+$\#\{v:d(v)<2m-1\}\le m-1$, and these survive adding edges. Take an edge-maximal
+counterexample $G$ to the statement under these conditions. Then $m\ge1$ and $G$ is not
+complete; adding a missing edge $ab$ creates a factor, and deleting the triangle containing
+$a,b$ leaves $m-1$ disjoint triangles of $G$ (the \emph{tiles}) and a set $U$ of three
+uncovered vertices. Call this a \emph{tiling}. If $m=1$, then $a$ and $b$ both have degree
+below $2$, contradicting $\#\{d<2\}\le1$. So $m\ge2$.
+
+Fix a ranking $\rho:V\to\{0,\dots,3m-1\}$ non-decreasing in degree. Then
+$d(x)\ge m+\rho x+1$ if $\rho x\le m-2$; $d(x)\ge 2m-1$ if $\rho x\ge m-1$; and
+$d(x)\ge2m$ if $\rho x\ge m$. Call $x$ \emph{high} if $d(x)\ge 2m$ and \emph{low}
+otherwise. Low vertices have rank below $m$, and every high vertex outranks every low one.
+
+Write $d_Q(x)$ for the number of neighbours of $x$ in $Q$. A tiling has $U$ not a triangle.
+If $x\in U$ is adjacent to both vertices of $Q-y$, where $y\in Q$ is a vertex of a tile,
+then replacing $Q$ by $(Q-y)\cup\{x\}$ gives a tiling with uncovered set
+$U-x+y$; we call this \emph{exchanging $x$ and $y$}. When $U$ is a path, its middle vertex
+is the \emph{centre}.
+
+\begin{lemma}\label{l31}
+Let $U=\{c,a_1,a_2\}$ with $c$ adjacent to $a_1,a_2$, and let $Q$ be a tile containing a
+neighbour $w$ of $c$. Then $d_Q(a_1)+d_Q(a_2)\le4$. Hence if $c$ has a neighbour in every
+tile, $d(a_1)+d(a_2)\le 4m-2$.
+\end{lemma}
+\begin{proof}
+If the sum is at least $5$, one end, $a$, sees all of $Q$ and the other, $b$, at least two
+vertices. If $bw\in E$ then $\{c,b,w\}$ and $\{a\}\cup(Q-w)$ are triangles; if not, $b$
+sees exactly $Q-w$, and $\{c,a,w\}$, $\{b\}\cup(Q-w)$ are triangles. Either gives a factor.
+For the second claim add over the $m-1$ tiles and add $1$ for each end for its neighbour
+$c$ in $U$ (the ends are not adjacent).
+\end{proof}
+
+\begin{lemma}\label{l32}
+Let $U$ be a path with centre $c$ and ends $a_1,a_2$, with $a_1,a_2$ high and
+$d(c)\ge2m-1$. Suppose $c$ has no neighbour in the tile $R$ but has one in every other
+tile. Then every vertex of $R$ is low.
+\end{lemma}
+\begin{proof}
+Suppose $y\in R$ is high. By Lemma~\ref{l31} the tiles other than $R$ contribute at most
+$4(m-2)$ to $d(a_1)+d(a_2)\ge4m$, and $U$ contributes $2$. So $a_1,a_2$ both see all of $R$
+and each other tile contributes exactly $4$. Exchange $a_1$ and $y$. Now $U'=\{c,a_2,y\}$ is
+a path with centre $a_2$, and $a_2$ has a neighbour in every tile (in the changed tile
+because it saw all of $R$; elsewhere because the contribution $4$ forces $d_Q(a_2)\ge1$).
+Lemma~\ref{l31} gives $d(c)+d(y)\le4m-2$, but $d(c)+d(y)\ge4m-1$.
+\end{proof}
+
+For a set $Q$ of three vertices and a vertex $x\notin Q$ call $y\in Q$ \emph{releasable} if
+$x$ sees $Q-y$. A check of the four possibilities shows
+\begin{equation}\label{eq:count}
+d_Q(x)+[d_Q(x)=0]+[d_Q(x)=3]=1+\#\{\text{releasable }y\in Q\}.
+\end{equation}
+
+\begin{lemma}\label{l33}
+There is a tiling whose three uncovered vertices are high.
+\end{lemma}
+\begin{proof}
+Take a tiling with $\sum_{u\in U}\rho u$ maximum. For $x\in U$ every releasable $y$ has
+$\rho y<\rho x$, or an exchange would increase the sum. So the number of releasable
+vertices, over all tiles, is at most $\rho x$. Let $n_0,n_3$ be the numbers of tiles in
+which $x$ has $0$ or $3$ neighbours. Summing \eqref{eq:count},
+\[d(x)+n_0+n_3=d_U(x)+(m-1)+\#\mathrm{rel}(x)\le d_U(x)+m-1+\rho x.\tag{$*$}\]
+
+(i) \emph{Every $x\in U$ has $\rho x\ge m-1$.} Suppose $\rho x\le m-2$. Any $z\in U$ with
+$\rho z\le m-2$ has $d(z)\ge m+\rho z+1$, so $(*)$ forces $d_U(z)=2$ and $n_0=n_3=0$. So
+$x$ sees both other vertices $p,q$. They are not adjacent, so $d_U(p)=d_U(q)=1$, whence
+$\rho p,\rho q\ge m-1$. One has rank at least $m$, so $d(p)+d(q)\ge4m-1$. But $x$ has a
+neighbour in every tile, so Lemma~\ref{l31} gives $d(p)+d(q)\le4m-2$.
+
+(ii) Suppose $x\in U$ is low. Then $\rho x=m-1$, $d(x)=2m-1$, and the other $p,q\in U$ are
+high. From $(*)$, $d_U(x)\ge 1+n_0+n_3$. Also each tile has $d_Q(x)\le 2+[d_Q(x)=3]
+-2[d_Q(x)=0]$, so $2m-1-d_U(x)\le 2(m-1)+n_3-2n_0$. If $d_U(x)=2$ these give $n_0=0$, and
+Lemma~\ref{l31} with centre $x$ yields $d(p)+d(q)\le4m-2$, impossible. So $d_U(x)=1$, hence
+$n_0=n_3=0$, every tile has $d_Q(x)=2$, and there are exactly $m-1=\rho x$ releasable
+vertices: they are precisely the vertices of rank below $\rho x$. Consequently every
+neighbour $z$ of $x$ in a tile has $\rho z>\rho x$ (a releasable neighbour would make
+$d_Q(x)=3$), so it is high. Name $p\sim x$, $q\not\sim x$. Since $d_U(q)\le1$ and
+$d(q)\ge2m$, some tile $Q$ has $d_Q(q)=3$. Pick $y\in Q$ with $x\sim y$ and exchange $q$
+and $y$. Now $U'=\{x,p,y\}$ is a path with centre $x$, and $x$ still has a neighbour in
+every tile. Lemma~\ref{l31} gives $d(p)+d(y)\le4m-2$, but both are high.
+\end{proof}
+
+For a tiling let $L$ be the set of tiles all of whose vertices are low, and
+$\Psi=\sum_{Q\in L}\max_{v\in Q}\rho v$. Call a tiling \emph{of type $(t,s)$} if $U$ is
+high, $|L|=t$ and $\Psi=s$. Exchanging a high $u\in U$ with a high $y$ preserves the type.
+
+\begin{lemma}\label{l35}
+If there is a tiling of type $(t,s)$, there is one with a tile $R\in L$ and a vertex
+$u\in U$ adjacent to all of $R$.
+\end{lemma}
+\begin{proof}
+Among tilings of type $(t,s)$ maximize the number of edges inside $U$ (at most $2$), and
+among those with two edges minimize the number $\nu$ of tiles with no neighbour of the
+centre.
+
+\emph{No edge in $U$.} Let $Q$ contain a high vertex $y$, and let $N$ be the neighbours of
+$y$ in $U$. We claim $\sum_{u\in U}d_Q(u)\le6$. A $u\notin N$ has $d_Q(u)\le2$, so this is
+clear if $N=\emptyset$. If $N=\{a\}$ and some $u\ne a$ has $d_Q(u)=2$, it sees $Q-y$, and
+exchanging $u,y$ creates the edge $ay$ in $U$; so the sum is at most $3+1+1$. If $|N|\ge2$
+and $d_Q(u)=3$, exchanging $u,y$ leaves a neighbour of $y$ in $U$; so all $d_Q(u)\le2$.
+Now $\sum_{u\in U}d(u)\ge6m>6(m-1)$, so some tile $R$ receives at least $7$. Then $R\in L$
+and some $u$ sees all of $R$.
+
+\emph{One edge $ab$, third vertex $c$.} Put $w(Q)=d_Q(a)+d_Q(b)+2d_Q(c)$. Then
+$\sum_Qw(Q)=d(a)+d(b)+2d(c)-2\ge8m-2>8(m-1)$, so some tile has $w\ge9$. We show
+$w(Q)\le9$ and that $w(Q)=9$ gives the conclusion. If $d_Q(c)\le1$ then $w\le8$. So
+$c\sim r,r'$ where $Q=\{z,r,r'\}$; then $a,b$ do not both see $z$, else $\{a,b,z\}$ and
+$\{c,r,r'\}$ are triangles. If $c\sim z$, no vertex of $Q$ is seen by both $a$ and $b$, so
+$w\le 6+3$; equality means each vertex of $Q$ is seen by $a$ or $b$. Then $c$ is complete to
+$Q$, and $Q\in L$: exchanging $c$ with a high $y\in Q$ would give $U'=\{a,b,y\}$ with two
+edges. If $c\not\sim z$, then $d_Q(a)+d_Q(b)\le5$ and $w\le9$; equality means one of $a,b$,
+say $f$, sees all of $Q$ and the other, $g$, sees exactly $r,r'$. Then $Q\in L$: for a high
+$y=z$ exchange $c,z$ (giving $U'=\{a,b,z\}$ with edges $ab$ and $fz$), and for high
+$y\in\{r,r'\}$ exchange $f,y$ (giving $U'=\{g,y,c\}$ with edges $gy$, $yc$).
+
+\emph{$U$ a path, centre $c$, ends $a_1,a_2$.} Let $Z$ be the set of tiles with no
+neighbour of $c$, so $\nu=|Z|$, and $n_i$ the number of tiles with no neighbour of $a_i$.
+Since the ends are high, $\sum_Q(d_Q(a_1)+d_Q(a_2))\ge4m-2$, and for $Q\notin Z$ the summand
+is at most $4$ (Lemma~\ref{l31}).
+
+\emph{Moving the centre.} Let $\{a,b\}=\{a_1,a_2\}$, $y\in Q$ high with $a\sim y$, $b$
+adjacent to $Q-y$, and $a$ having a neighbour in $Q-y$. Then $|Z|\le n_a$. Indeed
+exchanging $b,y$ gives the path $c,a,y$ with centre $a$ (and $c\not\sim y$), of the same
+type, so by minimality at least $|Z|$ tiles miss $a$; the changed tile does not.
+
+Some $Q\in Z$ has $d_Q(a_1)+d_Q(a_2)\ge5$, or the total would be at most $4(m-1)$. If some
+$Q\in Z$ has sum $6$: adding $[d_Q(a_i)=0]$ to the summands, each tile in $Z$ gives at most
+$6$ and each other at most $4$, so $4m-2+n_1+n_2\le4(m-1)+2|Z|$ and some $n_a<|Z|$. Take
+$u=a$ and $R=Q$; a high $y\in Q$ would give $|Z|\le n_a$. If all $Q\in Z$ have sum at most
+$5$, then for each $i$ similarly $4m-2+n_i\le 4(m-1)+|Z|$, so both $n_i<|Z|$. Take $Q\in Z$
+with sum $5$, say $d_Q(a)=3$, $d_Q(b)=2$, $b$ missing $z$. A high $y=z$ gives $|Z|\le n_a$
+by moving with $(a,b)$; a high $y\ne z$ gives $|Z|\le n_b$ by moving with $(b,a)$. So
+$Q\in L$, and $u=a$.
+\end{proof}
+
+A \emph{state} $(C;x,p,q)$ is a tiling with $U=\{x,p,q\}$, $x$ low, $p,q$ high, and a tile
+$C$ containing a high vertex and two vertices of rank below $\rho x$. Let $c_Q$ be the
+number of vertices of $Q$ of rank below $\rho x$.
+
+\begin{lemma}\label{l41}
+In a state there is a tile $Q\ne C$ with $d_Q(x)\ge 2+c_Q$.
+\end{lemma}
+\begin{proof}
+Suppose not. Let $\alpha=d_U(x)\le2$, $j=d_C(x)\le3$,
+$\sigma=\sum_{Q\ne C}(1+c_Q-d_Q(x))\ge0$. Note $c_C=2$ and $\rho x=\sum_Qc_Q\ge2$, so
+\[d(x)+\sigma+4=\alpha+j+m+\rho x.\]
+Also $x$ cannot be adjacent to both $p,q$ and have a neighbour in every tile, since
+Lemma~\ref{l31} would give $d(p)+d(q)\le4m-2$.
+
+If $\rho x\le m-2$ then $d(x)\ge m+\rho x+1$, so $\alpha+j\ge\sigma+5$: $\sigma=0$,
+$\alpha=2$, $j=3$, and every tile contains a neighbour of $x$, contradiction. So
+$\rho x=m-1$, $d(x)=2m-1$, $\alpha+j=\sigma+4$, and every other low vertex has rank below
+$\rho x$.
+
+If $\alpha=2$, some tile $Q$ has no neighbour of $x$, and $Q\ne C$ as $j=\sigma+2\ge2$. Then
+$\sigma\ge1+c_Q$, so $\sigma=1$, $c_Q=0$, and all other tiles have neighbours of $x$.
+Lemma~\ref{l32} makes all of $Q$ low, contradicting $c_Q=0$.
+
+If $\alpha=1$, then $j=3$, $\sigma=0$, so $d_Q(x)=1+c_Q$ for all $Q\ne C$. Name
+$p'\sim x$, $q'\not\sim x$ among $p,q$. Since $q'$ is high and $d_U(q')\le1$, some tile $Q$
+has $d_Q(q')=3$. There is a high $y\in Q$ with $x\sim y$ (for $Q=C$ clear; otherwise $x$
+has $c_Q+1$ neighbours and only $c_Q$ vertices of $Q$ are low). Exchange $q'$ and $y$,
+giving the path $p',x,y$. If $x$ still has a neighbour in the new tile
+$Q'=(Q-y)\cup\{q'\}$, Lemma~\ref{l31} gives $d(p')+d(y)\le4m-2$. Otherwise $y$ was its only
+neighbour in $Q$, so $Q\ne C$, $c_Q=0$, and Lemma~\ref{l32} makes all of $Q'$ low, although
+$q'$ is high.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:LZ}]
+By Lemma~\ref{l33} there are tilings with $U$ high. Let $t$ be the minimum of $|L|$ over
+them and $s$ the maximum of $\Psi$ among those with $|L|=t$.
+
+\emph{Chain claim.} Let $(C;x,p,q)$ be a state with $|L|=t-1$ and $s\le\Psi+\rho x$. If
+$Q\ne C$, $y\in Q$, $x$ is adjacent to $Q-y$ and $\rho y>\rho x$, then $\Psi+\rho x\le s$
+and every $z\in Q-y$ has $\rho z<\rho x$.
+
+We use induction downwards on $\rho x$. Exchange $x,y$, let $\Psi'$ be the new value,
+$S=Q-y$ and $\beta=\max_S\rho$. If $y$ is high, the new $U$ is high and the old $Q$ was not
+in $L$; minimality of $t$ forces $S\cup\{x\}\in L$, so $\Psi'=\Psi+\max(\rho x,\beta)\le s$.
+This gives $\Psi+\rho x\le s$ and then $\beta\le\rho x$. If $y$ is low, the exchange yields
+a state $(C;y,p,q)$ with $|L|=t-1$, and $\Psi'=\Psi-\max(\rho y,\beta)+\max(\rho x,\beta)$
+if $S$ is all low, $\Psi'=\Psi$ otherwise. In both cases $\Psi+\rho x\le\Psi'+\rho y$, so
+$s\le\Psi'+\rho y$. By Lemma~\ref{l41} some $Q_1\ne C$ has $d_{Q_1}(y)\ge 2+c_{Q_1}$ (with
+$c$ now relative to $\rho y$), so there is $y_2\in Q_1$ with $y$ adjacent to $Q_1-y_2$ and
+$\rho y_2>\rho y$. By induction $\Psi'+\rho y\le s$. Hence $\Psi+\rho x=s=\Psi'+\rho y$.
+This is impossible if $\Psi'=\Psi$, and otherwise says
+$\max(\rho x,\beta)-\rho x=\max(\rho y,\beta)-\rho y$, forcing $\beta\le\rho x$.
+This proves the claim.
+
+Now apply Lemma~\ref{l35} to a tiling of type $(t,s)$ to get $R\in L$ and $u\in U$ complete
+to $R$. Let $x\in R$ have maximum rank and $p,q$ be the rest of $U$. Exchanging $u,x$ gives
+a state with $C=(R-x)\cup\{u\}$, $|L|=t-1$ and $\Psi=s-\rho x$. By Lemma~\ref{l41} there is
+$Q\ne C$ with $d_Q(x)\ge2+c_Q$. If $d_Q(x)=3$, then $c_Q\le1$ and two vertices $y,z\in Q$
+outrank $x$; the chain claim for $y$ says $\rho z<\rho x$. If $d_Q(x)=2$, then $c_Q=0$; take
+$y$ the non-neighbour, and the claim says the other two vertices have rank below $\rho x$,
+contradicting $c_Q=0$.
+\end{proof}
+
+\section{$r=4$ with an independent set of size $m$}
+
+\begin{theorem}[Theorem C]\label{thm:C}
+Let $G$ be a graph on $4m$ vertices satisfying $\mathrm{BKT}(4,m)$ and containing an
+independent set $T$ of size $m$. Then $G$ has a $K_4$-factor.
+\end{theorem}
+
+\begin{proof}
+Let $F=\overline G$, which satisfies $\mathrm{Star}(m)$ and in which $T$ is a clique, and let
+$W=V\setminus T$, $|W|=3m$. For $t\in T$ let $w(t)$ be its number of $F$-neighbours in $W$,
+so $D(t)=m-1+w(t)$. It suffices to find an equitable $m$-colouring of $F[W]$ (classes of
+size $3$) and give the vertices of $T$ \emph{distinct} colours, each unused on the
+$F$-neighbours of that vertex in $W$. A vertex $t$ has at least $m-w(t)$ colours available,
+and by Hall's theorem we need every $X\subseteq T$ to have at least $|X|$ colours available
+in total.
+
+\emph{Counting.} For $2\le k\le m$, $\#\{t\in T:w(t)\ge k\}\le m-k$: these have
+$D\ge2m-(m+1-k)$, so $\mathrm{Star}(m)$ bounds their number by $m-k$. Also $w(t)\le m$
+whenever $w(t)\ge2$ (by $\mathrm{Star}(m)$ with $i=1$; for $m=1$ by its second part).
+
+\emph{Case 1: some $t_1\in T$ has $D(t_1)<m$, so $w(t_1)=0$.} The graph $G-T$ satisfies
+$\mathrm{BKT}(3,m)$, because passing to $F[W]$ only lowers degrees and $\mathrm{Star}(m)$ is
+unchanged. By Theorem~\ref{thm:LZ} it has a triangle factor, i.e.\ $F[W]$ has an equitable
+colouring $d$. Given $X\ne\emptyset$, take $t\in X$ with $w(t)=k$ minimum. If $k=0$ it has
+$m\ge|X|$ colours. If $k=1$ then $t_1\notin X$ and $|X|\le m-1$. If $k\ge2$ then
+$|X|\le m-k$.
+
+\emph{Case 2: every $t\in T$ has $D(t)\ge m$.} By $\mathrm{Star}(m)$, $T$ is exactly the set
+of vertices with $D\ge m$; so every vertex of $W$ has $D\le m-1$ and every $t$ has
+$w(t)\ge1$. Some $v\in T$ has $w(v)=1$, else the counting with $k=2$ gives $m\le m-2$
+(for $m=1$, $w(t)\ge2$ is excluded above). Let $b$ be its neighbour in $W$, and
+$S=\{t\in T:t\sim_F b\}$. Then $\deg_{F[W]}b+|S|\le m-1$, so $S\ne T$. Choose
+$t_0\in T\setminus S$ with $k=w(t_0)$ minimum and let $N$ be its neighbourhood in $W$;
+$b\notin N$. We have $k\le|S|$: clear if $k=1$, and if $k\ge2$ then
+$m-|S|=|T\setminus S|\le m-k$. Add to $F[W]$ all edges from $b$ to $N$. The result has
+maximum degree at most $m-1$: at $b$ because $\deg_{F[W]}b+k\le m-1$; at $x\in N$ because
+$x$ already has the neighbour $t_0$ outside $W$. By Theorem~\ref{thm:HS} it has an equitable
+$m$-colouring $d$, which is proper for $F[W]$, and the colour $d(b)$ is not used on $N$, so
+it is available to $t_0$. The vertex $v$ has every colour except $d(b)$. Now check Hall's
+condition. If $v\in X$ and $|X|<m$, $v$ alone gives $m-1$ colours; if $X=T$, then $v$ and
+$t_0$ together give all $m$. If $v\notin X$, take $t\in X$ with $w(t)=k'$ minimum: if
+$k'=1$, $t$ has $m-1\ge|X|$ colours; if $k'\ge2$, $|X|\le m-k'$.
+\end{proof}
+
+\section{Verification}
+
+The results are formalized in Lean~4 with Mathlib (project \texttt{clique-factors}, all
+names in the namespace \texttt{CliqueFactors}). There is no \texttt{sorry}, no added axiom
+and no \texttt{native\_decide}; \texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Theorem~\ref{thm:C} was first proved in
+Lean with Theorem~\ref{thm:LZ} as a named hypothesis; that hypothesis is now discharged.
+
+\begin{longtable}{ll}
+\toprule
+Statement & Lean name\\
+\midrule
+Theorem~\ref{thm:A} & \lean{theorem_A}\\
+Theorem~\ref{thm:HS}, colouring form & \lean{hajnal_szemeredi_complement}\\
+Theorem~\ref{thm:HS}, factor form & \lean{hajnal_szemeredi_cliqueFactor}\\
+Theorem~\ref{thm:HS}, equitable form & \lean{hajnal_szemeredi_equitable}\\
+Theorem~\ref{thm:aux} & \lean{theorem_B_aux}\\
+Theorem~\ref{thm:B} & \lean{theorem_B}\\
+Complement equivalences & \lean{bkt_iff_star}, \lean{cliqueFactor_iff_equitable}\\
+Theorem~\ref{thm:sharp} & \lean{sharpness}\\
+Remark on $m=1$ & \lean{sharp_degree_B_one}, \lean{m_one_factor}\\
+Proposition~\ref{prop:index} & \lean{sharpness_index}\\
+Proposition~\ref{prop:join} & \lean{sharpness_join}, \lean{sharpness_multipartite}\\
+Theorem~\ref{thm:D} & \lean{m_two}\\
+Theorem~\ref{thm:LZ} & \lean{liZhang_r3}\\
+Theorem~\ref{thm:C} & \lean{theorem_C_unconditional}\\
+\bottomrule
+\end{longtable}
+
+\section*{Statement on AI use}
+
+The proofs were found with Claude Opus 5.6 (Anthropic) and checked by Claude Opus 5.5; they
+were formalized and verified with Claude Code. This text was written by Claude Sonnet 5.6
+from the Lean sources. The proof of Theorem~\ref{thm:LZ} is Li and Zhang's. The Lean
+statements are machine-checked; this prose translation and the claims about prior work are
+not.
+
+\begin{thebibliography}{9}
+\bibitem{BKT} J.~Balogh, A.~V.~Kostochka and A.~Treglown, \emph{On perfect packings in
+dense graphs}, Electron.\ J.\ Combin.\ 20(1) (2013), P57. arXiv:1110.3490.
+\bibitem{CH} K.~Corr\'adi and A.~Hajnal, \emph{On the maximal number of independent circuits
+in a graph}, Acta Math.\ Acad.\ Sci.\ Hungar.\ 14 (1963), 423--439.
+\bibitem{HS} A.~Hajnal and E.~Szemer\'edi, \emph{Proof of a conjecture of P.~Erd\H{o}s}, in:
+Combinatorial Theory and its Applications, II, North-Holland, 1970, 601--623.
+\bibitem{HLT} J.~Hyde, H.~Liu and A.~Treglown, \emph{A degree sequence Koml\'os theorem},
+SIAM J.\ Discrete Math.\ 33 (2019).
+\bibitem{KK} H.~A.~Kierstead and A.~V.~Kostochka, \emph{A short proof of the
+Hajnal--Szemer\'edi theorem on equitable colouring}, Combin.\ Probab.\ Comput.\ 17 (2008),
+265--270.
+\bibitem{LZ} M.~Li and L.-P.~Zhang, \emph{The triangle case of the
+Balogh--Kostochka--Treglown conjecture and a directed extension}, arXiv:2612.07708 (2026).
+\bibitem{T} A.~Treglown, \emph{A degree sequence Hajnal--Szemer\'edi theorem},
+arXiv:1412.1774.
+\end{thebibliography}
+\end{document}

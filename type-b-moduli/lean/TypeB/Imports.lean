@@ -1,0 +1,14 @@
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Splits
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Analysis.Polynomial.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Analysis.Complex.RealDeriv

@@ -25,3 +25,10 @@ import Hypergraph5.Target19
 import Hypergraph5.Target20
 import Hypergraph5.Target21
 import Hypergraph5.Target22
+import Hypergraph5.Furedi
+import Hypergraph5.Conjectures
+import Hypergraph5.TH.Corollaries
+import Hypergraph5.Indep4
+import Hypergraph5.TheoremC
+import Hypergraph5.HYReduction
+import Hypergraph5.Q5

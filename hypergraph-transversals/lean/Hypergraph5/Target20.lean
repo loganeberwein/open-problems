@@ -3,15 +3,14 @@ import Hypergraph5.LemmaE
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# Target 20: `270 τ ≤ 48 n + 55 m`, conditional on a finite trace-hitting fact
+# Target 20: `270 τ ≤ 48 n + 55 m`, from a finite trace-hitting fact
 -/
 
 /-- The finite fact about the traces of the edges on a 14-clique: `b` traces on 14 points, each of
 size 2 to 5, every point in exactly 4, every two points in a common trace. Then 4 points meet all
 traces when `b = 12`, and 5 points when `13 ≤ b ≤ 15`.
 
-**Not proved in Lean.** A SAT solver (cadical) reports all four cases unsatisfiable, but its proofs
-(tens to hundreds of MB) are far too large to check in the kernel. -/
+Proved as `TH.traceHitting` in `TH/Final.lean`, from SAT certificates checked by the kernel. -/
 def TraceHitting : Prop :=
   ∀ b : ℕ, 12 ≤ b → b ≤ 15 → ∀ t : Fin b → Finset (Fin 14),
     (∀ i, 2 ≤ (t i).card ∧ (t i).card ≤ 5) →

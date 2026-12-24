@@ -6,3 +6,9 @@
 'SquareCover.K5.S26' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareCover.Gen.not_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareCover.Gen.S_sq_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.Large.region_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.Large.region_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareCover.square_cover_sq_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareCover.square_cover_sq_add_one : ∀ (k : ℕ),
+  3 ≤ k → IsGreatest {L | SquareCover.Covers (k * k + 1) (SquareCover.box L)} ↑k
+'SquareCover.no_cover_sq_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]

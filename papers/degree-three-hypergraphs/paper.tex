@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{Transversals in $5$-uniform hypergraphs of small degree}
+\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every $5$-uniform hypergraph with $n$ vertices and $m$ edges has a transversal $T$ with
+$18|T|\le 3n+4m$. Consequently $44\tau\le 9n+7m$ when the maximum degree is at most $3$,
+and $\tau\le 3n/10$ for $3$-regular hypergraphs, which is best possible: $\theta_{3,5}=3/10$.
+This settles the case $k=5$ of two conjectures of Henning and Yeo (their Conjectures 12 and
+13 in \cite{HY}), also for edge multisets. We give a $3$-regular $k$-uniform example with
+$\tau=3$ and $n=2k$ for every odd $k\ge5$, which in particular gives $\theta_{3,7}\ge3/14$,
+several further classes on which $44\tau\le 9n+7m$ holds, and the bound
+$85\tau\le 18n+14m$. All theorems are unconditional and formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{hypergraph} $H=(V,E)$ here has a finite vertex set and a finite set of edges (no
+repeated edges), and is \emph{$k$-uniform} if every edge has $k$ vertices. A
+\emph{transversal} is a set of vertices meeting every edge, and $\tau(H)$ is the least size
+of one. Write $n=|V|$, $m=|E|$, $d(v)$ for the degree of $v$ and $\Delta$ for the maximum
+degree. Unless said otherwise, hypergraphs are $5$-uniform. For $r$-regular $k$-uniform
+hypergraphs let $\theta_{r,k}=\sup\tau/n$.
+
+Chv\'atal and McDiarmid \cite{CM} proved $\tau\le (n+\lfloor k/2\rfloor m)/\lfloor
+3k/2\rfloor$ for $k$-uniform hypergraphs, which at $k=5$, $r=3$ gives
+$\theta_{3,5}\le 11/35$. For general $5$-uniform hypergraphs Dorfling and Henning \cite{DH}
+proved $44\tau\le 10n+7m$, and the conjectured bound is $44\tau\le 9n+7m$; Shan \cite{Shan}
+recently proved it for intersecting hypergraphs. Henning and Yeo \cite{HY} conjectured
+$\theta_{3,k}\le 3/(2k)$ (Conjecture 13) and, more strongly, $\tau\le n/k+m/6$ when
+$\Delta\le3$ (Conjecture 12), and recorded both as open for $k=5$ and $k\ge7$.
+
+\paragraph{Results.}
+\begin{itemize}[nosep]
+\item Theorem \ref{thm:main}: $18\tau\le 3n+4m$ for every $5$-uniform hypergraph, with
+equality for two explicit examples.
+\item Corollaries \ref{cor:44}--\ref{cor:west}: $44\tau\le9n+7m$ and $30\tau\le 6n+5m$ when
+$\Delta\le3$, and $\theta_{3,5}=3/10$.
+\item Theorem \ref{thm:odd}: $\theta_{3,k}\ge 3/(2k)$, the bound of Conjecture 13, is reached
+by an explicit example for every odd $k\ge5$.
+\item Theorem \ref{thm:two} and Section \ref{sec:partial}: $288\tau\le51n+59m+1$ for
+connected hypergraphs, $85\tau\le18n+14m$ in general, and $44\tau\le9n+7m$ on further
+classes.
+\item Section \ref{sec:seven}: $\theta_{3,7}\ge3/14$, and a $6$-uniform example with
+$\Delta=3$ and $8\tau=n+2m+1$.
+\end{itemize}
+
+\paragraph{Notation.} $H-v$ has vertex set $V\setminus\{v\}$ and the edges not containing
+$v$; it keeps all other vertices, even isolated ones. $H-e$ deletes an edge and keeps all
+vertices. Components are the classes of the transitive closure of ``lie in a common edge'',
+so an isolated vertex is its own component. $H$ is \emph{critical} if $\tau(H-e)<\tau(H)$
+for every edge $e$. We use $\tau(H)\le\tau(H-v)+1$, $\tau(H-e)\ge\tau(H)-1$, and the
+additivity of $n,m,\tau$ over components.
+
+\section{Three lemmas on critical hypergraphs}
+
+The lemmas of this section hold in every uniformity $k\ge1$.
+
+\begin{lemma}\label{lem:A}
+If $K$ is critical and $w$ lies in an edge of $K$, then some minimum transversal of $K$
+contains $w$.
+\end{lemma}
+\begin{proof}
+Let $w\in e$. A transversal of $K-e$ of size $\tau(K)-1$ together with $w$ is a transversal
+of $K$ of size $\tau(K)$.
+\end{proof}
+
+\paragraph{Setup.} Let $H$ be connected and critical, and $d(v)=d\ge1$. Take $e\ni v$ and a
+transversal $Q$ of $H-e$ with $|Q|=\tau(H)-1$. Then $Q$ misses $e$, so $v\notin Q$ and
+$\tau(H-v)=\tau(H)-1$. From $H-v$ delete edges one at a time while $\tau$ stays equal to
+$\tau(H)-1$, until a critical hypergraph $K$ remains. Let $R$ be the set of deleted edges,
+$r=|R|$, and $K_1,\dots,K_p$ the components of $K$ containing an edge; each is connected and
+critical, and $\tau(K)=\sum\tau(K_i)$. The \emph{constraints} are the $d$ sets
+$f\setminus\{v\}$ with $v\in f\in E$, and the $r$ edges in $R$. A constraint \emph{touches}
+$K_i$ if it meets $V(K_i)$, and $N(U)$ is the set of constraints touching some member of the
+set $U$ of components.
+
+\begin{lemma}\label{lem:B}
+$|N(U)|\ge|U|+1$ for every nonempty $U$. In particular $p\le d+r-1$.
+\end{lemma}
+\begin{proof}
+(i) No choice of minimum transversals $T_i$ of the $K_i$ has union meeting every constraint:
+such a union would be a transversal of $H$ of size $\tau(H)-1$.
+
+(ii) For each constraint $\ell$ there is a choice of minimum transversals whose union meets
+every constraint except possibly $\ell$. Let $f\in E$ correspond to $\ell$ and let $Q$ be a
+transversal of $H-f$ of size $\tau(H)-1$. If $v\in f$ then $v\notin Q$ since $Q$ misses $f$.
+If $f\in R$ and $v\in Q$, then $Q\setminus\{v\}$ is a transversal of $K$ of size
+$\tau(K)-1$, impossible. So $v\notin Q$, hence $Q$ is a transversal of $K$ of size
+$\tau(K)$. Thus $Q$ consists of minimum transversals of the $K_i$, and it meets every
+constraint except possibly $\ell$.
+
+Suppose some nonempty $U$ has $|N(U)|\le|U|$ and take $U$ minimal. $N(U)\ne\emptyset$ as
+$H$ is connected. For $K_j\in U$ with $U\ne\{K_j\}$, minimality gives
+$|N(U)|\ge|N(U\setminus\{K_j\})|\ge|U|$. So $|N(U)|=|U|$, Hall's condition holds in $U$, and
+there is a bijection from $U$ to $N(U)$ in which each component touches its constraint. By
+Lemma \ref{lem:A} each $K_j\in U$ has a minimum transversal meeting its constraint. Pick
+$\ell\in N(U)$ and use the choice (ii) for $\ell$ on the components outside $U$. The
+constraints in $N(U)$ are met inside $U$; the others touch no member of $U$, differ from
+$\ell$, and are met by (ii). This contradicts (i). Finally take $U$ to be all components.
+\end{proof}
+
+\begin{lemma}[Stehl\'ik \cite{St}]\label{lem:C}
+A connected critical hypergraph with $m\ge1$ edges has $m\ge2\tau-1$.
+\end{lemma}
+\begin{proof}
+Induction on $m$. Use the setup at a non-isolated vertex $v$. If $p=0$ then $\tau(K)=0$, so
+$\tau(H)=1\le m$. Otherwise
+\[
+m=d+r+\sum m(K_i)\ge d+r+\sum(2\tau(K_i)-1)=d+r+2(\tau-1)-p\ge 2\tau-1
+\]
+by Lemma \ref{lem:B}.
+\end{proof}
+
+\section{The main theorem}
+
+\begin{theorem}\label{thm:main}
+Every $5$-uniform hypergraph satisfies $18\tau\le 3n+4m$.
+\end{theorem}
+
+Put $\Psi(H)=3n+4m-18\tau$ and $s(H)=n+m$. Note that $\Psi$ is additive over components and
+$\Psi=3$ for an isolated vertex. Let $H$ be a counterexample with $s(H)$ minimal; we derive
+a contradiction.
+
+\paragraph{Step 1: $\Delta\le3$.} If $d(v)=d\ge4$, induction on $H-v$ gives
+$18\tau\le 18+3(n-1)+4(m-d)=3n+4m+15-4d<3n+4m$.
+
+\paragraph{Step 2: $H$ is connected and critical.} Otherwise a component is a smaller
+counterexample, or some $H-e$ with $\tau(H-e)=\tau(H)$ has $\Psi(H-e)=\Psi(H)-4<0$. Also
+$m\ge1$.
+
+\paragraph{Step 3.} Let $D=3n-5m=\sum_x(3-d(x))\ge0$ and $m=2\tau-1+\epsilon$, where
+$\epsilon\ge0$ by Lemma \ref{lem:C}. Then $\Psi=D-9+9\epsilon<0$, so $\epsilon=0$,
+$m=2\tau-1$ is odd and $D\le8$.
+
+\paragraph{Step 4: there is a vertex of degree $3$.} If $\Delta\le2$ then $2n\ge5m$, so
+$D\ge5m/2$ and $m\le3$. Since $m$ is odd, either $m=1$, $n\ge5$ and $D\ge10$, or $m=3$,
+$n\ge8$ and $D\ge9$.
+
+\paragraph{Step 5: splitting.} Let $d(v)=3$ and use the setup. Summing $\Psi$ over all
+components of $K$, including isolated vertices,
+$\Psi(K)=3(n-1)+4(m-3-r)-18(\tau-1)=D-6-4r\le2$. Each component is smaller than $H$, so has
+$\Psi\ge0$, and an isolated vertex has $\Psi=3$. Hence $r=0$ and there is no isolated
+vertex. Moreover $\sum_i(m(K_i)-2\tau(K_i)+1)=p-2$ with every term nonnegative, so
+$p\ge2$, while $p\le2$ by Lemma \ref{lem:B}. We conclude:
+\begin{quote}
+$(\star)$ For every vertex $v$ of degree $3$, $H-v$ is critical with exactly two components
+$C_1,C_2$, has no isolated vertex, $m(C_i)=2\tau(C_i)-1$, and
+$\Psi(C_1)+\Psi(C_2)=D-6\le2$.
+\end{quote}
+Let $P_1,P_2,P_3$ be the sets $e\setminus\{v\}$ for $e\ni v$, $V_i=V(C_i)$,
+$a_j=|P_j\cap V_1|$ and $b_j=|P_j\cap V_2|=4-a_j$. By Lemma \ref{lem:B} each $V_i$ meets at
+least two $P_j$, and no minimum transversals $T_1,T_2$ of $C_1,C_2$ together meet
+$P_1,P_2,P_3$.
+
+\begin{lemma}[Gadget]\label{lem:gadget}
+Let $\mu\in\{2,3\}$, $A\subseteq P_j\cap V_i$, $B\subseteq P_k\cap V_i$ with $j\ne k$ and
+$|A|,|B|\ge\mu$. If no minimum transversal of $C_i$ meets both $A$ and $B$, then
+$\Psi(C_i)+5-3\mu\ge0$.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{lem:A}, $A\cap B=\emptyset$. Shrink both to $\mu$ elements, add a set $X$ of
+$5-\mu$ new vertices and the two edges $A\cup X$, $B\cup X$, obtaining $C'$. It is
+$5$-uniform with two new distinct edges. Vertices of $A\cup B$ lie in an edge through $v$,
+so have degree at most $2$ in $C_i$. Adding a vertex of $X$ to a minimum transversal of
+$C_i$ covers $C'$. A transversal of $C'$ of size $\tau(C_i)$ cannot use $X$ (the rest would
+be too small for $C_i$), so it would be a minimum transversal of $C_i$ meeting $A$ and $B$.
+Hence $\tau(C')=\tau(C_i)+1$ and $\Psi(C')=\Psi(C_i)+3(5-\mu)+8-18=\Psi(C_i)+5-3\mu$.
+Finally $s(C')\le s(C_i)+5$, while $s(H)\ge s(C_i)+10$ (the other component has $s\ge6$, and
+there are $v$ and three edges at $v$). So $C'$ is smaller than $H$ and $\Psi(C')\ge0$.
+\end{proof}
+
+Consequently: if $\Psi(C_i)=0$, any two sets $P_j\cap V_i,P_k\cap V_i$ of size at least $2$
+are met by a common minimum transversal of $C_i$; and since $\Psi(C_i)\le2$ always, so are
+any two of size at least $3$. A single nonempty $P_j\cap V_i$ is met by Lemma \ref{lem:A}.
+
+\paragraph{Step 6: $\Psi(C_1)=\Psi(C_2)=1$ and $D=8$.} Suppose $\Psi(C_1)=0$. In each case
+we find $T_1,T_2$ meeting all three $P_j$, contradicting $(\star)$.
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item $a_1,a_2\ge2$ and $b_3\ge1$: $T_1$ meets $P_1,P_2$ and $T_2$ meets $P_3$.
+\item $a_1,a_2\ge2$ and $b_3=0$: then $a_3=4$, and $b_1,b_2\ge1$ since $V_2$ meets two
+$P_j$. $T_1$ meets $P_3,P_1$ and $T_2$ meets $P_2$.
+\item At most one $a_j\ge2$, say $a_1,a_2\le1$ (so $b_1,b_2\ge3$), and $a_3\ge1$: $T_2$
+meets $P_1,P_2$ and $T_1$ meets $P_3$.
+\item As (3) but $a_3=0$: then $b_3=4$, and $a_1,a_2\ge1$ since $V_1$ meets two $P_j$.
+$T_2$ meets $P_3,P_2$ and $T_1$ meets $P_1$.
+\end{enumerate}
+By symmetry $\Psi(C_2)\ne0$. With $\Psi(C_1)+\Psi(C_2)\le2$ this gives both equal to $1$,
+and $D=8$.
+
+\begin{lemma}\label{lem:D}
+Let $d(v)=3$ and suppose that for every degree-$3$ vertex $u\in V_1$, the component $Q_u$ of
+$H-u$ not containing $V_2$ has at least $|V_1|$ vertices. Then $C_1$ is a single edge and
+all its vertices have degree at most $2$ in $H$.
+\end{lemma}
+\begin{proof}
+($Q_u$ is well defined since $C_2$ remains connected in $H-u$.) Let $U$ be the set of
+degree-$3$ vertices of $H$ in $V_1$.
+
+\emph{Case $U\ne\emptyset$.} For $u\in U$ we have $Q_u\subseteq(V_1\setminus\{u\})\cup\{v\}$,
+a set of $|V_1|$ elements, so equality holds and $v$ is not joined to $V_2$ in $H-u$: every
+edge at $v$ meeting $V_2$ contains $u$. Say $P_1,P_2$ meet $V_2$; then $u\in P_1\cap P_2$.
+If also $u\in P_3$, then $v$ is isolated in $H-u$, against $(\star)$. So $P_3$ misses $V_2$,
+that is $P_3\subseteq V_1$, and $U\subseteq P_1\cap P_2$. If $\min(b_1,b_2)\ge3$, some $T_2$
+meets $P_1,P_2$ and some $T_1$ meets $P_3$: contradiction. So say $b_1\le2$, $a_1\ge2$. If
+some $T_1$ meets $P_3$ and $P_1$, a $T_2$ meeting $P_2$ finishes. Hence by Lemma
+\ref{lem:gadget} with $\mu=3$ we get $a_1=2$, and by Lemma \ref{lem:A}
+$P_3\cap P_1=\emptyset$. So $|U|\le2$ and $|V_1|\ge4+2=6$. Then $C_1$ has at least two
+edges, and $m(C_1)$ is odd, so $m(C_1)\ge3$. Each vertex of $V_1\setminus U$ contributes at
+least $1$ to $D=8$, so $|V_1|\le8+|U|$. In $C_1$, vertices of $U$ have degree $1$; the four
+vertices of $P_3$ are not in $U$ and lie in an edge at $v$, so have degree at most $1$; the
+others have degree at most $2$. Hence
+$5m(C_1)\le|U|+4+2(|V_1|-|U|-4)\le12+|U|\le14$, so $m(C_1)\le2$: contradiction.
+
+\emph{Case $U=\emptyset$.} Each vertex of $V_1$ contributes to $D$, so $|V_1|\le8$. At least
+two edges at $v$ meet $V_1$, using at least two of the at most $16$ incidences, so
+$5m(C_1)\le14$ and $m(C_1)=1$. All vertices of $C_1$ have degree at most $2$.
+\end{proof}
+
+\paragraph{Step 7.} Among all pairs (vertex $v$ of degree $3$, component of $H-v$) choose
+one whose component is smallest. Lemma \ref{lem:D} applies, so that component is a single
+edge $E_0$ whose vertices have degree at most $2$. For each vertex $u$ of degree $3$ (none
+lies in $E_0$) let $R_u$ be the component of $H-u$ containing $E_0$ and $S_u$ the other.
+Choose $u$ with $|S_u|$ minimal. For a degree-$3$ vertex $z\in S_u$, $R_u$ stays connected
+in $H-z$ and contains $E_0$, so the component of $H-z$ avoiding $R_u$ is $S_z$, and
+$|S_z|\ge|S_u|$. By Lemma \ref{lem:D}, $S_u$ is a single edge, disjoint from $E_0$, with all
+degrees at most $2$. Then $D\ge5+5=10>8$. This proves Theorem \ref{thm:main}. \qed
+
+\section{Consequences and sharpness}
+
+\begin{corollary}\label{cor:44}
+If $\Delta\le3$ then $44\tau\le 9n+7m$.
+\end{corollary}
+\begin{proof}
+$5m\le3n$, and $44(3n+4m)\le18(9n+7m)$ is equivalent to $50m\le30n$.
+\end{proof}
+
+\begin{corollary}\label{cor:310}
+Every $3$-regular $5$-uniform hypergraph has $10\tau\le3n$.
+\end{corollary}
+\begin{proof}
+$5m=3n$; substitute into Theorem \ref{thm:main}.
+\end{proof}
+
+\begin{corollary}[Conjecture 12 of \cite{HY} at $k=5$]\label{cor:west}
+If $\Delta\le3$ then $\tau\le n/5+m/6$.
+\end{corollary}
+\begin{proof}
+$90\tau\le15n+20m\le18n+15m$, using $5m\le3n$.
+\end{proof}
+
+\paragraph{The conjectures as published.} In \cite{HY} the edge set of a hypergraph is a
+multiset, and $\mathcal H_{3,k,n,m}$ is the class of $k$-uniform hypergraphs with $n$
+vertices, $m$ edges and $\Delta\le3$. The two statements read:
+\begin{quote}
+\textbf{Conjecture 12.} For all $k\ge2$ if $H\in\mathcal H_{3,k,n,m}$, then $H$ satisfies the
+West bound, that is, $\tau(H)\le\frac nk+\frac m6$.
+
+\textbf{Conjecture 13.} $\theta_{3,k}\le\frac3{2k}$ for all $k\ge2$.
+\end{quote}
+At $k=5$ they are Corollaries \ref{cor:west} and \ref{cor:310}. Both pass to multisets:
+deleting repeated copies of edges keeps $\tau$ and $\Delta\le3$ and does not increase $m$, so
+$\tau\le n/5+m/6$ still holds, and for a $3$-regular multi-hypergraph $5m=3n$ turns this into
+$\tau\le 3n/10$.
+
+\paragraph{Two sharp examples.} Let $F$ have vertex set $\{0,\dots,9\}$ and edges
+\[
+23469,\quad 01247,\quad 13678,\quad 04568,\quad 25789,\quad 01359
+\]
+(written as strings of vertices). It is $3$-regular. Vertex $i$ lies in the edges whose
+numbers form the $i$-th of the triples
+\[
+246,\ 236,\ 125,\ 136,\ 124,\ 456,\ 134,\ 235,\ 345,\ 156 .
+\]
+No two of these triples cover $\{1,\dots,6\}$, so no two vertices meet all edges, and
+$\{3,4,5\}$ is a transversal. So $\tau(F)=3$ and $18\cdot3=3\cdot10+4\cdot6$. Let $G_8$
+have vertex set $\{0,\dots,7\}$ and edges $01234$, $01567$, $23567$. No vertex lies in all
+three, $\{0,2\}$ is a transversal, and $18\cdot2=3\cdot8+4\cdot3$. Both attain equality in
+Theorem \ref{thm:main}.
+
+\begin{corollary}
+$\theta_{3,5}=3/10$, and the supremum is attained by $F$.
+\end{corollary}
+
+\begin{theorem}\label{thm:odd}
+For every odd $k\ge5$ there is a $3$-regular $k$-uniform hypergraph with $6$ edges,
+$\tau=3$ and $2k\tau=3n$.
+\end{theorem}
+\begin{proof}
+Write $k=5+2j$. Take the ten triples above, followed by $j$ copies of the block
+$246,\,125,\,136,\,345$. This is a list of $10+4j$ triples; let these index the vertices,
+and for $\ell=1,\dots,6$ let edge $\ell$ consist of the vertices whose triple contains
+$\ell$. Every vertex has degree $3$. Each label occurs $5$ times among the first ten triples
+and twice in the block, so every edge has $5+2j=k$ vertices. Every triple of the block is
+one of the ten, so no two triples cover all labels and $\tau\ge3$; the vertices with
+triples $136,124,456$ form a transversal. Finally $n=10+4j=2k$.
+\end{proof}
+
+\section{Partial results without a degree bound}\label{sec:partial}
+
+\begin{lemma}\label{lem:indep}
+Let $H$ be connected with $\Delta\le4$ and let $n_4$ be the number of vertices of degree
+$4$. There is a set $X$ of degree-$4$ vertices, no two in a common edge, with
+$n_4\le16|X|+1$.
+\end{lemma}
+\begin{proof}
+Let $D_4$ be the set of degree-$4$ vertices; for such a set $X$ let $S(X)$ be the union of
+the edges meeting $X$ and $L(X)$ the vertices of $S(X)$ of degree at most $3$. Among
+independent $X\subseteq D_4$ with $|S(X)|\le16|X|+1+|L(X)|$ (for example $X=\emptyset$),
+take one of maximum size. We claim $D_4\subseteq S(X)$. Let $B=D_4\setminus S(X)\ne\emptyset$.
+For $w\in B$ the set $X\cup\{w\}$ is independent and $|S(\{w\})|\le17$. If $X=\emptyset$,
+$X\cup\{w\}$ satisfies the inequality. Otherwise $S(X)\ne\emptyset$ and, by connectivity,
+some edge contains a vertex $w\in B$ and a vertex $z\notin B$. If $z\in S(X)$ then adding
+$w$ enlarges $S$ by at most $16$. If $z\notin S(X)$ then $z\notin D_4$, so adding $w$
+enlarges $S$ by at most $17$ and $L$ by at least $1$. In both cases $X\cup\{w\}$ qualifies,
+contradicting maximality. Now $D_4$ and $L(X)$ are disjoint subsets of $S(X)$, so
+$n_4\le|S(X)|-|L(X)|\le16|X|+1$.
+\end{proof}
+
+For an independent set $X$ of degree-$4$ vertices, apply Theorem \ref{thm:main} to the
+hypergraph obtained by deleting $X$ and all edges meeting it, and add $X$ to the
+transversal:
+\begin{equation}\label{eq:X}
+18\tau\le 3(n-|X|)+4(m-4|X|)+18|X|=3n+4m-|X|.
+\end{equation}
+
+\begin{theorem}\label{thm:two}
+Every connected $5$-uniform hypergraph satisfies $288\tau\le 51n+59m+1$.
+\end{theorem}
+\begin{proof}
+Induction on $n+m$. If $d(v)=d\ge5$, then $H-v$ has at most $4d$ components (each contains a
+neighbour of $v$); summing the bound over them gives
+$288\tau\le288+51(n-1)+59(m-d)+4d\le 51n+59m$, since $55d\ge 237$. If $\Delta\le4$, take $X$
+from Lemma \ref{lem:indep}. Counting incidences, $5m\le3n+n_4\le3n+16|X|+1$. By
+\eqref{eq:X}, $288\tau\le48n+64m-16|X|\le51n+59m+1$.
+\end{proof}
+
+\begin{theorem}\label{thm:85}
+Every $5$-uniform hypergraph satisfies $85\tau\le18n+14m$.
+\end{theorem}
+\begin{proof}
+If $d(v)\ge5$, induct on $H-v$: $85\le18+14d$. So let $\Delta\le4$; by additivity it
+suffices to treat a component with an edge. There $n\ge5$ and $5m\le4n$, and Theorem
+\ref{thm:two} gives $288\cdot85\tau\le85(51n+59m+1)\le288(18n+14m)$, the last step being
+$983m+85\le849n$.
+\end{proof}
+
+Let $\Delta\le4$, let $n_4$ be as above and $D_3=\sum_v\max(0,3-d(v))$, so that
+$5m+D_3=3n+n_4$.
+
+\begin{proposition}\label{prop:t19}
+Let $\Delta\le4$ and let $X$ be an independent set of degree-$4$ vertices with
+$5(n_4-D_3)\le22|X|$. Then $44\tau\le9n+7m$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:X} it suffices that $44(3n+4m-|X|)\le18(9n+7m)$, i.e.\ $50m\le30n+44|X|$.
+Since $5m=3n+n_4-D_3$, this is $10(n_4-D_3)\le44|X|$.
+\end{proof}
+
+\begin{theorem}\label{thm:classes}
+$44\tau\le9n+7m$ holds for every $5$-uniform hypergraph in which
+\begin{enumerate}[nosep,label=(\alph*)]
+\item no edge contains two vertices of degree at least $4$; or
+\item every vertex of degree at least $4$ shares an edge with at most three other vertices
+of degree at least $4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Both properties survive vertex deletion, and if $d(v)\ge5$ then induction on $H-v$ works
+since $44\le 9+7\cdot5$. So let $\Delta\le4$. In (a) take $X$ to be all degree-$4$ vertices.
+In (b) take a maximum independent set $X$ of degree-$4$ vertices; every degree-$4$ vertex is
+in $X$ or shares an edge with a member of $X$, so $n_4\le4|X|$. In both cases Proposition
+\ref{prop:t19} applies.
+\end{proof}
+
+\section{Uniformity seven, and an example in uniformity six}\label{sec:seven}
+
+\begin{theorem}\label{thm:37}
+$\theta_{3,7}\ge3/14$.
+\end{theorem}
+\begin{proof}
+This is Theorem \ref{thm:odd} with $k=7$.
+\end{proof}
+
+\begin{proposition}
+There is a $6$-uniform hypergraph with $n=27$, $m=10$, $\Delta=3$ and $\tau=6$. Thus
+$8\tau=n+2m+1$, so the inequality $8\tau\le n+2m$ fails for $\Delta\le3$.
+\end{proposition}
+\begin{proof}
+Let $B$ have vertices $0,\dots,8$ and edges $\{0,1,2,3,4,5\}$, $\{0,1,2,6,7,8\}$,
+$\{3,4,5,6,7,8\}$. It is $2$-regular with $\tau(B)=2$. Take three disjoint copies of $B$, on
+$\{0..8\}$, $\{9..17\}$, $\{18..26\}$, and add the edge $\{0,3,9,12,18,21\}$. Each copy needs
+two transversal vertices, and $\{0,3,9,12,18,21\}$ is a transversal.
+\end{proof}
+
+\section{Verification}
+\sloppy
+
+The statements are formalized in Lean~4 (v4.37.1) with Mathlib, in the directory
+\texttt{hypergraph-transversals/lean} of
+\url{https://github.com/loganeberwein/open-problems}. There is no \texttt{sorry}, no added
+axiom and no \lean{native_decide}; \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{longtable}{p{0.42\textwidth}p{0.52\textwidth}}
+\toprule
+Statement & Lean name\\
+\midrule
+Lemmas \ref{lem:A}, \ref{lem:B}, \ref{lem:C} & \lean{lemmaA}, \lean{lemmaB}, \lean{lemmaC}\\
+Lemmas \ref{lem:gadget}, \ref{lem:D} & \lean{Hypergraph.gadget}, \lean{Hypergraph.Pair.lemmaD}\\
+Theorem \ref{thm:main} & \lean{Hypergraph.theorem1}\\
+Corollaries \ref{cor:44}, \ref{cor:310} & \lean{Hypergraph.corollary1}, \lean{Hypergraph.corollary2}\\
+Corollary \ref{cor:west} & \lean{Hypergraph.west_bound_five}, \lean{Hypergraph.conjecture13_five}\\
+The same for edge multisets & \lean{Hypergraph.west_bound_five_multi}, \lean{Hypergraph.conjecture13_five_multi}\\
+$F$, $G_8$ & \lean{F_theorem1_sharp}, \lean{G8_theorem1_sharp}\\
+$\theta_{3,5}=3/10$ & \lean{Hypergraph.theta35}\\
+Theorem \ref{thm:odd} & \lean{HypergraphK.sharp_every_odd}\\
+Lemma \ref{lem:indep}, Theorem \ref{thm:two} & \lean{Hypergraph.exists_indep4}, \lean{Hypergraph.theorem2}\\
+Theorem \ref{thm:85} & \lean{Hypergraph.eightyFive}\\
+Proposition \ref{prop:t19} & \lean{Hypergraph.henningYeo_of_indep4}, \lean{Hypergraph.target19_one}\\
+Theorem \ref{thm:classes} & \lean{Hypergraph.henningYeo_noTwoBig}, \lean{Hypergraph.henningYeo_fewBig}\\
+Theorem \ref{thm:37} & \lean{HypergraphK.theta37_ge}\\
+Uniformity-six example & \lean{HypergraphK.T27_obstruction}\\
+\bottomrule
+\end{longtable}
+
+\section*{Statement on AI use}
+
+The proofs were found with Claude Opus 5.6 (Anthropic) and checked by Claude Opus 5.5; they
+were formalized and verified with Claude Code. This text was written by Claude Sonnet 5.6
+from the Lean sources and the written proofs. The Lean statements are machine-checked; this
+prose translation and the claims about prior work are not.
+
+\begin{thebibliography}{9}
+\bibitem{CM} V.~Chv\'atal and C.~McDiarmid, \emph{Small transversals in hypergraphs},
+Combinatorica 12 (1992), 19--26.
+\bibitem{DH} M.~Dorfling and M.~A.~Henning, \emph{Transversals in $5$-uniform hypergraphs
+and total domination in graphs with minimum degree five}, Quaest.\ Math.\ 38 (2015),
+155--180.
+\bibitem{HY} M.~A.~Henning and A.~Yeo, \emph{Transversals in regular uniform hypergraphs},
+J.\ Graph Theory 105 (2024), 468--485.
+\bibitem{Shan} E.~Shan, \emph{Upper bounds on the transversal number of intersecting
+hypergraphs and applications to finite geometry}, arXiv:2612.20621 (2026).
+\bibitem{St} M.~Stehl\'ik, \emph{Minimal connected $\tau$-critical hypergraphs}, Graphs
+Combin.\ 22 (2006), 421--426.
+\end{thebibliography}
+\end{document}

@@ -1,3 +1,4 @@
+import Hypergraph5.Q5
 import Hypergraph5
 
 open Hypergraph
@@ -484,3 +485,51 @@ open Hypergraph
 #print axioms HypergraphK.T27_τ
 #check HypergraphK.T27_obstruction
 #print axioms HypergraphK.T27_obstruction
+
+-- TraceHitting, the conjectures at k = 5, Theorems A and B
+#check TH.traceHitting
+#print axioms TH.traceHitting
+#check Hypergraph.sharper_unconditional
+#print axioms Hypergraph.sharper_unconditional
+#check Hypergraph.twoSeventy_unconditional
+#print axioms Hypergraph.twoSeventy_unconditional
+#check Hypergraph.twoFortyThree_unconditional
+#print axioms Hypergraph.twoFortyThree_unconditional
+#check Hypergraph.fourRegular_fortySix
+#print axioms Hypergraph.fourRegular_fortySix
+#check Hypergraph.sSup_ratios4_le_fortySix
+#print axioms Hypergraph.sSup_ratios4_le_fortySix
+#check Hypergraph.c5_upper_fortySix
+#print axioms Hypergraph.c5_upper_fortySix
+#check furedi_three
+#print axioms furedi_three
+#check Hypergraph.west_bound_five
+#print axioms Hypergraph.west_bound_five
+#check Hypergraph.conjecture13_five
+#print axioms Hypergraph.conjecture13_five
+#check Hypergraph.conjecture19_five
+#print axioms Hypergraph.conjecture19_five
+#check Hypergraph.criterion
+#print axioms Hypergraph.criterion
+#check Hypergraph.exists_indep_Q
+#print axioms Hypergraph.exists_indep_Q
+#check Hypergraph.theoremA
+#print axioms Hypergraph.theoremA
+#check Hypergraph.fiveUniform_143
+#print axioms Hypergraph.fiveUniform_143
+#check Hypergraph.fourRegular_143
+#print axioms Hypergraph.fourRegular_143
+#check Hypergraph.theoremB
+#print axioms Hypergraph.theoremB
+#check HypergraphK.six_τ_le_of_HY9
+#print axioms HypergraphK.six_τ_le_of_HY9
+#check HypergraphK.theta37_le_of_HY9
+#print axioms HypergraphK.theta37_le_of_HY9
+#check Hypergraph.theoremC_girth
+#print axioms Hypergraph.theoremC_girth
+#print axioms Hypergraph.le_of_admissible
+#print axioms Hypergraph.q5_lower
+#print axioms Hypergraph.q5_upper
+#print axioms Hypergraph.q5_le_c5
+#print axioms Hypergraph.q5_gt_of_violator
+#print axioms Hypergraph.sixteen_of_q5_eq

@@ -639,3 +639,53 @@ HypergraphK.T27_obstruction :
       ¬8 * HypergraphK.T27.τ ≤ HypergraphK.T27.V.card + 2 * HypergraphK.T27.E.card ∧
         6 * HypergraphK.T27.τ ≤ HypergraphK.T27.V.card + HypergraphK.T27.E.card
 'HypergraphK.T27_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+TH.traceHitting : TraceHitting
+'TH.traceHitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sharper_unconditional (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) :
+  270 * H.τ + H.n₄ ≤ 45 * H.V.card + 60 * H.E.card
+'Hypergraph.sharper_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoSeventy_unconditional (H : Hypergraph) : 270 * H.τ ≤ 48 * H.V.card + 55 * H.E.card
+'Hypergraph.twoSeventy_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoFortyThree_unconditional (H : Hypergraph) : 243 * H.τ ≤ 46 * (H.V.card + H.E.card)
+'Hypergraph.twoFortyThree_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_fortySix (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v = 4) : 135 * H.τ ≤ 46 * H.V.card
+'Hypergraph.fourRegular_fortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sSup_ratios4_le_fortySix : sSup ratios4 ≤ 46 / 135
+'Hypergraph.sSup_ratios4_le_fortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.c5_upper_fortySix : c5 ≤ 46 / 243
+'Hypergraph.c5_upper_fortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+furedi_three : Furedi
+'furedi_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.west_bound_five (H : Hypergraph) (hΔ : H.maxDeg ≤ 3) : 30 * H.τ ≤ 6 * H.V.card + 5 * H.E.card
+'Hypergraph.west_bound_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.conjecture13_five (H : Hypergraph) (h3 : ∀ v ∈ H.V, H.deg v = 3) : 10 * H.τ ≤ 3 * H.V.card
+'Hypergraph.conjecture13_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.conjecture19_five (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v = 4) : 35 * H.τ ≤ 12 * H.V.card
+'Hypergraph.conjecture19_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.criterion (H : Hypergraph) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 4) {X : Finset ℕ} (hX : X ⊆ H.Q)
+  (hind : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ¬H.Adj x y) : 18 * H.τ + X.card ≤ 3 * H.V.card + 4 * H.E.card
+'Hypergraph.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.exists_indep_Q (H : Hypergraph) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 4) (K : ℕ) (hK1 : 1 ≤ K)
+  (hK : ∀ P ⊆ H.Q, (∀ x ∈ P, ∀ y ∈ P, x ≠ y → H.Adj x y) → P.card ≤ K) :
+  ∃ X ⊆ H.Q, (∀ x ∈ X, ∀ y ∈ X, x ≠ y → ¬H.Adj x y) ∧ 2 * H.Q.card ≤ (17 + K) * X.card
+'Hypergraph.exists_indep_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremA (h12 : NoTwelve) (H : Hypergraph) : 84 * H.τ ≤ 15 * H.V.card + 17 * H.E.card
+'Hypergraph.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fiveUniform_143 (h12 : NoTwelve) (H : Hypergraph) : 756 * H.τ ≤ 143 * (H.V.card + H.E.card)
+'Hypergraph.fiveUniform_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_143 (h12 : NoTwelve) (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v = 4) : 420 * H.τ ≤ 143 * H.V.card
+'Hypergraph.fourRegular_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremB (H : Hypergraph) (ht : H.NoTriangle) : 66 * H.τ ≤ 12 * H.V.card + 13 * H.E.card
+'Hypergraph.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.six_τ_le_of_HY9 (h9 : HypergraphK.HY_Thm9) : HY_Thm9_consequence
+'HypergraphK.six_τ_le_of_HY9' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.theta37_le_of_HY9 (h9 : HypergraphK.HY_Thm9) : sSup HypergraphK.ratios37 ≤ 67 / 294
+'HypergraphK.theta37_le_of_HY9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremC_girth (H : Hypergraph) (hg : H.GirthQ) : 16 * H.τ ≤ 3 * (H.V.card + H.E.card)
+'Hypergraph.theoremC_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.le_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_le_c5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_gt_of_violator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.sixteen_of_q5_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

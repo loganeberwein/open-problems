@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{The Tuza constant of $5$-uniform hypergraphs}
+\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Tuza constant $c_k$ is the supremum of $\tau/(n+m)$ over $k$-uniform hypergraphs with $n$
+vertices, $m$ edges and transversal number $\tau$. For $k=5$ the published bounds are
+$3/16\le c_5\le 5/22$. We prove $c_5\le 46/243$, so that $3/16\le c_5\le 46/243$, and for the
+corresponding Erd\H{o}s--Tuza constant of connected hypergraphs $12/65\le q(5)\le 46/243$.
+For $4$-regular $5$-uniform hypergraphs we obtain $\tau\le 46n/135<12n/35$, which settles the
+case $k=5$ of a conjecture of Henning and Yeo. The sharpest constants rest on a finite
+statement about fourteen points that is proved by SAT certificates checked inside the Lean
+kernel. We also prove $66\tau\le12n+13m$ when the vertices of degree at least $4$ form no
+triangle, and $16\tau\le3(n+m)$ when they span no Berge cycle of length at most $10$. We reduce the question $q(5)=12/65$ to
+structural information about a minimal violator of $16\tau\le 3(n+m)$, and record examples
+that rule out several natural approaches. All statements are formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Hypergraphs have a finite vertex set and a finite set of distinct edges, and here are
+$5$-uniform unless said otherwise. Write $n$, $m$, $\tau$, $\Delta$ and $d(v)$ as usual, and
+$n_4$ for the number of vertices of degree $4$. The \emph{Tuza constant} is
+$c_5=\sup\tau/(n+m)$ \cite{Tu}. Erd\H{o}s and Tuza \cite{ET} considered the version for
+connected hypergraphs: let $q(5)$ be the least $q$ with $\tau\le q(n+m)+o(n+m)$ for all
+connected $5$-uniform hypergraphs. Clearly $q(5)\le c_5$. For $k\le4$ the Tuza constant is
+known \cite{CM,LC,Tu}, and the case $q(4)=3/14$ was recently settled in a preprint of
+Campbell \cite{Ca}. Alon \cite{Al} found the asymptotic order of $c_k$.
+
+For $k=5$, Lu and Wang \cite{LW} record $3/16\le c_5\le 5/22$; the upper bound follows from
+the inequality $44\tau\le10n+7m$ of Dorfling and Henning \cite{DH}, and the lower bound from
+a six-edge example of Henning and Yeo. Shan \cite{Shan} recently proved $44\tau\le9n+7m$ for
+intersecting hypergraphs, and reports a manuscript of Uyar giving
+$92625\tau\le23373n+11542m$ for hypergraphs with edges of size at least five.
+
+\paragraph{Results.}
+\begin{enumerate}[nosep]
+\item $288\tau\le 51n+59m$ and $2592\tau\le491(n+m)$, so $c_5\le 491/2592$, without
+computer-generated certificates (Section \ref{sec:hand}).
+\item $270\tau\le48n+55m$ and $243\tau\le46(n+m)$, so $c_5\le46/243$; and
+$135\tau\le46n$ for $4$-regular hypergraphs (Section \ref{sec:trace}; computer assisted).
+\item Two classes with stronger bounds, given by a criterion on independent sets
+(Section \ref{sec:classes}).
+\item $q(5)\ge12/65$, and $q(5)=12/65$ would imply $16\tau\le3(n+m)$ for all connected
+hypergraphs (Section \ref{sec:lower}).
+\item A violator of $16\tau\le3(n+m)$ with $n+m$ minimal has a rigid structure and
+$\tau\ge10$ (Section \ref{sec:violator}).
+\end{enumerate}
+
+The starting point is the following theorem of the companion paper \cite{E}.
+
+\begin{theorem}[\cite{E}]\label{thm:base}
+Every $5$-uniform hypergraph satisfies $18\tau\le 3n+4m$.
+\end{theorem}
+
+\paragraph{Notation.} $H-v$ has vertex set $V\setminus\{v\}$ and the edges not containing $v$.
+For an independent set $X$ (no edge contains two of its vertices), $H-X$ deletes the vertices
+of $X$ and the edges meeting $X$; then $\tau(H)\le\tau(H-X)+|X|$. The \emph{closed star}
+$N[v]$ consists of $v$ and all vertices sharing an edge with $v$; if $\Delta\le4$ then
+$|N[v]|\le17$.
+
+\section{First bounds}\label{sec:hand}
+
+\begin{lemma}\label{lem:indep4}
+Let $H$ be connected with $\Delta\le4$ and with a vertex of degree at most $3$. Then there is
+an independent set $X$ of degree-$4$ vertices with $n_4\le16|X|$.
+\end{lemma}
+\begin{proof}
+Let $D$ be the set of degree-$4$ vertices. For $X\subseteq D$ put
+$S(X)=\bigcup_{x\in X}N[x]$ and let $L(X)$ be the set of vertices of $S(X)$ of degree at most
+$3$. Among the independent $X\subseteq D$ with $|S(X)|\le16|X|+|L(X)|$ take one of maximum
+size. Suppose $D\not\subseteq S(X)$. By connectivity, and since there is a vertex outside
+$D$, some edge contains a vertex $w\in D\setminus S(X)$ and a vertex $z\notin D\setminus
+S(X)$. Then $X\cup\{w\}$ is independent. If $z\in S(X)$, then $N[w]$ overlaps $S(X)$, so $S$
+grows by at most $16$. If $z\notin S(X)$, then $z$ has degree at most $3$, so $S$ grows by at
+most $17$ and $L$ by at least $1$. In both cases $X\cup\{w\}$ still satisfies the inequality,
+a contradiction. Hence $D\subseteq S(X)\setminus L(X)$ and $n_4\le|S(X)|-|L(X)|\le16|X|$.
+\end{proof}
+
+\begin{lemma}\label{lem:sixteen}
+Let $H$ be connected and $4$-regular. Then there is an independent set $X$ with $n\le16|X|$.
+\end{lemma}
+\begin{proof}
+Growing an independent set greedily, each new vertex chosen next to the part already covered,
+gives independent $X$ with $n\le16|X|+1$; take such an $X$ of maximum size and suppose
+$n=16|X|+1$. If some vertex lies outside $S(X)$ it can be added to $X$, and we are done. So
+$S(X)=V$. Call $u\in N[x]$ \emph{private} to $x$ if it lies in no other $N[x']$, $x'\in X$,
+and let $k_u\ge1$ be the number of $x\in X$ with $u\in N[x]$. Then
+\[
+\sum_{x\in X}\bigl(|\mathrm{priv}(x)|+|N[x]|\bigr)=\sum_{u\in V}\bigl([k_u=1]+k_u\bigr)\ge
+2n>32|X| .
+\]
+So some $x$ has $|\mathrm{priv}(x)|+|N[x]|\ge33$. Hence $|N[x]|=17$, which means that the
+four edges at $x$ meet only in $x$, and at most one vertex of $N[x]$ is not private. Let
+$w\ne x$ be that vertex (or any vertex of $N[x]\setminus\{x\}$ if all are private), and
+$P=N[x]\setminus\{x,w\}$, a set of $15$ private vertices.
+
+If two vertices $y,z\in P$ lie in no common edge, then $(X\setminus\{x\})\cup\{y,z\}$ is
+independent and larger than $X$, with $n\le16(|X|+1)$, and we are done. We show that such a
+pair exists. Suppose not. Let $e_0$ be the edge at $x$ containing $w$, let
+$A=e_0\setminus\{x,w\}$ ($3$ vertices) and $B=P\setminus A$ ($12$ vertices). Each $a\in A$
+must be adjacent to all of $B$ through its three edges other than $e_0$. These have only $12$
+further places, so they consist of $a$ and vertices of $B$, each $b\in B$ appearing once.
+This gives $9$ distinct edges $f$, each with one vertex of $A$ and four of $B$. Each $b\in B$
+lies in one edge $g(b)$ at $x$, $g(b)\ne e_0$, and in three of the nine edges (one for each
+$a\in A$), which accounts for its degree. Each $f$ has four vertices of $B$ distributed over
+the three edges at $x$ other than $e_0$, so the set $W(f)$ of vertices $b\in f\cap B$ for
+which some other $b'\in f\cap B$ has $g(b')=g(b)$ has at least two elements. The sets $W(f)$
+are disjoint: if $b\in W(f)\cap W(f')$, then the $12$ places in the three edges at $b$ other
+than $g(b)$ include two wasted on vertices of $g(b)$, leaving at most $10$ for the $11$
+vertices of $P\setminus g(b)$. Hence $18\le\sum_f|W(f)|\le|B|=12$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:D}
+Every $5$-uniform hypergraph satisfies $288\tau\le51n+59m$.
+\end{theorem}
+\begin{proof}
+Induction on $n$. If some $d(v)\ge5$, apply induction to $H-v$: the right side drops by at
+least $51+5\cdot59>288$. Let $\Delta\le4$. In each component there is an independent set $X$
+of degree-$4$ vertices with (degree-$4$ vertices of the component)${}\le16|X|$, by Lemma
+\ref{lem:indep4} or, if the component is $4$-regular, Lemma \ref{lem:sixteen}. Their union
+$X$ satisfies $n_4\le16|X|$. Theorem \ref{thm:base} for $H-X$ gives
+$18(\tau-|X|)\le3(n-|X|)+4(m-4|X|)$, that is, $18\tau\le3n+4m-|X|$, hence
+$288\tau\le48n+64m-n_4$. Counting degrees, $5m\le3n+n_4$, so $n_4\ge5m-3n$.
+\end{proof}
+
+\begin{theorem}\label{thm:upper491}
+Every $5$-uniform hypergraph satisfies $2592\tau\le491(n+m)$. Every $4$-regular one satisfies
+$1440\tau\le491n$.
+\end{theorem}
+\begin{proof}
+If $d(v)\ge5$, delete $v$ and use induction, as $6\cdot491>2592$. If $\Delta\le4$, nine times
+Theorem \ref{thm:D} gives $2592\tau\le459n+531m$, which is at most $491(n+m)$ because
+$5m\le4n$. For a connected $4$-regular $H$, take $X$ from Lemma \ref{lem:sixteen}; then
+$18\tau\le3n+4m-|X|\le 3n+\tfrac{16}{5}n-\tfrac{n}{16}=\tfrac{491}{80}n$. Sum over
+components.
+\end{proof}
+
+\begin{remark}
+A simpler induction, deleting one vertex of degree $4$ at a time and observing that $n_4$
+drops by at most $17$, gives $306\tau+n_4\le51n+68m$ when $\Delta\le4$, and $34\tau\le6n+7m$
+in general.
+\end{remark}
+
+\section{Removing cliques of fourteen vertices}\label{sec:trace}
+
+The loss in Lemma \ref{lem:indep4} comes from closed stars of size $17$. Let $G$ be the graph
+on the degree-$4$ vertices of $H$, two being adjacent if they share an edge of $H$. If
+$\Delta\le4$, then $G$ has maximum degree at most $16$.
+
+\begin{lemma}\label{lem:E}
+A graph with $n$ vertices, maximum degree at most $\Delta$ and no clique on $\omega+1$
+vertices has an independent set $S$ with $2n\le(\Delta+1+\omega)|S|$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal M$ be the set of maximum independent sets and $\alpha$ their size. Fix a vertex
+$v$ and write $N=N[v]$ in $G$. Group the $S\in\mathcal M$ by $T=S\setminus N$, and let $W$ be
+the set of vertices of $N$ with no neighbour in $T$; then $v\in W$. We claim that on each
+group the average of $f_v(S)=(\omega+1)[v\in S]+|S\cap N_G(v)|$ is at least $2$. If $G[W]$ is
+complete, then $|W|\le\omega$, and the group consists of the sets $T\cup\{w\}$, $w\in W$; here
+$f_v=\omega+1$ for $w=v$ and $1$ otherwise, with total $|W|+\omega\ge2|W|$. If $W$ contains
+two non-adjacent vertices, then by maximality every $S$ in the group has $|S\cap N|\ge2$, so
+$v\notin S$ and $f_v(S)\ge2$. Summing over all $v$,
+\[
+2n|\mathcal M|\le\sum_{S\in\mathcal M}\Bigl((\omega+1)|S|+\sum_{u\in S}\deg u\Bigr)\le
+(\Delta+1+\omega)\,\alpha\,|\mathcal M| . \qedhere
+\]
+\end{proof}
+
+A \emph{$14$-clique} of $H$ is a set $W$ of $14$ degree-$4$ vertices that are pairwise
+adjacent in $G$. If there is none, Lemma \ref{lem:E} with $\Delta=16$, $\omega=13$ gives an
+independent set $X$ of degree-$4$ vertices with $|X|\ge n_4/15$.
+
+Suppose $W$ is a $14$-clique, and let $B$ be the set of edges meeting $W$, $b=|B|$. The
+\emph{traces} $e\cap W$, $e\in B$, have total size $14\cdot4=56$. A vertex of $W$ lies in four
+traces and must meet the other $13$ points through them, so the sizes of its four traces sum
+to at least $17$. In particular every trace has size at least $2$. Thus $b\ge12$. Summing
+over $p\in W$ gives $\sum|e\cap W|^2\ge238$, and since $s^2+10\le7s$ for $2\le s\le5$, we get
+$238+10b\le7\cdot56$, so $b\le15$.
+
+\begin{theorem}[Trace hitting]\label{thm:trace}
+Let $12\le b\le15$ and let $t_1,\dots,t_b$ be subsets of a set of $14$ points, each of size
+between $2$ and $5$, such that every point lies in exactly four of them and every two points
+lie in a common one. Then some set of at most $4$ points (if $b=12$) or $5$ points
+(otherwise) meets all $t_j$.
+\end{theorem}
+\begin{proof}[Proof (computer assisted)]
+Suppose not. Sort the traces by size and let $n_s$ be the number of size $s$. Call $5-|t_j|$
+the \emph{deficiency} of $t_j$. Then $3n_2+2n_3+n_4=5b-56$. As above, the deficiencies of the
+traces through a point sum to at most $3$, and summing over the points gives
+$6n_2+6n_3+4n_4\le42$. These constraints leave exactly $30$ tuples $(b,n_2,n_3,n_4)$.
+
+For each tuple we describe the incidence matrix $(x_{pj})$ by a set of clauses: unary-counter
+clauses fixing $|t_j|$, fixing four traces at each point, and bounding the deficiency at each
+point; clauses saying that every two points share a trace; for every set $Y$ of at most $k$
+points ($k=4$ or $5$ as in the statement), a clause choosing a trace disjoint from $Y$; and
+symmetry-breaking clauses requiring adjacent rows, and adjacent columns of equal size, to be
+in lexicographic order. The symmetry breaking is justified by choosing, among all
+relabellings of points and of traces that keep the sizes sorted, one whose incidence matrix
+is lexicographically largest.
+
+Each of the $30$ clause sets is unsatisfiable. A refutation was found with the SAT solver
+CaDiCaL, trimmed, and checked inside the Lean kernel by a verified reverse-unit-propagation
+checker (\lean{decide +kernel}; no \lean{native_decide}). The soundness of the checker, the
+correctness of the encoder clauses with respect to a counterexample, and the case analysis
+are all theorems of the same development, so the solver is not trusted. The certificates
+occupy $105$\,MB in $43$ files; the largest case, $(12,0,0,4)$, is split into $13$ pieces.
+They are regenerated by \lean{python -I -X utf8 scripts/th_gen.py}, and their SHA-256 hashes
+are recorded in \lean{scripts/th_certificates.sha256}.
+\end{proof}
+
+\begin{theorem}\label{thm:sharper}
+If $\Delta\le4$ then $270\tau+n_4\le45n+60m$.
+\end{theorem}
+\begin{proof}
+Induction on $n$. If $H$ has no $14$-clique, take $X$ with $15|X|\ge n_4$ as above; Theorem
+\ref{thm:base} for $H-X$ gives $18\tau+|X|\le3n+4m$, and multiplying by $15$ gives the claim.
+If $W$ is a $14$-clique, delete $W$ together with the edges of $B$. Theorem \ref{thm:trace}
+gives $Y\subseteq W$ meeting every edge of $B$, so $\tau(H)\le\tau(H-W)+|Y|$, with $|Y|\le4$
+if $b=12$ and $|Y|\le5$ otherwise. Now $n$ drops by $14$ and $m$ by $b$. A vertex outside $W$
+loses degree only through edges of $B$, and these have $5b-56$ places outside $W$, so $n_4$
+drops by at most $14+5b-56$. The right side minus $n_4$ therefore drops by at least
+$45\cdot14+60b-(5b-42)=55b+672$, which is at least $270|Y|$ for $b=12,\dots,15$: the values
+are $1332\ge1080$ at $b=12$ and at least $1387\ge1350$ for $b\ge13$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Every $5$-uniform hypergraph satisfies $270\tau\le48n+55m$ and $243\tau\le46(n+m)$. Every
+$4$-regular one satisfies $135\tau\le46n$.
+\end{theorem}
+\begin{proof}
+For the first inequality, delete a vertex of degree at least $5$ and use induction, since
+$48+5\cdot55>270$. If $\Delta\le4$, then $n_4\ge5m-3n$ in Theorem \ref{thm:sharper} gives
+$270\tau\le48n+55m$. For the second, again delete vertices of degree at least $5$; if
+$\Delta\le4$ then $5m\le4n$, and $\tfrac{243}{270}(48n+55m)\le46(n+m)$ is equivalent to
+$3.5\,m\le2.8\,n$. In the $4$-regular case $n_4=n$ and $m=4n/5$, and Theorem
+\ref{thm:sharper} reads $270\tau\le92n$.
+\end{proof}
+
+\begin{corollary}
+$c_5\le46/243$, and every $4$-regular $5$-uniform hypergraph has $\tau/n\le46/135$. Since
+$46/135<12/35$, the bound $\theta_{4,5}\le12/35$ conjectured by Henning and Yeo \cite{HY}
+holds, with strict inequality.
+\end{corollary}
+
+In particular no $4$-regular $5$-uniform hypergraph has $\tau/n$ above $491/1440$ or above
+$46/135$.
+
+\section{Two restricted classes}\label{sec:classes}
+
+Let $Q$ be the set of vertices of degree at least $4$, and call two of them \emph{adjacent} if
+they share an edge. A set $X\subseteq Q$ is \emph{independent} if no two of its vertices are
+adjacent.
+
+\begin{lemma}[Criterion]\label{lem:crit}
+If $\Delta\le4$ and $X\subseteq Q$ is independent, then $18\tau+|X|\le3n+4m$. Moreover
+$5m\le3n+|Q|$.
+\end{lemma}
+\begin{proof}
+No edge contains two vertices of $X$, so the edges meeting $X$ number $4|X|$. Theorem
+\ref{thm:base} for $H-X$ gives $18(\tau-|X|)\le3(n-|X|)+4(m-4|X|)$. For the second statement,
+every degree is at most $3$, or equal to $4$ for a vertex of $Q$; add the degrees.
+\end{proof}
+
+\begin{lemma}\label{lem:maxindep}
+Let $\Delta\le4$, let $K\ge1$, and suppose that every set of pairwise adjacent vertices of $Q$
+has at most $K$ elements. Then some independent $X\subseteq Q$ has $2|Q|\le(17+K)|X|$.
+\end{lemma}
+\begin{proof}
+Let $X$ be a largest independent subset of $Q$. Every $y\in Q\setminus X$ has a neighbour in
+$X$. Call $y$ \emph{private} to $x\in X$ if $x$ is its only neighbour in $X$. Two
+non-adjacent private neighbours $y,z$ of $x$ would make $(X\setminus\{x\})\cup\{y,z\}$ a larger
+independent set, so $x$ and its private neighbours are pairwise adjacent, and there are at most
+$K-1$ of the latter. A vertex of $X$ has at most $16$ neighbours. Counting the adjacencies
+between $X$ and $Q\setminus X$,
+\[
+2|Q\setminus X|\le 16|X|+(K-1)|X|,
+\]
+which is the claim.
+\end{proof}
+
+\begin{theorem}[Theorem B]\label{thm:B}
+Suppose there are no three distinct vertices $x,y,z\in Q$ and three distinct edges $e_1,e_2,e_3$
+with $x,y\in e_1$, $y,z\in e_2$ and $x,z\in e_3$. Then $66\tau\le12n+13m$.
+\end{theorem}
+\begin{proof}
+If $d(v)\ge5$, delete $v$; the hypothesis is inherited and $12+5\cdot13\ge66$. Let $\Delta\le4$.
+We show that pairwise adjacent sets $P\subseteq Q$ have at most five elements. Suppose
+$|P|\ge6$ and let $e$ be an edge with $|e\cap P|$ largest; then $|e\cap P|\ge2$, and some
+$z\in P$ is not in $e$. Take $c\in e\cap P$ and an edge $f$ containing $c$ and $z$. For any
+other $d\in e\cap P$ take an edge $g$ containing $d$ and $z$. The edges $e,g,f$ join the pairs
+$cd$, $dz$, $cz$; here $e\ne f$ and $e\ne g$ because $z\notin e$, so by hypothesis $g=f$, and
+$d\in f$. Hence $f\cap P$ contains $(e\cap P)\cup\{z\}$, contradicting the choice of $e$.
+
+By Lemma \ref{lem:maxindep} with $K=5$ there is an independent $X$ with $|Q|\le11|X|$. By Lemma
+\ref{lem:crit}, $198\tau\le33n+44m-11|X|\le33n+44m-|Q|\le36n+39m$.
+\end{proof}
+
+A \emph{Berge cycle} of length $\ell\ge2$ consists of distinct vertices $v_0,\dots,v_{\ell-1}$
+and distinct edges $e_0,\dots,e_{\ell-1}$ with $v_i,v_{i+1}\in e_i$, indices modulo $\ell$.
+
+\begin{lemma}\label{lem:girth}
+Let $K$ be a finite $5$-uniform hypergraph with no Berge cycle of length $2$ to $10$, and
+$R$ a nonempty set of vertices of degree $4$ such that every other vertex has degree $1$. Then
+there is an independent $X\subseteq R$ with $|R|<8|X|$.
+\end{lemma}
+\begin{proof}
+Give every vertex $w$ a label $t_w$ and a number $c_w$, all independent and uniform on
+$[0,1]$. Put $r_0=1$ and $r_{k+1}(t)=1-\int_0^t r_k(u)^{12}\,du$; these lie in $[0,1]$, and by
+induction $r_4\le r_k$ for even $k\le4$ and $r_k\le r_4$ for odd $k\le4$. Call $w$
+\emph{admitted} if $w\in R$ or $c_w<r_4(t_w)^{12}$. Let $Y$ be the set chosen greedily: go
+through the vertices in increasing order of labels (almost surely distinct) and choose $w$ if it
+is admitted and has no neighbour already chosen. Then $Y$ is independent.
+
+For a vertex $w$ and $g$ either an edge through $w$ or $\emptyset$, define events $A_k(w,g)$:
+$A_0(w,g)$ says that $w$ is admitted, and $A_{k+1}(w,g)$ says that $w$ is admitted and that
+$A_k(u,f)$ fails for every edge $f\ne g$ through $w$ and every $u\in f\setminus\{w\}$ with
+$t_u\le t_w$. Induction on $k$ shows: (a) for even $k$, $w\in Y$ implies $A_k(w,g)$; (b) for
+odd $k$, if $A_k(w,g)$ holds and no vertex of $g$ with a label below $t_w$ is in $Y$, then
+$w\in Y$. In particular $A_5(w,\emptyset)$ implies $w\in Y$.
+
+Let $p_k(w,g,t)$ be the probability of $A_k(w,g)$ given $t_w=t$, and $q_w(t)$ the probability
+that $w$ is admitted given $t_w=t$. Since there are no short cycles, for $k\le4$ the events
+$A_k(u,f)$ entering $A_{k+1}(w,g)$ depend on disjoint sets of vertices not containing $w$:
+otherwise two short walks from $w$ would close up to a Berge cycle of length at most $10$. Hence
+\[
+p_{k+1}(w,g,t)=q_w(t)\prod_{(f,u)}\Bigl(1-\int_0^t p_k(u,f,s)\,ds\Bigr).
+\]
+For $g$ an edge through $w$ and $k\le4$ it follows by induction that $p_k(w,g,t)\le r_k(t)^{12}$
+for even $k$ and $\ge r_k(t)^{12}$ for odd $k$: if $w\in R$ there are $3\cdot4=12$ factors, and
+if $w\notin R$ there are none and $p_k=r_4(t)^{12}$. For $w\in R$ and $g=\emptyset$ there are
+$16$ factors, so $p_5(w,\emptyset,t)\ge r_5(t)^{16}$. Finally
+\[
+\int_0^1 r_5(t)^{16}\,dt>\tfrac18 ,
+\]
+which is proved by bounding $r_1,\dots,r_5$ with rational step functions on $4096$ cells; the
+integer arithmetic is checked by the Lean kernel. So the expected size of $Y\cap R$ exceeds
+$|R|/8$.
+\end{proof}
+
+\begin{theorem}[Theorem C]\label{thm:C}
+If the vertices of $Q$ span no Berge cycle of length $2$ to $10$ (that is, there is no such
+cycle with all $v_i\in Q$), then $16\tau\le3(n+m)$.
+\end{theorem}
+\begin{proof}
+If $d(v)\ge5$, delete $v$; the hypothesis is inherited and $3\cdot6\ge16$. Let $\Delta\le4$ and
+$Q\ne\emptyset$. Form $K$ by replacing each vertex outside $Q$ by separate copies, one for each
+edge through it. A vertex of degree $1$ lies on no Berge cycle, so Lemma \ref{lem:girth} applies
+with $R=Q$ and gives an independent $X\subseteq Q$ with $|Q|\le8|X|$; when $Q$ is empty take
+$X=\emptyset$. By Lemma \ref{lem:crit},
+$144\tau\le24n+32m-8|X|\le24n+32m-|Q|\le27n+27m$.
+\end{proof}
+
+\section{Lower bounds and linking}\label{sec:lower}
+
+Let $F$ have vertices $0,\dots,9$ and edges $23469$, $01247$, $13678$, $04568$, $25789$,
+$01359$. It is $3$-regular, connected, $\tau(F)=3$, and every vertex lies in a minimum
+transversal. As $\tau/(n+m)=3/16$, we get $c_5\ge3/16$.
+
+\begin{lemma}[Linking]\label{lem:link}
+Let $G$ be connected with $\tau(G)=t$ and $n(G)+m(G)=s$, and $w\in V(G)$. Take $4k+1$
+disjoint copies $G_0,\dots,G_{4k}$ and add, for $0\le i<k$, the edge formed by the copies of
+$w$ in $G_{4i},\dots,G_{4i+4}$. The result $L$ is connected, $\tau(L)\ge(4k+1)t$ and
+$n(L)+m(L)=(4k+1)s+k$.
+\end{lemma}
+\begin{proof}
+Linking edge $i$ joins five consecutive copies, and consecutive linking edges share a copy.
+A transversal of $L$ meets each copy in a transversal of $G$. The count is clear.
+\end{proof}
+
+\begin{theorem}
+Let $H_k$ be obtained in this way from $G=F$ and $w=0$. Then $n=40k+10$, $m=25k+6$,
+$\tau=12k+3$, and $65\tau=12(n+m)+3$. Consequently $q(5)\ge12/65$.
+\end{theorem}
+\begin{proof}
+The lower bound on $\tau$ is Lemma \ref{lem:link}. For the upper bound take in copy $4i+4$ a
+minimum transversal through $0$, and any minimum transversal in the other copies. For fixed
+$q<12/65$ and $C$, the difference $\tau(H_k)-q(n+m)$ grows linearly in $k$.
+\end{proof}
+
+\begin{corollary}\label{cor:q}
+$12/65\le q(5)\le46/243$, and $q(5)\le c_5$.
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem \ref{thm:main}, and $q(5)\le c_5$ is clear from the definitions.
+For the lower bound, $\tau(H_k)/(n(H_k)+m(H_k))$ tends to $12/65$.
+\end{proof}
+
+\begin{theorem}
+If some connected $G$ has $16\tau(G)\ge3(n+m)+1$, then $q(5)>12/65$. Hence $q(5)=12/65$
+implies $16\tau\le3(n+m)$ for every connected $5$-uniform hypergraph.
+\end{theorem}
+\begin{proof}
+With $s=n+m$ and $t=\tau(G)$, the hypergraphs $L$ of Lemma \ref{lem:link} have
+$\tau(L)\ge(4k+1)t$ and $n(L)+m(L)=(4k+1)s+k$, so $q(5)\ge 4t/(4s+1)$. Now $16t\ge3s+1$ gives
+$65t>12(4s+1)/4$, that is, $4t/(4s+1)>12/65$.
+\end{proof}
+
+\section{Minimal violators of $16\tau\le 3(n+m)$}\label{sec:violator}
+
+Put $\Phi=3(n+m)-16\tau$. It is additive over components and equals $3$ for an isolated
+vertex. A \emph{violator} is a hypergraph with $\Phi<0$. We use the critical-hypergraph setup
+of \cite{E}: if $H$ is connected and critical and $d(v)=d$, then deleting $v$ and then $r$
+further edges leaves a critical $K$ with $\tau(K)=\tau(H)-1$, whose $p$ components with
+edges, with minimum transversals chosen independently, can never meet all $d+r$
+\emph{constraints} (the sets $f\setminus\{v\}$, $v\in f$, and the deleted edges), while
+$|N(U)|\ge|U|+1$ for every nonempty set $U$ of components, where $N(U)$ is the set of
+constraints meeting a member of $U$.
+
+\begin{theorem}\label{thm:section5}
+Let $H$ be a violator with $n+m$ minimal. Then $H$ is connected and critical, $\Delta=4$,
+$\Phi(H)=-1$, and for every vertex $v$ of degree $4$ the hypergraph $H-v$ is connected and
+critical with $\Phi(H-v)=0$.
+\end{theorem}
+\begin{proof}
+Minimality and additivity give connectivity, and criticality since deleting an edge without
+changing $\tau$ lowers $\Phi$ by $3$. If $\Delta\le3$, Theorem \ref{thm:base} and $5m\le3n$
+give $9\Phi\ge3n-5m\ge0$. So some $d(v)=d\ge4$. In the setup,
+$\Phi(H)=\Phi(K)+3r+3d-13$, and $\Phi(K)\ge0$ componentwise. If $d\ge5$ then $\Phi(H)\ge2$.
+So $\Delta=4$; and for $d=4$ we get $\Phi(H)=-1$, $r=0$, $\Phi(K)=0$, no isolated vertex in
+$K$, and $p\le3$. It remains to show $p=1$. The four constraints are $P_j=e_j\setminus\{v\}$.
+
+\emph{Gadgets.} Let $C$ be a component of $K$, $\mu\le3$, and $A_1,\dots,A_\mu$ subsets of
+size $\mu$ of parts $P_j\cap V(C)$. Add $5-\mu$ new vertices $X$ and the edges $A_i\cup X$.
+This adds $5-\mu$ vertices and $\mu$ edges (at most), so $3(n+m)$ rises by at most $15$. If no
+minimum transversal of $C$ meets every $A_i$, then $\tau$ rises by exactly $1$, and the new
+hypergraph has $\Phi\le\Phi(C)+15-16=-1$, since $\Phi(C)=0$. It is smaller than $H$, because
+another component with an edge is left over, which contradicts minimality. So a minimum
+transversal of $C$ meets any $\mu\le3$ parts that have at least $\mu$ vertices in $C$.
+
+Write $c_{ji}=|P_j\cap V_i|$, so $\sum_ic_{ji}=4$. In each case below we find minimum
+transversals of the components meeting all four constraints, which is impossible.
+
+\emph{Two components.} If each side has at least two parts of size at least $2$, assign two
+constraints to each. Otherwise one side, say $V_1$, has $c_{11},c_{21},c_{31}\ge3$. If $P_4$
+meets $V_2$, then $V_1$ takes $P_1,P_2,P_3$ and $V_2$ takes $P_4$. If not, $P_4\subseteq V_1$
+and $V_2$ meets some $P_j$, say $P_1$; then $V_1$ takes $P_2,P_3,P_4$ and $V_2$ takes $P_1$.
+
+\emph{Three components, some $P_\ell$ inside one component $V_i$.} By Hall's theorem and
+$|N(U)|\ge|U|+1$ the other three constraints $k,p,q$ can be matched to the components, say
+$k\to i$, $p\to x$, $q\to y$. Use the first line that applies.
+\begin{enumerate}[nosep]
+\item If $c_{ki}\ge2$: $V_i$ takes $\ell,k$; $V_x$ takes $p$; $V_y$ takes $q$.
+\item Otherwise $c_{kx}+c_{ky}\ge3$; say $c_{kx}\ge2$. If $c_{px}\ge2$: $V_x$ takes $k,p$;
+$V_y$ takes $q$; $V_i$ takes $\ell$.
+\item If $c_{pi}\ge2$: $V_i$ takes $\ell,p$; $V_x$ takes $k$; $V_y$ takes $q$.
+\item Otherwise $c_{py}\ge2$. If $c_{qy}\ge2$: $V_y$ takes $p,q$; $V_x$ takes $k$; $V_i$
+takes $\ell$.
+\item If $c_{qi}\ge2$: $V_i$ takes $\ell,q$; $V_x$ takes $k$; $V_y$ takes $p$.
+\item Otherwise $c_{qx}\ge2$: $V_x$ takes $k,q$; $V_y$ takes $p$; $V_i$ takes $\ell$.
+\end{enumerate}
+
+\emph{Three components, no $P_\ell$ inside one.} Some $V_i$ has two parts of size at least
+$2$, from constraints $j,k$; let $\ell,q$ be the others. If $\ell,q$ can be matched to the two
+other components, we are done. If not, both meet, outside $V_i$, only one other component
+$V_x$; then by Lemma B of \cite{E} the third component $V_y$ meets both $j$ and $k$. If
+$c_{\ell i}\ge2$: $V_i$ takes $\ell,j$; $V_y$ takes $k$; $V_x$ takes $q$; symmetrically if
+$c_{qi}\ge2$. Otherwise $c_{\ell x},c_{qx}\ge3$: $V_x$ takes $\ell,q$; $V_i$ takes $j$; $V_y$
+takes $k$.
+\end{proof}
+
+\begin{theorem}
+A violator with $n+m$ minimal has $5m-3n\ge25$, at least $25$ vertices of degree $4$, and
+$\tau\ge10$. Consequently every $5$-uniform hypergraph with $\tau\le9$ satisfies
+$16\tau\le3(n+m)$.
+\end{theorem}
+\begin{proof}
+Let $d(v)=4$ and $K=H-v$. From $\Phi(H)=-1$ and $\Phi(K)=0$ we get $\tau(K)=\tau(H)-1$ and
+$8\bigl(3n(K)+4m(K)-18\tau(K)\bigr)=5m-3n-17$. By Theorem \ref{thm:base} this is nonnegative,
+and $5m-3n\equiv1\pmod 8$. Suppose $5m-3n=17$. Then equality holds in Theorem \ref{thm:base}
+for $K$, so $\Delta(K)\le3$ (deleting a vertex of degree at least $4$ would leave slack), and
+$\sum_Kd=5(m-4)=3(n-1)$, so $K$ is $3$-regular. Hence a neighbour of a degree-$4$ vertex has
+degree $4$; by connectivity $H$ is $4$-regular, $5m=4n$, $n=17$, which is impossible. So
+$5m-3n\ge25$. Then $n_4\ge5m-3n\ge25$. Also $5m\le4n$ gives $n\ge25$ and $m\ge20$, and
+$16\tau=3(n+m)+1$ forces $n+m\equiv5\pmod{16}$, so $n+m\ge53$ and $\tau\ge10$. For the last
+statement apply the argument to a violator with $n+m$ minimal among those with $\tau\le9$;
+the proof of Theorem \ref{thm:section5} only uses smaller hypergraphs whose $\tau$ is not
+larger.
+\end{proof}
+
+\section{Obstructions}
+
+The following examples limit what local reductions can do. All properties are verified in
+Lean.
+
+\paragraph{$X_9$.} Vertices $0,\dots,9$, edges $01267$, $02489$, $35689$, $12357$, $02456$,
+$13457$, $46789$. It is critical with $\tau=3$ and $\Delta=4$, and for the degree-$4$ vertex
+$4$ the hypergraph $X_9-4$ is connected and critical with $\tau=2$. So the local shape forced
+by Theorem \ref{thm:section5} does occur in small hypergraphs.
+
+\paragraph{$Y_{30}$.} A $4$-regular, linear, critical hypergraph on $30$ vertices with $24$
+edges and $\tau=8$ such that every $Y_{30}-v$ is connected and critical with $\tau=7$. Its
+edges are rotations, within blocks of six consecutive integers, of the four sets
+$\{1,14,19,23,25\}$, $\{2,9,12,14,22\}$, $\{2,3,7,17,24\}$, $\{8,9,19,24,28\}$. So a
+reduction cannot hope to find a vertex whose deletion disconnects or loses criticality.
+
+\paragraph{$J$.} Vertices $0,\dots,12$ and edges
+\begin{center}\small
+\{0,1,3,11,12\} \{0,1,5,6,9\} \{0,2,6,7,11\} \{1,2,3,4,7\} \{1,2,8,9,10\}\\
+\{2,5,9,11,12\} \{3,5,6,8,12\} \{3,5,7,9,10\} \{4,6,8,10,11\} \{4,7,8,10,12\}
+\end{center}
+It is connected and critical with $\tau=4$; vertices $0,4$ have degree $3$ and the others
+degree $4$; any two degree-$4$ vertices share an edge; and deleting a degree-$4$ vertex
+leaves a connected critical hypergraph with $\tau=3$ and no vertex of degree $4$.
+
+\paragraph{No degree-and-edge-type weighting.} One might try to prove $44\tau\le9n+7m$ by
+giving each vertex a weight $f(d(v))$ and each edge a weight $g(\cdot)$ depending on the
+number of its degree-$4$ vertices. Let $H^*$ have vertices $0,\dots,17$ and edges
+\begin{center}\small
+\{0,1,2,3,4\} \{0,5,6,7,8\} \{0,9,10,11,12\} \{0,13,14,15,16\} \{1,2,8,9,16\}\\
+\{5,11,14,15,17\} \{3,4,6,9,15\} \{2,10,11,14,17\} \{3,6,11,13,16\} \{1,6,9,12,14\}\\
+\{2,4,8,10,12\} \{4,5,7,13,16\} \{3,5,7,13,15\} \{1,7,8,10,12\}
+\end{center}
+It is connected and critical with $\tau=5$. Let $A$ be the $4$-regular hypergraph on
+$0,\dots,9$ with edges
+\begin{center}\small
+01234\quad 01257\quad 01358\quad 01369\quad 24569\quad 24678\quad 36789\quad 45789
+\end{center}
+($\tau=3$), and $B$ the hypergraph on $0,\dots,13$ with edges
+\begin{center}\small
+\{0,1,2,3,4\} \{0,1,5,12,13\} \{0,1,6,8,11\} \{0,6,7,8,10\} \{1,4,8,10,12\} \{2,3,5,12,13\}\\
+\{2,5,6,7,11\} \{2,7,9,10,13\} \{3,4,5,9,13\} \{3,7,9,11,12\} \{4,6,9,10,11\}
+\end{center}
+($\tau=4$). Write $w(H)=\sum_vf(d(v))+\sum_eg(e_4)$, where $e_4$ is the number of degree-$4$
+vertices in $e$. No $f,g$ satisfy simultaneously (i)
+$44(\tau(H^*)-\tau(H^*-0))\le w(H^*)-w(H^*-0)$, (ii) $44\tau(F)\le w(F)$, (iii) $w(A)\le9\cdot
+10+7\cdot8$, (iv) $w(B)\le9\cdot14+7\cdot11$. Writing $f_d=f(d)$ and $g_i=g(i)$, these are
+\begin{align*}
+17f_4-16f_3+12g_5+2g_4-10g_0&\ge44, & 10f_3+6g_0&\ge132,\\
+10f_4+8g_5&\le146, & 13f_4+f_3+3g_4+8g_5&\le203,
+\end{align*}
+and adding them with multipliers $6,10,-5,-4$ gives $0\ge42$.
+
+\section{Verification}
+
+{\sloppy
+The statements were formalized in Lean~4.37.1 with Mathlib. They contain no \lean{sorry}, no
+added axioms and no \lean{native_decide}; \lean{#print axioms} reports only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. Names are in the namespace
+\lean{Hypergraph} unless they carry another prefix, and $q(5)$ is \lean{q5}.\par}
+
+\begin{longtable}{ll}
+\toprule
+Statement & Lean name\\
+\midrule
+Theorem \ref{thm:base} & \lean{theorem1}\\
+Lemma \ref{lem:indep4} & \lean{exists_indep4_low}\\
+Lemma \ref{lem:sixteen} & \lean{exists_indep_sixteen}\\
+Theorem \ref{thm:D} & \lean{theoremD}\\
+Theorem \ref{thm:upper491} & \lean{tuza_upper}, \lean{fourRegular_sup}\\
+Remark after Theorem \ref{thm:upper491} & \lean{theoremC_add}, \lean{corollaryC}\\
+Lemma \ref{lem:E} & \lean{LemmaE.lemmaE}\\
+Theorem \ref{thm:trace} & \lean{TH.traceHitting}\\
+Theorem \ref{thm:sharper} & \lean{sharper_unconditional}\\
+Theorem \ref{thm:main} & \lean{twoSeventy_unconditional}, \lean{twoFortyThree_unconditional},\\
+ & \lean{fourRegular_fortySix}\\
+$c_5\le46/243$, $\theta_{4,5}\le46/135$ & \lean{c5_upper_fortySix}, \lean{sSup_ratios4_le_fortySix}\\
+Lemma \ref{lem:crit} & \lean{criterion}, \lean{five_E_le}\\
+Lemma \ref{lem:maxindep} & \lean{exists_indep_Q}\\
+Theorem B (\ref{thm:B}) & \lean{theoremB}, \lean{clique_le_five}\\
+Lemma \ref{lem:girth} & \lean{Greedy.exists_indep_girth}, \lean{Greedy.one_eighth_lt_integral}\\
+Theorem C (\ref{thm:C}) & \lean{theoremC_girth}\\
+$F$ & \texttt{F\_$\tau$}, \lean{F_regular}, \lean{F_connected}, \lean{F_vertex_minT}\\
+$c_5\ge3/16$ & \lean{c5_lower}\\
+Lemma \ref{lem:link} & \lean{linking_lemma}\\
+$H_k$ & \lean{Hk_connected}, \lean{Hk_card_V}, \lean{Hk_card_E}, \texttt{Hk\_$\tau$}, \lean{Hk_identity}\\
+Corollary \ref{cor:q} & \lean{q5_lower}, \lean{q5_upper}, \lean{q5_le_c5}\\
+Linking consequence & \lean{q5_gt_of_violator}, \lean{sixteen_of_q5_eq}\\
+Theorem \ref{thm:section5} & \lean{section5}, \lean{section5_bounded}\\
+Violator bounds & \lean{minimal_violator}, \texttt{sixteen\_of\_$\tau$\_le\_nine}\\
+$X_9$ & \texttt{X9\_$\tau$}, \lean{X9_critical}, \lean{X9_maxDeg}, \lean{X9_delV_connected},\\
+ & \lean{X9_delV_critical}, \texttt{X9\_delV\_$\tau$}\\
+$Y_{30}$ & \lean{Y30_edges}, \lean{Y30_regular}, \lean{Y30_linear}, \lean{Y30_critical},\\
+ & \texttt{Y30\_$\tau$}, \lean{Y30_delV_critical}, \lean{Y30_delV_connected}\\
+$J$ & \lean{T17.J_connected_critical}, \lean{T17.J_degrees}, \lean{T17.J_pairs},\\
+ & \lean{T17.J_delV}\\
+$H^*$, $A$, $B$, weights & \lean{T17.Hstar_connected_critical}, \texttt{T17.A\_$\tau$},\\
+ & \lean{T17.A_regular}, \texttt{T17.B\_$\tau$}, \lean{T17.no_weight}\\
+\bottomrule
+\end{longtable}
+
+\paragraph{AI use.} The proofs were found with Claude Opus 5.6 (Anthropic) and checked by
+Claude Opus 5.5; they were formalized and verified with Claude Code. This text was written by
+Claude Sonnet 5.6 from the Lean sources and the written proofs; the certificate pipeline for
+Theorem \ref{thm:trace} was also built in Claude Code with Claude Sonnet 5.6.
+
+\begin{thebibliography}{99}
+\bibitem{Al} N.~Alon, \emph{Transversal numbers of uniform hypergraphs}, Graphs Combin.\ 6
+(1990), 1--4.
+\bibitem{Ca} J.~M.~Campbell, \emph{On a problem of Erd\H{o}s and Tuza concerning hypergraph
+transversals}, arXiv:2612.09852 (2026).
+\bibitem{CM} V.~Chv\'atal and C.~McDiarmid, \emph{Small transversals in hypergraphs},
+Combinatorica 12 (1992), 19--26.
+\bibitem{DH} M.~Dorfling and M.~A.~Henning, \emph{Transversals in $5$-uniform hypergraphs and
+total domination in graphs with minimum degree five}, Quaest.\ Math.\ 38 (2015), 155--180.
+\bibitem{E} L.~Eberwein, \emph{Transversals in $5$-uniform hypergraphs of small degree},
+companion paper (2026).
+\bibitem{ET} P.~Erd\H{o}s and Zs.~Tuza, \emph{Vertex coverings of the edge set in a connected
+graph}, in: Graph Theory, Combinatorics, and Algorithms (Kalamazoo, MI, 1992), Wiley, 1995,
+1179--1187.
+\bibitem{HY} M.~A.~Henning and A.~Yeo, \emph{Transversals in regular uniform hypergraphs},
+J.\ Graph Theory 105 (2024), 468--485.
+\bibitem{LC} F.~C.~Lai and G.~J.~Chang, \emph{An upper bound for the transversal numbers of
+$4$-uniform hypergraphs}, J.\ Combin.\ Theory Ser.\ B 50 (1990), 129--133.
+\bibitem{LW} Y.-S.~Lu and H.-L.~Wang, \emph{A note on the Tuza constant $c_k$ for small $k$},
+arXiv:2206.14376 (2023).
+\bibitem{Shan} E.~Shan, \emph{Upper bounds on the transversal number of intersecting
+hypergraphs and applications to finite geometry}, arXiv:2612.20621 (2026).
+\bibitem{Tu} Zs.~Tuza, \emph{Covering all cliques of a graph}, Discrete Math.\ 86 (1990),
+117--126.
+\end{thebibliography}
+\end{document}
