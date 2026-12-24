@@ -1,7 +1,7 @@
 {
-  "title": "open-problems: partial results and verified computations for open Erdős problems",
+  "title": "open-problems: Lean-checked proofs, partial results and verified computations",
   "upload_type": "software",
-  "version": "partial-v1.0",
+  "version": "papers-v1.0",
   "license": "Apache-2.0",
   "creators": [
     {
@@ -10,7 +10,7 @@
       "orcid": "0009-0004-5650-9313"
     }
   ],
-  "description": "<p>Proofs, partial results, reproducible computations and documented dead ends on open mathematics problems, mostly Erdős problems (erdosproblems.com). Complete solutions are in the numbered top-level folders (1139/, 1141/). Partial results are in partial/: one folder per problem, each with a README in which every item carries exactly one label ([Proved], [Reduction], [Computed], [Heuristic]), plus the code and logs that reproduce every computation.</p><p>This release adds partial results on #366, #364, #1094, #396, #680, #891, #458, #647 and #317 (part 2). Highlights: a necessary condition for #647 (any solution n &gt; 72 lies on a 4-term prime chain; not checked against the literature) with no solution up to 10^12; #317 part 2 verified for all n up to 10^10; #458 counts reproduced to 2^64 and 10^30 with rewritten code; #891 for k = 2 verified for 4373 &le; n &le; 10^100; #1094 exceptions complete for k &le; 46. None of these problems is claimed solved.</p><p>AI use: Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.</p>",
+  "description": "<p>Four papers in papers/ whose results are checked in Lean 4 (transversals of 5-uniform hypergraphs, clique factors, real-rootedness for the type B analogue of M(0,n+1)), a claimed square covering result with its Lean proof, work on Erdős problems (1139/, 1141/), and partial results in partial/ with per-item status labels.</p><p>AI use: Claude (Anthropic) was used as a tool for the mathematics, formalization and computation; it is not an author.</p>",
   "keywords": [
     "Erdős problems",
     "number theory",
@@ -21,7 +21,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/loganeberwein/open-problems/tree/partial-v1.0",
+      "identifier": "https://github.com/loganeberwein/open-problems/tree/papers-v1.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     }

@@ -5,9 +5,9 @@ authors:
   - family-names: "Eberwein"
     given-names: "Logan"
     orcid: "https://orcid.org/0009-0004-5650-9313"
-doi: "10.5281/zenodo.24718947"
-version: "partial-v1.0"
-date-released: "2026-12-01"
+doi: "10.5281/zenodo.25592061"
+version: "papers-v1.0"
+date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/loganeberwein/open-problems"
 identifiers:
@@ -20,3 +20,6 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24241059"
     description: "Version DOI for release 1139-v2.0"
+  - type: doi
+    value: "10.5281/zenodo.25592061"
+    description: "Version DOI for release papers-v1.0"
