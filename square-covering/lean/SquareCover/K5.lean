@@ -577,8 +577,24 @@ theorem mem_diffs (i j : Int) (h : i * i + j * j < 72) : (i, j) ∈ diffs := by
   · exact mem_map.2 ⟨(i + 8).toNat, mem_range.2 (by omega), by simp only [Int.ofNat_eq_natCast]; omega⟩
   · exact mem_map.2 ⟨(j + 8).toNat, mem_range.2 (by omega), by simp only [Int.ofNat_eq_natCast]; omega⟩
 
+/-- What the reduction needs from a certificate: distinct points of `(1/6)ℤ²` in `[0, 5]²`,
+invariant under the diagonal reflection, which pass the check at every sample angle. -/
+structure CertOK (pts : List Pt) : Prop where
+  nodup : pts.Nodup
+  bound : ∀ a ∈ pts, a.x ≤ 30 ∧ a.y ≤ 30
+  symm : ∀ a ∈ pts, (⟨a.y, a.x, a.w⟩ : Pt) ∈ pts
+  samples : ∀ s ∈ samples, checkSample pts s.1 s.2 = true
+
+theorem k5OK : CertOK pts where
+  nodup := pts_nodup
+  bound a ha := by
+    have := all_eq_true.1 pts_bound a ha
+    simpa [Bool.and_eq_true, Nat.ble_eq] using this
+  symm a ha := of_decide_eq_true (all_eq_true.1 pts_symm a ha)
+  samples := all_samples
+
 /-- Weight bound for a square whose axis direction has `0 ≤ s ≤ c`. -/
-theorem weight_le_octant (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (hs : 0 ≤ s)
+theorem weight_le_octant {pts : List Pt} (G : CertOK pts) (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (hs : 0 ≤ s)
     (hsc : s ≤ c) (F : List Pt) (hF : F.Nodup) (hsub : F ⊆ pts)
     (hin : ∀ a ∈ F, pos2 a ∈ openSq 1 z c s) : (F.map Pt.w).sum ≤ 1000 := by
   have hc : 0 ≤ c := hs.trans hsc
@@ -618,16 +634,14 @@ theorem weight_le_octant (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (
     rcases mem_cons.1 hsmem with e | e
     · exact e ▸ this.1
     · exact (mem_singleton.1 e) ▸ this.2
-  have hchk := all_samples _ hsample
+  have hchk := G.samples _ hsample
   -- the sample angle's sides
   have hpq : p < q := by
     have hb := all_eq_true.1 (show samples.all (fun s => decide (s.1 < s.2)) = true by
       decide +kernel) _ hsample
     exact of_decide_eq_true hb
   have hbound : ∀ a ∈ F, a.x ≤ 30 ∧ a.y ≤ 30 := by
-    intro a ha
-    have := all_eq_true.1 pts_bound a (hsub ha)
-    simpa [Bool.and_eq_true, Nat.ble_eq] using this
+    exact fun a ha => G.bound a (hsub ha)
   set N := 6 * (q * q + p * p) with hN
   -- every pair of points of `F` is close in both directions of the sample angle
   have pair : ∀ a ∈ F, ∀ b ∈ F,
@@ -714,11 +728,11 @@ theorem weight_le_octant (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (
         rw [hi, hj] at t3
         linear_combination t3
       exact_mod_cast this
-  exact checkSample_sound pts pts_nodup p q hq hchk F hF hsub
+  exact checkSample_sound pts G.nodup p q hq hchk F hF hsub
     (fun a ha b hb => (pair a ha b hb).1) (fun a ha b hb => (pair a ha b hb).2)
 
 /-- Every open unit square, at any position and tilt, has weight at most 1000. -/
-theorem weight_le (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (F : List Pt) (hF : F.Nodup)
+theorem weight_le {pts : List Pt} (G : CertOK pts) (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (F : List Pt) (hF : F.Nodup)
     (hsub : F ⊆ pts) (hin : ∀ a ∈ F, pos2 a ∈ openSq 1 z c s) : (F.map Pt.w).sum ≤ 1000 := by
   -- turn the frame by a multiple of 90° so that `c, s ≥ 0`
   obtain ⟨c', s', hu', hc', hs', hin'⟩ : ∃ c' s' : ℝ, c' ^ 2 + s' ^ 2 = 1 ∧ 0 ≤ c' ∧ 0 ≤ s' ∧
@@ -738,7 +752,7 @@ theorem weight_le (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (F : Lis
     · exact ⟨-c, -s, by rw [neg_sq, neg_sq]; exact hu, by linarith, by linarith,
         fun a ha => rot _ _ _ (rot _ _ _ (hin a ha))⟩
   rcases le_total s' c' with h | h
-  · exact weight_le_octant z c' s' hu' hs' h F hF hsub hin'
+  · exact weight_le_octant G z c' s' hu' hs' h F hF hsub hin'
   · -- reflect in the diagonal
     set σ : Pt → Pt := fun a => ⟨a.y, a.x, a.w⟩ with hσ
     have hinj : Function.Injective σ := by
@@ -749,8 +763,8 @@ theorem weight_le (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (F : Lis
     have hsub' : F.map σ ⊆ pts := by
       intro b hb
       obtain ⟨a, ha, rfl⟩ := mem_map.1 hb
-      exact of_decide_eq_true (all_eq_true.1 pts_symm a (hsub ha))
-    have := weight_le_octant (z.2, z.1) s' c' (by rw [add_comm]; exact hu') hc' h (F.map σ)
+      exact G.symm a (hsub ha)
+    have := weight_le_octant G (z.2, z.1) s' c' (by rw [add_comm]; exact hu') hc' h (F.map σ)
       (hF.map hinj) hsub' (by
         intro b hb
         obtain ⟨a, ha, rfl⟩ := mem_map.1 hb
@@ -762,17 +776,18 @@ theorem weight_le (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) (F : Lis
         exact ⟨e1 ▸ A.1, by rw [e2, abs_neg]; exact A.2⟩)
     simpa [map_map, Function.comp_def, hσ] using this
 
-/-! ### The measure and the theorem -/
+/-! ### The measure of a certificate -/
 
 open MeasureTheory
 
-/-- The measure of the certificate: mass `w/1000` at each point. -/
-noncomputable def μ5 : Measure (ℝ × ℝ) :=
+/-- The measure of a certificate: mass `w/1000` at each point. -/
+noncomputable def certμ (pts : List Pt) : Measure (ℝ × ℝ) :=
   ∑ a ∈ pts.toFinset, ((a.w : ENNReal) / 1000) • Measure.dirac (pos2 a)
 
-theorem μ5_apply (A : Set (ℝ × ℝ)) (hA : MeasurableSet A) [DecidablePred fun a => pos2 a ∈ A] :
-    μ5 A = ((∑ a ∈ pts.toFinset.filter (fun a => pos2 a ∈ A), a.w : ℕ) : ENNReal) / 1000 := by
-  rw [μ5, FunLike.coe_sum, Finset.sum_apply, Finset.sum_filter, Nat.cast_sum, div_eq_mul_inv,
+theorem certμ_apply (pts : List Pt) (A : Set (ℝ × ℝ)) (hA : MeasurableSet A)
+    [DecidablePred fun a => pos2 a ∈ A] :
+    certμ pts A = ((∑ a ∈ pts.toFinset.filter (fun a => pos2 a ∈ A), a.w : ℕ) : ENNReal) / 1000 := by
+  rw [certμ, FunLike.coe_sum, Finset.sum_apply, Finset.sum_filter, Nat.cast_sum, div_eq_mul_inv,
     Finset.sum_mul]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Measure.smul_apply, Measure.dirac_apply' _ hA, smul_eq_mul, div_eq_mul_inv]
@@ -783,11 +798,12 @@ theorem openSq_measurable (z : ℝ × ℝ) (c s : ℝ) : MeasurableSet (openSq 1
   have h2 : Continuous fun p => |vc z c s p| := by unfold vc; fun_prop
   exact ((isOpen_lt h1 continuous_const).inter (isOpen_lt h2 continuous_const)).measurableSet
 
-theorem μ5_openSq (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) : μ5 (openSq 1 z c s) ≤ 1 := by
+theorem certμ_openSq {pts : List Pt} (G : CertOK pts) (z : ℝ × ℝ) (c s : ℝ)
+    (hu : c ^ 2 + s ^ 2 = 1) : certμ pts (openSq 1 z c s) ≤ 1 := by
   classical
-  rw [μ5_apply _ (openSq_measurable z c s)]
+  rw [certμ_apply _ _ (openSq_measurable z c s)]
   set F := pts.toFinset.filter (fun a => pos2 a ∈ openSq 1 z c s) with hF
-  have h := weight_le z c s hu F.toList F.nodup_toList
+  have h := weight_le G z c s hu F.toList F.nodup_toList
     (fun a ha => by
       have := (Finset.mem_filter.1 (Finset.mem_toList.1 ha)).1
       exact List.mem_toFinset.1 this)
@@ -796,18 +812,51 @@ theorem μ5_openSq (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) : μ5 (
   refine ENNReal.div_le_of_le_mul ?_
   rw [one_mul]; exact_mod_cast h
 
-theorem μ5_total : (26 : ENNReal) < μ5 (box 5) := by
+theorem certμ_box {pts : List Pt} (G : CertOK pts) (k : ℕ)
+    (hb : ∀ a ∈ pts, a.x ≤ 6 * k ∧ a.y ≤ 6 * k) :
+    certμ pts (box k) = ((pts.map Pt.w).sum : ENNReal) / 1000 := by
   classical
-  have hm : MeasurableSet (box 5) := measurableSet_Icc.prod measurableSet_Icc
-  have hall : pts.toFinset.filter (fun a => pos2 a ∈ box 5) = pts.toFinset := by
+  have hm : MeasurableSet (box k) := measurableSet_Icc.prod measurableSet_Icc
+  have hall : pts.toFinset.filter (fun a => pos2 a ∈ box k) = pts.toFinset := by
     refine Finset.filter_true_of_mem fun a ha => ?_
-    have := all_eq_true.1 pts_bound a (List.mem_toFinset.1 ha)
-    rw [Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at this
-    have hx : (a.x : ℝ) ≤ 30 := by exact_mod_cast this.1
-    have hy : (a.y : ℝ) ≤ 30 := by exact_mod_cast this.2
+    have := hb a (List.mem_toFinset.1 ha)
+    have hx : (a.x : ℝ) ≤ 6 * k := by exact_mod_cast this.1
+    have hy : (a.y : ℝ) ≤ 6 * k := by exact_mod_cast this.2
     exact ⟨⟨by simp only [pos2]; positivity, by simp only [pos2]; linarith⟩,
       ⟨by simp only [pos2]; positivity, by simp only [pos2]; linarith⟩⟩
-  rw [μ5_apply _ hm, hall, List.sum_toFinset _ pts_nodup, pts_total]
+  rw [certμ_apply _ _ hm, hall, List.sum_toFinset _ G.nodup]
+
+/-- A certificate of total weight more than `k² + 1` shows `S(k² + 1) = k`. -/
+theorem cert_S {pts : List Pt} (G : CertOK pts) (k : ℕ) (hk : 0 < k)
+    (hb : ∀ a ∈ pts, a.x ≤ 6 * k ∧ a.y ≤ 6 * k)
+    (ht : 1000 * (k * k + 1) < (pts.map Pt.w).sum) :
+    IsGreatest {L : ℝ | Covers (k * k + 1) (box L)} k := by
+  have htot : ((k * k + 1 : ℕ) : ENNReal) < certμ pts (box k) := by
+    rw [certμ_box G k hb, ENNReal.lt_div_iff_mul_lt (by norm_num) (by norm_num), mul_comm]
+    exact_mod_cast ht
+  refine ⟨?_, fun L hL => le_of_not_gt fun h =>
+    weight_principle (certμ pts) k L (k * k + 1) (by exact_mod_cast hk) h (certμ_openSq G) htot hL⟩
+  obtain ⟨P, hP⟩ := covers_grid k hk
+  refine ⟨fun i => if h : i.val < k * k then P ⟨i.val, h⟩ else ⟨(0, 0), 1, 0, by norm_num⟩,
+    fun p hp => ?_⟩
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hP hp)
+  refine Set.mem_iUnion.2 ⟨⟨i.val, by omega⟩, ?_⟩
+  have h25 : i.val < k * k := i.isLt
+  simpa [h25] using hi
+
+/-! ### The measure and the theorem -/
+
+/-- The measure of the `k = 5` certificate. -/
+noncomputable def μ5 : Measure (ℝ × ℝ) := certμ pts
+
+theorem μ5_openSq (z : ℝ × ℝ) (c s : ℝ) (hu : c ^ 2 + s ^ 2 = 1) : μ5 (openSq 1 z c s) ≤ 1 := by
+  unfold μ5
+  generalize hp : pts = L
+  exact certμ_openSq (hp ▸ k5OK) z c s hu
+
+theorem μ5_total : (26 : ENNReal) < μ5 (box 5) := by
+  have h := certμ_box k5OK 5 (fun a ha => k5OK.bound a ha)
+  rw [μ5, show (box (5 : ℝ)) = box ((5 : ℕ) : ℝ) by norm_num, h, pts_total]
   rw [ENNReal.lt_div_iff_mul_lt (by norm_num) (by norm_num)]
   norm_num
 

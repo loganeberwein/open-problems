@@ -1,5 +1,12 @@
+import SquareCover.Large.Exact
+import SquareCover.Large.Slack
+import SquareCover.Corner
+import SquareCover.Family
 import SquareCover.Principle
 import SquareCover.K5
+import SquareCover.K3
+import SquareCover.K4
+import SquareCover.Sriswasdi
 import SquareCover.GeneralK
 import SquareCover.Large.Tree
 import SquareCover.Final

@@ -17,7 +17,14 @@ Papers: [degree three](../papers/degree-three-hypergraphs/paper.pdf),
 | maximum degree ≤ 3: 44τ ≤ 9n + 7m, and τ ≤ n/5 + m/6 | `corollary1`, `west_bound_five` |
 | θ₃,₅ = 3/10 (Henning–Yeo Conjecture 13 at k = 5) | `theta35` |
 | 3-regular k-uniform examples with 2kτ = 3n, every odd k ≥ 5; θ₃,₇ ≥ 3/14 | `sharp_every_odd`, `theta37_ge` |
+| 2kτ = 3n is attained by a 3-regular k-uniform hypergraph for every k ≥ 2 | `conjecture13_attained` |
+| 7-uniform, Δ ≤ 3: 10τ ≤ n + 3m, so θ₃,₇ ≤ 8/35 | `cm7`, `theta37_le_CM` |
+| Füredi's theorem for 3-uniform multi-hypergraphs; Shannon's theorem | `furedi_three`, `Shannon.shannon` |
 | 85τ ≤ 18n + 14m | `eightyFive` |
+| 288τ ≤ 51n + 59m | `theoremD` |
+| maximum degree ≤ 4: 306τ ≤ 51n + 68m − n₄ (n₄ = number of degree-4 vertices) | `theoremC` |
+| a 4-regular linear critical hypergraph on 30 vertices and 24 edges with τ = 8; deleting any vertex leaves a connected critical hypergraph with τ = 7 | `Y30_τ`, `Y30_linear`, `Y30_critical`, `Y30_delV_τ`, `Y30_delV_critical`, `Y30_delV_connected` |
+| earlier, weaker bounds (implied by the rows above): 4-regular 1440τ ≤ 491n; c₅ ≤ 491/2592 | `fourRegular_sup`, `c5_upper`, `erdos_tuza_q5` |
 | 243τ ≤ 46(n + m); c₅ ≤ 46/243 | `twoFortyThree_unconditional`, `c5_upper_fortySix` |
 | 4-regular: 135τ ≤ 46n, so θ₄,₅ ≤ 46/135 < 12/35 | `fourRegular_fortySix`, `sSup_ratios4_le_fortySix` |
 | 3/16 ≤ c₅ | `c5_lower` |
@@ -34,8 +41,22 @@ See [`lean/README.md`](lean/README.md) (Lean 4.37.1, Mathlib v4.37.1). No `sorry
 axiom, `unsafe` or `native_decide`; the final theorems depend only on `propext`, `Classical.choice`
 and `Quot.sound` (`lean/axioms.txt`).
 
+```
+cd lean
+lake exe cache get
+lake build
+lake env lean AxiomCheck.lean
+```
+
 ## AI use
 
 The proofs were found with Claude Opus 5.6 (Anthropic), checked by Claude Opus 5.5, and formalized
 in Lean with Claude Code. Problem selection, direction and verification decisions were made by the
 author.
+
+## References
+
+- M. A. Henning and A. Yeo, *Transversals in Hypergraphs* (Springer), Conjecture 18.6, and their conjectures on θ₃,ₖ and θ₄,ₖ for regular uniform hypergraphs.
+- E. Shan, Upper bounds on the transversal number of intersecting hypergraphs and applications to finite geometry, arXiv:2612.20621 (2026).
+- J. M. Campbell, On a problem of Erdős and Tuza concerning hypergraph transversals, arXiv:2612.09852 (2026). The gadget idea and Lemma B extend this paper's Lemmas 2 and 4.
+- M. Stehlík, critical hypergraphs satisfy m ≥ 2τ − 1 (as cited by Campbell).

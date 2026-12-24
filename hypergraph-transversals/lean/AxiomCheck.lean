@@ -533,3 +533,8 @@ open Hypergraph
 #print axioms Hypergraph.q5_le_c5
 #print axioms Hypergraph.q5_gt_of_violator
 #print axioms Hypergraph.sixteen_of_q5_eq
+#print axioms Shannon.shannon
+#print axioms HypergraphK.cm7
+#print axioms HypergraphK.theta37_le_CM
+#print axioms HypergraphK.conjecture13_attained
+#print axioms furedi_three

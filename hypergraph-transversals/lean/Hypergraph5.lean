@@ -32,3 +32,4 @@ import Hypergraph5.Indep4
 import Hypergraph5.TheoremC
 import Hypergraph5.HYReduction
 import Hypergraph5.Q5
+import Hypergraph5.Restore

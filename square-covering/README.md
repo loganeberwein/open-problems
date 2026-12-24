@@ -34,6 +34,12 @@ The main theorem is machine-checked for every `k ≥ 3`:
 | The local inequalities (S) and (C), for every tilt | `SquareCover.Final.localS`, `Final.localC` |
 | Weight principle, with the scaling step | `SquareCover.weight_principle`, `covers_box_of_covers_closedSq` |
 | `S(26) = 5`, by a separate integer certificate | `SquareCover.K5.S26`, `K5.not_covers_26` |
+| `S(10) = 3` and `S(17) = 4`, by certificates of total weight 10.6 and 17.478 | `SquareCover.K3.S10`, `K4.S17` |
+| Slack of (S) at `θ = 0.06` is at least `11/20000` (lowest vertex at height ≤ 0) | `SquareCover.Large.slack_theta006` |
+| A square of `μ_5`-mass between 0.9994 and 0.9995 | `SquareCover.Large.F_Q0_eq` |
+| No measure of the same shape (quarter step functions, `w ≤ 1/2`) reaches mass `k² + 2` | `SquareCover.Family.family_fails` |
+| No gain from a single corner | `SquareCover.corner_no_gain` |
+| Sriswasdi's inequalities: forced at `k = 4`, solvable at `k = 5` | `SquareCover.Sriswasdi.forced4`, `area4`, `bound5`, `all_inequalities5`, `grid_fails_to_exclude` |
 
 The statement in Lean:
 
@@ -67,9 +73,6 @@ checker with `-ffp-contract=off`. The Python verifier does not depend on any rou
 The `k = 5` certificate is also checked by `original/verify_k5_exact.py` (run from `original/`):
 22 angles, 716 points, maximum weight 988 ≤ 1000, total 26100.
 
-Not provided or checked: the certificates for `k = 3, 4` mentioned in the paper's second proof
-section (those cases also follow from the main theorem, which is checked in Lean).
-
 ## Lean
 
 [`lean/`](lean/): Lean 4.37.1, Mathlib v4.37.1. No `sorry`, `admit`, new axioms, `unsafe` or
@@ -82,6 +85,10 @@ lake exe cache get
 lake build
 lake env lean AxiomCheck.lean
 ```
+
+The certificates for `k = 3, 4` are `lean/gen/cert_k3.json` and `cert_k4.json`; `lean/gen/gen_small.py` writes
+the Lean files from them. The margin boxes are written by `lean/scripts/GenMargin.lean` and the family file
+by `lean/gen/gen_family.py`.
 
 The certificate files are large. The 22 files `SquareCover/K5Check/S*.lean` each need about 1.5 GB
 of memory, so on a machine with 16 GB build them a few at a time

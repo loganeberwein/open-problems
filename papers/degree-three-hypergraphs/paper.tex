@@ -29,8 +29,8 @@ $18|T|\le 3n+4m$. Consequently $44\tau\le 9n+7m$ when the maximum degree is at m
 and $\tau\le 3n/10$ for $3$-regular hypergraphs, which is best possible: $\theta_{3,5}=3/10$.
 This settles the case $k=5$ of two conjectures of Henning and Yeo (their Conjectures 12 and
 13 in \cite{HY}), also for edge multisets. We give a $3$-regular $k$-uniform example with
-$\tau=3$ and $n=2k$ for every odd $k\ge5$, which in particular gives $\theta_{3,7}\ge3/14$,
-several further classes on which $44\tau\le 9n+7m$ holds, and the bound
+$\tau=3$ and $n=2k$ for every odd $k\ge5$, so that the bound of Conjecture 13, if true, is attained
+for every $k\ge2$; we show $3/14\le\theta_{3,7}\le 8/35$. We also give several further classes on which $44\tau\le 9n+7m$ holds, and the bound
 $85\tau\le 18n+14m$. All theorems are unconditional and formalized in Lean~4.
 \end{abstract}
 
@@ -58,11 +58,12 @@ equality for two explicit examples.
 \item Corollaries \ref{cor:44}--\ref{cor:west}: $44\tau\le9n+7m$ and $30\tau\le 6n+5m$ when
 $\Delta\le3$, and $\theta_{3,5}=3/10$.
 \item Theorem \ref{thm:odd}: $\theta_{3,k}\ge 3/(2k)$, the bound of Conjecture 13, is reached
-by an explicit example for every odd $k\ge5$.
+by an explicit example for every odd $k\ge5$, and hence, with the examples of
+\cite[Proposition 10]{HY}, for every $k\ge2$ (Theorem \ref{thm:all}).
 \item Theorem \ref{thm:two} and Section \ref{sec:partial}: $288\tau\le51n+59m+1$ for
 connected hypergraphs, $85\tau\le18n+14m$ in general, and $44\tau\le9n+7m$ on further
 classes.
-\item Section \ref{sec:seven}: $\theta_{3,7}\ge3/14$, and a $6$-uniform example with
+\item Section \ref{sec:seven}: $3/14\le\theta_{3,7}\le8/35$, and a $6$-uniform example with
 $\Delta=3$ and $8\tau=n+2m+1$.
 \end{itemize}
 
@@ -317,6 +318,18 @@ one of the ten, so no two triples cover all labels and $\tau\ge3$; the vertices 
 triples $136,124,456$ form a transversal. Finally $n=10+4j=2k$.
 \end{proof}
 
+\begin{theorem}\label{thm:all}
+For every $k\ge2$ there is a $3$-regular $k$-uniform hypergraph with $2k\tau=3n$.
+\end{theorem}
+\begin{proof}
+For $k=tp$ with $t\in\{2,3\}$ take four disjoint sets of $p$ vertices and as edges all unions of
+$t$ of them; these are the blow-ups of $K_4$ and $K_4^{(3)}$ used in
+\cite[Proposition 10]{HY}. Each vertex lies in three edges, a transversal must meet at least
+$5-t$ of the four sets, and one vertex in each of $5-t$ sets suffices, so $\tau=5-t$ and
+$2k\tau=2tp(5-t)=12p=3n$. Every other $k\ge2$ is odd and at least $5$; use Theorem
+\ref{thm:odd}.
+\end{proof}
+
 \section{Partial results without a degree bound}\label{sec:partial}
 
 \begin{lemma}\label{lem:indep}
@@ -396,11 +409,42 @@ in $X$ or shares an edge with a member of $X$, so $n_4\le4|X|$. In both cases Pr
 
 \section{Uniformity seven, and an example in uniformity six}\label{sec:seven}
 
-\begin{theorem}\label{thm:37}
-$\theta_{3,7}\ge3/14$.
+\begin{theorem}[F\"uredi \cite{Fu}]\label{thm:furedi}
+If $w\ge0$ is a fractional matching of a $3$-uniform multi-hypergraph, then there is a matching
+$M$ with $3\sum w\le7|M|$.
+\end{theorem}
+\begin{proof}[Proof (following the iterative rounding of \cite{CL})]
+Induct on the number of edges. Among fractional matchings $x$ with $\sum x\ge\sum w$ we may
+assume $|\mathrm{supp}\,x|\le|T|$, where $T$ is the set of tight vertices: otherwise there is a
+nonzero $d$ supported on $\mathrm{supp}\,x$ with zero load on $T$ and $\sum d\ge0$, and moving
+as far as possible along $d$ creates a new zero or a new tight vertex. If
+$\mathrm{supp}\,x=\emptyset$ then $\sum w\le0$. Otherwise some $v\in T$ lies in at most three
+support edges, for else $4|T|\le3|\mathrm{supp}\,x|\le3|T|$. Since the load at $v$ is $1$,
+one of them, $e$, has $x_e\ge1/3$. The support edges meeting $e$ have total weight at most
+\[
+1+\sum_{u\in e\setminus\{v\}}(1-x_e)=3-2x_e\le 7/3 .
+\]
+Apply induction to the edges disjoint from $e$ and add $e$.
+\end{proof}
+
+\begin{theorem}[after Chv\'atal and McDiarmid \cite{CM}]\label{thm:cm}
+Every $7$-uniform hypergraph with $\Delta\le3$ satisfies $10\tau\le n+3m$.
 \end{theorem}
 \begin{proof}
-This is Theorem \ref{thm:odd} with $k=7$.
+Induct on $n$. If $d(v)=3$, delete $v$ and add it to a transversal of the rest; the right side
+drops by $10$. So let $\Delta\le2$. The vertices of degree $2$ are the edges of a multigraph
+$G$ whose vertices are the edges of $H$, of maximum degree at most $7$. By Shannon's theorem
+\cite{Sh} $G$ is edge-colourable with $10$ colours, so it has a matching $M$ with
+$10|M|\ge e(G)$. The vertices in $M$ meet $2|M|$ edges; adding one vertex in each other edge
+gives $\tau\le m-|M|$. Finally $7m=\sum d\le n+e(G)$.
+\end{proof}
+
+\begin{theorem}\label{thm:37}
+$3/14\le\theta_{3,7}\le8/35$.
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem \ref{thm:odd} with $k=7$. For the upper bound apply Theorem
+\ref{thm:cm} to a $3$-regular hypergraph, where $7m=3n$.
 \end{proof}
 
 \begin{proposition}
@@ -440,7 +484,10 @@ Lemma \ref{lem:indep}, Theorem \ref{thm:two} & \lean{Hypergraph.exists_indep4}, 
 Theorem \ref{thm:85} & \lean{Hypergraph.eightyFive}\\
 Proposition \ref{prop:t19} & \lean{Hypergraph.henningYeo_of_indep4}, \lean{Hypergraph.target19_one}\\
 Theorem \ref{thm:classes} & \lean{Hypergraph.henningYeo_noTwoBig}, \lean{Hypergraph.henningYeo_fewBig}\\
-Theorem \ref{thm:37} & \lean{HypergraphK.theta37_ge}\\
+Theorem \ref{thm:all} & \lean{HypergraphK.conjecture13_attained}\\
+Theorem \ref{thm:furedi} & \lean{furedi_three}\\
+Shannon's theorem, Theorem \ref{thm:cm} & \lean{Shannon.shannon}, \lean{HypergraphK.cm7}\\
+Theorem \ref{thm:37} & \lean{HypergraphK.theta37_ge}, \lean{HypergraphK.theta37_le_CM}\\
 Uniformity-six example & \lean{HypergraphK.T27_obstruction}\\
 \bottomrule
 \end{longtable}
@@ -453,15 +500,21 @@ from the Lean sources and the written proofs. The Lean statements are machine-ch
 prose translation and the claims about prior work are not.
 
 \begin{thebibliography}{9}
+\bibitem{CL} Y.~H.~Chan and L.~C.~Lau, \emph{On linear and semidefinite programming relaxations
+for hypergraph matching}, Math.\ Program.\ 135 (2012), 123--148.
 \bibitem{CM} V.~Chv\'atal and C.~McDiarmid, \emph{Small transversals in hypergraphs},
 Combinatorica 12 (1992), 19--26.
 \bibitem{DH} M.~Dorfling and M.~A.~Henning, \emph{Transversals in $5$-uniform hypergraphs
 and total domination in graphs with minimum degree five}, Quaest.\ Math.\ 38 (2015),
 155--180.
+\bibitem{Fu} Z.~F\"uredi, \emph{Maximum degree and fractional matchings in uniform hypergraphs},
+Combinatorica 1 (1981), 155--162.
 \bibitem{HY} M.~A.~Henning and A.~Yeo, \emph{Transversals in regular uniform hypergraphs},
 J.\ Graph Theory 105 (2024), 468--485.
 \bibitem{Shan} E.~Shan, \emph{Upper bounds on the transversal number of intersecting
 hypergraphs and applications to finite geometry}, arXiv:2612.20621 (2026).
+\bibitem{Sh} C.~E.~Shannon, \emph{A theorem on coloring the lines of a network}, J.\ Math.\ Phys.\ 28
+(1949), 148--151.
 \bibitem{St} M.~Stehl\'ik, \emph{Minimal connected $\tau$-critical hypergraphs}, Graphs
 Combin.\ 22 (2006), 421--426.
 \end{thebibliography}
