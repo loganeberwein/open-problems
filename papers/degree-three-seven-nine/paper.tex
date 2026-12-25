@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\TBD}{\emph{to be filled in}}
+
+\title{Transversals in $6$-, $7$- and $9$-uniform hypergraphs of maximum degree three}
+\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H$ be a $k$-uniform hypergraph with $n$ vertices, $m$ edges, maximum degree at most $3$
+and transversal number $\tau$. We prove $6\tau\le n+m$ for $k=6$, $24\tau\le 3n+5m$ for $k=7$
+and $10\tau\le n+2m$ for $k=9$. Consequently $\tau\le n/k+m/6$ for $k\in\{7,9\}$, and
+$\tau\le 3n/(2k)$ for $3$-regular $H$, which is best possible: $\theta_{3,7}=3/14$ and
+$\theta_{3,9}=1/6$. This settles the cases $k=7$ and $k=9$ of two conjectures of Henning and
+Yeo (their Conjectures 12 and 13 in \cite{HY}) and gives a new proof of the case $k=6$, the
+Tuza--Vestergaard theorem \cite{HYTV}. The proofs use one scheme: a lower bound on the degree
+deficit $D=3n-km$ of connected critical hypergraphs with $m=2\tau-1$, proved by splitting at a
+vertex of degree three. For $k=7$ the bound must depend on $m$ modulo $3$. We explain why the
+scheme does not extend unchanged to $k=8$ or to $k\ge 10$.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{hypergraph} $H=(V,E)$ here has a finite vertex set and a finite set of edges (no
+repeated edges), and is \emph{$k$-uniform} if every edge has $k$ vertices. A
+\emph{transversal} is a set of vertices meeting every edge, and $\tau(H)$ is the least size of
+one. Write $n=|V|$, $m=|E|$, $d(v)$ for the degree of $v$ and $\Delta$ for the maximum degree.
+For $r$-regular $k$-uniform hypergraphs let $\theta_{r,k}=\sup\tau/n$.
+
+Henning and Yeo \cite{HY} conjectured $\theta_{3,k}\le 3/(2k)$ (Conjecture 13) and, more
+strongly, $\tau\le n/k+m/6$ when $\Delta\le3$ (Conjecture 12). For $k=6$ the regular case is
+the Tuza--Vestergaard conjecture, proved by Henning and Yeo \cite{HYTV}; Conjecture 12 is known
+for $k\in\{2,3,4,6\}$ \cite{HY,HY4,HYTV}; the case $k=5$ was settled in \cite{E5}, which also shows
+$3/14\le\theta_{3,7}\le 8/35$ and that the bound $3n/(2k)$ is attained for every $k\ge2$.
+
+\paragraph{Results.} Put $D(H)=3n-km=\sum_v(3-d(v))$, so $D\ge0$ when $\Delta\le3$, and
+$\Lambda_k=3\lceil 3k/2\rceil-3k$, so $\Lambda_6=9$, $\Lambda_7=12$, $\Lambda_9=15$.
+\begin{itemize}[nosep]
+\item Theorem \ref{thm:main}: for $k\in\{6,7,9\}$ and $\Delta\le3$,
+\begin{equation}\label{eq:star}
+2\Lambda_k\tau\le 3n+(\Lambda_k-k)m,\qquad\text{equivalently}\qquad D(H)\ge\Lambda_k(2\tau-m).
+\end{equation}
+That is $6\tau\le n+m$, $24\tau\le3n+5m$ and $10\tau\le n+2m$.
+\item Corollary \ref{cor:conj}: Conjectures 12 and 13 of \cite{HY} for $k=7$ and $k=9$;
+$\theta_{3,7}=3/14$ and $\theta_{3,9}=1/6$.
+\item Section \ref{sec:other}: the scheme fails as it stands for $k=8$ and $10\le k\le23$;
+explicit obstructions, exact small-case data, and Conjecture \ref{conj:E}, equivalent to
+Conjecture 12 of \cite{HY}.
+\end{itemize}
+Equality holds in \eqref{eq:star} for three $k$-edges with no common vertex on
+$\lceil 3k/2\rceil$ vertices, and for the $3$-regular examples of \cite{E5} with six edges and
+$\tau=3$.
+
+\paragraph{Notation.} As in \cite{E5}: $H-v$ keeps all other vertices, even isolated ones;
+$H-e$ deletes an edge and keeps all vertices; components are the classes of the transitive
+closure of ``lie in a common edge''; $H$ is \emph{critical} if $\tau(H-e)<\tau(H)$ for every
+edge $e$.
+
+\section{Lemmas on critical hypergraphs}
+
+We use three lemmas of \cite[Section 2]{E5}, valid in every uniformity.
+
+\begin{lemma}[{\cite[Lemma 2.1]{E5}}]\label{lem:A}
+If $K$ is critical and $w$ lies in an edge of $K$, then some minimum transversal of $K$
+contains $w$.
+\end{lemma}
+
+\paragraph{Setup.} Let $H$ be connected and critical, and $d(v)=d\ge1$. Then
+$\tau(H-v)=\tau(H)-1$. From $H-v$ delete edges one at a time while $\tau$ stays equal to
+$\tau(H)-1$, until a critical hypergraph $K$ remains. Let $R$ be the set of deleted edges,
+$r=|R|$, $C_1,\dots,C_p$ the components of $K$ containing an edge, and $\mathrm{iso}$ the
+number of isolated vertices of $K$. The \emph{constraints} are the $d$ sets $f\setminus\{v\}$
+with $v\in f\in E$, and the $r$ edges in $R$. The \emph{trace} of a constraint $\ell$ at $C$ is
+$\ell\cap V(C)$; $\ell$ \emph{touches} $C$ if the trace is nonempty, and $N(U)$ is the set of
+constraints touching some member of a set $U$ of components.
+
+\begin{lemma}[{\cite[Lemma 2.2]{E5}}]\label{lem:B}
+(i) No choice of minimum transversals of the $C_i$ has union meeting every constraint.
+(ii) $|N(U)|\ge|U|+1$ for every nonempty $U$.
+\end{lemma}
+
+\begin{lemma}[Stehl\'ik \cite{St}; {\cite[Lemma 2.3]{E5}}]\label{lem:C}
+A connected critical hypergraph with $m\ge1$ edges has $m\ge2\tau-1$.
+\end{lemma}
+
+\section{The reduction}\label{sec:reduction}
+
+Define $L_k(m)$ for odd $m\ge1$ by the table below.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$k$ & $m=1$ & $3$ & $5$ & $7$ & $9$ & $m\ge11$\\
+\midrule
+$6$ & $12$ & $9$ & $12$ & $12$ & $12$ & $12$\\
+$7$ & $14$ & $12$ & $13$ & $14$ & $15$ & $15,14,16$ for $m\equiv0,1,2\pmod 3$\\
+$9$ & $18$ & $15$ & $18$ & $18$ & $18$ & $18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm:D}
+Let $k\in\{6,7,9\}$ and let $H$ be connected, critical, $k$-uniform, with $\Delta\le3$ and
+$m=2\tau-1\ge1$. Then $D(H)\ge L_k(m)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+For $k\in\{6,7,9\}$ every $k$-uniform hypergraph with $\Delta\le3$ satisfies \eqref{eq:star}.
+\end{theorem}
+\begin{proof}
+Put $\Phi(H)=3n+(\Lambda_k-k)m-2\Lambda_k\tau=D(H)+\Lambda_k(m-2\tau)$. $\Phi$ is additive over
+components, an isolated vertex has $\Phi=3$, and deleting an edge without changing $\tau$
+lowers $\Phi$ by $\Lambda_k-k\ge0$. So it suffices to treat $H$ connected and critical with an
+edge. By Lemma \ref{lem:C}, $m\ge2\tau-1$. If $m\ge2\tau$ then $\Phi\ge D\ge0$. If $m=2\tau-1$
+then $\Phi=D-\Lambda_k\ge L_k(m)-\Lambda_k\ge0$ by Theorem \ref{thm:D}.
+\end{proof}
+
+\begin{corollary}\label{cor:conj}
+Conjectures 12 and 13 of \cite{HY} hold for $k=7$ and $k=9$, also for edge multisets, and
+$\theta_{3,7}=3/14$, $\theta_{3,9}=1/6$. For $k=6$, Theorem \ref{thm:main} reproves the
+Tuza--Vestergaard theorem $\theta_{3,6}=1/4$ \cite{HYTV}.
+\end{corollary}
+\begin{proof}
+$k=7$: if $H$ is $3$-regular then $7m=3n$, so $24\tau\le3n+15n/7$, i.e.\ $14\tau\le3n$.
+Conjecture 12 is $42\tau\le6n+7m$; from $42\cdot24\tau\le126n+210m$ it follows since
+$126n+210m\le24(6n+7m)$ is $7m\le3n$. $k=9$: if $H$ is $3$-regular then $3m=n$ and $10\tau\le
+5n/3$, i.e.\ $6\tau\le n$; Conjecture 12 is $18\tau\le2n+3m$, and $18\tau\le(9n+18m)/5\le
+2n+3m$ since $3m\le n$. The lower bounds are \cite[Theorem 4.5]{E5}. Deleting repeated copies of
+edges keeps $\tau$ and $\Delta\le3$ and does not increase $m$. For $k=6$: $6m=3n$ gives
+$4\tau\le n$.
+\end{proof}
+
+\paragraph{Two facts.} \emph{(Congruence.)} $D\equiv-km\pmod3$: for $k=6,9$, $3\mid D$; for
+$k=7$, $D\equiv2m$. Every entry of the table has this residue, so $D<L_k(m)$ implies
+$D\le L_k(m)-3$. \emph{(Small $m$.)} If $m=1$ then $D=2k$. If $m=3$ and $\tau=2$ no vertex lies
+in all three edges, so $2n\ge3k$ and $D\ge\Lambda_k$. So Theorem \ref{thm:D} holds for
+$m\le3$.
+
+From now on $H$ is a counterexample to Theorem \ref{thm:D} with $m$ minimal; $m\ge5$. Thus
+$D(H)\le9$ for $k=6$ and $D(H)\le15$ for $k=9$; for $k=7$, $D(H)\le10$ ($m=5$), $11$
+($m\equiv1$), $12$ ($m\equiv0$) and $13$ ($m\equiv2$, $m\ge11$).
+
+\section{Splitting at a vertex of degree three}\label{sec:split}
+
+If $\Delta\le2$ then $D\ge n\ge km/2>L_k(m)$ for $m\ge5$; so let $d(v)=3$ and use the setup.
+
+\begin{lemma}\label{lem:split}
+$p=r+2$; every $C_i$ is connected and critical with $m(C_i)=2\tau(C_i)-1$;
+$m(H)=\sum m(C_i)+3+r$; and
+\[
+\textstyle\sum_i D(C_i)+3\,\mathrm{iso}=D(H)+3k-3+kr .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma \ref{lem:B}(ii) with $U$ all components, $p\le r+2$. By Lemma \ref{lem:C},
+$0\le\sum(m(C_i)-2\tau(C_i)+1)=(m-3-r)-2(\tau-1)+p=p-2-r$. So $p=r+2$ and every term vanishes.
+Finally $D(K)=3(n-1)-k(m-3-r)$.
+\end{proof}
+
+By minimality $D(C_i)\ge L_k(m(C_i))$; write $D(C_i)=L_k(m(C_i))+3e_i$ with $e_i\ge0$.
+
+\begin{definition}
+Constraints $\ell\ne\ell'$ touching $C$ are \emph{separated at $C$} if the other $p-1$
+components can be matched onto $N\setminus\{\ell,\ell'\}$, each component touching its
+constraint.
+\end{definition}
+
+\begin{lemma}\label{lem:sep}
+(a) If $\ell,\ell'$ are separated at $C$, no minimum transversal of $C$ meets both traces; in
+particular the traces are disjoint.
+(b) ``Equal or not separated at $C$'' is an equivalence relation on the constraints touching
+$C$, with at least two classes.
+(c) If $\ell,\ell'$ are not separated at $C$, some nonempty set $U$ of components not
+containing $C$ has $|N(U)|=|U|+1$ and $\ell,\ell'\in N(U)$.
+\end{lemma}
+\begin{proof}
+(a) Otherwise that transversal, with minimum transversals of the matched components meeting
+their constraints (Lemma \ref{lem:A}), contradicts Lemma \ref{lem:B}(i). A common vertex $x$
+lies in a minimum transversal by Lemma \ref{lem:A}.
+(c) Hall's theorem gives $U\not\ni C$ with $|N(U)\setminus\{\ell,\ell'\}|<|U|$; by Lemma
+\ref{lem:B}(ii) $|N(U)|=|U|+1$ and $\ell,\ell'\in N(U)$. Conversely such a $U$ prevents the
+matching.
+(b) Call $U$ \emph{tight} if $|N(U)|=|U|+1$. If tight $U,U'$ share a constraint, then
+$|N(U)\cap N(U')|\ge|U\cap U'|+1$ (Lemma \ref{lem:B}(ii) if $U\cap U'\ne\emptyset$), so
+$|N(U\cup U')|\le|U\cup U'|+1$ and $U\cup U'$ is tight. This gives transitivity. If there were
+one class, the union of the tight sets would be a tight $U\not\ni C$ with $N(C)\subseteq N(U)$,
+and then $|N(U\cup\{C\})|=|U\cup\{C\}|$, against Lemma \ref{lem:B}(ii).
+\end{proof}
+
+\begin{lemma}[Pair gadget]\label{lem:gadget}
+Let $A,B\subseteq V(C)$ be traces met by no common minimum transversal of $C$, and
+$1\le\mu\le k-1$ with $|A|,|B|\ge\mu$. Then $3\mu\le D(C)+k-L_k(m(C)+2)$.
+\end{lemma}
+\begin{proof}
+$A\cap B=\emptyset$ by Lemma \ref{lem:A}. Shrink $A,B$ to $\mu$ elements, add a set $X$ of
+$k-\mu$ new vertices and the edges $A\cup X$, $B\cup X$, obtaining $C'$. As in \cite[Lemma
+3.2]{E5}, $\tau(C')=\tau(C)+1$. Vertices of $A\cup B$ lie in an edge of $H$ outside $C$, so
+$\Delta(C')\le3$. $C'$ is connected, and critical: without $A\cup X$ use a minimum transversal of
+$C$ meeting $B$; without an edge $f$ of $C$ use a transversal of $C-f$ of size $\tau(C)-1$ and
+a vertex of $X$. As $m(C')<m(H)$, $L_k(m(C)+2)\le D(C')=D(C)+3(k-\mu)-2k$.
+\end{proof}
+
+For a component $C$ put $t(C)=\lfloor k/2\rfloor$ if $m(C)=1$ and
+$t(C)=(D(C)+k-L_k(m(C)+2))/3$ otherwise. By Lemmas \ref{lem:sep} and \ref{lem:gadget}:
+\begin{equation}\tag{T}
+\text{if $\ell,\ell'$ are separated at $C$, the smaller trace has at most $t(C)$ elements; if
+$m(C)=1$, the two have at most $k$ together.}
+\end{equation}
+With $D(C)=L_k(m(C))+3e$: for $k=6$, $t=1+e$ ($m(C)=3$), $2+e$ ($m(C)\ge5$), $3$ ($m(C)=1$);
+for $k=9$, $t=2+e$, $3+e$, $4$; for $k=7$, $t=2+e$ when $m(C)\ge3$, except $t=3+e$ when
+$m(C)\ge11$ and $m(C)\equiv2\pmod3$ (call such $C$ \emph{special}), and $t=3$ when $m(C)=1$.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+Let $r=0$, let the traces of the three constraints at $C_1$ have sizes $a_1,a_2,a_3$, and let
+$0\le a_j'\le a_j$ with $a_j'\ge1$ whenever $a_j\ge1$, and $\sum a_j'\le k$. Replace $C_1$ by a
+new edge $F$ on $k$ new vertices, replace the trace of $P_j$ at $C_1$ by $a_j'$ vertices of $F$
+(disjoint for different $j$) and $a_j-a_j'$ new vertices of degree $1$. The result $H'$ is
+connected, critical, $k$-uniform with $\Delta\le3$, $m(H')=2\tau(H')-1=m(H)-m(C_1)+1$ and
+$D(H')=D(H)-D(C_1)+2k+3\sum(a_j-a_j')$.
+\end{lemma}
+\begin{proof}
+Let $s=\tau(C_2)$. A transversal of $H'$ of size $s+1$ would be a vertex $x\in F$ and a minimum
+transversal $T_2$ of $C_2$; $x$ meets at most one new edge at $v$, and only if the matching
+$a_j\ge1$; a minimum transversal of $C_1$ meeting that trace (Lemma \ref{lem:A}) with $T_2$
+would contradict Lemma \ref{lem:B}(i). A vertex of $F$, $v$ and $T_2$ form a transversal, so
+$\tau(H')=s+2$. Critical: without $F$ use $T_2$ and $v$; without $f\in E(C_2)$ use a
+transversal of $C_2-f$ of size $s-1$, $v$ and a vertex of $F$; without the new edge at $v$
+through $P_j$, match $F$ and $C_2$ to the other two constraints by Lemma \ref{lem:B}(ii). The
+rest is counting.
+\end{proof}
+
+\paragraph{$m=5$ is impossible.} Here $r=0$ and both components are single edges, with
+$4k+3\,\mathrm{iso}=D(H)+3k-3$; so $\mathrm{iso}=0$ for $k=6,7$ and $\mathrm{iso}\le1$ for
+$k=9$. If all six trace sizes $a_j,b_j$ are positive, all pairs are separated at both edges,
+so $\sum(a_j+b_j)\le2k$, while the sum is at least $3(k-1)-3\,\mathrm{iso}>2k$. If, say,
+$b_3=0$, the second edge touches $P_1,P_2$, so $P_3$ is separated from $P_1,P_2$ at the first,
+$a_3\ge k-1-\mathrm{iso}$ and $a_1,a_2\le1+\mathrm{iso}$; then $b_1+b_2\ge2(k-2-2\,\mathrm{iso})>k$
+while $P_1,P_2$ are separated at the second edge. So $m(H)\ge7$.
+
+\section{The case $r=0$}\label{sec:r0}
+
+There are two components; $a_j,b_j$ are the trace sizes of $P_j$ at $C_1,C_2$ and $i_j$ the
+number of isolated vertices of $K$ in $P_j$, so $a_j+b_j+i_j=k-1$ and $i_j\le\mathrm{iso}$.
+$P_i,P_j$ are separated at $C_1$ iff the third constraint touches $C_2$. Write $t_i=t(C_i)$.
+
+\begin{lemma}\label{lem:atmostone}
+If $t_1+\mathrm{iso}<k-1$, at most one $j$ has $a_j>t_1$; symmetrically for $C_2$.
+\end{lemma}
+\begin{proof}
+If $a_1,a_2>t_1$ then by (T) $P_1,P_2$ are not separated at $C_1$, so $b_3=0$ and
+$a_3\ge k-1-\mathrm{iso}>t_1$. Then $C_2$ touches $P_1$ and $P_2$, so $P_3,P_1$ are separated
+at $C_1$, against (T).
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+If $m(C_1),m(C_2)\ge3$ and $t_i+\mathrm{iso}<k-1$, then $t_1+t_2+\mathrm{iso}\ge k-1$.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{lem:atmostone} some $j$ has $a_j\le t_1$ and $b_j\le t_2$, and
+$k-1=a_j+b_j+i_j$.
+\end{proof}
+
+\paragraph{$k=6$ and $k=9$.} For $k=6$, $\sum D(C_i)+3\,\mathrm{iso}\le24$; for component sizes
+$(3,3)$, $(3,\ge5)$, $(\ge5,\ge5)$ this gives $e_1+e_2+\mathrm{iso}\le2,1,0$ and so
+$t_1+t_2+\mathrm{iso}\le4<5$. For $k=9$ the budget is $39$, giving $e_1+e_2+\mathrm{iso}\le
+3,2,1$ and $t_1+t_2+\mathrm{iso}\le7<8$. By Lemma \ref{lem:sum} one component is a single edge.
+
+\paragraph{$k=7$.} Here $\sum D(C_i)+3\,\mathrm{iso}=D(H)+18$. Put $E=e_1+e_2+\mathrm{iso}$ and
+let $s$ be the number of special components; Lemma \ref{lem:sum} needs $E+s\ge2$. Going
+through the residues of $(m(C_1),m(C_2))$ (Table \ref{tab:k7}), either one component is a
+single edge, or, up to order, $m(C_1)=3$, $E+s=2$, and either $m(C_2)=3$, $m(H)=9$, $D(H)=12$,
+or $m(C_2)\in\{5\}\cup\{\text{special}\}$ with $m(H)\ge11$, $m(H)\equiv2$, $D(H)=13$. In the
+latter situation $t_1+t_2+\mathrm{iso}=6$, and every $j$ with $a_j\le t_1$, $b_j\le t_2$ has
+$a_j=t_1=2+e_1$, $b_j=t_2$, $i_j=\mathrm{iso}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+residues & $m(H)$ & budget & sizes: $L_1+L_2\to E,s$\\
+\midrule
+$(0,0)$ & $\equiv0$ & $30$ & $(3,3)$: $24\to\mathbf{2,0}$; $(3,\ge9)$: $27\to1,0$; $(\ge9,\ge9)$: $30\to0,0$\\
+$(1,2)$ & $\equiv0$ & $30$ & $5$: $27\to1,0$; $\ge11$: $30\to0,1$\\
+$(2,2)$ & $\equiv1$ & $29$ & $(5,5)$: $26\to1,0$; $(5,\ge11)$: $29\to0,1$; $(\ge11,\ge11)$: impossible\\
+$(0,1)$ & $\equiv1$ & $29$ & $3$: $26\to1,0$; $\ge9$: $29\to0,0$\\
+$(0,2)$ & $\equiv2$ & $31$ & $(3,5)$: $25\to\mathbf{2,0}$; $(3,\ge11)$: $28\to\mathbf{1,1}$; $(\ge9,5)$: $28\to1,0$; $(\ge9,\ge11)$: $31\to0,1$\\
+$(1,1)$ & $\equiv2$ & $31$ & $28\to1,0$\\
+\bottomrule
+\end{tabular}
+\caption{$k=7$, $r=0$, no single-edge component: the maximal $E$ and $s$.}\label{tab:k7}
+\end{table}
+
+\subsection{Three-edge components, $k=7$}
+
+Let $C$ have edges $E_1,E_2,E_3$, $\tau(C)=2$, $D(C)=12+3e$. Then $n(C)=11+e$, with $1+2e$
+vertices of degree $1$ and $10-e$ of degree $2$. If $s_i$ is the number of degree-$1$ vertices
+in $E_i$, then $|E_i\cap E_j|=3-e+s_l$ for $\{i,j,l\}=\{1,2,3\}$. The minimum transversals are
+the pairs meeting all three edges. Call disjoint nonempty $A,B$ \emph{unmeetable} if no
+minimum transversal meets both.
+
+\begin{lemma}\label{lem:three}
+Let $A,B\subseteq V(C)$ be unmeetable.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If both contain vertices of degree $2$, both avoid one edge $E_l$ and $|A|+|B|\le4+e$.
+\item $e=0$: if $|A|,|B|\ge2$ then $|A|=|B|=2$ and $A\cup B=V(C)\setminus E_l$ for some $l$;
+three pairwise unmeetable nonempty sets have total size at most $4$.
+\item $e=1$: if $|A|,|B|\ge3$, one of them is the set of the three degree-$1$ vertices, all in
+one edge $E_i$, and the other lies in $(E_i\cap E_j)\cup(E_i\cap E_l)$, a $4$-set with $2$
+vertices in each part.
+\item $e=2$: if $|A|,|B|\ge4$ then $|A|=|B|=4$, one consists of four degree-$1$ vertices of one
+edge $E_i$, the other of $(E_i\cap E_j)\cup(E_i\cap E_l)$ ($3$ vertices, both parts
+nonempty) and the fifth degree-$1$ vertex.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $x\in A\cap E_1\cap E_2$ then $B$ avoids $E_3$, so a degree-$2$ vertex of $B$ lies in
+$E_1\cap E_2$ and $A$ avoids $E_3$; and $|V(C)\setminus E_3|=n(C)-7$.
+(b) There is one degree-$1$ vertex, so sets of size $\ge2$ contain degree-$2$ vertices; use
+(a). Of three pairwise unmeetable sets at most one is the degree-$1$ vertex alone; two contain
+degree-$2$ vertices, avoid a common $E_l$ and meet $E_i\cap E_j$, so the third avoids $E_l$
+too.
+(c) By (a) one set, $B$, has only degree-$1$ vertices, so it is all three, and $A$ has only
+degree-$2$ vertices. $A$ avoids $E_i\cap E_j$ whenever $s_l>0$; as $A\ne\emptyset$ some
+$s=0$. If two of the $s$ are positive, $A$ lies in one part of size $2$. So one $s_i=3$, and
+$A$ lies in the two parts $E_i\cap E_j$, $E_i\cap E_l$, of size $2$ each.
+(d) By (a) ($8>6$) one set, $B$, has only degree-$1$ vertices, and $A$ contains a degree-$2$
+vertex since $8>5$. Let $I$ be the set of $i$ such that $B$ contains a degree-$1$ vertex of
+$E_i$. The degree-$2$ vertices of $A$ lie in the parts opposite to $i\notin I$, of sizes
+$1+s_i$. If $|B|=5$ these total at most $2$. So $|B|=4$ and $A$ has at least $3$ degree-$2$
+vertices and at most one other; $|I|=2$ allows at most $2$, so $|I|=1$, the bound is
+$2+\sum_{i\notin I}s_i\le3$, and equality holds throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:typeII}
+In the remaining situation for $k=7$, $m(H)\ge11$, $e_1=0$ and, up to order, the traces at
+$C_1$ are $(2,2,0)$ with union $V(C_1)\setminus E_3$.
+\end{lemma}
+\begin{proof}
+Write $e=e_1$ and $S=\{j:a_j\le t_1,\ b_j\le t_2\}$. By Lemma \ref{lem:atmostone}, $S\ne\emptyset$,
+at most one $j$ has $a_j>t_1$, at most one has $b_j>t_2$. For $j\in S$, $a_j=2+e$ and
+$b_j=t_2>0$; also $e+\mathrm{iso}\le2$.
+
+(i) \emph{Some $j'$ has $a_{j'}>t_1$.} Let $j\in S$ and $i$ the third index. $b_i>0$, so
+$A_j,A_{j'}$ are separated, of sizes $2+e$ and $\ge3+e$. By Lemma \ref{lem:three}, $e=1$,
+$A_j$ is the set of degree-$1$ vertices and $A_{j'}$ the whole $4$-set of (c). If $b_{j'}=0$
+then $a_{j'}=6-i_{j'}=4$ forces $\mathrm{iso}\ge2$, against $e+\mathrm{iso}\le2$; so
+$b_{j'}>0$ and $A_i$ (if nonempty) is separated from $A_j$ and $A_{j'}$. As $A_{j'}$ meets
+both parts, $A_i$ avoids $E_j$ and $E_l$, so lies in the degree-$1$ vertices of $E_i$, i.e.\
+in $A_j$: so $A_i=\emptyset$ and $i\notin S$. The traces are $(3,4,0)$.
+
+(ii) \emph{$|S|=3$.} Then all $b_j>0$ and the $A_j$ are pairwise separated of size $2+e$.
+For $e=0$ this contradicts Lemma \ref{lem:three}(b); for $e=1,2$ two of the three would consist
+of degree-$1$ vertices, needing $2(2+e)\le1+2e$.
+
+(iii) \emph{$S=\{1,2\}$, $a_3\le t_1$, $b_3>t_2$.} $A_1,A_2$ are separated of size $2+e$ and
+$A_3$, if nonempty, is separated from both. For $e=0$, $A_1\cup A_2=V(C_1)\setminus E_l$ and
+$A_3$ avoids $E_l$, so $A_3=\emptyset$. For $e=1$ one of $A_1,A_2$ is the degree-$1$ set and
+the other has $3$ of the $4$ vertices of (c), so meets both parts; as in (i), $A_3=\emptyset$.
+For $e=2$, $A_1\cup A_2$ contains every degree-$1$ vertex and both parts $E_i\cap E_j$,
+$E_i\cap E_l$; what is left is $E_j\cap E_l$, whose vertices form minimum transversals with the
+degree-$1$ vertices of $E_i$; so $A_3=\emptyset$.
+
+So the traces are $(2,2,0)$ ($e=0$), $(3,3,0)$ or $(3,4,0)$ ($e=1$), or $(4,4,0)$ ($e=2$). For
+$e=1$ apply Lemma \ref{lem:exchange} with $a'=a$; for $e=2$ with $a'=(3,4,0)$. Either way
+$D(H')=D(H)-1$ and $m(H')=m(H)-2$: if $m(H)=9$, $D(H')=11<14=L_7(7)$; if $m(H)\ge11$,
+$m(H)\equiv2$, $D(H')=12<15=L_7(m(H'))$; both contradict minimality. So $e=0$. If $m(H)=9$,
+then $C_2$ also has three edges and the situation is symmetric, so the same argument gives
+$e_2=0$, hence $\mathrm{iso}=E-e_1-e_2=2$, and the traces at $C_2$ are also $(2,2,0)$ up to
+order. But $a=(2,2,0)$ gives $b_j=6-a_j-i_j\ge 6-2-2=2$ for $j=1,2$ and $b_3\ge4$, so all three
+traces at $C_2$ are nonempty, a contradiction.
+\end{proof}
+
+\subsection{Single-edge components}
+
+\begin{lemma}\label{lem:leaf}
+Let $k\in\{6,7,9\}$, $r=0$ and $m(C_1)=1$. The traces at $C_1$ are pairwise disjoint and two of
+them have at least $q=3,3,4$ elements respectively. Hence every vertex of the edge $F=C_1$ has
+degree at most $2$ in $H$, and every other edge meeting $F$ contains $v$.
+\end{lemma}
+\begin{proof}
+$m(C_2)=m(H)-4\ge3$ and $D(C_2)+3\,\mathrm{iso}=D(H)+k-3$. This gives
+$t_2+\mathrm{iso}\le2,3,4$: for $k=6$ the budget is $12$, so $e_2+\mathrm{iso}\le1$ if
+$m(C_2)=3$ and $0$ otherwise; for $k=9$ it is $21$, so $e_2+\mathrm{iso}\le2$ if $m(C_2)=3$
+and $\le1$ otherwise; for $k=7$ the budgets $16,15,17$ for $m(H)\equiv0,1,2$ give
+$e_2+\mathrm{iso}\le1$ ($m(C_2)=5$), $0$ (special); $1$ ($m(C_2)=3$), $0$ ($\ge9$); $1$
+($m(C_2)\equiv1$). By Lemma \ref{lem:atmostone} two indices, say $1,2$, have $b_j\le t_2$, so
+$a_1,a_2\ge k-1-(t_2+\mathrm{iso})\ge q$; also $\mathrm{iso}\le1,1,2$. If $b_3=0$ then
+$b_1,b_2>0$ (Lemma \ref{lem:B}(ii)), $a_3\ge k-1-\mathrm{iso}$, and $P_3,P_1$ are separated at
+$C_1$, so $a_1+a_3\le k$; but $q+k-1-\mathrm{iso}>k$. So $b_3>0$ and $A_1\cap A_2=\emptyset$.
+If $b_2=0$ then $a_2\ge k-1-\mathrm{iso}$ and $a_1+a_2>k$; likewise $b_1>0$. So all nonempty
+traces are pairwise separated, hence disjoint.
+\end{proof}
+
+\section{The case $r\ge1$}\label{sec:r1}
+
+Write $x_\ell(C)$ for the size of the trace of $\ell$ at $C$, and $\Sigma=\sum D(C_i)+
+3\,\mathrm{iso}=D(H)+3k-3+kr$. The total trace size at $C$ is at most $\sum_{x\in V(C)}
+(3-d_C(x))=D(C)$, since a vertex of $C$ lies in at most $3-d_C(x)$ constraints.
+
+\paragraph{$k=6$.} $\Sigma\le24+6r$ and every component has $D\ge9$, so $r\le2$. A three-edge
+component with $D=9$ has total trace size at most $3$: all its $9$ vertices have degree $2$ and
+$|E_i\cap E_j|=3$; by Lemma \ref{lem:sep}(b) there are two classes, traces from different classes
+are separated, so by the argument of Lemma \ref{lem:three}(a) they lie in one part $E_i\cap
+E_j$, and then so do all traces; each of these $3$ vertices lies in at most one constraint.
+The constraints have total size $15+6r$, of which isolated vertices account for at most
+$3\,\mathrm{iso}$. If $r=2$: four components with $D=9$ and $\mathrm{iso}=0$, so $27\le12$. If
+$r=1$, $\Sigma\le30$: either three components with $D=9$ and $\mathrm{iso}\le1$, so $21-3\le9$;
+or two with $D=9$ and one with $D=12$, $\mathrm{iso}=0$, so $21\le18$. So $r=0$.
+
+\paragraph{$k=7$ and $k=9$: set-up.} For $k=7$, $12(r+2)\le31+7r$; for $k=9$, $15(r+2)\le
+39+9r$. So $r=1$: three components $I,J,K$ and four constraints of sizes $k-1,k-1,k-1,k$. Call a
+three-edge component with $D=\Lambda_k$ \emph{small}; it has one degree-$1$ vertex and
+$n(C)-k=g$ with $g=4$ ($k=7$), $5$ ($k=9$). From the proof of Lemma \ref{lem:three}(a),(b):
+\begin{itemize}[nosep]
+\item[(S1)] two unmeetable traces have total size at most $g$, or one of them has size $1$;
+for $k=7$, if both have size $\ge2$, both have size exactly $2$;
+\item[(S2)] three or more pairwise unmeetable nonempty traces have total size at most $g$.
+\end{itemize}
+\emph{$k=7$:} $\Sigma\le38$ and the values $14,12,13,14,15,15,14,16$ allow only the size
+patterns $(3,3,3)$, $(3,3,5)$, $(3,3,m)$ with $m\equiv1$, $m\ge7$, $(3,3,1)$ and $(3,5,5)$; in each,
+all $e_i=0$ and $\mathrm{iso}=0$ (using $D(H)\le11,12$ for $m(H)=13,15$). So $t=2$ for every
+component with $m\ge3$, three-edge components are small, and there is at least one.
+\emph{$k=9$:} $\Sigma\le48$ and $15+18+18>48$, so at least two components are small; the third,
+$X$, is small with $\mathrm{iso}\le1$, or not small with $\mathrm{iso}=0$ and $t(X)=3$ or
+$X$ a single edge with $D(X)=18$.
+
+By Lemma \ref{lem:sep}(c), two constraints fail to be separated at $C$ only if a single other
+component touches exactly two constraints, or the two other components together touch exactly
+three.
+
+\paragraph{Case A: neither occurs.} Then every component touches at least three constraints and
+any two constraints touching $C$ are separated at $C$, so a small component has total trace at
+most $g$ by (S2). \emph{$k=7$:} with a single edge the total is at most $4+4+7<25$. Otherwise
+let $C$ be small. Each other component has at most one trace above $2$ by (T), so two
+constraints have traces $\le2$ at both and hence $\ge2$ at $C$, and with a third nonempty trace
+$C$ has total $\ge5>4$. \emph{$k=9$:} the total is $33-3\,\mathrm{iso}$ but at most $5+5+18$ if
+$\mathrm{iso}=0$, and at most $15$ if all components are small.
+
+\paragraph{Case B1: some component $J$ touches exactly two constraints, $1$ and $2$.} Each of
+$I,K$ touches $3$ or $4$, every constraint is touched (sizes exceed $3\,\mathrm{iso}$), so
+$I,K$ can be matched onto $\{3,4\}$ and $1,2$ are separated at $J$.
+
+\emph{B1a: $K$ touches exactly $3$ and $4$.} Then $3,4$ are separated at $K$, and at $I$ each of
+$1,2$ is separated from each of $3,4$. Choose $x_1(J)\le t(J)$, $x_3(K)\le t(K)$.
+$k=7$: $x_1(I)\ge6-t(J)\ge3$ and $x_3(I)\ge6-t(K)\ge3$; if $m(I)\ge3$ this contradicts (T)
+($t(I)=2$); if $I$ is a single edge, $J,K$ are small and $x_1(I)+x_3(I)\ge8>7$.
+$k=9$: if $I$ is small, $x_1(I),x_3(I)\ge4$, against (S1); if $I=X$ is not small, $J,K$ are
+small, $\mathrm{iso}=0$ and $x_1(I),x_3(I)\ge6$, against (T).
+
+\emph{B1b: otherwise.} Both $I$ and $K$ touch $1$ or $2$, so $3,4$ are separated at $I$ and at
+$K$; if $x_3(K)>0$ then $1,4$ and $2,4$ are separated at $I$; if $x_4(I)>0$ then $1,3$ and
+$2,3$ are separated at $K$.
+
+$k=7$, no single edge. Up to exchanging $3,4$, $x_3(I)\le2$, so $x_3(K)\ge4$, $x_4(K)\le2$,
+$x_4(I)\ge4$, and for $\ell=1,2$: $x_\ell(I),x_\ell(K)\le2$, and $\le1$ in a small component
+by (S1). With $x_1(J)\le2$, $6\le2+x_1(I)+x_1(K)\le6$, so constraint $1$ has size $6$, all three
+numbers are $2$, and $I,K$ are not small: the pattern is $(3,5,5)$ with $J$ small. Then
+$x_2(J)\ge2$, so $x_1(J)=x_2(J)=2$ by (S1). This is the \emph{exceptional configuration}:
+$m(H)=17$, $D(H)=13$, $J$ is touched exactly by two edges through $v$, with traces of size $2$
+whose union is $V(J)\setminus E_3$ (Lemma \ref{lem:three}(b)).
+
+$k=7$, $J$ a single edge. $I,K$ are small; as above $x_3(K),x_4(I)\ge4$ and
+$x_\ell(I),x_\ell(K)\le1$; with $x_1(J)\le3$ constraint $1$ has size at most $5$.
+
+$k=7$, $I$ a single edge ($K$ is symmetric). $J,K$ are small. $x_3(I)+x_4(I)\le7$, so
+$x_3(K)+x_4(K)\ge5$, and by (S1) one of them, say $x_4(K)$, is at most $1$. Then $x_4(I)\ge5$,
+$x_3(I)\le2$, $x_3(K)\ge4$; for $\ell=1,2$, $x_\ell(K)\le1$, $x_\ell(I)\le2$; with
+$x_1(J)\le2$ constraint $1$ has size at most $5$.
+
+$k=9$, $I,K$ small. Constraints $3,4$ have at least $7$ vertices each in $I\cup K$. By (S1)
+some component has total $>5$ on $\{3,4\}$, say $x_4(K)\le1$; then $x_4(I)\ge6$, $x_3(I)\le1$,
+$x_3(K)\ge6$, and $x_\ell(I),x_\ell(K)\le1$ for $\ell=1,2$; so $x_1(J),x_2(J)\ge5$, against (T).
+
+$k=9$, $I$ small and $K=X$ not small ($J$ small, $\mathrm{iso}=0$; the reverse is symmetric).
+If $x_3(I)+x_4(I)\le5$ then $x_3(K)+x_4(K)\ge11$, $K$ is not a single edge, say $x_4(K)\le3$,
+$x_3(K)\ge8$, $x_4(I)\ge5$. Otherwise by (S1) say $x_3(I)\le1$, so $x_3(K)\ge7$, $x_4(K)\le3$,
+$x_4(I)\ge5$. In both cases $x_\ell(I)\le1$ and $x_\ell(K)\le3$ for $\ell=1,2$, so
+$x_1(J),x_2(J)\ge4$, against (S1).
+
+\paragraph{Case B2: no component touches exactly two constraints, and $J,K$ together touch
+exactly $1,2,3$.} Then $J$ and $K$ touch exactly $1,2,3$, constraint $4$ lies in $I$, $4$ is
+separated from $1,2,3$ at $I$, and $1,2,3$ are pairwise separated at $J$ and at $K$. If $I$ is
+small, $x_\ell(I)\le1$ for $\ell\le3$ by (S1).
+$k=7$: $x_\ell(I)\le2$, and $\le1$ if $I$ is small or a single edge. If $J$ is small its total
+is at most $4$. If $K$ is small too, constraints $1,2,3$ need $3\cdot4=12>8$ vertices in
+$J\cup K$; if $K$ is a single edge ($I$ small) they need $15>4+7$; otherwise two traces at $K$
+are $\le2$, so two traces at $J$ are $\ge2$ and $J$ has total $\ge5$. The same holds with
+$J,K$ exchanged. If neither is small the pattern is $(3,5,5)$, $I$ is small, some $\ell\le3$
+has traces $\le2$ at $J$ and $K$, and constraint $\ell$ has size at most $5$.
+$k=9$: if $J,K$ are small, constraints $1,2,3$ have at most $10$ vertices in $J\cup K$ but need
+$15$ ($I=X$ not small) or $18$ ($I$ small). Otherwise say $K=X$ is not small, $I,J$ small,
+$\mathrm{iso}=0$: if $K$ is a single edge they need $21>9+5$; if not, two traces at $K$ are
+$\le3$, so two at $J$ are $\ge4$, total $\ge8>5$.
+
+\paragraph{Conclusion.} For every vertex $v$ of degree $3$ one of the following holds.
+\begin{itemize}[nosep]
+\item \emph{Type I.} There is an edge $F(v)$ all of whose vertices have degree at most $2$, every
+other edge meeting $F(v)$ contains $v$, and one of them has at least $q=3,3,4$ ($k=6,7,9$)
+vertices in $F(v)$ (Lemma \ref{lem:leaf}).
+\item \emph{Type II} ($k=7$, $m(H)\ge11$; Lemma \ref{lem:typeII} and the exceptional
+configuration). There are edges $E_1,E_2,E_3$ forming a component $J$ of some $K$ with
+$D(J)=12$; the other edges meeting $E_1\cup E_2\cup E_3$ are exactly two edges $g_1,g_2\ni v$,
+each with $2$ vertices in $J$, and $(g_1\cup g_2)\cap V(J)=V(J)\setminus E_3$. Put $F(v)=E_3$:
+its vertices have degree at most $2$, the other edges meeting it are exactly $E_1,E_2$, and
+$E_1\cap E_2$ is nonempty, disjoint from $E_3$, has at most $4$ elements, and consists of
+vertices of degree $3$.
+\end{itemize}
+
+\section{Proof of Theorem \ref{thm:D}}
+
+\emph{$F(u)=F(v)$ for all $u,v$ of degree $3$.} If $F(u)\ne F(v)$ meet, then $F(u)$ is an edge
+other than $F(v)$ meeting $F(v)$, so it contains $v$ (type I) or equals $E_1$ or $E_2$ (type II),
+and in both cases contains a vertex of degree $3$, which $F(u)$ does not. If they are disjoint,
+each of their $2k$ vertices adds at least $1$ to $D$, so $D(H)\ge2k$, but $D(H)\le9,13,15$.
+Let $F$ be the common edge.
+
+\emph{Few vertices of degree $3$.} All edges meeting $F$ other than $F$ contain every type I
+vertex, so the type I vertices lie in $g\setminus F$ for one edge $g$ with $|g\cap F|\ge q$:
+there are at most $k-q=3,4,5$ of them. For type II, $\{E_1,E_2\}$ and $\{g_1,g_2\}$ are
+determined by $F$, so the type II vertices lie in $g_1\setminus V(J)$, a $5$-set; a type I
+vertex then lies in every edge meeting $F$, that is in $E_1\cap E_2$, at most $4$ more. So the
+number $n_3$ of degree-$3$ vertices is at most $3$ ($k=6$), $5$ ($k=9$), $4$ ($k=7$, $m<11$) and
+$9$ ($k=7$).
+
+\emph{Count.} $n-n_3\le D$, so $km=3n-D\le2D+3n_3$. For $k=6$: $6m\le27$; $k=9$: $9m\le45$;
+$k=7$, $m<11$: $7m\le36$; $k=7$, $m\ge11$: $7m\le53$. Each contradicts $m\ge7$ (resp.\
+$m\ge11$). \qed
+
+\section{Other uniformities}\label{sec:other}
+
+For a connected $k$-uniform $H$ with $\Delta\le3$, Conjecture 12 of \cite{HY} is
+$6k\tau\le6n+km$, i.e.\ $2D\ge3k(2\tau-m)$. Reducing to connected critical hypergraphs as in
+Theorem \ref{thm:main} shows it is equivalent to:
+
+\begin{conjecture}\label{conj:E}
+Every connected critical $k$-uniform hypergraph with $\Delta\le3$ and $m=2\tau-1$ has
+$2D\ge3k$.
+\end{conjecture}
+
+It holds for $k\in\{2,3,4,6\}$ \cite{HY,HY4,HYTV}, $k=5$ \cite{E5} and $k=6,7,9$ (Theorem
+\ref{thm:D}).
+
+\paragraph{Exact small cases.} In the dual description (points are the edges of $H$, each
+vertex of $H$ is its set of at most three edges), $\tau\ge t$ says that no $t-1$ of these sets
+cover the points; closing the family under subsets, it suffices to forbid every partition of
+the points into at most $t-1$ blocks of size at most $3$. This gives an exact integer program.
+For $m=9$ we add the necessary form given by Lemma \ref{lem:split}: the dual points split into
+the three edges at a degree-$3$ vertex $v$, the $r$ edges of $R$ and the blocks of the $r+2$
+components, and every vertex other than $v$ meets at most one block. For every $k\le23$ and
+$m\le9$ the minimum of $D$ over connected structures with $m=2\tau-1$ is at least $3k/2$ (Table
+\ref{tab:small}); so Conjecture \ref{conj:E} holds for all hypergraphs with at most $9$ edges
+and $k\le23$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrrrrrrrrrrrrrrrr}
+\toprule
+$k$ & 5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20&21&22&23\\
+\midrule
+$m=3$ & 9&9&12&12&15&15&18&18&21&21&24&24&27&27&30&30&33&33&36\\
+$m=5$ & 11&12&13&14&18&19&20&21&25&26&27&28&32&33&34&35&39&40&41\\
+$m=7$ & 10&12&14&13&18&17&19&21&23&25&27&26&31&30&32&34&36&38&40\\
+$m=9$ & 12&12&15&15&18&18&21&21&24&27&27&27&33&33&33&36&39&39&42\\
+\bottomrule
+\end{tabular}
+\caption{Exact minimum of $D$ over connected structures with $m=2\tau-1$ (computed, not used in
+the proofs).}\label{tab:small}
+\end{table}
+
+\paragraph{Why the scheme stops.} Lemma \ref{lem:sum} for two components with $m_1,m_2\ge3$
+edges needs, roughly, $L(m_1+2)+L(m_2+2)\ge L(m_1+m_2+3)+2k-2$, which for a table constant on
+$m\ge5$ means $L\ge2k-2$. The \emph{chains} violate this. In the dual take points
+$0,a_1,b_1,\dots,a_J,b_J$ and the sets $\{0,a_1\}$, $\{0,b_1\}$, $\{a_j,b_j,a_{j+1}\}$,
+$\{a_j,b_j,b_{j+1}\}$, $\{a_J,b_J\}$ with suitable multiplicities. For $k=8$, $m=7$ the
+multiplicities $4,4,2,2,3,3,5$ give $D=13<14$; for $k=11$, $m=7$ there is one with $D=19<20$.
+Exact computation of the step (all component classes, trace sizes and isolated vertices
+allowed by Lemmas \ref{lem:split}--\ref{lem:exchange}, $r=0$) leaves unexcluded splittings for
+$k=8$ and $10\le k\le 12$ even when the table is taken as large as the chains allow; for $k=8$
+the smallest has $m(H)=13$, two five-edge components with $D=14$ and $17$, and traces
+$(3,3,3)$, $(4,4,4)$. An exact integer program shows that neither of these two components can
+carry its traces; Section \ref{sec:status} records how far this extra test goes.
+
+\section{Verification}\label{sec:status}
+\sloppy
+
+To be formalized in Lean~4 (v4.37.1) with Mathlib, in \texttt{hypergraph-transversals/lean} of
+\url{https://github.com/loganeberwein/open-problems}, on top of the $k$-uniform library of
+\cite{E5}.
+
+\begin{longtable}{p{0.42\textwidth}p{0.52\textwidth}}
+\toprule
+Statement & Lean name\\
+\midrule
+Lemmas \ref{lem:A}, \ref{lem:B}, \ref{lem:C} & \lean{HypergraphK.lemmaA}, \lean{HypergraphK.lemmaB}, \lean{HypergraphK.lemmaC} (existing)\\
+Lemma \ref{lem:split} & \TBD\\
+Lemma \ref{lem:sep} & \TBD\\
+Lemma \ref{lem:gadget} & \TBD\\
+Lemma \ref{lem:exchange} & \TBD\\
+Lemmas \ref{lem:atmostone}, \ref{lem:sum} & \TBD\\
+Lemma \ref{lem:three} & \TBD\\
+Lemma \ref{lem:typeII} & \TBD\\
+Lemma \ref{lem:leaf} & \TBD\\
+Section \ref{sec:r1} ($r\ge1$) & \TBD\\
+Theorem \ref{thm:D}, $k=6,7,9$ & \TBD\ (proposed \lean{defect_ge_six}, \lean{defect_ge_seven}, \lean{defect_ge_nine})\\
+Theorem \ref{thm:main} & \TBD\ (proposed \lean{six_tau_le}, \lean{twentyfour_tau_le}, \lean{ten_tau_le})\\
+$6\tau\le n+m$ implies \lean{HY_Thm9_consequence} & \TBD\\
+Corollary \ref{cor:conj} & \TBD\ (proposed \lean{conjecture13_seven}, \lean{west_bound_seven}, \lean{theta37}, \lean{conjecture13_nine}, \lean{west_bound_nine})\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Computations.} Not used in the proofs: (i) for $k=6,7,9$ and all hypergraphs with
+$\Delta\le3$ and at most $9$ edges (repeated edges allowed), \eqref{eq:star} holds: for $m\le7$
+by the exact minimum of $D$ for each $\tau$, for $m=9$ by the split form of Section
+\ref{sec:other}; the connected minima with $m=2\tau-1$ equal $L_k(m)$ for $m\le9$, and for
+$k=6$ also for $m=11$; (ii) an exhaustive enumeration of the splittings allowed by
+Lemmas \ref{lem:split}--\ref{lem:exchange} for $r\le1$, whose survivors are exactly those treated
+above; (iii) Lemmas \ref{lem:split}--\ref{lem:exchange} on $450$ explicit critical hypergraphs.
+
+\section*{Statement on AI use}
+
+The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic); the
+text was drafted with Claude. Problem selection, direction and all verification decisions are the
+author's. Claude is not an author. The Lean formalization is not yet complete; until it is, the
+proofs in this paper are not machine-checked.
+
+\begin{thebibliography}{9}
+\bibitem{CM} V.~Chv\'atal and C.~McDiarmid, \emph{Small transversals in hypergraphs},
+Combinatorica 12 (1992), 19--26.
+\bibitem{E5} L.~Eberwein, \emph{Transversals in $5$-uniform hypergraphs of small degree}
+(2026), \url{https://github.com/loganeberwein/open-problems}.
+\bibitem{HY4} M.~A.~Henning and A.~Yeo, \emph{Transversals in $4$-uniform hypergraphs},
+Electron.\ J.\ Combin.\ 23(3) (2016), \#P3.50.
+\bibitem{HYTV} M.~A.~Henning and A.~Yeo, \emph{The Tuza--Vestergaard theorem}, SIAM J.\
+Discrete Math.\ 37 (2023), 1275--1310.
+\bibitem{HY} M.~A.~Henning and A.~Yeo, \emph{Transversals in regular uniform hypergraphs},
+J.\ Graph Theory 105 (2024), 468--485.
+\bibitem{Shan} E.~Shan, \emph{Upper bounds on the transversal number of intersecting
+hypergraphs and applications to finite geometry}, arXiv:2612.20621 (2026).
+\bibitem{St} M.~Stehl\'ik, \emph{Minimal connected $\tau$-critical hypergraphs}, Graphs
+Combin.\ 22 (2006), 421--426.
+\end{thebibliography}
+\end{document}

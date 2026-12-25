@@ -29,6 +29,10 @@ that failed are recorded too, so nobody has to repeat them.
 | [Square covering](square-covering/) (Soifer's k² + 1 conjecture as listed on Open Problem Garden; not an Erdős-site problem) | Proof that k² + 1 unit squares cannot cover a square of side greater than k: new for k ≥ 5, new proofs for k = 3, 4. Lean: the theorem for all k ≥ 3, with no assumptions, standard axioms only | [paper](papers/square-covering/paper.pdf) | [`square-covering/lean/`](square-covering/lean/) |
 | [#1139](https://www.erdosproblems.com/1139) | A second proof (Price has priority); complete Lean proof of the formal-conjectures statement (release [1139-v2.0](https://github.com/loganeberwein/open-problems/releases/tag/1139-v2.0)) | [paper](papers/erdos-1139/paper.pdf) | [`1139/lean/`](1139/lean/) |
 
+## Drafts not yet machine-checked
+
+- [Transversals in 6-, 7- and 9-uniform hypergraphs of maximum degree three](papers/degree-three-seven-nine/paper.pdf): claims θ₃,₇ = 3/14 and θ₃,₉ = 1/6 (Henning–Yeo Conjectures 12 and 13 at k = 7, 9). The k = 6 bound is a new proof of a case Henning–Yeo already list as known. **The new proofs are not yet verified in Lean or refereed**; formalization is in progress.
+
 ## Partial results
 
 See [`partial/README.md`](partial/README.md) for the index. It includes Erdős #1141, derived there from GRH for
