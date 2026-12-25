@@ -14,7 +14,7 @@ Each folder also lists the routes that were tried and why they failed. They are 
 
 | Folder | Problem | Strongest item |
 |---|---|---|
-| [1141](1141/) | Erdős #1141 (largest good number) | [Reduction] GRH for Dirichlet L-functions (public Lean proof, unrefereed) ⇒ 1722 is the largest good number; argument in exact arithmetic (`exact/`, replacing an erroneous Lemma A) with computer verification; not yet fully Lean-verified |
+| [1141](1141/) | Erdős #1141 (largest good number) | [Reduction] GRH for real characters χ_D, D > 0 (a case of GRH for Dirichlet L-functions, which has a public, unrefereed Lean proof) ⇒ 1722 is the largest good number; rewritten paper, exact arithmetic with computer verification; not yet fully Lean-verified |
 | 25 | Erdős #25 (log density after removing one residue class per modulus) | [Proved by hand, no referee; may be folklore] Lemma 2 (residue-0 case at every finite x); counterexample family to two natural targets |
 | 64 | Erdős #64 (cycle of length 2^k at min degree 3) | [Reduction] conjecture ⇔ f(k) ≥ 2^(k+1) |
 | 124 | Erdős #124 (BEGL conjecture) | [Computed] bases {3,4,5} satisfy k = 1, 2, 3 |
