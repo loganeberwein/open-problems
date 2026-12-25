@@ -601,27 +601,31 @@ carry its traces; Section \ref{sec:status} records how far this extra test goes.
 \section{Verification}\label{sec:status}
 \sloppy
 
-To be formalized in Lean~4 (v4.37.1) with Mathlib, in \texttt{hypergraph-transversals/lean} of
-\url{https://github.com/loganeberwein/open-problems}, on top of the $k$-uniform library of
-\cite{E5}.
+The case $k=6$ is verified in Lean~4 (v4.37.1) with Mathlib, in
+\texttt{hypergraph-transversals/lean} of \url{https://github.com/loganeberwein/open-problems}, on
+top of the $k$-uniform library of \cite{E5}; the theorems below use only the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. Rows marked TBD, and the cases
+$k=7,9$, are not yet formalized.
 
 \begin{longtable}{p{0.42\textwidth}p{0.52\textwidth}}
 \toprule
 Statement & Lean name\\
 \midrule
 Lemmas \ref{lem:A}, \ref{lem:B}, \ref{lem:C} & \lean{HypergraphK.lemmaA}, \lean{HypergraphK.lemmaB}, \lean{HypergraphK.lemmaC} (existing)\\
-Lemma \ref{lem:split} & \TBD\\
-Lemma \ref{lem:sep} & \TBD\\
-Lemma \ref{lem:gadget} & \TBD\\
+Lemma \ref{lem:split} & \lean{HypergraphK.split}\\
+Lemma \ref{lem:sep} & \lean{HypergraphK.forced_apart}, \lean{HypergraphK.two_classes}\\
+Lemma \ref{lem:gadget} & \lean{HypergraphK.pair_gadget}\\
 Lemma \ref{lem:exchange} & \TBD\\
 Lemmas \ref{lem:atmostone}, \ref{lem:sum} & \TBD\\
 Lemma \ref{lem:three} & \TBD\\
 Lemma \ref{lem:typeII} & \TBD\\
 Lemma \ref{lem:leaf} & \TBD\\
 Section \ref{sec:r1} ($r\ge1$) & \TBD\\
-Theorem \ref{thm:D}, $k=6,7,9$ & \TBD\ (proposed \lean{defect_ge_six}, \lean{defect_ge_seven}, \lean{defect_ge_nine})\\
-Theorem \ref{thm:main} & \TBD\ (proposed \lean{six_tau_le}, \lean{twentyfour_tau_le}, \lean{ten_tau_le})\\
-$6\tau\le n+m$ implies \lean{HY_Thm9_consequence} & \TBD\\
+Theorem \ref{thm:D}, $k=6$ & \lean{HypergraphK.defect_ge_six}\\
+Theorem \ref{thm:D}, $k=7,9$ & \TBD\\
+Theorem \ref{thm:main}, $k=6$: $6\tau\le n+m$ & \lean{HypergraphK.six_tau_le}, \lean{HypergraphK.hy_thm9_consequence}\\
+Theorem \ref{thm:main}, $k=7,9$ & \TBD\\
+$\theta_{3,7}\le 67/294$ (from $6\tau\le n+m$) & \lean{HypergraphK.theta37_le}\\
 Corollary \ref{cor:conj} & \TBD\ (proposed \lean{conjecture13_seven}, \lean{west_bound_seven}, \lean{theta37}, \lean{conjecture13_nine}, \lean{west_bound_nine})\\
 \bottomrule
 \end{longtable}
@@ -638,8 +642,8 @@ above; (iii) Lemmas \ref{lem:split}--\ref{lem:exchange} on $450$ explicit critic
 
 The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic); the
 text was drafted with Claude. Problem selection, direction and all verification decisions are the
-author's. Claude is not an author. The Lean formalization is not yet complete; until it is, the
-proofs in this paper are not machine-checked.
+author's. Claude is not an author. The Lean formalization is not yet complete: the case $k=6$ is
+machine-checked, the proofs for $k=7$ and $k=9$ are not.
 
 \begin{thebibliography}{9}
 \bibitem{CM} V.~Chv\'atal and C.~McDiarmid, \emph{Small transversals in hypergraphs},

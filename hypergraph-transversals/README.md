@@ -19,6 +19,8 @@ Papers: [degree three](../papers/degree-three-hypergraphs/paper.pdf),
 | 3-regular k-uniform examples with 2kτ = 3n, every odd k ≥ 5; θ₃,₇ ≥ 3/14 | `sharp_every_odd`, `theta37_ge` |
 | 2kτ = 3n is attained by a 3-regular k-uniform hypergraph for every k ≥ 2 | `conjecture13_attained` |
 | 7-uniform, Δ ≤ 3: 10τ ≤ n + 3m, so θ₃,₇ ≤ 8/35 | `cm7`, `theta37_le_CM` |
+| 6-uniform, Δ ≤ 3: 6τ ≤ n + m | `six_tau_le` |
+| θ₃,₇ ≤ 67/294 | `theta37_bound`, `theta37_le` |
 | Füredi's theorem for 3-uniform multi-hypergraphs; Shannon's theorem | `furedi_three`, `Shannon.shannon` |
 | 85τ ≤ 18n + 14m | `eightyFive` |
 | 288τ ≤ 51n + 59m | `theoremD` |

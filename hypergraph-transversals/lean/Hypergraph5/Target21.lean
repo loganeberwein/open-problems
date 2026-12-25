@@ -4,15 +4,16 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
 # Target 21: the lower bound `θ₃,₇ ≥ 3/14`, and the statements `Furedi` and
-`HY_Thm9_consequence`. The bounds that assume them are in `Hypergraph5/Conditional.lean`.
+`HY_Thm9_consequence`. Both are proved: `furedi_three` in `Furedi.lean` and `hy_thm9_consequence` in
+`Theta6.lean`. The resulting upper bound is in `Theta37Bound.lean`.
 -/
 
-/-- **Henning–Yeo, consequence of their Theorem 9** (not proved here): every 6-uniform hypergraph
+/-- **Henning–Yeo, consequence of their Theorem 9** (proved in `Theta6.lean`): every 6-uniform hypergraph
 with maximum degree at most 3 satisfies `6 τ ≤ n + m`. -/
 def HY_Thm9_consequence : Prop :=
   ∀ H : HypergraphK 6, H.maxDeg ≤ 3 → 6 * H.τ ≤ H.V.card + H.E.card
 
-/-- **Füredi's theorem for 3-uniform multi-hypergraphs** (not proved here): there is a matching of
+/-- **Füredi's theorem for 3-uniform multi-hypergraphs** (proved in `Theta6.lean`): there is a matching of
 size at least `3/7` times any fractional matching, hence at least `3/7` of the fractional matching
 number. The hyperedges are `t i`, indexed by a finite type, so repetitions are allowed. -/
 def Furedi : Prop :=

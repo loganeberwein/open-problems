@@ -27,6 +27,8 @@ import Hypergraph5.Target20
 import Hypergraph5.Target21
 import Hypergraph5.Target22
 import Hypergraph5.Furedi
+import Hypergraph5.Theta6
+import Hypergraph5.Theta37Bound
 import Hypergraph5.Conjectures
 import Hypergraph5.TH.Corollaries
 import Hypergraph5.Indep4

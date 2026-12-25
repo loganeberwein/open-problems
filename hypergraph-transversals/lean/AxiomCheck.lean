@@ -551,8 +551,6 @@ open Hypergraph HypergraphK
 #print axioms fourRegular_143
 #print axioms theta37_bound
 #print axioms theta37_le
-#print axioms six_τ_le_of_HY9
-#print axioms theta37_le_of_HY9
 end
 
 -- Named in a README or paper (scripts/check_axiom_coverage.py).
@@ -567,7 +565,13 @@ end
 #print axioms Hypergraph.five_E_le
 #print axioms Hypergraph.theoremA
 #print axioms Hypergraph.west_bound_five_multi
-#print axioms HypergraphK.six_τ_le_of_HY9
+#print axioms HypergraphK.six_tau_le
+#print axioms HypergraphK.defect_ge_six
+#print axioms HypergraphK.hy_thm9_consequence
+#print axioms HypergraphK.theta37_le
+#print axioms HypergraphK.two_classes
+#print axioms HypergraphK.small_trace
+#print axioms HypergraphK.typeI
 #print axioms HypergraphK.theta37_bound
 #print axioms HypergraphK.sum_defect
 #print axioms HypergraphK.defect_setup

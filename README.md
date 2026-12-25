@@ -31,7 +31,7 @@ that failed are recorded too, so nobody has to repeat them.
 
 ## Drafts not yet machine-checked
 
-- [Transversals in 6-, 7- and 9-uniform hypergraphs of maximum degree three](papers/degree-three-seven-nine/paper.pdf): claims θ₃,₇ = 3/14 and θ₃,₉ = 1/6 (Henning–Yeo Conjectures 12 and 13 at k = 7, 9). The k = 6 bound is a new proof of a case Henning–Yeo already list as known. **The new proofs are not yet verified in Lean or refereed**; formalization is in progress.
+- [Transversals in 6-, 7- and 9-uniform hypergraphs of maximum degree three](papers/degree-three-seven-nine/paper.pdf): claims θ₃,₇ = 3/14 and θ₃,₉ = 1/6 (Henning–Yeo Conjectures 12 and 13 at k = 7, 9). The k = 6 bound is a new proof of a case Henning–Yeo already list as known. The k = 6 bound is verified in Lean (`six_tau_le`), which also gives θ₃,₇ ≤ 67/294. **The k = 7 and k = 9 proofs are not yet verified in Lean, and nothing here is refereed**; formalization is in progress.
 
 ## Partial results
 
