@@ -367,6 +367,69 @@ private lemma sum_inter_eq_sum_mult (h : ∀ A ∈ G, A ⊆ V) :
     simp only [mem_filter]
     exact ⟨fun ⟨hA, hp⟩ => ⟨⟨hA, hp⟩, h A hA hp⟩, fun ⟨⟨hA, hp⟩, _⟩ => ⟨hA, hp⟩⟩
 
+/-! #### Petals: four members through one point -/
+
+private lemma petal_sum {S : Finset (Finset ℕ)} {p : ℕ} (hSc : S.card = 4)
+    (h4 : ∀ A ∈ S, A.card = 4) (hp : ∀ A ∈ S, p ∈ A) :
+    ∑ x ∈ (S.biUnion id).erase p, (S.filter fun A => x ∈ A).card = 12 ∧
+      (S.biUnion id).card = ((S.biUnion id).erase p).card + 1 ∧
+      ∑ x ∈ (S.biUnion id).erase p, ((S.filter fun A => x ∈ A).card - 1) +
+        ((S.biUnion id).erase p).card = 12 := by
+  have hpU : p ∈ S.biUnion id := by
+    obtain ⟨A, hA⟩ := card_pos.1 (show 0 < S.card by omega)
+    exact mem_biUnion.2 ⟨A, hA, hp A hA⟩
+  have h1 : ∑ x ∈ (S.biUnion id).erase p, (S.filter fun A => x ∈ A).card = 12 := by
+    have h16 : ∑ x ∈ S.biUnion id, (S.filter fun A => x ∈ A).card = 16 := by
+      rw [← sum_card_eq_sum_mult S fun A hA => subset_biUnion_of_mem id hA,
+        sum_congr rfl (g := fun _ => 4) h4, sum_const, hSc, smul_eq_mul]
+    have hmp : (S.filter fun A => p ∈ A).card = 4 := by rw [filter_true_of_mem hp, hSc]
+    rw [← sum_erase_add _ _ hpU, hmp] at h16
+    omega
+  refine ⟨h1, (card_erase_add_one hpU).symm, ?_⟩
+  rw [card_eq_sum_ones, ← sum_add_distrib]
+  refine Eq.trans (sum_congr rfl fun x hx => ?_) h1
+  obtain ⟨A, hA, hxA⟩ := mem_biUnion.1 (mem_of_mem_erase hx)
+  have : 0 < (S.filter fun A => x ∈ A).card := card_pos.2 ⟨A, mem_filter.2 ⟨hA, hxA⟩⟩
+  omega
+
+/-- A 4-set avoiding `p` that meets all four petals and is not inside their union has a point in
+two petals. -/
+private lemma petal_escape {S : Finset (Finset ℕ)} {p : ℕ} {B : Finset ℕ} (hSc : S.card = 4)
+    (hB : B.card = 4) (hpB : p ∉ B)
+    (hmeet : ∀ A ∈ S, (B ∩ A).Nonempty) (hBU : ¬ B ⊆ S.biUnion id) :
+    ∃ x ∈ B, x ∈ (S.biUnion id).erase p ∧ 2 ≤ (S.filter fun A => x ∈ A).card := by
+  by_contra hcon
+  push Not at hcon
+  have hmeet' : ∀ A ∈ S, ∃ x, x ∈ B ∧ x ∈ A := fun A hA => by
+    obtain ⟨x, hx⟩ := hmeet A hA
+    exact ⟨x, mem_inter.1 hx⟩
+  choose! f hfB hfA using hmeet'
+  have hfU : ∀ A ∈ S, f A ∈ (S.biUnion id).erase p := fun A hA =>
+    mem_erase.2 ⟨fun h => hpB (h ▸ hfB A hA), mem_biUnion.2 ⟨A, hA, hfA A hA⟩⟩
+  have hfinj : Set.InjOn f S := by
+    intro A hA A' hA' hff
+    by_contra hne
+    have := hcon (f A) (hfB A hA) (hfU A hA)
+    have h2 : 1 < (S.filter fun C => f A ∈ C).card :=
+      one_lt_card.2 ⟨A, mem_filter.2 ⟨hA, hfA A hA⟩, A',
+        mem_filter.2 ⟨hA', hff ▸ hfA A' hA'⟩, hne⟩
+    omega
+  have himg : S.image f = B := by
+    refine eq_of_subset_of_card_le (fun x hx => ?_) ?_
+    · obtain ⟨A, hA, rfl⟩ := mem_image.1 hx
+      exact hfB A hA
+    · rw [card_image_of_injOn hfinj, hSc, hB]
+  refine hBU fun x hx => ?_
+  rw [← himg] at hx
+  obtain ⟨A, hA, rfl⟩ := mem_image.1 hx
+  exact mem_of_mem_erase (hfU A hA)
+
+private lemma card_inside {F S : Finset (Finset ℕ)} (h12 : F.card = 12) {k : ℕ}
+    (h : (F.filter fun A => ¬ A ⊆ S.biUnion id).card ≤ k) :
+    12 - k ≤ (F.filter fun A => A ⊆ S.biUnion id).card := by
+  have := card_filter_add_card_filter_not (s := F) (fun A => A ⊆ S.biUnion id)
+  omega
+
 end DegreeFour
 
 /-- **`NoTwelve` when every point lies in at most four members.** -/
@@ -514,26 +577,10 @@ theorem noTwelve_maxDegree_four (F : Finset (Finset ℕ)) (h12 : F.card = 12)
   have hSF : S ⊆ F := filter_subset _ _
   set U := (S.biUnion id).erase p with hU
   set m : ℕ → ℕ := fun x => (S.filter fun A => x ∈ A).card with hm
-  have hpU : p ∈ S.biUnion id := by
-    obtain ⟨A, hA⟩ := card_pos.1 (show 0 < S.card by omega)
-    exact mem_biUnion.2 ⟨A, hA, (mem_filter.1 hA).2⟩
-  have hh : (S.biUnion id).card = U.card + 1 := (card_erase_add_one hpU).symm
-  -- the petals cover `U`, with total overlap `12 - |U|`
-  have hmsum : ∑ x ∈ U, m x = 12 := by
-    have h16 : ∑ x ∈ S.biUnion id, m x = 16 := by
-      rw [← sum_card_eq_sum_mult S fun A hA => subset_biUnion_of_mem id hA,
-        sum_congr rfl (g := fun _ => 4) fun A hA => h4 A (hSF hA), sum_const, hSc, smul_eq_mul]
-    have hmp : m p = 4 := by
-      simp only [hm]
-      rw [filter_true_of_mem fun A hA => (mem_filter.1 hA).2, hSc]
-    rw [← sum_erase_add _ _ hpU, hmp, ← hU] at h16
-    omega
-  have hm1 : ∀ x ∈ U, 1 ≤ m x := fun x hx => by
-    obtain ⟨A, hA, hxA⟩ := mem_biUnion.1 (mem_of_mem_erase hx)
-    exact card_pos.2 ⟨A, mem_filter.2 ⟨hA, hxA⟩⟩
-  have hover : ∑ x ∈ U, (m x - 1) + U.card = 12 := by
-    rw [card_eq_sum_ones, ← sum_add_distrib, ← hmsum]
-    exact sum_congr rfl fun x hx => by have := hm1 x hx; omega
+  have hpS : ∀ A ∈ S, p ∈ A := fun A hA => (mem_filter.1 hA).2
+  obtain ⟨_, hh, hover⟩ := petal_sum hSc (fun A hA => h4 A (hSF hA)) hpS
+  change (S.biUnion id).card = U.card + 1 at hh
+  change ∑ x ∈ U, (m x - 1) + U.card = 12 at hover
   set D := U.filter fun x => 2 ≤ m x with hD
   have hDc : D.card ≤ ∑ x ∈ U, (m x - 1) := by
     rw [hD, card_filter]
@@ -545,30 +592,9 @@ theorem noTwelve_maxDegree_four (F : Finset (Finset ℕ)) (h12 : F.card = 12)
     obtain ⟨hBF, hBU⟩ := mem_filter.1 hB
     have hBS : B ∉ S := fun h => hBU (subset_biUnion_of_mem id h)
     have hpB : p ∉ B := fun h => hBS (mem_filter.2 ⟨hBF, h⟩)
-    by_contra hcon
-    have hB1 : ∀ x ∈ B, x ∈ D → False := fun x hxB hxD =>
-      hcon (mem_biUnion.2 ⟨x, hxD, mem_sdiff.2 ⟨mem_filter.2 ⟨hBF, hxB⟩, hBS⟩⟩)
-    have hmeet : ∀ A ∈ S, ∃ x, x ∈ B ∧ x ∈ A := fun A hA => by
-      obtain ⟨x, hx⟩ := hI B hBF A (hSF hA)
-      exact ⟨x, mem_inter.1 hx⟩
-    choose! f hfB hfA using hmeet
-    have hfU : ∀ A ∈ S, f A ∈ U := fun A hA =>
-      mem_erase.2 ⟨fun h => hpB (h ▸ hfB A hA), mem_biUnion.2 ⟨A, hA, hfA A hA⟩⟩
-    have hfinj : Set.InjOn f S := by
-      intro A hA A' hA' hff
-      by_contra hne
-      refine hB1 (f A) (hfB A hA) (mem_filter.2 ⟨hfU A hA, ?_⟩)
-      exact one_lt_card.2 ⟨A, mem_filter.2 ⟨hA, hfA A hA⟩, A',
-        mem_filter.2 ⟨hA', hff ▸ hfA A' hA'⟩, hne⟩
-    have himg : S.image f = B := by
-      refine eq_of_subset_of_card_le (fun x hx => ?_) ?_
-      · obtain ⟨A, hA, rfl⟩ := mem_image.1 hx
-        exact hfB A hA
-      · rw [card_image_of_injOn hfinj, hSc, h4 B hBF]
-    refine hBU fun x hx => ?_
-    rw [← himg] at hx
-    obtain ⟨A, hA, rfl⟩ := mem_image.1 hx
-    exact mem_of_mem_erase (hfU A hA)
+    obtain ⟨x, hxB, hxU, hx2⟩ :=
+      petal_escape hSc (h4 B hBF) hpB (fun A hA => hI B hBF A (hSF hA)) hBU
+    exact mem_biUnion.2 ⟨x, mem_filter.2 ⟨hxU, hx2⟩, mem_sdiff.2 ⟨mem_filter.2 ⟨hBF, hxB⟩, hBS⟩⟩
   have hOc : O.card ≤ D.card * 2 := by
     refine (card_le_card hOsub).trans (card_biUnion_le_card_mul _ _ _ fun x hx => ?_)
     have h2 : 2 ≤ m x := (mem_filter.1 hx).2
@@ -584,6 +610,180 @@ theorem noTwelve_maxDegree_four (F : Finset (Finset ℕ)) (h12 : F.card = 12)
   have hsplit := card_filter_add_card_filter_not (s := F) (fun A => A ⊆ S.biUnion id)
   rw [← hO, h12] at hsplit
   refine ⟨S, hSF, card_pos.1 (by omega), hSc.le, ?_⟩
+  omega
+
+/-! ### Lemmas for points in at most five members -/
+
+/-- **N5.** A point in exactly four members whose petals overlap little. -/
+theorem noTwelve_N5 (F : Finset (Finset ℕ)) (h12 : F.card = 12) (h4 : ∀ A ∈ F, A.card = 4)
+    (hI : ∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) (hd : ∀ p, (F.filter fun A => p ∈ A).card ≤ 5)
+    (q : ℕ) (S : Finset (Finset ℕ)) (hS : S = F.filter fun A => q ∈ A) (hSc : S.card = 4)
+    (hov : ((S.biUnion id).erase q).card = 12 ∨ ((S.biUnion id).erase q).card = 11 ∨
+      ((S.biUnion id).erase q).card = 10 ∧
+        ∃ r ∈ (S.biUnion id).erase q, (S.filter fun A => r ∈ A).card = 3) :
+    84 * S.card ≤ 15 * (F.filter fun A => A ⊆ S.biUnion id).card + 17 * (S.biUnion id).card := by
+  classical
+  have hSF : S ⊆ F := hS ▸ filter_subset _ _
+  have hqS : ∀ A ∈ S, q ∈ A := fun A hA => by rw [hS] at hA; exact (mem_filter.1 hA).2
+  obtain ⟨_, hh, hover⟩ := petal_sum hSc (fun A hA => h4 A (hSF hA)) hqS
+  set U := (S.biUnion id).erase q with hU
+  set m : ℕ → ℕ := fun x => (S.filter fun A => x ∈ A).card with hm
+  change ∑ x ∈ U, (m x - 1) + U.card = 12 at hover
+  -- members outside the union pass through a point of `D`
+  have hout : ∀ D : Finset ℕ, (∀ x ∈ U, 2 ≤ m x → x ∈ D) →
+      (F.filter fun A => ¬ A ⊆ S.biUnion id) ⊆
+        D.biUnion fun x => (F.filter fun A => x ∈ A) \ S := by
+    intro D hD B hB
+    obtain ⟨hBF, hBU⟩ := mem_filter.1 hB
+    have hBS : B ∉ S := fun h => hBU (subset_biUnion_of_mem id h)
+    have hqB : q ∉ B := fun h => hBS (hS ▸ mem_filter.2 ⟨hBF, h⟩)
+    obtain ⟨x, hxB, hxU, hx2⟩ :=
+      petal_escape hSc (h4 B hBF) hqB (fun A hA => hI B hBF A (hSF hA)) hBU
+    exact mem_biUnion.2 ⟨x, hD x hxU hx2, mem_sdiff.2 ⟨mem_filter.2 ⟨hBF, hxB⟩, hBS⟩⟩
+  have hfur : ∀ x, ((F.filter fun A => x ∈ A) \ S).card + m x ≤ 5 := by
+    intro x
+    have hSx : (F.filter fun A => x ∈ A) ∩ S = S.filter fun A => x ∈ A := by
+      ext A
+      simp only [mem_inter, mem_filter]
+      exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨hSF h.1, h.2⟩, h.1⟩⟩
+    have h3 := card_sdiff_add_card_inter (F.filter fun A => x ∈ A) S
+    rw [hSx] at h3
+    have := hd x
+    change _ + m x = _ at h3
+    omega
+  -- one point carries the whole overlap
+  have hsingle : ∀ r ∈ U, 12 - U.card = m r - 1 → ∀ x ∈ U, 2 ≤ m x → x = r := by
+    intro r hr hrm x hx hx2
+    by_contra hne
+    have h1 := sum_le_sum_of_subset (f := fun y => m y - 1)
+      (show ({x, r} : Finset ℕ) ⊆ U by simp [insert_subset_iff, hx, hr])
+    rw [sum_pair hne] at h1
+    omega
+  rw [hSc, hh]
+  rcases hov with h | h | ⟨h, r, hr, hr3⟩
+  · have h0 := hout ∅ fun x hx hx2 => by
+      have := single_le_sum (f := fun y => m y - 1) (fun _ _ => Nat.zero_le _) hx
+      omega
+    rw [biUnion_empty] at h0
+    have := card_inside h12 (card_le_card h0)
+    rw [card_empty] at this
+    omega
+  · have : ∃ r ∈ U, 2 ≤ m r := by
+      by_contra hc
+      push Not at hc
+      have : ∑ x ∈ U, (m x - 1) = 0 := sum_eq_zero fun x hx => by have := hc x hx; omega
+      omega
+    obtain ⟨r, hr, hr2⟩ := this
+    have hrm : m r - 1 = 1 := by
+      have := single_le_sum (f := fun y => m y - 1) (fun _ _ => Nat.zero_le _) hr
+      omega
+    have h0 := hout {r} fun x hx hx2 => mem_singleton.2 (hsingle r hr (by omega) x hx hx2)
+    rw [singleton_biUnion] at h0
+    have h3 := hfur r
+    have := card_inside h12 (k := 3) ((card_le_card h0).trans (by omega))
+    omega
+  · change m r = 3 at hr3
+    have h0 := hout {r} fun x hx hx2 => mem_singleton.2 (hsingle r hr (by omega) x hx hx2)
+    rw [singleton_biUnion] at h0
+    have h3 := hfur r
+    have := card_inside h12 (k := 2) ((card_le_card h0).trans (by omega))
+    omega
+
+/-- **N6.** A point in five members, four of whose petals overlap at most in one point of the
+fifth. -/
+theorem noTwelve_N6 (F : Finset (Finset ℕ)) (h12 : F.card = 12) (h4 : ∀ A ∈ F, A.card = 4)
+    (hI : ∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) (hd : ∀ p, (F.filter fun A => p ∈ A).card ≤ 5)
+    (p : ℕ) (hp5 : (F.filter fun A => p ∈ A).card = 5) (E : Finset ℕ)
+    (hE : E ∈ F.filter fun A => p ∈ A) (S : Finset (Finset ℕ))
+    (hS : S = (F.filter fun A => p ∈ A).erase E)
+    (hov : ((S.biUnion id).erase p).card = 12 ∨ ((S.biUnion id).erase p).card = 11 ∧
+      ∃ r ∈ (S.biUnion id).erase p, r ∈ E ∧ 2 ≤ (S.filter fun A => r ∈ A).card) :
+    84 * S.card ≤ 15 * (F.filter fun A => A ⊆ S.biUnion id).card + 17 * (S.biUnion id).card := by
+  classical
+  have hSc : S.card = 4 := by rw [hS, card_erase_of_mem hE, hp5]
+  have hSF : S ⊆ F := hS ▸ (erase_subset _ _).trans (filter_subset _ _)
+  have hpS : ∀ A ∈ S, p ∈ A := fun A hA => by
+    rw [hS] at hA; exact (mem_filter.1 (mem_of_mem_erase hA)).2
+  obtain ⟨_, hh, hover⟩ := petal_sum hSc (fun A hA => h4 A (hSF hA)) hpS
+  set U := (S.biUnion id).erase p with hU
+  set m : ℕ → ℕ := fun x => (S.filter fun A => x ∈ A).card with hm
+  change ∑ x ∈ U, (m x - 1) + U.card = 12 at hover
+  have hout : ∀ D : Finset ℕ, (∀ x ∈ U, 2 ≤ m x → x ∈ D) →
+      (F.filter fun A => ¬ A ⊆ S.biUnion id) ⊆
+        insert E (D.biUnion fun x => (F.filter fun A => x ∈ A) \ insert E S) := by
+    intro D hD B hB
+    obtain ⟨hBF, hBU⟩ := mem_filter.1 hB
+    by_cases hBE : B = E
+    · exact mem_insert.2 (Or.inl hBE)
+    have hBS : B ∉ S := fun h => hBU (subset_biUnion_of_mem id h)
+    have hpB : p ∉ B := fun h => hBS (hS ▸ mem_erase.2 ⟨hBE, mem_filter.2 ⟨hBF, h⟩⟩)
+    obtain ⟨x, hxB, hxU, hx2⟩ :=
+      petal_escape hSc (h4 B hBF) hpB (fun A hA => hI B hBF A (hSF hA)) hBU
+    refine mem_insert_of_mem (mem_biUnion.2 ⟨x, hD x hxU hx2,
+      mem_sdiff.2 ⟨mem_filter.2 ⟨hBF, hxB⟩, ?_⟩⟩)
+    rw [mem_insert, not_or]
+    exact ⟨hBE, hBS⟩
+  rw [hSc, hh]
+  rcases hov with h | ⟨h, r, hr, hrE, hr2⟩
+  · have h0 := hout ∅ fun x hx hx2 => by
+      have := single_le_sum (f := fun y => m y - 1) (fun _ _ => Nat.zero_le _) hx
+      omega
+    rw [biUnion_empty] at h0
+    have := card_inside h12 (k := 1) ((card_le_card h0).trans (by simp))
+    omega
+  · change 2 ≤ m r at hr2
+    have h0 := hout {r} fun x hx hx2 => by
+      refine mem_singleton.2 (by_contra fun hne => ?_)
+      have h1 := sum_le_sum_of_subset (f := fun y => m y - 1)
+        (show ({x, r} : Finset ℕ) ⊆ U by simp [insert_subset_iff, hx, hr])
+      rw [sum_pair hne] at h1
+      omega
+    rw [singleton_biUnion] at h0
+    have hsub : insert E (S.filter fun A => r ∈ A) ⊆ (F.filter fun A => r ∈ A) ∩ insert E S := by
+      intro A hA
+      rcases mem_insert.1 hA with rfl | hA
+      · exact mem_inter.2 ⟨mem_filter.2 ⟨(mem_filter.1 hE).1, hrE⟩, mem_insert_self _ _⟩
+      · obtain ⟨hA, hrA⟩ := mem_filter.1 hA
+        exact mem_inter.2 ⟨mem_filter.2 ⟨hSF hA, hrA⟩, mem_insert_of_mem hA⟩
+    have hEnot : E ∉ S.filter fun A => r ∈ A := fun h =>
+      (mem_erase.1 (hS ▸ (mem_filter.1 h).1)).1 rfl
+    have h5 := card_le_card hsub
+    rw [card_insert_of_notMem hEnot] at h5
+    change m r + 1 ≤ _ at h5
+    have h3 := card_sdiff_add_card_inter (F.filter fun A => r ∈ A) (insert E S)
+    have h6 := hd r
+    have h7 := (card_le_card h0).trans (card_insert_le _ _)
+    have h8 : ((F.filter fun A => r ∈ A) \ insert E S).card ≤ 2 := by omega
+    have := card_inside h12 (k := 3) (h7.trans (Nat.succ_le_succ h8))
+    omega
+
+/-- **N7.** Every member has at most one point lying in no other member. -/
+theorem noTwelve_N7 (F : Finset (Finset ℕ)) (h12 : F.card = 12) (h4 : ∀ A ∈ F, A.card = 4)
+    (hI : ∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) (hd : ∀ p, (F.filter fun A => p ∈ A).card ≤ 5)
+    (A : Finset ℕ) (hA : A ∈ F) :
+    (A.filter fun x => (F.filter fun B => x ∈ B).card = 1).card ≤ 1 := by
+  classical
+  set P := A.filter fun x => (F.filter fun B => x ∈ B).card = 1 with hP
+  have hsub : F.erase A ⊆ (A \ P).biUnion fun x => (F.filter fun B => x ∈ B).erase A := by
+    intro B hB
+    obtain ⟨hne, hBF⟩ := mem_erase.1 hB
+    obtain ⟨x, hx⟩ := hI A hA B hBF
+    obtain ⟨hxA, hxB⟩ := mem_inter.1 hx
+    refine mem_biUnion.2 ⟨x, mem_sdiff.2 ⟨hxA, fun hxP => hne ?_⟩,
+      mem_erase.2 ⟨hne, mem_filter.2 ⟨hBF, hxB⟩⟩⟩
+    obtain ⟨C, hC⟩ := card_eq_one.1 (mem_filter.1 hxP).2
+    have h1 : B ∈ F.filter fun B => x ∈ B := mem_filter.2 ⟨hBF, hxB⟩
+    have h2 : A ∈ F.filter fun B => x ∈ B := mem_filter.2 ⟨hA, hxA⟩
+    rw [hC, mem_singleton] at h1 h2
+    rw [h1, h2]
+  have h := (card_le_card hsub).trans
+    (card_biUnion_le_card_mul _ _ 4 fun x hx => by
+      have := hd x
+      rw [card_erase_of_mem (mem_filter.2 ⟨hA, (mem_sdiff.1 hx).1⟩)]
+      omega)
+  have hPA : P ⊆ A := filter_subset _ _
+  rw [card_erase_of_mem hA, h12, card_sdiff_of_subset hPA, h4 A hA] at h
+  change P.card ≤ 1
   omega
 
 end Hypergraph

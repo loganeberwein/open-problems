@@ -180,6 +180,9 @@ The case where every point lies in at most four of the twelve sets is proved, wi
 assumptions: `Hypergraph.noTwelve_maxDegree_four` in
 [`Hypergraph5/Indep4.lean`](Hypergraph5/Indep4.lean). The case of a point in five sets is still
 open in Lean, so the two results above remain conditional.
+Three lemmas for that case are also proved there: `noTwelve_N5` and `noTwelve_N6` (four members
+through one point with little overlap between their petals form a reducible set) and
+`noTwelve_N7` (every member has at most one point lying in no other member).
 
 `Q` is the set of vertices of degree 4. `GreedyTables.lean` is written by
 `python scripts/greedy_tables.py`.

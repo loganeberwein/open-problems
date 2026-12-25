@@ -601,3 +601,6 @@ end
 #print axioms Hypergraph.theorem21
 #print axioms Hypergraph.lemma22
 #print axioms Hypergraph.noTwelve_maxDegree_four
+#print axioms Hypergraph.noTwelve_N5
+#print axioms Hypergraph.noTwelve_N6
+#print axioms Hypergraph.noTwelve_N7
