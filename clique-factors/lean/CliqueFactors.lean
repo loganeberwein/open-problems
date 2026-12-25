@@ -18,3 +18,4 @@ import CliqueFactors.Three.Count
 import CliqueFactors.Three.State
 import CliqueFactors.Three.Moves
 import CliqueFactors.Three.Throw
+import CliqueFactors.Three.Clean

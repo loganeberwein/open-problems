@@ -147,3 +147,5 @@ import CliqueFactors
 #print axioms CliqueFactors.Three.Rt.gain
 #print axioms CliqueFactors.Three.Rt.trade
 #print axioms CliqueFactors.Three.Rt.throwOut
+#print axioms CliqueFactors.Three.outlet
+#print axioms CliqueFactors.Three.Rt.clean
