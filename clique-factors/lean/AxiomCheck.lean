@@ -134,3 +134,5 @@ import CliqueFactors
 #print axioms CliqueFactors.Stuck.colourable
 #print axioms CliqueFactors.bkt_four_of_rooted
 #print axioms CliqueFactors.rootedFour_step
+#print axioms CliqueFactors.Three.half_count
+#print axioms CliqueFactors.Three.clique_count
