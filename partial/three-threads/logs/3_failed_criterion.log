@@ -1,0 +1,8 @@
+$ python3 nd2.py
+skew (51, 44) (6, 0) deg G 7 neg coeffs 0 disk ratio 0.539
+skew (47, 44) (6, 0) deg G 4 neg coeffs 0 disk ratio 0.52
+skew (20, 20) (1, 0) deg G 1 neg coeffs 0 disk ratio 0.269
+skew (9, 8) (3, 0) deg G 0 neg coeffs 0 disk ratio 0
+skew (5, 4, 3) (2, 1, 0) deg G 4 neg coeffs 0 disk ratio 0.405
+9202 random shapes, fails 0 [(0.71, (5, 2, 1, 1, 1), 4), (0.71, (5, 2, 1, 1, 1), 4), (0.705, (6, 1, 1, 1, 1), 4), (0.704, (3, 1, 1), 2), (0.704, (3, 1, 1), 2), (0.704, (3, 1, 1), 2)]
+[exit 0, 150 s]

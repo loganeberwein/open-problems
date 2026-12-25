@@ -1,0 +1,3 @@
+$ ./local 1 20 5 3 3
+5 3 3 | gaps 301220 (u!=v: 192880, longer than b: 67167) max odd gap 5.33 cap 7 | violations: cap 0 localization 0 short 0 rank 0
+[exit 0, 20 s]

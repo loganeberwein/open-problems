@@ -1,0 +1,5 @@
+$ python3 four_general_verify.py 16
+polynomial identity D*G = sum: True
+all coefficients nonnegative on the 8 cells 4(l1-l2)>=p*l4, 4(l2-l3)>=(7-p)*l4, l4>=3: True
+shapes with 3<=l4, l1<=16: 1565 verified in the box, 801 with a negative coefficient (all have l1<l3+2*l4)
+[exit 0, 5 s]

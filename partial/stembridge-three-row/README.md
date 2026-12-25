@@ -8,7 +8,7 @@ read as an injection from "odd" configurations into "even" ones.
 
 | Item | Status |
 |---|---|
-| Explicit injection for λ = (kb, b, …, b) | Proof claimed. The written proof is not in this folder. Positivity for this family was already known (Pylyavskyy, arXiv:2611.29860; McNulty, arXiv:2610.41555). |
+| Explicit injection for λ = (kb, b, …, b) | [Proved] Written proof in [`../three-threads`](../three-threads/) (paper, Theorem 1.9, which also covers two-row λ); not formalized. Positivity for this family was already known (Pylyavskyy, arXiv:2611.29860; McNulty, arXiv:2610.41555). |
 | Drift identity (value = free configurations + sum of orbit drifts), all shapes | Proof claimed; checked numerically by `orb.cpp` on random words. |
 | **Conjecture:** every orbit drift is nonnegative | **Open.** No negative drift seen in the runs below. |
 | First-meeting toggle is injective for all λ | **False.** Smallest failure: λ = (2,2,1), π = x23 x12 x34 x45 (34 even, 32 odd configurations, 2 collisions). |

@@ -1,0 +1,4 @@
+$ python3 s8_final.py
+independent sets: 138 ; zero of contraction = -105.19128966720335 ; zero of deletion = -117.42430871919827
+zc > zd exactly, so N_contraction(x)=1 > 0=N_deletion(x) for zd < x < zc: contraction does NOT interleave deletion
+[exit 0, 0 s]

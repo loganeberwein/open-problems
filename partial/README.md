@@ -49,7 +49,8 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | roots-erdos-turan-squarefree | Roots of #28/#40/#66 and #208/#145 | [Reduction] finite form of Erdős–Turán; [Computed] K-bounded bases exist up to N = 5 (K = 1), 55 (K = 2) |
 | shub-smale | P_C vs NP_C via multiples of k! (Shub–Smale) | [Proved] one addition costs ≥ c·k^0.6687 (via Fouvry); [Computed] two-addition lattices balanced up to k = 2000 |
 | book-ramsey-3-11 | Book Ramsey number R(B3, B11) = 28 | [Computed] independent SAT confirmation of a value already on Leaps in Bounds (PR 392, merged 2026-12-10); Lean check uses `native_decide` |
-| stembridge-three-row | Stembridge immanant positivity, three-row experiments | [Computed] drift identity holds and drifts are nonnegative on random words; conjecture open. Claimed injection for λ = (kb, b, …, b) (positivity already known; written proof not in the folder) |
+| stembridge-three-row | Stembridge immanant positivity, three-row experiments | [Computed] drift identity holds and drifts are nonnegative on random words; conjecture open. Injection for λ = (kb, b, …, b) (positivity already known; written proof in [three-threads](three-threads/)) |
+| [three-threads](three-threads/) | Stembridge immanants; descent polynomials of permutations with long cycles; natural descents of tableaux; balanced arrays for matroids | [Proved] N_λ real-rooted for at most three rows or columns and for further four-row families; balanced arrays real-rooted and interlacing for sums of parallel extensions of uniform matroids; D(n,k), D(n+1,k') interlace strictly (n ≥ 128 proved, 6–127 computed). Only the algebra of three theorems and the 6–127 sign tests are Lean-kernel-checked |
 
 AI use: The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 

@@ -1,0 +1,3 @@
+$ ./orb 7 300 5 2 2 1
+2 2 1 | L=7 words 300: orbits 18897 NEGATIVE-DRIFT 0 zero 16587 nonmonotone 739 | phi=free+drift mismatches 0, negative phi 0 | drift dist: 0:16587 2:2310
+[exit 0, 0 s]

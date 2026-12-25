@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\il}{\preceq}\DeclareMathOperator{\des}{des}
+\newcommand{\Pv}{\textup{\textbf{[Proved]}} }\newcommand{\Cm}{\textup{\textbf{[Computed]}} }\newcommand{\Cj}{\textup{\textbf{[Conjecture]}} }
+\newcommand{\one}{\mathbf 1}\newcommand{\eps}{\varepsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\title{Three-row immanants, long cycles, natural descents\\ and balanced arrays: proofs and status}
+\author{Logan Eberwein\\ \small Independent Researcher, ORCID 0009-0004-5650-9313}
+\date{25 December 2026}
+\begin{document}\sloppy\maketitle
+\noindent\textbf{Labels.} Every numbered statement carries one label. \Pv means a complete argument is given here, possibly citing published theorems, which are named. \Cm means an exact or numerical computation whose range and method are stated; it is not a proof beyond that range. \Cj means unproved.
+
+\medskip\noindent\textbf{Main results.}
+\begin{enumerate}[nosep]
+\item[\S1] The first-meeting toggle is injective for $\lambda=(kb,b,\dots,b)$ and for two-row shapes. The drift identity holds for all shapes. It reduces Stembridge's conjecture to a statement about orbits and does not prove the three-row case.
+\item[\S2] For $n\ge6$, every $D_{n,k}$ strictly interlaces every $D_{n+1,k'}$, for all $k,k'\ge3$.
+\item[\S3] The natural-descent polynomial $N_\lambda$ is real-rooted for every partition $\lambda$ with at most three rows, for every four-row partition with $\lambda_4\le2$ or $\lambda_1\ge\lambda_3+2\lambda_4$, and for the transposes of these.
+\item[\S4] Balanced arrays whose rows are independent sets of direct sums of parallel extensions of uniform matroids, of any rank, are real-rooted and interlace. The step ``contraction interleaves deletion'', which would give all matroids, is false in rank four.
+\end{enumerate}
+\textbf{Verification.} Nothing here is refereed. Checked by the Lean 4 kernel, core library only: the algebra of Theorem~\ref{three} (\texttt{ThreeRow.lean}), of Theorem~\ref{four} (\texttt{FourRowOne.lean}), of Theorem~\ref{fourtwo} (\texttt{FourRowTwo.lean}), and all sign tests of \S\ref{fin}. The other arguments are not formalized.
+
+%=====================================================================
+\section{Stembridge's conjecture: the toggle and the drift}
+\subsection{Setup}
+Fix $n$ and a word $r_0,\dots,r_{L-1}$ with letters in $\{1,\dots,n-1\}$; it encodes $\pi=\prod_k(1+s_{r_k})$. Extend it by $r_{T+L}=r_T$ to all $T\in\Z$. A \emph{tangle} is a subset $t\subseteq\Z/L$, the letters that cross. A strand in row $p$ just before time $T$ is, just before time $T+1$, in row $s_{r_T}(p)$ if $T\in t$, and in row $p$ otherwise.
+
+Let $\lambda=(\ell_0,\dots,\ell_m)$ be a composition of $n$. A \emph{configuration} is a tangle with strands $X_0,\dots,X_m$, written $X_i(T)$ for the row just before time $T$, such that the $n$ positions $X_i(T+jL)$, $0\le j<\ell_i$, are distinct and
+\begin{equation}\label{per}
+X_i(T+\ell_iL)=X_{\sigma(i)}(T)
+\end{equation}
+for a permutation $\sigma$ of the labels. Propagation is bijective, so both conditions hold for all $T$ if they hold for one, with the same $\sigma$. A configuration is determined by $t$ and $(X_i(0))_i$. It is even or odd according to $\operatorname{sgn}\sigma$.
+
+\begin{lemma}\label{count}\Pv If $m_j$ is the number of parts of $\lambda$ equal to $j$, then $\bigl(\prod_jm_j!\bigr)\,\phi^\lambda(\pi)=\#\{\text{even}\}-\#\{\text{odd}\}$.
+\end{lemma}
+\begin{proof}
+By M\"obius inversion on set partitions of the labels, $\prod_jm_j!\;m_\lambda=\sum_{P}\prod_{B\in P}(-1)^{|B|-1}(|B|-1)!\;\prod_{B\in P}p_{\ell(B)}$, where $\ell(B)=\sum_{i\in B}\ell_i$. So the left side is $\sum_t\sum_P\prod_B(-1)^{|B|-1}(|B|-1)!\,\langle p_{\ell(P)},p_{c(w_t)}\rangle$. For $P$ with $h$ blocks, $\langle p_{\ell(P)},p_{c(w)}\rangle$ counts the ways to assign the blocks to distinct cycles of $w$ of the right lengths and choose one starting point on each. The $(|B|-1)!$ cyclic orders of the labels of $B$, each of sign $(-1)^{|B|-1}$, then cut each cycle into arcs of lengths $\ell_i$; the starting point is that of the smallest label in $B$. This enumerates each configuration on $w$ once, with sign $\operatorname{sgn}\sigma$.
+\end{proof}
+
+Two strands \emph{meet} at time $T$ if they occupy rows $r_T$ and $r_T+1$ just before $T$. The relative order of two strands can change only at a meeting.
+
+\begin{lemma}[Toggle]\label{toggle}\Pv Let $i,j$ meet at time $T$. Replace $t$ by $t\,\triangle\{T\bmod L\}$, and let $X'$ be the strands of the new tangle with $X'_i(T)=X_j(T)$, $X'_j(T)=X_i(T)$ and $X'_q(T)=X_q(T)$ otherwise. Then $X'$ is a configuration with the same $\lambda$ and $\sigma'=(i\,j)\sigma$. Moreover
+\begin{equation}\label{future}
+X'_q(s)=X_q(s)\qquad(T<s\le T+\ell_qL).
+\end{equation}
+Toggling $X'$ at $T$ gives back $X$.
+\end{lemma}
+\begin{proof}
+After time $T$ the crossing change and the exchange of the two starting rows cancel, so $X'_q(T+1)=X_q(T+1)$ for all $q$. By disjointness the arc of $q$ does not occupy rows $r_T,r_T+1$ just before the times $T+jL$, $0<j<\ell_q$, since those rows are the starting positions of $i$ and $j$. So the changed letter does not affect it, which proves (\ref{future}). Hence the arcs still use each row once, and $X'_q(T+\ell_qL)=X_{\sigma(q)}(T)=X'_{(i\,j)\sigma(q)}(T)$. The last claim is clear.
+\end{proof}
+Going backwards, (\ref{per}) for $X'$ and (\ref{future}) determine $X'$ before $T$:
+\begin{equation}\label{back}
+X'_q(s)=X'_{p}(s+\ell_{p}L),\qquad p=\sigma'^{-1}(q)=\sigma^{-1}((i\,j)q).
+\end{equation}
+
+\subsection{The drift identity}
+\begin{lemma}\label{free}\Pv A configuration without meetings has $\sigma=\mathrm{id}$.
+\end{lemma}
+\begin{proof}
+The order of the strands is constant. Let $i$ be the largest. If $j=\sigma(i)\ne i$, then $X_i(T+\ell_iL)=X_j(T)<X_i(T)$ for all $T$, so $X_i(T+h\ell_iL)$ decreases strictly in $h$, which is impossible. So $\sigma(i)=i$. Remove $i$ and repeat.
+\end{proof}
+If a configuration has a meeting then, by periodicity, it has meetings arbitrarily early and late. A \emph{gap} is a pair $l<T$ of consecutive meeting times. Let $\varrho$ toggle the right end: it sends $(X;l,T)$ to $(X';l',T)$, where $l'$ is the last meeting time of $X'$ before $T$. Let $\varkappa$ toggle the left end in the same way. By Lemma~\ref{toggle} both are sign-reversing involutions on (configuration, gap) pairs. Both commute with the time shift by $L$, and there are finitely many pairs modulo that shift. An orbit of $\langle\varrho,\varkappa\rangle$ modulo shift is a cycle. Start at an even pair, apply $\varkappa\varrho$ until the starting pair returns up to a shift by $dL$ to the right, and call $d$ the \emph{drift} of the orbit.
+
+\begin{theorem}[Drift identity]\label{drift}\Pv For every $\lambda$ and every word, $\bigl(\prod_jm_j!\bigr)\phi^\lambda(\pi)=\#\{\text{configurations without meetings}\}+\sum_{\text{orbits}}d$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{free} the configurations without meetings are even. A configuration with meetings has exactly one gap with $l<0\le T$. So the signed number of these is $\sum\operatorname{sgn}\cdot\bigl(\nu(T)-\nu(l)\bigr)$ over pairs modulo shift, where $\nu(s)=\lfloor s/L\rfloor$ and $\nu(T)-\nu(l)=\#\{h\in\Z:l<hL\le T\}$. Along an orbit with pairs $(l_0,T_0)$ even, $(l_1,T_0)$ odd, $(l_1,T_1)$ even, and so on, the terms are $\nu(T_0)-\nu(l_0)-\nu(T_0)+\nu(l_1)+\nu(T_1)-\nu(l_1)-\cdots$, which telescopes to $\nu(l_{\mathrm{end}})-\nu(l_0)=d$. If the shift closes the orbit after an odd number of toggles the sign would change, so the orbit has even length.
+\end{proof}
+So $d\ge0$ for every orbit implies $\phi^\lambda(\pi)\ge0$. This is a sufficient condition, with a useful reformulation. Let the \emph{retreat} of an orbit be the supremum of $T_a-T_b$ over $a\le b$ along the bi-infinite sequence $(\varkappa\varrho)^h$ from an even pair.
+
+\begin{proposition}\label{retreat}\Pv $d\ge0$ if and only if the retreat is finite.
+\end{proposition}
+\begin{proof}
+If the orbit has $c$ steps, then $T_{a+c}=T_a+dL$. For $d<0$ the retreat is infinite. For $d\ge0$ it is attained with $b-a<c$.
+\end{proof}
+
+\subsection{Shapes $(a,b,\dots,b)$: where a new meeting can appear}
+Let $\ell_0=a$, $\ell_1=\dots=\ell_m=b$, $A=aL$, $B=bL$, $G=\gcd(A,B)$. Consider a gap $(l,T)$. The order of the strands is constant at the times $l<s\le T$. Let $u$ be the rank of $X_0$ and $v$ the rank of $X_{\sigma(0)}$ there.
+
+\begin{lemma}\label{chain}\Pv Suppose $T-l>B$. Then label $0$ takes part in the meeting at $T$, $\operatorname{sgn}\sigma=(-1)^{u-v}$, and:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item the labels of rank outside $[\min(u,v),\max(u,v)]$ are fixed by $\sigma$; their strands are \emph{loops}, of period $B$;
+\item with $c=|u-v|$ and $P=X_0$, the strand of rank $u\mp h$ is $P(s-hB)$ for $0\le h\le c$, with sign $-$ if $v<u$ and $+$ if $v>u$; also $P(s+A)=P(s-cB)$;
+\item if $c\ge1$ then $T-l\le A+B-G$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $i,j\neq0$ met at $T$, then $X_{\sigma(i)}(T-B)=X_i(T)$ and $X_{\sigma(j)}(T-B)=X_j(T)$ would meet at $T-B\in(l,T)$, a contradiction. For $i,j\ne0$, $X_i(T)<X_j(T)$ is the same as $X_{\sigma(i)}(T-B)<X_{\sigma(j)}(T-B)$. So $\sigma$ is an order-preserving bijection from the labels other than $0$ to the labels other than $\sigma(0)$. If $v\le u$ it raises the ranks $v,\dots,u-1$ by one and fixes the others except $u$, and $u\mapsto v$. This is a cycle of length $c+1$. That gives the sign and (a). Following the cycle with (\ref{per}) gives (b). The case $v>u$ is the same after reflecting rows.
+
+For (c) let $v<u$. By (b), for all $s$ with $l<s\le T$,
+\begin{equation}\label{ch}
+P(s)>P(s-B)>\dots>P(s-cB)=P(s+A).
+\end{equation}
+So inside the window $W=(l,T]$ a step $s\to s+B$ increases $P$, and a step $s\to s-A$ increases $P$. If $|W|=T-l>A+B-G$, some residue class modulo $G$ has at least $(A+B)/G$ consecutive elements in $W$. On $(A+B)/G$ consecutive elements, exactly one of the two steps stays inside from each element, and the resulting map is a bijection, so it has a cycle. $P$ would increase strictly around it, a contradiction.
+\end{proof}
+
+\begin{theorem}[Localization]\label{local}\Pv Let $\lambda=(a,b,\dots,b)$, let $(l,T)$ be a gap with $T-l>B$ and $u\ne v$, and toggle $T$. Every meeting of $X'$ at a time $s$ with $l<s<T$ satisfies $s\le T-A$. In particular $s-l\le B-G$, and there is no such meeting if $b\mid a$. If $T-l\le B$, there is no such meeting for any $u,v$, provided $a\ge b$.
+\end{theorem}
+\begin{proof}
+If $T-\min(A,B)<s\le T$, then (\ref{back}) and (\ref{future}) give $X'_q(s)=X_{p}(s+\ell_pL)=X_{\sigma(p)}(s)=X_{(i\,j)q}(s)$. So the occupied rows are unchanged and there is no new meeting. This settles the last claim, and also all $s>T-A$ if $a<b$. Let $a\ge b$ and $v<u$ (the other case is the reflection). Let $T-A<s\le T-B$ and $s>l$. Let $j$ be the partner of $0$ at $T$; its rank is $u-1$ or $u+1$.
+
+\emph{Case I: $j$ has rank $u-1$}, so $X_j(s)=P(s-B)$ and $\sigma(j)=0$. Then $\sigma'(j)=j$. By (\ref{back}) and induction going backwards, for $T-A<s\le T$:
+\[
+X'_j(s)=P(s+eB)\ \text{ with } e\ge0,\ T-B<s+eB\le T;
+\]
+the strands $P(s-hB)$, $1\le h\le c$, all still occur; and the loops are unchanged. Indeed $X'_0(s)=P(s-B)$ and the strand of old rank $u-h$ is $P(s-hB)$ for $h\ge2$; the last link of the chain is $X'_{\sigma'(0)}(s)=X'_0(s+A)=X_0(s+A)=P(s-cB)$ by (\ref{future}), which applies because $s+A>T$. Here $e\ge1$. We compare the only new strand, $P(s+eB)$, with the others.
+\begin{itemize}[nosep]
+\item By (\ref{ch}) at $s+eB,\dots,s+B,s$, we have $P(s+eB)>P(s)>P(s-hB)$ for $h\ge1$. The row $P(s)$ is strictly between, so these do not meet. The same holds for loops below the chain.
+\item A loop $Q$ above the chain has $Q(s)=Q(s+eB)$. The strands $Q$ and $P=X_0$ do not meet at time $s+eB\in(l,T]$: for $s+eB<T$ because this is inside the gap, and for $s+eB=T$ because the meeting there is between $0$ and $j$. The letter at $s$ is the letter at $s+eB$, so $Q$ and the new strand do not meet at $s$.
+\end{itemize}
+All other pairs are old pairs, which do not meet in the gap.
+
+\emph{Case II: $j$ has rank $u+1$}, so $X_j=Q$ is a loop. Then $\sigma'^{-1}(0)=j$ and $\sigma'^{-1}(j)=\sigma^{-1}(0)$, which has rank $u-1$. As before, for $T-A<s\le T$ we get $X'_j(s)=P(s)$, the strands $P(s-hB)$ for $1\le h\le c$, the other loops unchanged, and $X'_0(s)=Q(s)$ if $s>T-B$ but $X'_0(s)=X'_j(s+B)=P(s+B)$ if $s\le T-B$. So the only new strand is $P(s+B)$, with $s+B\in(l,T]$.
+\begin{itemize}[nosep]
+\item $P(s+B)$ and $P(s)$ are the old strands $X_0$ and $X_{\sigma^{-1}(0)}$ at time $s+B$. They do not meet there, since the meeting at $T$ is between $0$ and $j$.
+\item $P(s)$ lies strictly between $P(s+B)$ and all lower strands.
+\item A loop $R$ of rank above $u+1$ has $R(s)=R(s+B)$ and does not meet $X_0$ at time $s+B$.
+\end{itemize}
+This proves the first claim. Then $s-l\le(T-A)-l\le B-G$ by Lemma~\ref{chain}(c). If $b\mid a$ then $G=B$, so $s\le l$.
+\end{proof}
+
+\begin{proposition}\label{two}\Pv For two-row shapes $\lambda=(a,b)$ and an odd configuration, toggling $T$ creates no meeting in $(l,T)$.
+\end{proposition}
+\begin{proof}
+Let $a\ge b$ and $T-l>B$. Odd means $c=1$. Let $v<u$; then only Case~I is possible. For $l<s\le T-A$ we have $X'_j(s)=P(s+eB)$ with $e\ge1$ as before. Also $\sigma'=\mathrm{id}$, so $X'_0$ has period $A$. Since $s+A\in(l,T]$, and $s+A>l+A\ge T-B+G$ by Lemma~\ref{chain}(c), the formula of Case~I gives $X'_0(s)=X'_0(s+A)=P(s+A-B)$. By (\ref{ch}) at time $s+A$, and since $P(s+A)=P(s-B)$, we get
+\[ P(s+A-B)<P(s+A)=P(s-B)<P(s)<P(s+eB). \]
+So the two strands are at least three rows apart.
+\end{proof}
+
+\begin{theorem}\label{inj}\Pv Let $\lambda=(kb,b,\dots,b)$ with $k,b\ge1$, or $\lambda=(a,b)$. Send an odd configuration to the result of toggling its first meeting at a time $T\ge0$. This map $\Psi$ is an injection from odd to even configurations. Hence $\phi^\lambda(\pi)\ge0$ for every product $\pi$ of the $x_{i,i+1}$, and by \cite{gn} for every $\pi\in\Pi_n$. Moreover every orbit has drift $d\ge0$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{free} an odd configuration has a meeting, and by periodicity one at a time $\ge0$. Let $T$ be the first and $l<0$ the previous one. If $T-l>B$ then $u-v$ is odd by Lemma~\ref{chain}, so $u\ne v$. By Theorem~\ref{local}, or Proposition~\ref{two}, $\Psi(X)$ has no meeting in $(l,T)$. So its first meeting at a time $\ge0$ is again at $T$, and toggling it recovers $X$.
+
+For the drift, let $(X;l,T)$ be odd. We have shown that $\varrho$ gives a gap $(l',T)$ with $l'\le l$. Reversing time gives the reversed word and the same $\lambda$, so $\varkappa$ gives a gap $(l,T')$ with $T'\ge T$. Now let $(l_0,T_0)$ be an even pair, $\varrho$ of it $(l_1,T_0)$, and $\varkappa$ of that $(l_1,T_1)$. As $\varrho$ is an involution, $l_0\le l_1$, and $T_1\ge T_0$. So $T$ never decreases and $d\ge0$.
+\end{proof}
+Positivity itself was known for these shapes: \cite{gn} for two rows, and Pylyavskyy \cite{pyl} with McNulty's hook theorem for $(kb,b,\dots,b)$. The explicit map for $(kb,b,\dots,b)$ and Theorem~\ref{local} are the additions here.
+
+\subsection{General three-row shapes}
+\textbf{The drift identity does not prove the three-row case.} It is a reduction to the following.
+\begin{conjecture}\label{dc}\Cj Every orbit has finite retreat, that is, $d\ge0$.
+\end{conjecture}
+The evidence is \Cm only:
+\begin{itemize}[nosep]
+\item \emph{The step-by-step argument fails for other three-row shapes.} In tests of all three-row shapes with $n\le11$, toggling an odd pair shrank the gap for every shape not of the form $(kb,b,b)$, except $(5,2,2)$, $(7,2,2)$, $(4,3,3)$ and $(5,3,3)$. Those are not covered by Theorem~\ref{inj}. The run was too short to exclude rare failures there: for $(3,2,2)$ there was one failure in $1.85\cdot10^6$ tests. By Theorem~\ref{local} a failure for $(a,b,b)$ needs a gap longer than $a$ copies, and new meetings lie within $b-\gcd(a,b)$ copies of its left end.
+\item \emph{Backward runs exist.} An evolutionary search found orbits whose right end moves left 16 times in a row, for $(2,2,1)$ and $(3,2,1)$. So $T$ is not monotone, and no argument that looks at one step can work.
+\item \emph{The total retreat stayed small.} Largest values found, in copies: $0.95$ for $(2,2,1)$ and $(2,2,1,1)$, $1.95$ for $(3,3,1)$, $1.77$ for $(3,2,1)$, $0.82$ for $(3,2,2)$, $1.18$ for $(5,4,4)$. The first two suggest the cap $\lambda_1-\lambda_{\min}$, but $(5,4,4)$ violates it. We know no correct formula for a cap.
+\item \emph{No negative drift} occurred in about $295{,}000$ further random orbits (three more were cut off at three million steps) for ten shapes with words of length up to $50$, or in the evolutionary searches.
+\end{itemize}
+For $(a,b,b)$ the state of a long gap is the pair $(u,v)\in\{1,2,3\}^2$: $\varrho$ changes $u$ by $\pm1$ and fixes $v$, and $\varkappa$ changes $v$ by $\pm1$ and fixes $u$. A retreat needs every gap in it to be longer than $a$ copies, and Lemma~\ref{chain}(c) caps the odd ones at $a+b-\gcd(a,b)$. The missing step is a bound on how long this can last.
+
+%=====================================================================
+\section{Permutations with long cycles}
+\subsection{What was proved and what was open}
+Let $D_{n,k}(t)=\sum t^{\des\pi}$ over permutations of $[n]$ with all cycles of length at least $k$.
+\begin{center}\small
+\begin{tabular}{@{}p{.62\textwidth}p{.30\textwidth}@{}}\toprule
+Statement&Status\\\midrule
+$D_{n,k}$ is real-rooted; so is every nonnegative combination of $D_{n,1},\dots,D_{n,n}$&Zuo \cite{zuo}, with Lean proof\\
+$D_{n,k}/t$ strictly interlaces the Eulerian polynomial $A_{n-1}$, $n\ge6$&Zuo \cite{zuo}, Theorem 3\\
+For which $k$ do $D_{n,k}$, $D_{n+1,k}$ interlace?&open in the catalog, 24 Dec.\ 2026\\
+\quad answer for $k\ge3$: always, except $(n,k)=(5,4),(5,5)$&proof in the note of 23 Dec.; reproved below for $n\ge6$\\
+\quad $k=2$: never for all $n$ ($\deg D_{2m,2}-\deg D_{2m-1,2}=2$); $k=1$: classical&known\\
+$D_{n,k}$ and $D_{n+1,k'}$ interlace for all $k,k'\ge3$, $n\ge6$&new: Theorem~\ref{all}\\\bottomrule
+\end{tabular}
+\end{center}
+\Cm A separate exhaustive program ($3\le n\le199$, all $k$) found exactly five pairs $(n,k)$ without strict consecutive interlacing: $(4,3),(4,4),(5,3)$, where it is weak, and $(5,4),(5,5)$, where it fails.
+
+\begin{theorem}\label{all}\textup{\textbf{[Proved for $n\ge128$; Computed, by exact integers, for $6\le n\le127$]}} Let $n\ge6$ and $d=n-3$. There are real numbers $y_1<y_2<\dots<y_{2d}<0$ such that for all $3\le k\le n$ and $3\le k'\le n+1$, the polynomial $D_{n,k}(t)/t$ has exactly one zero in each $(y_{2i-1},y_{2i})$, and $D_{n+1,k'}(t)/t$ has exactly one zero in each of $(-\infty,y_1),(y_2,y_3),\dots,(y_{2d},0)$; all zeros are simple and these are all the zeros.
+\end{theorem}
+\begin{corollary}\textup{\textbf{[as Theorem~\ref{all}]}} For $n\ge6$, every nonzero nonnegative combination of $D_{n,3},\dots,D_{n,n}$ strictly interlaces every nonzero nonnegative combination of $D_{n+1,3},\dots,D_{n+1,n+1}$ (after dividing by $t$).
+\end{corollary}
+\begin{proof}
+All $D_{n,k}/t$ have the same degree and positive leading coefficient, hence the same nonzero sign at every $y_i$. So nonnegative combinations keep the sign pattern, and the intermediate value theorem applies.
+\end{proof}
+For $n=5$ the theorem fails: $D_{5,k}/t=6(1+t)^2$, and $D_{6,k'}/t$ does not vanish at $-1$ for $k'\ge4$.
+
+\subsection{Sizes $6\le n\le127$}\label{fin}
+\Cm The file \texttt{separators.json} lists dyadic rationals $y_i=-A_i/2^{e_i}$ for each $n$. The program \texttt{sep\_verify.py} uses Python integers only. It rebuilds each row from $\prod_{j\ge k}(1-z^j)^{-M_j(q)}=(1-qz)^{-1}\prod_{j<k}(1-z^j)^{M_j(q)}$ and checks the sign of every $D_{n,k}/t$ and $D_{n+1,k'}/t$ at every $y_i$. If $k>n/2$, only $n$-cycles occur and all these rows are equal. The program makes $1{,}332{,}972$ sign tests, and all signs are as required. Of these, $30{,}988$ repeat another test, because it treats both $k=\lfloor n/2\rfloor+1$ and $k=n$; so there are $1{,}301{,}984$ different tests. The number of sign changes equals the degree, so Theorem~\ref{all} holds in this range.
+
+\paragraph{Certificate for a kernel.} For a row $c_0+\dots+c_dt^d$ and a separator $-A/2^e$, one test is the sign of the integer
+\[ 2^{ed}\,p(-A/2^e)=\sum_ic_i(-A)^i2^{e(d-i)} . \]
+The file \texttt{rows.json.gz} contains all $c_i$, and \texttt{sign\_tests.tsv.gz} one line $(n,\text{role},k,i,A,e,\text{sign})$ per test. \texttt{SignCert.lean} evaluates the integer by Horner's rule as a difference of two natural numbers. Its lemmas \texttt{signOK\_pos} and \texttt{signOK\_neg} prove that a passed test gives the sign of the integer. The files \texttt{Cert/N006.lean} to \texttt{Cert/N127.lean} treat one $n$ each. They contain one theorem per row, \texttt{lowerRow \dots = true} or \texttt{upperRow \dots = true}, proved by \texttt{decide +kernel}, and combine them in a theorem \texttt{cert : Certified n \dots}. The Lean 4.36.0 kernel accepted all $122$ files, $6\le n\le127$ (\texttt{kernel\_check.log}). Two links remain to be formalized: that the listed rows are the polynomials $D_{n,k}/t$, and the intermediate value argument.
+
+\subsection{Sizes $n\ge128$: preparation}
+It suffices to show that $D_{n,k}/t$ and $D_{n+1,k'}/t$ interlace strictly for each pair $(k,k')$. Indeed, then the $i$-th zeros satisfy $\beta_i(k')<\alpha_i(k)<\beta_{i+1}(k')$ for all $k,k'$, and we can choose $y_{2i-1}$ between $\max_{k'}\beta_i(k')$ and $\min_k\alpha_i(k)$, and $y_{2i}$ similarly.
+
+Fix $k,k'$ and put $N=n+1$. Let $M_j(q)=\frac1j\sum_{d|j}\mu(d)q^{j/d}$ and
+\[ f(q)=[z^n]\prod_{j\ge k}(1-z^j)^{-M_j(q)},\qquad F(q)=[z^{n+1}]\prod_{j\ge k'}(1-z^j)^{-M_j(q)} . \]
+By Gessel--Reutenauer \cite{gr}, $D_{n,k}(t)/(1-t)^{n+1}=\sum_{q\ge1}f(q)t^{q-1}$, and similarly for $F$. Let $p=p_n$, where $P(z)=\exp\sum_{j\ge k}z^j/j=\sum p_sz^s$, and let $p'$ be the coefficient of $z^{n+1}$ in the same series for $k'$. These are the leading coefficients of $f$ and $F$. As in the note of 23 December, one has $p_s=0$ for $0<s<k$ and $\frac1{2k}\le p_s\le\frac1k$ for $s\ge k$; so $p_s/p_n\le2$ for $s\ge1$ and $p_0/p_n\le2n$. (Induct on $mp_m=\sum_{s\le m-k}p_s$.) Put $K_h(x)=(-\frac d{dx})^h(e^x+1)^{-1}$,
+\[ S(x)=e^{-x}(1+e^{-x})^{-n-1}D_{n,k}(-e^{-x})=\sum_ha_hK_h(x),\qquad S^+(x)=\sum_hb_hK_h(x), \]
+with $f=\sum a_hq^h$, $F=\sum b_hq^h$, and $S^+$ defined from $D_{n+1,k'}$ with $N$ in place of $n$.
+
+\begin{lemma}\label{crit}\Pv If $S^+(\xi)S'(\xi)<0$ at every real zero $\xi$ of $S$, then $D_{n,k}/t$ and $D_{n+1,k'}/t$ interlace strictly.
+\end{lemma}
+\begin{proof}
+Put $t=-e^{-x}$, $g=D_{n,k}/t$, $h=D_{n+1,k'}/t$. By \cite{zuo}, $g$ has degree $n-3$ and $n-3$ simple negative zeros $\sigma_1<\dots<\sigma_{n-3}$. At these, the signs of $S'$ and $S^+$ are those of $D_{n,k}'$ and $D_{n+1,k'}$, so $g'(\sigma_i)h(\sigma_i)<0$. The signs of $g'(\sigma_i)$ alternate and $g'(\sigma_{n-3})>0$. So $h$ alternates at the $\sigma_i$ and $h(\sigma_{n-3})<0$. Also $h(0)\ge1$, because the cycle $2,3,\dots,n+1,1$ has one descent. Comparing signs at $\sigma_1$ and $-\infty$ gives a further zero on the left. This makes $n-2=\deg h$ zeros, placed as claimed.
+\end{proof}
+The substitution $t\to1/t$ replaces $f(q)$ by $f^*(q)=(-1)^nf(-q)$ and $F$ by $F^*(q)=(-1)^{n+1}F(-q)$ and preserves the criterion, since $D_{n+1,k'}(\sigma)/D_{n,k}'(\sigma)$ is multiplied by a positive factor. So a zero $\xi<0$ may be treated as $-\xi>0$ with the starred pair. Also $f(1)=f^*(1)=F(1)=F^*(1)=0$, and $f,f^*,F,F^*\ge0$ at positive integers.
+
+\paragraph{Lower-order coefficients.} Let $\alpha_l=|a_{n-l}|/p$, $\alpha'_l=|b_{n+1-l}|/p'$. Substituting $z\to zv$, $q\to1/v$ in the logarithm of the product gives $\log P(z)+B$ with
+$B=\sum_{j\ge k}\sum_{b\ge1}\sum_{d|j,(b,d)\ne(1,1)}\frac{\mu(d)}{jb}z^{jb}v^{jb-j/d}$. Every exponent $jb-j/d$ is at least $2$ and at least half of $jb$. Hence
+\[ \alpha_1=\alpha_1'=0 . \]
+This is the reason why the statement holds with $k\ne k'$. Let $C$ be $B$ with absolute values. Lowering some exponents of $v$ turns $C(1,v)$ into a series that is bounded coefficientwise by
+\[ J(v)=\tfrac{v^2}3+\tfrac{v^2}4+\tfrac{v^4}5+\tfrac{v^3+v^4+v^5}6+\tfrac{v^6}7+\tfrac{v^4}{1-v}+\tfrac{v^3}{2(1-v)(1-v^3)} . \]
+(The terms with $b=1$, $3\le j\le7$ are explicit. For $b=1$, $j\ge8$ there are at most $j/2$ divisors $d>1$, with exponents $\ge\lceil j/2\rceil$. For $b\ge2$ use at most $j$ divisors and $\frac1b\le\frac12$.) If $h_r(v)=[z^r](e^C-1)$, then $\alpha_l\le2\sum_r[v^l]h_r+2n[v^l]h_n$, and similarly for $\alpha'_l$ with $n+1$. Moreover $h_r(v)\le(v/V)^{r/2}h_r(V)$ and $\sum_rh_r(V)\le e^{J(V)}<8$ for $V=\frac23$. Consequently $\sum_l\alpha_lV^l$ and $\sum_l\alpha'_lV^l$ are at most $16(n+1)$.
+
+\subsection{Central zeros}
+For real $x$ let $\rho=\sqrt{x^2+\pi^2}$, $x+i\pi=\rho e^{i\theta}$, $s=\sin\theta=\pi/\rho$. Call $x$ \emph{central} if $Ns^2\ge\frac52$. Write $z_\ell=x+i\pi\ell$, $\tau_\ell=\rho/|z_\ell|$. Then $K_h=-2h!\Re\sum_{\ell\ge1\text{ odd}}z_\ell^{-h-1}$ for $h\ge1$.
+
+\begin{proposition}\label{cen}\Pv If $n\ge128$, $S(x)=0$ and $x$ is central, then $S^+(x)S'(x)<0$.
+\end{proposition}
+\begin{proof}
+Let $\kappa_l=\frac{(n-l)!}{n!}\rho^l$. As $\rho/n<\frac3{17}$ and $\frac{n!}{(n-l)!}\ge(2n/e)^l$ for $l\le n/2$ and $\ge(n/e)^l$ always, $\kappa_l\le(\frac6{25})^l$ for $l\le\frac n2$ and $\kappa_l\le(\frac{12}{25})^l$ for all $l$. For exponents $m\ge N/2$ we have $\sum_{\ell\ge3}\frac{3\ell}2\tau_\ell^m<\frac1{20}$; for $m\ge N$ it is $<\frac1{1000}$; for $m\ge2$, $\sum_\ell\tau_\ell^m\le1+\frac N{10}$.
+
+Let $\hat\kappa_l=\kappa_l$ for $l\le8$ and $\hat\kappa_l=\kappa_8(\frac6{17})^{l-8}$ for $l>8$. This is nonincreasing and at least $\kappa_l$ for $l\le n/2$, because $\kappa_{l+1}/\kappa_l=\rho/(n-l)\le\frac6{17}$ there. The same is true of $\hat\kappa_le^{l/17.9}$. Lowering exponents of $v$ therefore increases $\sum_l c_l\hat\kappa_l$ for $c_l\ge0$, and with $j_l=[v^l](e^J-1)$,
+\[ \sum_{l\le n/2}\alpha_l\kappa_l\le T+\text{tail},\quad \sum_{l\le n/2}\alpha_l\kappa_le^{l/17.9}\le T_*+\text{tail},\quad T=2\sum_lj_l\hat\kappa_l,\ T_*=2\sum_lj_l\hat\kappa_le^{l/17.9}. \]
+The same bounds hold for $\alpha'_l$ with $\frac{(n+1-l)!}{(n+1)!}\rho^l\le\kappa_l$. All exponential tails (the terms with $h_n$, and all $l>n/2$) add up to less than $10^{-3}$.
+
+\emph{Phase.} Dividing $S(x)=0$ by $-2p\,n!\rho^{-N}$ gives $|\cos N\theta|\le10^{-3}+\frac{21}{20}T+10^{-3}$.
+
+\emph{Derivative.} Since $S(x)=0$, $S'=S'+\frac{Nx}{\rho^2}S=2\sum_ha_hh!\Re\sum_\ell z_\ell^{-h-1}\bigl(\frac{h+1}{z_\ell}-\frac{Nx}{\rho^2}\bigr)$. The term $h=n$, $\ell=1$ is $-2p\,n!N\pi\rho^{-N-2}\sin N\theta$. In units of $2p\,n!N\pi\rho^{-N-2}$, the bracket for $h=n-l$ has size at most $e^{l/17.9}$ if $\ell=1$ and $\frac{3\ell}2e^{l/17.9}$ if $\ell\ge3$, because $Ns\ge17.9$. So the other terms add up to at most $10^{-3}+\frac{21}{20}T_*+10^{-3}$, and
+\[ |S'(x)|\ge2p\,(n+1)!\,\rho^{-N-1}s\,\bigl(|\sin N\theta|-10^{-3}-\tfrac{21}{20}T_*-10^{-3}\bigr). \]
+
+\emph{Comparison.} Let $E=S^++\frac{p'}pS'=\sum_h(b_h-\frac{p'}pa_{h-1})K_h$, using $K_h'=-K_{h+1}$. The coefficients with $h=n+1$ and, because $\alpha_1=\alpha'_1=0$, with $h=n$ vanish. Hence
+\[ |E|\le2p'(n+1)!\rho^{-N-1}\bigl(\tfrac{21}{20}\cdot2T+10^{-3}\bigr). \]
+At $Ns^2=\frac52$, $n=128$ we have $T<0.0493$, $T_*<0.0564$. So $|\cos N\theta|<0.06$ and $|S'|\ge2p(n+1)!\rho^{-N-1}\cdot0.92\,s$. The comparison reads $0.1044<0.1280$. For fixed $n$, $T$ and $T_*$ decrease in $s$. On $Ns^2=\frac52$, $\kappa_l/s$ decreases in $n$, since the ratio for $n+1$ and $n$ is at most $e^{(l+1)/2N}(1-\frac lN)\le1$. So $|E|<\frac{p'}p|S'|$ always, and $S^+$ has the sign of $-S'\ne0$.
+\end{proof}
+
+\subsection{Outer zeros}
+\paragraph{Values at integers.} For $q\ge2$ let $r_q=\frac{f(q)}{p\,q^n}$, $r'_q=\frac{F(q)}{p'q^{n+1}}$, for either the plain or the starred pair.
+\begin{lemma}\label{vals}\Pv For $n\ge128$ and all $k,k'$, $r_q$ and $r'_q$ lie in an interval $[\mathrm{lo}_q,\mathrm{hi}_q]$ with
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{c|cccccccc}
+$q$&2&3&4&5&6&7&8&10\\\hline
+$\mathrm{lo}_q$&.8403&.9326&.9628&.9763&.9836&.9880&.9908&.9941\\
+$\mathrm{hi}_q$&1.0025&1.0019&1.0013&1.0008&1.0005&1.0004&1.0003&1.0001\\
+$e_q:=q(\mathrm{hi}_q/\mathrm{lo}_q-1)$&.3860&.2229&.1603&.1254&.1030&.0875&.0760&.0602
+\end{tabular}\end{center}
+(rounded). The numbers $e_q$ decrease in $q\le40$ and $e_q\le0.07$ for $q\ge40$. All ratios $r_q/r_{q'}$ are less than $c_0=1.21$.
+\end{lemma}
+\begin{proof}
+Let $\eps=\pm1$ for the plain and starred case. Replacing $z$ by $\eps z/q$,
+\[ \frac{f(q)}{q^n}=[z^n]\,\frac{H(z)}{1-z}=[z^n]P(z)e^{\sum_{i\ge k}\beta_iz^i},\qquad H(z)=\prod_{j<k}\bigl(1-(\eps z/q)^j\bigr)^{M_j(\eps q)}, \]
+where $|\beta_i|\le\frac1{i\,q^i}\sum_{j|i,\,j<i}\sum_{d|j}q^d$.
+
+For $3\le k\le12$ use the first form. The coefficient is $H(1)$ up to $3(\frac32)^{-128}\prod_{j<k}(1-(\frac3{2q})^j)^{-|M_j(\eps q)|}$, and $p$ is $e^{-\sum_{j<k}1/j}$ up to $3(\frac32)^{-128}e^{\sum_{j<k}(3/2)^j/j}$. These are evaluated for each $k$, $q\le40$ and $\eps$.
+
+For $k\ge13$ use the second form. With $L=\sum_{i\ge13}|\beta_i|$ and $p_{n-s}/p_n\le2$ for $s<n$ and $\leq 2n$ for $s=n$,
+$|r_q-1|\le2(e^L-1)+2n(\frac45)^n(e^{L(5/4)}-1)$, where $L(w)$ has $|\beta_i|w^i$. For $q>40$ this bound with $i\ge3$ holds for all $k$. There $q^2L$ decreases in $q$, because every exponent $d-i$ is at most $-2$.
+\end{proof}
+
+\begin{proposition}\label{out}\Pv If $n\ge128$, $S(x)=0$ and $x$ is not central, then $S^+(x)S'(x)<0$.
+\end{proposition}
+\begin{proof}
+We may take $x>0$. As $Ns^2<\frac52$, $x>\frac{79}{40}\sqrt n$. Put $U_q=f(q)e^{-xq}$, so $S=\sum(-1)^{q-1}U_q$ and $U_1=0$. Let $M\ge2$ maximize $U_q$, and scale to $U_M=1$. With $W_q=q^ne^{-xq}$ and $\varrho_q=W_{q+1}/W_q$ we have $\varrho_q\le\varrho_{q-1}e^{-n/q^2}$.
+
+\emph{Location.} $M<0.57\sqrt n$. This is clear for $M\le3$, since $0.57\sqrt{128}>6$. For $M\ge4$, $U_M\ge U_{M-1}$ gives $x\le n\log\frac M{M-1}+\log c_0\le\frac nM+\frac n{2M(M-1)}+\log c_0$, which is less than $\frac{79}{40}\sqrt n$ if $M\ge0.57\sqrt n$.
+
+\emph{Neighbours.} Let $\mathsf A=U_{M+1}$, $\mathsf B=U_{M-1}$, both at most $1$. Then
+\begin{gather*}
+\mathsf{AB}\le\tfrac{r_{M+1}r_{M-1}}{r_M^2}e^{-n/M^2},\qquad U_{M+1+i}\le c_0\mathsf A\,\mathsf a^i,\qquad U_{M-1-i}\le c_0\mathsf B\,\mathsf b^i\quad(i\ge1),\\
+\mathsf a=\tfrac{r_M}{r_{M+1}}e^{-n/(M+1)^2},\qquad \mathsf b=\tfrac{r_M}{r_{M-1}}e^{-n/(M-1)^2}.
+\end{gather*}
+In $S(x)=0$ the term $U_M$ is balanced by terms of the other parity. So $1\le(\mathsf A+\mathsf B)\bigl(1+c_0\max(\frac{\mathsf a^2}{1-\mathsf a^2},\frac{\mathsf b^2}{1-\mathsf b^2})\bigr)$. With the bound on $\mathsf{AB}$, the larger of $\mathsf A,\mathsf B$ is at least a number $X$ close to $1$ and the smaller at most a small number $Y$. Let $m=M$ if $\mathsf A$ is the larger, and $m=M-1$ otherwise. Then $m\ge2$ since $U_1=0$, and $U_m,U_{m+1}$ are the two large terms.
+
+\emph{The two signs.} Let $w_q=q\,r'_q/r_q$, so $|w_q-q|\le e_q$. Then $\frac p{p'}S^+=\sum_q(-1)^{q-1}w_qU_q$ and $-S'=\sum_q(-1)^{q-1}qU_q$. Subtract $w_mS=0$ and $mS=0$ respectively:
+\begin{align*}
+(-1)^m\tfrac p{p'}S^+&\ge(1-e_m-e_{m+1})U_{m+1}-\sum_{q\ne m,m+1}(|q-m|+e_q+e_m)U_q,\\
+(-1)^{m+1}S'&\ge U_{m+1}-\sum_{q\ne m,m+1}|q-m|U_q .
+\end{align*}
+The first right side is the smaller one. Inserting the bounds above, it is positive in every case. The program \texttt{const2.py} evaluates it in ball arithmetic. For $2\le M\le6$ it uses $n=128$, the worst case. For $7\le M\le39$ it uses $n\ge(M/0.57)^2$. For $M\ge40$ it uses $\mathsf a\le.054$, $\mathsf b,\mathsf{AB}\le.0465$, $e_q\le.07$ for $q\ge39$. The smallest value over all cases is $0.391$ (at $m=2$, where it is essentially $0.391=1-e_2-e_3$). So $S^+S'<0$.
+\end{proof}
+Propositions~\ref{cen} and \ref{out} with Lemma~\ref{crit} prove Theorem~\ref{all} for $n\ge128$.\qed
+
+\begin{remark}
+In logarithmic coordinates the separation is uniform in $n$. For the listed $k$ and $n=48$ to $160$, the worst ratio between the common gap and the smallest single gap is $0.743$, at the extreme zero, where the single gap tends to $\log\frac32$. What is still open here is an analogue for $k=2$ (derangements), where the degrees jump, and a proof that avoids the finite computation.
+\end{remark}
+
+%=====================================================================
+\section{Natural descents of tableaux}
+\subsection{Status of the catalog conjectures}
+Read from the catalog source dated 24 December 2026. Results of others are cited from there and were not rechecked.
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{.27\textwidth}p{.66\textwidth}@{}}\toprule
+Conjecture&Status\\\midrule
+Natural descents, straight shapes&Open in general. Known: rectangles, hooks, two rows. \Pv here: at most three rows or columns (Theorem~\ref{three}); four rows with $\lambda_4\le2$ or $\lambda_1\ge\lambda_3+2\lambda_4$, and transposes (Theorems~\ref{four}--\ref{fourgen}). \Cm all $2{,}984{,}864$ shapes with $|\lambda|\le55$; at most 4 rows and $|\lambda|\le100$; no failure.\\
+Natural descents, skew shapes&Refuted: $(51,44)/(6)$ (Alexandersson).\\
+Ordinary descents, skew shapes&Refuted: $(15,8)/(6)$ (Podoliako; Lavault; in substance Br\"and\'en 2004).\\
+Set partitions by blocks of size $\ge j$&Settled: real-rooted for all $n$ exactly for $j\le8$ (Fang).\\
+Ordered set partitions by big blocks&Proved for $j\le4$ (Abdelli, Zuo, Schubr), and for fixed $j$ and large $n$ (Schubr). Open for $j\ge5$ at moderate $n$.\\
+Skew Schur $h^*$&Proved for $k\le4$ (Badalov), and for two rows, $k\le30$ (Schubr). Open otherwise.\\
+Jacobi--Stirling $A_{k,i}$&Open for $4\le i\le k-3$. \Cm $20{,}300$ polynomials; no failure.\\
+Cube slices $H_{r,n,k}$&Open. \Cm all $811{,}875$ cases with $r,n\le50$, $k\le rn/2$; no failure.\\
+Balanced arrays, uniform matroids&Proved (Alexandersson, December 2026), with Lean.\\
+Balanced arrays, arbitrary matroids&Open question. Partial answer: Theorem~\ref{mat}.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Moving the zeros of the order polynomial}
+For a finite multiset $\beta$ of nonnegative real numbers let $n=|\beta|$ and
+\[ f_\beta(m)=\prod_{b\in\beta}(m+b),\qquad W_\beta(t)=(1-t)^{n+1}\sum_{m\ge0}f_\beta(m)t^m . \]
+Replacing an element $a$ of $\beta$ by some $a'\ge a$ is called a \emph{raise}. As in \S\ref{boards}, $N_f(x)$ is the number of zeros of $f$ in $(x,0]$, and $f\il g$ means $N_f\le N_g\le N_f+1$ off the zeros.
+
+\begin{lemma}\label{onestep}\Pv Let $g$ be a polynomial of degree $d$ and $X=(1-t)^{d+1}\sum_{m\ge0}g(m)t^m$. Suppose $X$ has nonnegative coefficients, only real zeros, and degree $\delta\le d$. For $0\le a\le d+1-\delta$ let $A_aX=(1-t)^{d+2}\sum_m(m+a)g(m)t^m$. Then $A_aX$ has nonnegative coefficients and only real zeros. If $0\le a\le a'\le d+1-\delta$, then $A_{a'}X\il A_aX$.
+\end{lemma}
+\begin{proof}
+Differentiating the generating function gives $A_aX=a(1-t)X+Y$ with $Y=(d+1)tX+t(1-t)X'$. The coefficient of $t^i$ in $A_aX$ is $(a+i)x_i+(d+2-a-i)x_{i-1}$. For $1\le i\le\delta+1$ we have $d+2-a-i\ge0$, so it is nonnegative.
+
+By continuity we may assume that the zeros of $X$ are simple and negative, $\xi_1<\dots<\xi_\delta<0$. Then $Y(\xi_i)=\xi_i(1-\xi_i)X'(\xi_i)$, so $A_aX$ alternates in sign at the $\xi_i$ and is negative at $\xi_\delta$, while $A_aX(0)=aX(0)\ge0$. So it has a zero in each $(\xi_i,\xi_{i+1})$ and one in $(\xi_\delta,0]$. This makes $\delta$ zeros. The coefficient of $t^{\delta+1}$ is $(d+1-a-\delta)x_\delta\ge0$. If it is positive, comparing signs at $\xi_1$ and $-\infty$ gives one more zero in $(-\infty,\xi_1)$. So all zeros are real and $X\il A_aX$.
+
+Fix $x<0$ off the zeros and put $s=(-1)^{N_X(x)}$, so $sX(x)>0$. By the last statement, $N_{A_aX}(x)$ is $N_X(x)$ if $sA_aX(x)>0$ and $N_X(x)+1$ otherwise. Now $sA_aX(x)=a(1-x)\,|X(x)|+sY(x)$ increases with $a$. So $N_{A_{a'}X}\le N_{A_aX}\le N_X+1\le N_{A_{a'}X}+1$.
+\end{proof}
+
+\begin{lemma}\label{raise}\Pv Let $L\ge0$ and let $R$ be a multiset in $[0,L+1]$ containing $\{1,\dots,L\}$. For $0\le a\le a'\le L+1$, $W_{R\uplus\{a\}}$ and $W_{R\uplus\{a'\}}$ have nonnegative coefficients and only real zeros, and $W_{R\uplus\{a'\}}\il W_{R\uplus\{a\}}$. In particular a raise does not increase $N$.
+\end{lemma}
+\begin{proof}
+If $f$ has degree $d$ and $f(-1)=\dots=f(-L)=0$, then $\sum_{m\ge0}f(m)t^m=-\sum_{m\ge1}f(-m)t^{-m}$ as rational functions, which is $O(t^{-L-1})$ at infinity. So $(1-t)^{d+1}\sum f(m)t^m$ has degree at most $d-L$, and $d+1-\delta\ge L+1$ in Lemma~\ref{onestep}. Start with $W_\emptyset=1$, multiply by the factors $m+1,\dots,m+L$ in this order, then by those of the other elements of $R$, and last by $m+a$ or $m+a'$. Lemma~\ref{onestep} applies each time.
+\end{proof}
+
+\begin{theorem}[Box lemma]\label{box}\Pv Let $L\ge1$. Let $\beta_0$ and $\beta$, $\beta',\dots$ be multisets of the same size $n$, contained in $[1,L+1]$ and containing $\{1,\dots,L\}$. Suppose that, with all multisets sorted, $\beta_0\le\beta\le\beta_0+1$ elementwise for each $\beta$ in the list. Then every nonnegative combination of the $W_\beta$ has only real zeros, and interleaves $W_{\beta_0}$.
+\end{theorem}
+\begin{proof}
+It suffices to show $W_\beta\il W_{\beta_0}$ for each $\beta$, by Wagner's lemma. Write $\beta_0=\{1,\dots,L\}\uplus V$ and $\beta=\{1,\dots,L\}\uplus V'$. From $\beta_0\le\beta$ we get $V\le V'$ (compare counting functions). So $\beta$ arises from $\beta_0$ by raises as in Lemma~\ref{raise}, and $N_{W_\beta}\le N_{W_{\beta_0}}$.
+
+As $1\in\beta$, $f_\beta(m-1)=f_{\beta-1}(m)$ vanishes at $m=0$. Hence $W_{\beta-1}=t\,W_\beta$. Now $\beta-1=\{1,\dots,L-1\}\uplus U$ and $\beta_0=\{1,\dots,L-1\}\uplus V''$ with $U\le V''$ and $L\in V''$. Raise first an element of $U$ to $L$ (Lemma~\ref{raise} with $L-1$; all elements of $\beta-1$ are in $[0,L]$), and then the others (Lemma~\ref{raise} with $L$). So $N_{W_{\beta_0}}\le N_{tW_\beta}=N_{W_\beta}+1$.
+\end{proof}
+\Cm The lemma was also tested on $3{,}377$ random exact combinations.
+
+\begin{remark}
+The restriction to a box is needed. \Cm For the correction factor $G$ below, nonnegativity in the basis $m^i(m+v)^{e-i}$, with $v$ one more than the number of factors split off, holds for all shapes with $|\lambda|\le33$. It also holds for the skew shape $(51,44)/(6)$, whose polynomial is not real-rooted. So that simpler criterion is not sufficient.
+\end{remark}
+
+\subsection{At most three rows}
+Let $\lambda=(l_1\ge l_2\ge\dots\ge l_r)$ and $n=|\lambda|$. Then $\frac{N_\lambda(t)}{(1-t)^{n+1}}=\sum_{m\ge0}\Omega_\lambda(m+1)t^m$ with
+\begin{equation}\label{lgv}
+\Omega_\lambda(m+1)=\det\Bigl[\tbinom{l_i+m}{m+i-j}\Bigr]_{i,j=1}^r .
+\end{equation}
+So if $\Omega_\lambda(m+1)$ is a constant times $f_\beta(m)$, then $N_\lambda$ is a constant times $W_\beta$. Write $[p,q]=\{p,p+1,\dots,q\}$.
+
+\begin{theorem}\label{three}\Pv For every partition $\lambda$ with at most three rows, or at most three columns, $N_\lambda$ has only real zeros.
+\end{theorem}
+\begin{proof}
+Transposing $\lambda$ gives an isomorphic poset, and $N_\lambda$ depends only on the poset. So let $\lambda$ have at most three rows.
+
+\emph{Easy cases.} One row: $N_\lambda=1$. Two rows: Proposition~\ref{tworow}. Rectangles $(l,l,l)$: $\Omega_\lambda(m+1)$ is a constant times $f_\beta$ with $\beta=[1,l]\uplus[2,l+1]\uplus[3,l+2]$ (MacMahon), which contains $[1,l+2]$, so Lemma~\ref{raise} applies. Shapes $(l_1,1,1)$: reading a tableau as a word in arm and leg entries, the natural descents are the factors leg--arm. So $N_\lambda=\sum_i\binom2i\binom{l_1-1}it^i$, which is real-rooted (a Jacobi polynomial).
+
+\emph{Main case:} $l_1\ge l_2\ge l_3\ge1$, $l_2\ge2$, not all equal. Define
+\begin{align*}
+\beta_0&=[1,l_1]\uplus[1,l_2]\uplus[1,l_3], & \beta_1&=\beta_0\text{ with one }2\text{ replaced by }l_1+1,\\
+\beta_2&=\beta_1\text{ with one }1\text{ replaced by }l_2+1, & \beta_3&=\beta_2\text{ with one }1\text{ replaced by }l_3+1 .
+\end{align*}
+These exist, since $\beta_0$ contains $1$ three times and $2$ at least twice. Each contains $[1,l_1]$, lies in $[1,l_1+1]$, and is a raise of the previous one. Also $\beta_3-1$ becomes $\beta_0$ by the single raise $0\to1$; so $\beta_3\le\beta_0+1$. Thus $\beta_0,\dots,\beta_3$ satisfy the hypotheses of Theorem~\ref{box} with $L=l_1$.
+
+\emph{Decomposition.} Pulling $\frac{(l_i+m)!}{(m+i-1)!\,(l_i-i+3)!}$ out of row $i$ of (\ref{lgv}) gives
+\[ \Omega_\lambda(m+1)=\frac1{(l_1+2)!\,(l_2+1)!\,l_3!}\cdot\frac{(l_1+m)!\,(l_2+m)!\,(l_3+m)!}{m!\,(m+1)!\,(m+2)!}\;G(m), \]
+\[ G(m)=\det\Bigl[\,\prod_{s=1}^{j-1}(m+i-s)\prod_{s=j+1}^{3}(l_i-i+s)\Bigr]_{i,j=1}^3 , \]
+and the middle fraction times $(m+1)^2(m+2)$ is $f_{\beta_0}(m)$. We claim
+\begin{equation}\label{dec}
+\begin{split}
+G={}&c_0(m+1)^2(m+2)+c_1(m+1)^2(m+l_1+1)\\&+c_2(m+1)(m+l_2+1)(m+l_1+1)+c_3(m+l_3+1)(m+l_2+1)(m+l_1+1)
+\end{split}
+\end{equation}
+with
+\begin{align*}
+c_0&=\frac{(l_1+1)(l_1+2)(l_1-l_2)(l_1-l_3)\bigl(l_1(l_2-l_3+1)-l_2-1\bigr)}{l_1^2(l_1-1)},\qquad c_3=\frac{2(l_2+1)}{l_1},\\
+c_2&=\frac1{l_1^2l_2}\bigl(l_1^3l_3+l_1^2l_2^2+l_1^2l_2+l_1^2l_3^2+2l_1^2l_3-l_1l_2^2l_3-2l_1l_2l_3^2-l_1l_2l_3-2l_2^2l_3-2l_2l_3\bigr),
+\end{align*}
+and $c_1$ the quotient by $l_1^2l_2(l_1-1)$ of the integer polynomial \texttt{C1} in \texttt{ThreeRow.lean}. Identity (\ref{dec}) is a polynomial identity in $l_1,l_2,l_3,m$ after multiplication by $l_1^2l_2(l_1-1)$. For the signs, substitute
+\[ (l_1,l_2,l_3)=(x+y+z+2,\;x+y+1,\;x+1)\quad\text{or}\quad(x+y+2,\;x+y+2,\;x+1),\qquad x,y,z\ge0, \]
+according to $l_1>l_2$ or $l_1=l_2>l_3$. In both cases, all coefficients of the four numerators as polynomials in $x,y,z$ are nonnegative. The identity and the eight sign statements are theorems of \texttt{ThreeRow.lean}, accepted by the Lean kernel.
+
+Multiplying (\ref{dec}) by the fraction above gives $\Omega_\lambda(m+1)=K^{-1}\sum_{i=0}^3c_if_{\beta_i}(m)$ with $K=(l_1+2)!(l_2+1)!\,l_3!$ and $c_i\ge0$. So $N_\lambda=K^{-1}\sum c_iW_{\beta_i}$ has only real zeros by Theorem~\ref{box}.
+\end{proof}
+\Cm The program \texttt{three\_row\_verify.py} checks the decomposition, the signs and the conditions on $\beta_i$ for all $11{,}401$ main-case shapes with $l_1\le40$: as an identity of polynomials for $|\lambda|\le24$, and at five values of $m$ otherwise.
+
+\subsection{Four rows with last part $1$}
+\begin{theorem}\label{four}\Pv For every partition $\lambda=(l_1,l_2,l_3,1)$, and for its transpose, $N_\lambda$ has only real zeros.
+\end{theorem}
+\begin{proof}
+If $l_2=1$ then $\lambda$ is a hook, and natural descents are leg--arm factors as in Theorem~\ref{three}: $N_\lambda=\sum_i\binom3i\binom{l_1-1}it^i$, which is real-rooted. If $l_1=2$ then $\lambda$ has two columns. So let $l_1\ge3$ and $l_2\ge2$. As in Theorem~\ref{three}, pull $\frac{(l_i+m)!}{(m+i-1)!\,(l_i-i+4)!}$ out of row $i$ of (\ref{lgv}) and call the remaining determinant $G$. For $l_4=1$ one has $G=(m+2)(m+3)\,h(m)$ with $\deg_mh=4$ (theorem \texttt{G\_eq}). With $\beta_0=[1,l_1]\uplus[1,l_2]\uplus[1,l_3]\uplus\{1\}$,
+\begin{equation}\label{h4} \Omega_\lambda(m+1)=\text{const}\cdot\frac{f_{\beta_0}(m)}{(m+1)^3(m+2)}\,h(m),\qquad\text{const}>0 . \end{equation}
+
+\emph{Main case: not $l_1=l_2=l_3$, and not both $l_1=l_2$ and $l_3=1$.} Starting from $\beta_0$, replace one $2$ by $l_1+1$, then one $1$ by $l_2+1$, then one $1$ by $l_3+1$, then one $1$ by $2$. This gives $\beta_1,\beta_2,\beta_3,\beta_4$. All contain $[1,l_1]$ and lie in $[1,l_1+1]$, each is a raise of the previous one, and $\beta_4-1$ becomes $\beta_0$ by the single raise $0\to1$. So Theorem~\ref{box} applies with $L=l_1$. There are unique $s_0,\dots,s_4$ with
+\begin{align*}
+h(m)={}&s_0(m+1)^3(m+2)+s_1(m+1)^3(m+l_1+1)+s_2(m+1)^2(m+l_2+1)(m+l_1+1)\\&+\bigl(s_3(m+1)+s_4(m+2)\bigr)(m+l_3+1)(m+l_2+1)(m+l_1+1):
+\end{align*}
+evaluate at $m=-l_1-1$ for $s_0$, divide by $m+l_1+1$, evaluate at $m=-1$ for $s_4$, and so on. One finds $s_4=6(l_2+1)(l_2+2)(l_3+1)/l_1$ and
+\[ s_0=\frac{(l_1+1)(l_1+2)(l_1+3)(l_1-l_2)(l_1-l_3)}{l_1^3(l_1-1)}\,S_0,\quad s_1=\frac{S_1}{l_1^3l_2^2(l_1-1)},\quad s_2=\frac{S_2}{l_1^3l_2^2l_3},\quad s_3=\frac{S_3}{l_1^2l_2l_3}, \]
+with integer polynomials $S_i$ in $l_1,l_2,l_3$ that are printed in \texttt{FourRowOne.lean}. Substitute
+\[ (x+y+z+3,\,x+y+2,\,x+2),\quad(x+y+3,\,x+y+3,\,x+2),\quad(y+z+3,\,y+2,\,1),\qquad x,y,z\ge0, \]
+for $(l_1,l_2,l_3)$. These cover the main case, and every $S_i$ becomes a polynomial with nonnegative coefficients. The decomposition and the fifteen sign statements are theorems of \texttt{FourRowOne.lean}.
+
+\emph{Case $(a,a,1,1)$, $a\ge3$.} Here $h=(a+1)(a+2)(m+2)(m+a+1)\,q(m)$ and
+\[ a^2q=(a^4-9a^2+12)(m+1)^2+(a^3+9a^2-12a-12)(m+1)(m+a+1)+12a(m+2)(m+a+1), \]
+with nonnegative coefficients for $a\ge3$. Let $K=[1,a]\uplus[2,a+1]$. By (\ref{h4}), $\Omega_\lambda(m+1)$ is a nonnegative combination of $f_\beta$ for $\beta=K\uplus\{1,1\}$, $K\uplus\{1,a+1\}$, $K\uplus\{2,a+1\}$. These satisfy the hypotheses of Theorem~\ref{box} with $L=a$, by the same argument.
+
+\emph{Case $(l,l,l,1)$, $l\ge3$.} Here
+\[ h=2(l+1)(l+2)(m+l+1)^2(m+l+2)\bigl((l-3)(m+1)+3(m+2)\bigr) . \]
+With $K=[1,l]\uplus[2,l]\uplus[3,l]\uplus\{l+1,l+1,l+2\}$, $\Omega_\lambda(m+1)$ is a nonnegative combination of $f_{K\uplus\{1\}}$ and $f_{K\uplus\{2\}}$. Theorem~\ref{box} applies with $L=l+1$.
+\end{proof}
+\Cm \texttt{four\_verify.py} checks the decompositions, the signs and the box conditions for all $4{,}928$ shapes $(l_1,l_2,l_3,1)$ with $l_1\le30$, $l_2\ge2$, $l_1\ge3$: as polynomial identities for $|\lambda|\le24$, and at five values of $m$ otherwise.
+
+\subsection{Four rows with last part $2$}
+\begin{theorem}\label{fourtwo}\Pv For every partition $\lambda=(l_1,l_2,l_3,2)$, and for its transpose, $N_\lambda$ has only real zeros.
+\end{theorem}
+\begin{proof}
+Now $G=(m+3)h(m)$ with $\deg_mh=5$. With $\beta_0=\biguplus_i[1,l_i]$, $\Omega_\lambda(m+1)$ is a positive constant times $f_{\beta_0}(m)\,h(m)/\bigl((m+1)^3(m+2)^2\bigr)$. Write $L_i=l_i+1$. We describe a multiset by what replaces the part $\{1,1,1,2,2\}$ of $\beta_0$, and use
+\[ 11122,\quad 1112L_1,\quad 112L_2L_1,\quad 11L_3L_2L_1,\quad 13L_3L_2L_1,\quad 23L_3L_2L_1 . \]
+Each is a raise of the previous one. All contain $[1,l_1]$ and lie in $[1,l_1+1]$, and the last one minus $1$ becomes $\beta_0$ by the raise $0\to1$. So for $l_1>2$ Theorem~\ref{box} applies with $L=l_1$. Comparing coefficients gives unique $s_0,\dots,s_5$ with
+$h=s_0(m+1)^3(m+2)^2+\dots+s_5(m+2)(m+3)(m+L_3)(m+L_2)(m+L_1)$. They are
+\begin{gather*}
+s_0=\tfrac{(l_1+1)(l_1+2)(l_1+3)(l_1-l_2)(l_1-l_3)S_0}{l_1^3(l_1-1)^2},\quad s_1=\tfrac{S_1}{l_1^3l_2^2(l_1-1)^2(l_2-1)},\quad s_2=\tfrac{S_2}{l_1^3l_2^2l_3(l_1-1)(l_2-1)},\\
+s_3=\tfrac{S_3}{l_1^2l_2l_3(l_1-1)(l_2-1)},\quad s_4=\tfrac{S_4}{l_1^2l_2l_3},\quad s_5=\tfrac{S_5}{l_1}
+\end{gather*}
+with integer polynomials $S_i$ printed in \texttt{FourRowTwo.lean}. Substitute for $(l_1,l_2,l_3)$, with $x,y,z\ge0$,
+\begin{gather*}
+(x+y+z+4,\,x+y+3,\,x+2),\quad (x+y+5,\,x+y+5,\,x+3),\quad (x+6,\,x+6,\,x+5),\\ (x+y+5,\,x+4,\,x+4),\quad (y+5,\,3,\,3),\quad (y+6,\,y+6,\,2),\quad (y+7,\,2,\,2).
+\end{gather*}
+In each case every $S_i$ becomes a polynomial with nonnegative coefficients. This covers all shapes with $l_1>l_3$ except $(4,4,3)$, $(5,5,4)$, $(4,3,3)$, $(a,a,2)$ for $a=3,4,5$, and $(a,2,2)$ for $a=3,4,5,6$ (each followed by the part $2$).
+
+For $(l,l,l,2)$ one has $h=2(l+1)(m+l+1)^2(m+l+2)\,q$ with
+\[ q=12(m+1)^2+(l^2-4l-18)(m+1)(m+2)+(3l+6)(m+2)(m+3) . \]
+With $K=[1,l]\uplus[2,l]\uplus[3,l]\uplus\{l+1,l+1,l+2\}$ this is a combination of $f_{K\uplus\{1,1\}}$, $f_{K\uplus\{1,2\}}$, $f_{K\uplus\{2,3\}}$, to which Theorem~\ref{box} applies with $L=l+1$. The coefficients are nonnegative for $l\ge7$. Left are $l=3,4,5,6$, and $(2,2,2,2)$, which has two columns. For the $14$ exceptional shapes, \texttt{four2\_verify.py} computes $N_\lambda$ exactly and counts its real zeros by Sturm's theorem: all zeros are real and simple.
+
+The decomposition and all sign statements for the seven substitutions, and the identity for $(l,l,l,2)$, are theorems of \texttt{FourRowTwo.lean}, accepted by the Lean kernel. The Sturm counts are not in Lean.
+\end{proof}
+\Cm \texttt{four2\_verify.py} also checks the decompositions, signs and box conditions for all $4{,}480$ other shapes with $3\le l_1\le30$, with the same method as before.
+
+\subsection{Four rows in general}
+\begin{theorem}\label{fourgen}\Pv Let $\lambda=(l_1,l_2,l_3,l_4)$ with $l_4\ge3$ and $l_1\ge l_3+2l_4$. Then $N_\lambda$ and $N_{\lambda'}$ have only real zeros.
+\end{theorem}
+\begin{proof}
+Now $\Omega_\lambda(m+1)$ is a positive constant times $f_{\beta_0}(m)\,G(m)/\bigl((m+1)^3(m+2)^2(m+3)\bigr)$ and $\deg G=6$. We replace the part $\{1,1,1,2,2,3\}$ of $\beta_0=\biguplus_i[1,l_i]$ by
+\[ 111223,\ \ 11122L_1,\ \ 1112L_2L_1,\ \ 111L_3L_2L_1,\ \ 11L_4L_3L_2L_1,\ \ 13L_4L_3L_2L_1,\ \ 23L_4L_3L_2L_1 . \]
+As before these are successive raises, and Theorem~\ref{box} applies with $L=l_1$. There are unique rational functions $s_0,\dots,s_6$ of $l_1,\dots,l_4$ with
+\[ G=s_0(m+1)^3(m+2)^2(m+3)+\dots+s_6(m+2)(m+3)\textstyle\prod_i(m+L_i). \]
+For instance $s_6=6(l_2+1)(l_2+2)(l_3+1)/l_1$. The others are listed in \texttt{four-row-coefficients.txt}; their denominators are positive for $l_4\ge2$, $l_1\ge3$. The identity was checked as an identity of polynomials in $l_1,\dots,l_4,m$.
+
+\emph{Signs.} Let $p=\min(\lfloor4(l_1-l_2)/l_4\rfloor,7)$. As $4(l_1-l_2)+4(l_2-l_3)\ge8l_4$, we have $4(l_1-l_2)\ge p\,l_4$ and $4(l_2-l_3)\ge(7-p)\,l_4$. So with real $x,y,z,w\ge0$
+\[ l_4=w+3,\quad l_3=l_4+x,\quad l_2=l_3+\tfrac{7-p}4l_4+y,\quad l_1=l_2+\tfrac p4l_4+z . \]
+For each $p=0,\dots,7$ and each $i$, the numerator of $s_i$ (for $i=0$ without the factor $(l_1-l_2)(l_1-l_3)(l_1-l_4)\ge0$) is a polynomial in $x,y,z,w$ with nonnegative coefficients. This is an exact integer computation (\texttt{region2.py}, \texttt{four\_general\_verify.py}), not yet done in Lean.
+\end{proof}
+The proof gives more: $N_\lambda$ is real-rooted whenever the seven explicit numbers $s_i(\lambda)$ are nonnegative. \Cm Among the $2{,}366$ shapes with $3\le l_4<l_1\le16$ this holds for $1{,}565$. In the other $801$ shapes some $s_i<0$. They have several nearly equal parts, and a different $\beta_0$ is needed. Rectangles show this: there the box has $L=l_1+3$, not $L=l_1$.
+
+\begin{conjecture}\label{boxconj}\Cj For every partition $\lambda$, $\Omega_\lambda(m+1)$ is a nonnegative combination of polynomials $f_\beta$ that satisfy the hypotheses of Theorem~\ref{box} for one common $\beta_0$. In particular $N_\lambda$ is real-rooted.
+\end{conjecture}
+\Cm Linear programming in floating point found such combinations for all $195$ four-row shapes tested with parts at most $7$, for $1{,}494$ random four-row samples with parts $3$ to $12$, for $194$ of $196$ five-row shapes with parts at most $6$ (two were too large to run), and for some larger four-row shapes such as $(60,20,18,16)$ and $(100,30,29,28)$. For four rows, what is open is $l_4\ge3$ and $l_1<l_3+2l_4$, apart from the shapes where the formula of Theorem~\ref{fourgen} is still nonnegative.
+
+\subsection{Two further results}
+\begin{proposition}\label{tworow}\Pv For $a\ge b\ge1$, $[t^i]N_{(a,b)}=\binom ai\binom bi\frac{a+(a-b-1)i}{a(i+1)}$, and $N_{(a,b)}$ is real-rooted.
+\end{proposition}
+\begin{proof}
+A tableau is a ballot word, and its natural descents are its $BT$ factors ($T$ top row, $B$ bottom row). The reflection count in \cite{alex} with $d=0$ gives $\binom ai\binom bi-\binom{a-1}{i-1}\binom{b+1}{i+1}$, which simplifies to the formula. If $a>b$, then $\sum_i\binom ai\binom{b+1}{b-i}t^i$ is, up to a change of variable, the Jacobi polynomial $P_b^{(1,a-b)}$. So its zeros are real and negative, and the operator $a+(a-b-1)t\frac d{dt}$ preserves this. If $a=b$, the polynomial is a Narayana polynomial.
+\end{proof}
+(Lavault's repository also has the two-row case.)
+\begin{proposition}\label{longrow}\Pv If $N_\nu$ is real-rooted, then $N_{(a,\nu)}$ is real-rooted for all sufficiently large $a$. In particular this holds for every $\nu$ with at most three rows, and for the $\nu$ of Theorems~\ref{four}--\ref{fourgen}.
+\end{proposition}
+\begin{proof}
+Let $g_i$ be the number of order-preserving surjections from the cells of $\nu$ to $\{1,\dots,i\}$ and $w=|\nu|$. Cut the entries in $\nu$ into maximal runs separated by entries of the first row. Up to $O(a^{i-1})$, a tableau with $i$ natural descents consists of $i$ runs without inner natural descents, each followed by a first-row entry, or of $i+1$ such runs with the last one at the very end. So $[t^i]N_{(a,\nu)}=\frac{a^i}{i!}(g_i+g_{i+1})+O(a^{i-1})$ for $i\le w$, and the degree is $w$. Since $\sum_ig_ix^i$ equals $x(1+x)^{w-1}N_\nu(\frac x{1+x})$, it is $x$ times a product of factors $1+c_ix$ with $c_i\ge1$. So $\sum_i(g_i+g_{i+1})x^i$ is a constant times $\prod_{i=1}^w(1+c_ix)$, all $c_i\ge1$. With $D=d/ds$, $\sum_i\frac{g_i+g_{i+1}}{i!}s^i$ is a constant times $\prod_i(D+c_i)s^w$. Each factor $D+c=e^{-cs}De^{cs}$ preserves real zeros and lowers every multiplicity above one, so this limit has $w$ simple real zeros. Hence $N_{(a,\nu)}(s/a)$ has only real zeros for large $a$.
+\end{proof}
+
+%=====================================================================
+\section{Balanced arrays for matroids}
+\subsection{Statement}
+\begin{theorem}\label{mat}\Pv Let $M_1,\dots,M_n$ be matroids on $[d]$, each a direct sum of parallel extensions of uniform matroids (loops allowed). Let $c_k$ be the number of $n\times d$ zero-one matrices with all column sums $k$ whose $i$-th row is the indicator of an independent set of $M_i$, for each $i$. Then $\sum_kc_kq^k$ has only real negative zeros. If $M_{n+1}$ is a further such matroid and $P_n$, $P_{n+1}$ are the polynomials for $n$ and $n+1$ rows, then $P_n\il P_{n+1}$.
+\end{theorem}
+A parallel extension of $U_{r,s}$ has $s$ parallel classes, and a set is independent if it has at most $r$ elements and at most one in each class. All matroids of rank at most $2$ are of this kind. With all $M_i=M$ the theorem answers, for such $M$, the catalog's question whether $\sum_kq^k[x_1^k\cdots x_d^k]\bigl(\sum_{S\in\mathcal I(M)}x^S\bigr)^n$ is real-rooted. The uniform case, and the method of marking a one, are due to Alexandersson \cite{arr}. New are parallel classes, zero weights, and the averaging in Step 2.
+
+\subsection{Boards}\label{boards}
+A \emph{board} is a finite set of cells in rows and columns $1,\dots,d$. Let $K$ be the set of cells of a row, identified with columns. A row carries cell weights $c_i>0$, a partition of $K$ into nonempty classes, and \emph{size weights} $\mu=(\mu_j)_{j\ge0}$ that are nonnegative, not all zero, log-concave and without internal zeros. Its weight is
+\[ \omega(S)=c^S\mu_{|S|}\ \text{ if $S$ has at most one element in each class},\qquad\omega(S)=0\ \text{ otherwise},\qquad c^S=\prod_{i\in S}c_i . \]
+For $a\in\Z_{\ge0}^d$ let $F_a(q)=\sum_kq^k\cdot$(total weight of the sets of cells with $k-a_i$ cells in column $i$ for all $i$). We write $F_a[\omega]$ to display the weight of one row. A parallel extension of $U_{r,s}$ is the case $c=1$, $\mu=(1,\dots,1,0,\dots)$ with $r+1$ ones; loops are deleted cells; a direct sum is a set of separate rows. So Theorem~\ref{mat} is the case $a=0$.
+
+\paragraph{Interleaving.} For nonzero polynomials with nonnegative coefficients and only real zeros, $f\il g$ means $N_f(x)\le N_g(x)\le N_f(x)+1$ for all $x<0$ that are not zeros of $f$ or $g$. The sign of $f(x)$ is $(-1)^{N_f(x)}$. Wagner's lemma: $f\il g_1,g_2$ implies $f\il g_1+g_2$, and $g_1,g_2\il f$ implies $g_1+g_2\il f$.
+
+\paragraph{Supports.} The support of $\omega$ consists of the independent sets of a partition matroid with sizes in an interval. This is an M$^\natural$-convex set, and Minkowski sums of such sets are M$^\natural$-convex \cite{mur}. So the set $\mathcal G\subset\Z^d$ of column-sum vectors of a board is the set of integer points of an integral generalized polymatroid. Consequently the set of $k$ with $k\one-a\in\mathcal G$ is an interval $[L_a,U_a]$, given by $\max_X\lceil\frac{p(X)+a(X)}{|X|}\rceil$ and $\min_X\lfloor\frac{\rho(X)+a(X)}{|X|}\rfloor$ for integer set functions $0\le p\le\rho$. This gives
+\begin{equation}\label{supp}
+L_a\le L_{a+\one_X}\le L_a+1,\quad U_a\le U_{a+\one_X}\le U_a+1,\quad L_a\ge\max_ia_i .
+\end{equation}
+($F_a=0$ if and only if $L_a>U_a$.) Adding a row raises $U_a$ by at most one and does not lower $L_a$.
+
+\begin{theorem}\label{board}\Pv For every board:
+\begin{enumerate}[nosep]
+\item[(R)] every nonzero $F_a$ has only real zeros;
+\item[(S)] $F_a\il F_{a+e_i}$ if both are nonzero;
+\item[(U)] if one row has two size weights $\mu,\mu'$, with the same classes and cell weights, and $\mu_j\mu'_{j'}\ge\mu_{j'}\mu'_j$ for $j<j'$, then $F_a[\mu]\il F_a[\mu']$ if both are nonzero;
+\item[(C)] let one row have cell set $K$ and size weights $\mu$, and let $C$ be one of its classes or empty. Let $\omega$ be its weight, and $\omega^-$ the weight on $K\setminus C$ with the remaining classes and size weights $(\mu_{j+1})_j$. Then $F_a[\omega^-]\il F_a[\omega]$ if both are nonzero.
+\end{enumerate}
+\end{theorem}
+(C) says: \emph{contraction interleaves deletion}. If $e$ is a cell of a row and $C\cup\{e\}$ its class, then $c_e\omega^-$ is the weight $\omega(S\cup e)$ on the other cells, and $\omega$ in (C) is the restriction to $S\not\ni e$.
+
+\subsection{Proof of Theorem~\ref{board}}
+Induction on the number $m$ of cells. For $m=0$ all $F_a$ are monomials or zero. Let $m\ge1$ and assume all claims for fewer cells.
+
+\paragraph{Step 0: several columns.} On boards with fewer than $m$ cells, $F_a\il F_{a+\one_X}$ for all $X\subseteq[d]$ if both are nonzero. If $L_a<U_a$, shift the columns in $X$ one by one, then the remaining ones, arriving at $F_{a+\one}=qF_a$. All intermediate polynomials are nonzero, by (\ref{supp}). By (S) the counts never decrease on the way, and the total increase is one. If $L_a=U_a$, then $F_a=\mathrm{const}\cdot q^{L_a}$ and the support of $F_{a+\one_X}$ is in $\{L_a,L_a+1\}$ by (\ref{supp}).
+
+\paragraph{Step 1: deleting a row; (R).} Pick a row with cell set $K\ne\emptyset$, and let $B$ be the board without it. Then
+\begin{equation}\label{del}
+F_a[\omega]=\sum_{S\subseteq K}\omega(S)\,B_{a+\one_S}.
+\end{equation}
+If $B_a=0$, then $L_a(B)>U_a(B)$. By the remark after (\ref{supp}), all $F_a[\omega]$, for all weights $\omega$ on this row, are then multiples of $q^{L}$ with $L=L_a(B)=U_a(B)+1$, or zero, and (R), (U), (C) are trivial. Let $B_a\neq0$. By Step~0, $B_a\il B_{a+\one_S}$ whenever the latter is nonzero. By Wagner's lemma
+\begin{equation}\label{onerow}
+B_a\il F_a[\omega]\quad\text{for every row weight }\omega\ge0\text{ with }F_a[\omega]\ne0 ,
+\end{equation}
+which proves (R). Fix $x<0$ off the zeros of the finitely many polynomials considered, and let $b=N_{B_a}(x)$. Each nonzero $F_a[\omega]$ has count $b$ or $b+1$ at $x$; call it \emph{negative} if the count is $b+1$, that is, if $(-1)^bF_a[\omega](x)<0$. The same applies to $B_{a+\one_S}$ and to nonnegative combinations. Then $F_a[\omega]\il F_a[\omega']$ holds if and only if, for all such $x$, $F_a[\omega]$ negative implies $F_a[\omega']$ negative.
+
+\paragraph{Step 2: (U).} For a union $D$ of classes of $K$ let $H_j(D)=\sum c^SB_{a+\one_S}$ over the sets $S\subseteq D$ of size $j$ with at most one element in each class. Let $s$ be the number of classes of $K$.
+
+\emph{Claim: if $H_j(K)$ is negative and $j<s$, then $H_{j+1}(K)$ is nonzero and negative.}
+
+Nonzero: the degree $D_0$ of $H_j(K)$ is at least $b+1\ge L_a(B)+1$, because $q^{L_a(B)}$ divides $B_a$. So there is an admissible $S$ of size $j$ with $y=D_0\one-a-\one_S\in\mathcal G(B)$; also $z=L_a(B)\one-a\in\mathcal G(B)$. Let $i$ be an element of a class that $S$ does not meet. Then $y_i>z_i$, and $z_l\le y_l$ for all $l$ since $D_0-1\ge L_a(B)$. By the exchange property of M$^\natural$-convex sets, $y-e_i\in\mathcal G(B)$ or $y-e_i+e_l\in\mathcal G(B)$ for some $l$ with $z_l>y_l$; the latter cannot occur. So $S\cup i$ contributes to $H_{j+1}(K)$.
+
+Negative: each admissible $S$ of size $j$ misses exactly $s-j$ classes, so $\sum_CH_j(K\setminus C)=(s-j)H_j(K)$, summed over the classes $C$. Hence $H_j(K\setminus C)$ is negative for some class $C$. Then
+\[ H_{j+1}(K)=H_{j+1}(K\setminus C)+\sum_{i\in C}c_i\sum_{S\subseteq K\setminus C,\ |S|=j}c^SB_{a+e_i+\one_S}. \]
+Consider the board without the cells in $C$, which has fewer than $m$ cells. By (U) for the size weights $\delta_j,\delta_{j+1}$, the first term is negative or zero. By (S), $H_j(K\setminus C)$ interleaves its shift in column $i$, so each summand of the second term is negative or zero. As $H_{j+1}(K)\ne0$, it is negative. This proves the claim.
+
+So there is $j_0$ such that $h_j=(-1)^bH_j(K)(x)$ is $\ge0$ for $j<j_0$ and $<0$ for $j_0\le j\le s$. Suppose $\sum\mu_jh_j<0$. Put $\alpha=\sum_{j<j_0}\mu_jh_j$, $\gamma=\sum_{j\ge j_0}\mu_j|h_j|$, and $\alpha',\gamma'$ for $\mu'$. Then $\alpha<\gamma$, and the hypothesis gives $\alpha'\gamma\le\alpha\gamma'$. If $\gamma'>0$ then $\alpha'\gamma\le\alpha\gamma'<\gamma\gamma'$, so $\alpha'<\gamma'$ as desired. If $\gamma'=0$ then $\alpha'=0$, so $F_a[\mu'](x)=0$; as $x$ is not a zero, $F_a[\mu']=0$, which is excluded. This proves (U) for $m$ cells.
+
+\paragraph{Step 3: (C).} Let $D=K\setminus C$ and suppose $F_a[\omega^-]$ is negative. Splitting by the element of $S$ in $C$,
+\[ F_a[\omega]=\sum_j\mu_jH_j(D)+\sum_{i\in C}c_i\sum_j\mu_{j+1}\!\!\sum_{S\subseteq D,\,|S|=j}\!\!c^SB_{a+e_i+\one_S} . \]
+The first term comes from the row $D$ with size weights $\mu$, and $F_a[\omega^-]$ from the row $D$ with $(\mu_{j+1})_j$. For $j<j'$, log-concavity gives $\mu_{j+1}\mu_{j'}\ge\mu_{j'+1}\mu_j$. So the first term is negative or zero, by (U) for at most $m$ cells. If $i\in C$, the board with the row $D$ has fewer than $m$ cells, and the $i$-th summand is the shift of $F_a[\omega^-]$ in column $i$. So it is negative or zero, by (S). Hence $F_a[\omega]$ is negative.
+
+\paragraph{Step 4: (S), by marking.} Let $f=F_a$ and $g=F_{a+e_i}$ be nonzero. If $L_a=U_a$, argue as in Step~0. Let $L_a<U_a$. It suffices to prove $N_f\le N_g$ for all such $a,i$, since continuing the shifts up to $qf$ then also gives $N_g\le N_f+1$. For a cell $e$ in column $i$, let $f_e$ be the part of $f$ from sets containing $e$.
+
+\emph{If $f_e\ne0$ then $f_e\il g$.} Remove $e$ from the board, and let $\omega$ be the weight of its row. With $\omega/e\,(S)=\omega(S\cup e)$ and $\omega\backslash e$ the restriction to sets without $e$,
+\[ f_e=F_{a+e_i}[\omega/e],\qquad g=F_{a+2e_i}[\omega/e]+F_{a+e_i}[\omega\backslash e] \]
+on a board with $m-1$ cells. By (S), $f_e$ interleaves the first summand, if nonzero, and by (C) the second, if nonzero. By Wagner's lemma $f_e\il g$.
+
+Now write $f=q^{a_i}h$, which is possible as $L_a\ge a_i$. A set contributing to $q^k$ has $k-a_i$ cells in column $i$, so $\sum_ef_e=q^{a_i}\cdot q\,h'(q)$. Here $\deg h=U_a-a_i>0$, so this is nonzero. By Rolle's theorem $h\il qh'$, hence $f\il\sum_ef_e\il g$. Reading only the first inequalities, $N_f\le N_g$. \qed
+
+\paragraph{Proof of Theorem~\ref{mat}.} (R) with $a=0$ gives real zeros. The constant term is $1$ and the coefficients are nonnegative, so the zeros are negative. Let $M_{n+1}$ have summands giving rows $\omega_1,\dots,\omega_h$, and let $B$ be the board of the first $n$ rows. Then $P_n=B_0$ and $P_{n+1}=\sum\omega_1(S_1)\cdots\omega_h(S_h)B_{\one_{S_1\cup\dots\cup S_h}}$ with disjoint $S_i$. Step~0 and Wagner's lemma give $P_n\il P_{n+1}$.\qed
+
+\Cm Exact tests on random boards gave no violation: $6{,}117$ polynomials for (R), $4{,}889$ pairs for (S), $7{,}238$ pairs for (C).
+
+\subsection{All matroids: the comparison step is false}
+For any matroid $M$ and cell weights $c$, the same marking argument gives (R) and (S) for all boards with rows from a minor-closed class $\mathcal M$, provided that contraction interleaves deletion for $\mathcal M$:
+\begin{equation}\label{cd}
+F_a[\mathcal I(M/e)]\il F_a[\mathcal I(M\backslash e)]\quad\text{for all boards, all }M\in\mathcal M\text{ and all non-loops }e,
+\end{equation}
+whenever both sides are nonzero. (Steps 0, 1 and 4 use only that independent sets form an M$^\natural$-convex set.) This cannot hold for all matroids.
+
+\begin{proposition}\label{ray}\Pv Suppose (\ref{cd}) holds for a matroid $M$, all cell weights, and all boards whose other rows have one cell each. For distinct non-loops $e,f$ and $c>0$ let $Z_X=\sum c^{I\setminus\{e,f\}}$ over the independent sets $I$ with $I\cap\{e,f\}=X$. Then
+\begin{equation}\label{neg} Z_\emptyset\,Z_{ef}\le Z_e\,Z_f . \end{equation}
+\end{proposition}
+\begin{proof}
+Give every column except $f$ exactly $2A$ rows with one cell of weight $1$, and give column $f$ the shortage $a_f=A$ and no other cells; all other shortages are $0$. The cell $f$ in the row of $M$ has weight $1$. Only $k=A$ and $k=A+1$ occur. After division by $\binom{2A}{k}^{d-1}$, a set $S$ contributes $c^{S\setminus f}\bigl(\frac{k}{2A-k+1}\bigr)^{|S\setminus f|}$, which tends to $c^{S\setminus f}$ as $A\to\infty$; also $\binom{2A}{A+1}/\binom{2A}A\to1$. So up to a common factor the contraction by $e$ tends to $q^A(Z_e+Z_{ef}q)$ and the deletion to $q^A(Z_\emptyset+Z_fq)$. In the limit (\ref{cd}) says $-Z_e/Z_{ef}\le-Z_\emptyset/Z_f$.
+\end{proof}
+
+\begin{proposition}\label{s8}\Pv (\ref{cd}) fails for the binary matroid $S_8$ of rank $4$, represented by the columns $1,2,4,8,14,13,11,15$ of $\mathbb F_2^4$ (integers read in binary).
+\end{proposition}
+\begin{proof}
+Let $e$ be the fourth and $f$ the eighth element, with cell weights $(79,73,80,\cdot,75,77,85,1)$. Then
+$Z_\emptyset=456{,}183{,}610$, $Z_e=7{,}724{,}540$, $Z_f=3{,}885{,}230$, $Z_{ef}=73{,}730$, and $Z_\emptyset Z_{ef}>Z_eZ_f$ (ratio $1.1207$). So Proposition~\ref{ray} applies. An explicit board is the one in its proof with $A=500$: the exact zeros other than $0$ are $-105.19\ldots$ for the contraction and $-117.42\ldots$ for the deletion, the wrong order. The program \texttt{s8\_final.py} checks this with rational numbers.
+\end{proof}
+Inequality (\ref{neg}) is the Rayleigh, or negative correlation, property for weighted independent sets. That $S_8$ violates the analogous property for bases is classical (Seymour and Welsh). For graphic matroids (\ref{neg}) is negative correlation for weighted spanning forests, a well-known conjecture (open as far as we know). In the literature (\ref{neg}) is called the I-Rayleigh property \cite{wag2,eri}. So a proof of (\ref{cd}) for graphic matroids would prove that conjecture as well.
+
+In rank three this obstruction does not occur. The next statement is known: it is Corollary 3.5.2 of \cite{eri}, and a stronger one is in \cite{zz}. We include a short proof.
+\begin{proposition}\label{ray3}\Pv (known) (\ref{neg}) holds for every matroid of rank at most $3$ and all weights $c>0$.
+\end{proposition}
+\begin{proof}
+For rank at most $2$, (\ref{cd}) holds by Theorem~\ref{board}, so Proposition~\ref{ray} applies. Let the rank be $3$. We may delete loops, and assume $e,f$ not parallel. If $g$ is parallel to $e$, then adding $g$ with weight $c_g$ changes $Z_\emptyset$ by $c_gZ_e$ and $Z_f$ by $c_gZ_{ef}$ and nothing else, so $Z_eZ_f-Z_\emptyset Z_{ef}$ does not change. Other parallel classes act as one element. So let the matroid be simple. Let $\mathcal L$ be the set of elements $g\ne e,f$ on the line $ef$ and $\mathcal R$ the set of the others, with total weights $\ell$ and $\rho$, and $S=\ell+\rho$. Let $B_e$ and $B_f$ be the sums of $c_gc_h$ over pairs $gh$ that are independent together with $e$, respectively $f$; let $P$ be the sum over all pairs, $T$ the sum over independent triples. Then $Z_{ef}=1+\rho$, $Z_e=1+S+B_e$, $Z_f=1+S+B_f$, $Z_\emptyset=1+S+P+T$, and $Z_eZ_f-Z_\emptyset Z_{ef}$ is the sum of
+\[ \ell,\qquad S\ell+B_e+B_f-P,\qquad S(B_e+B_f)-P\rho-T,\qquad B_eB_f-T\rho . \]
+The last term is nonnegative because rank-three matroids are Rayleigh \cite{wag}. A pair not contained in $\mathcal L$ is dependent with at most one of $e,f$. So $B_e+B_f-P\ge N-P_{\mathcal L}$, where $P_{\mathcal L}$ is the sum over pairs in $\mathcal L$ and $N$ the sum over pairs in $\mathcal R$ on no line through $e$ or $f$. As $P_{\mathcal L}\le\ell^2/2$, the second term is nonnegative. The third is at least $SN-SP_{\mathcal L}+P\ell-T$. With $P=P_{\mathcal L}+\ell\rho+P_{\mathcal R}$ this is $SN+\ell^2\rho-\rho P_{\mathcal L}+\ell P_{\mathcal R}-T$, and $\ell^2\rho-\rho P_{\mathcal L}\ge\rho P_{\mathcal L}$. Triples with two elements in $\mathcal L$ contribute at most $\rho P_{\mathcal L}$ to $T$, and those with one at most $\ell P_{\mathcal R}$. An independent triple in $\mathcal R$ contains a pair counted in $N$: otherwise two of its three pairs lie on lines through the same point $e$ or $f$, and as they share an element, all three elements lie on one line. So these triples contribute at most $N\rho\le NS$.
+\end{proof}
+\Cm All steps were tested exactly on $20{,}000$ weighted point sets in $PG(2,p)$, $p\le7$.
+
+\begin{conjecture}\label{r3}\Cj (\ref{cd}) holds for all matroids of rank at most $3$.
+\end{conjecture}
+\Cm $6{,}236$ comparisons for representable matroids of rank up to $4$ on at most six elements, among them $M(K_4)$, showed no violation of (\ref{cd}). Proposition~\ref{ray3} shows that the test of Proposition~\ref{ray} cannot refute Conjecture~\ref{r3}; it does not prove it.
+
+\textbf{What stays open.} Proposition~\ref{s8} refutes the method, not the real-rootedness of balanced arrays. We found no matroid $M$ for which the catalog's polynomial has a nonreal zero. \Cm $5{,}387$ polynomials for $1{,}093$ sampled representable matroids with at most six elements were real-rooted. In a two-column model with correlation ratio up to $50$, a numerical search also found no nonreal zeros.
+
+\paragraph{AI use.} The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection and direction are the author's. Claude is not an author.
+
+\begin{thebibliography}{99}\small
+\bibitem{alex} P.~Alexandersson, Nonreal zeros for two-row skew shapes, nonnesting rooks and flow polytopes, arXiv:2612.34774.
+\bibitem{arr} P.~Alexandersson, Balanced binary arrays, and Real-rooted polynomials: open problems, \emph{The symmetric functions catalog}, December 2026; Lean: \url{https://github.com/PerAlexandersson/RealRooted}.
+\bibitem{gn} A.~Mangudy Venkata Ganesh and S.~Nguyen, Stembridge's monomial characters conjecture for two-row partitions, arXiv:2612.02797.
+\bibitem{gr} I.~Gessel and C.~Reutenauer, Counting permutations with given cycle structure and descent set, \emph{J. Combin. Theory Ser. A} 64 (1993), 189--215.
+\bibitem{mur} K.~Murota, \emph{Discrete Convex Analysis}, SIAM, 2003.
+\bibitem{pyl} P.~Pylyavskyy, Cylindrical dimers and monomial immanants, arXiv:2611.29860.
+\bibitem{eri} A.~Erickson, \emph{Negative Correlation Properties for Matroids}, Master's thesis, University of Waterloo, 2008.
+\bibitem{wag} D.~G.~Wagner, Rank-three matroids are Rayleigh, \emph{Electron. J. Combin.} 12 (2005), \#N8.
+\bibitem{wag2} D.~G.~Wagner, Negatively correlated random variables and Mason's conjecture, arXiv:math/0602648.
+\bibitem{zz} Q.~Zhao and X.~Zhou, Every rank-three matroid is $Z$-Rayleigh, arXiv:2611.15512.
+\bibitem{zuo} B.~Zuo, Real zeros of descent polynomials for permutations with a minimum cycle length, 2026, \url{https://github.com/AlexZander-666/cycle-minimum-descent-real-roots}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+$ python3 four_verify.py 30
+verified, all (l1,l2,l3,1) with 2<=l2<=l1<= 30 {'main': 4872, '(a,a,1,1)': 28, '(l,l,l,1)': 28}
+polynomial identity (n+1 points) for |lambda|<=24, five points beyond; box conditions and signs for all
+[exit 0, 6 s]

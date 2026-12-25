@@ -1,0 +1,38 @@
+$ python3 genlean3.py
+l1 + 2
+   (l1 + 2)*(l1**4*l2 - l1**4*l3 + l1**4 - l1**3*l2**2 + 2*l1**3*l2 + l1**3*l3**2 - 5*l1**3*l3 + 3*l1**3 + l1**2*l2**2*l3 - 3*l1**2*l2**2 - l1**2*l2*l3**2 + 2*l1**2*l2*l3 + 4*l1**2*l3**2 - 9*l1**2*l3 + 3*l1**2 + 3*l1*l2**2*l3 - 2*l1*l2**2 - 4*l1*l2*l3**2 + 7*l1*l2*l3 - l1*l2 + 4*l1*l3**2 - 6*l1*l3 + l1 - 3*l2*l3**2 + 3*l2*l3 + l3**2 - l3)/(l1*(l1 + 1)**2)
+   (l1**4*l2*l3 - l1**4*l3 + l1**3*l2**3 - 3*l1**3*l2*l3**2 + 7*l1**3*l2*l3 - l1**3*l2 - l1**3*l3**2 - 3*l1**3*l3 - 3*l1**2*l2**3*l3 + 3*l1**2*l2**3 + 4*l1**2*l2**2*l3**2 - 6*l1**2*l2**2*l3 - 7*l1**2*l2*l3**2 + 15*l1**2*l2*l3 - 3*l1**2*l2 - l1**2*l3**2 - 2*l1**2*l3 - 5*l1*l2**3*l3 + 2*l1*l2**3 + 10*l1*l2**2*l3**2 - 12*l1*l2**2*l3 - 6*l1*l2*l3**2 + 13*l1*l2*l3 - 2*l1*l2 + 6*l2**2*l3**2 - 6*l2**2*l3 - 2*l2*l3**2 + 2*l2*l3)/(l1*l2*(l1 + 1)**2)
+   (l1**3*l3 + l1**2*l2**2 + l1**2*l2 + l1**2*l3**2 + 3*l1**2*l3 - l1*l2**2*l3 + l1*l2**2 - 2*l1*l2*l3**2 - l1*l2*l3 + l1*l2 + l1*l3**2 + 2*l1*l3 - 3*l2**2*l3 - 2*l2*l3**2 - 3*l2*l3)/(l2*(l1 + 1)**2)
+   2*(l2 + 1)/(l1 + 1)
+l1 + 1
+   (l1 + 1)*(l1 + 2)*(l1 - l2)*(l1 - l3)*(l1*l2 - l1*l3 + l1 - l2 - 1)/(l1**2*(l1 - 1))
+   (l1**4*l2*l3 - l1**4*l3 + l1**3*l2**3 - 3*l1**3*l2*l3**2 + 5*l1**3*l2*l3 - l1**3*l2 - l1**3*l3**2 - l1**3*l3 - 3*l1**2*l2**3*l3 + l1**2*l2**3 + 4*l1**2*l2**2*l3**2 - 6*l1**2*l2**2*l3 - l1**2*l2*l3**2 + 3*l1**2*l2*l3 - l1**2*l2 + l1**2*l3**2 + 2*l1**2*l3 + l1*l2**3*l3 - 2*l1*l2**3 + 2*l1*l2**2*l3**2 - 2*l1*l2*l3**2 - l1*l2*l3 + 2*l1*l2 + 2*l2**3*l3 - 2*l2*l3)/(l1**2*l2*(l1 - 1))
+   (l1**3*l3 + l1**2*l2**2 + l1**2*l2 + l1**2*l3**2 + 2*l1**2*l3 - l1*l2**2*l3 - 2*l1*l2*l3**2 - l1*l2*l3 - 2*l2**2*l3 - 2*l2*l3)/(l1**2*l2)
+   2*(l2 + 1)/l1
+
+positivity for l1+1, with l3=x+s, l2=l3+y, l1=l2+z
+1 c 0 y>=0,z>=1 manifestly >=0: True 
+1 c 0 y>=1,z=0 manifestly >=0: True 
+1 c 1 y>=0,z>=1 manifestly >=0: True 
+1 c 1 y>=1,z=0 manifestly >=0: True 
+1 c 2 y>=0,z>=1 manifestly >=0: True 
+1 c 2 y>=1,z=0 manifestly >=0: True 
+1 c 3 y>=0,z>=1 manifestly >=0: True 
+1 c 3 y>=1,z=0 manifestly >=0: True 
+2 c 0 y>=0,z>=1 manifestly >=0: True 
+2 c 0 y>=1,z=0 manifestly >=0: True 
+2 c 1 y>=0,z>=1 manifestly >=0: True 
+2 c 1 y>=1,z=0 manifestly >=0: True 
+2 c 2 y>=0,z>=1 manifestly >=0: True 
+2 c 2 y>=1,z=0 manifestly >=0: True 
+2 c 3 y>=0,z>=1 manifestly >=0: True 
+2 c 3 y>=1,z=0 manifestly >=0: True 
+3 c 0 y>=0,z>=1 manifestly >=0: True 
+3 c 0 y>=1,z=0 manifestly >=0: True 
+3 c 1 y>=0,z>=1 manifestly >=0: True 
+3 c 1 y>=1,z=0 manifestly >=0: True 
+3 c 2 y>=0,z>=1 manifestly >=0: True 
+3 c 2 y>=1,z=0 manifestly >=0: True 
+3 c 3 y>=0,z>=1 manifestly >=0: True 
+3 c 3 y>=1,z=0 manifestly >=0: True 
+[exit 0, 5 s]
