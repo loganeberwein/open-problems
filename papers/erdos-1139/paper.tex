@@ -25,37 +25,53 @@
 
 \begin{abstract}
 Let $u_1<u_2<\cdots$ be the positive integers with at most two prime factors, counted with
-multiplicity. We prove that $\limsup_{k\to\infty}(u_{k+1}-u_k)/\log k=\infty$, answering
-Erd\H{o}s Problem \#1139. A claimed solution by Liam Price, by a different method, was posted
-earlier; this is a second proof. The argument is an Erd\H{o}s--Rankin covering construction in
-which most positions receive two small prime divisors and the few positions that receive only
-one are given a second, larger one by a strengthened form of the ``short translates''
-proposition from OpenAI's work on long gaps between primes. The theorem, in the form stated in
-the formal-conjectures repository, is verified in Lean~4 with Mathlib.
+multiplicity. Erd\H{o}s Problem \#1139 asks whether
+$\limsup_{k\to\infty}(u_{k+1}-u_k)/\log k=\infty$. We give a complete, machine-checked proof
+that it is, by a route different from the one in Liam Price's earlier proof claim. The proof is
+an Erd\H{o}s--Rankin covering construction in which most positions receive two small prime
+divisors and the few that receive only one are given a second, larger one, using a strengthened
+form of the ``short translates'' proposition from OpenAI's work on long gaps between primes.
+That input, and everything else beyond Mathlib, is proved in the accompanying Lean~4
+development.
 \end{abstract}
 
 \section{The problem}
 
-The formal-conjectures repository of Google DeepMind \cite{FC} states Problem \#1139 of
-\cite{EP} as follows:
+Problem \#1139 on the Erd\H{o}s Problems website \cite{EP}, where its source is given as
+[Va99, 1.4], reads:
 \begin{quote}
 Let $1\leq u_1 < u_2 < \cdots$ be the sequence of integers with at most $2$ prime factors.
 Is it true that $$\limsup_{k \to \infty} \frac{u_{k+1}-u_k}{\log k}=\infty?$$
 \end{quote}
-with the formal statement
+The formal-conjectures repository of Google DeepMind \cite{FC} quotes the same text and gives the
+following formal statement
 \begin{alltt}
 theorem erdos_1139 :
     letI u := Nat.nth (fun n \(\mapsto\) 0 < n \(\wedge\) \(\Omega\) n \(\le\) 2)
     atTop.limsup (fun k : \(\mathbb{N}\) \(\mapsto\)
       (((u (k + 1) : \(\mathbb{R}\)) - (u k : \(\mathbb{R}\))) / Real.log (\(\uparrow\)k + 1) : EReal)) = \(\top\)
 \end{alltt}
-Here $\Omega(n)$ is the number
-of prime factors of $n$ counted with multiplicity, so the sequence is that of the $n\ge1$ with
-$\Omega(n)\le2$: the integer $1$, the primes, and the products of two primes.
+Here $\Omega(n)$ is the number of prime factors of $n$ counted with multiplicity, so the
+sequence is that of the $n\ge1$ with $\Omega(n)\le2$: the integer $1$, the primes, and the
+products of two primes, squares of primes included. The website's text does not say whether
+prime factors are counted with multiplicity. We follow \cite{FC}. If instead one counted
+distinct primes, the sequence would also contain every prime power and every $p^aq^b$; the
+proof below does not treat that variant. The term $1$ is included under either reading, and
+removing or adding one term does not change the limit superior.
 
 \begin{theorem}\label{thm:main}
 $\displaystyle\limsup_{k\to\infty}\frac{u_{k+1}-u_k}{\log k}=\infty.$
 \end{theorem}
+
+\paragraph{Contribution and input.} The contribution of this paper is a complete,
+machine-checked proof of Theorem~\ref{thm:main}, by a route different from Price's: no result
+on linear equations in primes is used. The input is OpenAI, \emph{Improved long gaps between
+primes} \cite{OpenAI} (2026; the repository \cite{OpenAIrepo} dates from September 2026). We do
+not quote its Theorem~1.1, and we do not quote its Proposition~1.2 as stated: that proposition
+asserts only that each $b+Qt+s$ is composite. We use
+Proposition~\ref{prop:translates}, which keeps the prime divisor that its proof produces, and
+the estimates (A) and (B) of Section~\ref{sec:cover}. All three are proved in our Lean
+development, on top of Mathlib; none is assumed.
 
 Throughout, $x$ is a large real number, $Q$ is the product of all primes $p\le x$,
 $\log_2=\log\log$ and $\log_3=\log\log\log$, and ``for large $x$'' means for all $x$ beyond a
@@ -63,27 +79,22 @@ bound that may depend on the constants fixed before it.
 
 \section{Prior work}
 
-Long runs of composite integers are built by the Erd\H{o}s--Rankin covering construction;
-see Ford, Green, Konyagin, Maynard and Tao \cite{FGKMT} and, most recently, OpenAI
-\cite{OpenAI}. From the discussion of Problem \#1139 \cite{forum}:
-\begin{itemize}
-\item Przemek Chojecki (28 January 2026) reformulated the problem as a $2$-fold covering
-problem: if residue classes with distinct primes cover every $j\in[1,n]$ at least twice, the
-Chinese remainder theorem gives an interval of integers with $\Omega\ge3$. Earlier comments by
-Chojecki and Terence Tao connected the problem to Erd\H{o}s--Rankin and
-Maynard/Ford--Green--Konyagin--Tao prime-gap methods and to Problem \#689. Woett surveyed the
-literature.
-\item gavinsherry (29 April 2026) posted an AI-assisted covering-reduction note
-\cite{gist} with a threefold sparse-cover criterion and a twofold small-prime criterion.
-\item Liam Price (19 June 2026) posted a claimed solution produced with GPT Pro, using a
-hypergraph-covering argument based on the Green--Tao linear forms theorem. Nat Sothanaphan
-screened it and found no issues apart from a typo. That proof has priority over this one.
-\item Linmiao Xu (5 October 2026) posted a Lean proof of the formal-conjectures statement
-conditional on a hypothesis standing in for the Green--Tao theorem.
-\end{itemize}
-A Lean proof of the same statement by Bruce Lee, using residue averaging, smooth-number bounds
-and a second-moment argument, was entered in the Palomar registry on 24 November 2026
-\cite{Lee}; it was not used here.
+The problem was discussed on its forum thread \cite{forum}. On 28 January 2026 Przemek
+Chojecki reformulated it as a $2$-fold covering problem, and comments by Chojecki and Terence
+Tao related it to the Erd\H{o}s--Rankin and Ford--Green--Konyagin--Maynard--Tao prime-gap
+methods \cite{FGKMT} and to Problem \#689. On 29 April 2026 gavinsherry posted covering
+criteria \cite{gist}. On 19 June 2026 Liam Price posted a proof produced with GPT Pro, which
+applies the Green--Tao theorem on linear equations in primes through a hypergraph covering, and
+submitted it as a proof claim on 15 July 2026 \cite{claim}; Nat Sothanaphan reported a
+screening that found a typo, and we know of no verification of it. On 5 October 2026 Linmiao Xu
+posted a Lean proof of the formal-conjectures statement conditional on a hypothesis standing in
+for the Green--Tao theorem. The Lean proof described here was archived on Zenodo on 15 November
+2026 \cite{Zenodo}; Erd\H{o}s Problem a Day rebuilt it on 16 November and credits it to Logan
+Eberwein \cite{EPAD}. On 24 November 2026 Bruce Lee registered a Lean proof on Palomar
+\cite{Lee}. Lee's proof follows a third route, neither Price's nor ours: an Erd\H{o}s--Rankin
+construction with residues chosen by averaging, smooth-number bounds and a second-moment
+argument, with no results on linear equations in primes and without the input from
+\cite{OpenAI} described above.
 
 \section{Short translates with a prime divisor}
 
@@ -124,7 +135,7 @@ has some $p\in P$ with $n\equiv r_s(p)\pmod p$. Take $t=n+1$. The size bound fol
 $p\le Y$, Lemma~\ref{lem:sizeQ} and $t\ge1$. (For $S$ empty take $t=1$.)
 \end{proof}
 
-\section{The covering construction}
+\section{The covering construction}\label{sec:cover}
 
 A \emph{residue system} is a choice of $a_p\in\{0,\dots,p-1\}$ for each prime $p\le x$; say
 $p$ \emph{hits} $j$ if $j\equiv a_p\pmod p$.
@@ -252,7 +263,8 @@ Mathlib at the revision pinned there. It extends the Apache-2.0 formalization
 without changing any existing statement or proof, and adds \lean{Erdos1139Cover.lean} and
 \lean{Erdos1139Sketch.lean}. The file \lean{Erdos1139Official.lean} contains the statement of
 \cite{FC} at commit \lean{7db2ea3} and proves it; \lean{Statement.lean} restates it with its
-definitions. The proofs contain no \lean{sorry} and no \lean{native_decide}, and
+definitions. None of the files imported by \lean{Erdos1139Official.lean} other than Mathlib
+contains \lean{sorry}, \lean{axiom} or \lean{native_decide}, and
 \lean{erdos_1139} depends only on the axioms \lean{propext}, \lean{Classical.choice} and
 \lean{Quot.sound}. Erd\H{o}s Problem a Day rebuilt release 1139-v2.0 on 16 November 2026 and
 confirmed those axioms \cite{EPAD}.
@@ -293,12 +305,14 @@ says ``The proof is due to GPT 6 Astra.''
 
 \begin{thebibliography}{99}
 \bibitem{EP} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#1139},
-\url{https://www.erdosproblems.com/1139}.
+\url{https://www.erdosproblems.com/1139}, accessed 2026-12-25.
 \bibitem{FC} Google DeepMind, \emph{formal-conjectures},
 \lean{FormalConjectures/ErdosProblems/1139.lean}; Copyright 2026 The Formal Conjectures
 Authors, Apache-2.0, \url{https://github.com/google-deepmind/formal-conjectures}.
 \bibitem{forum} Discussion thread of Erd\H{o}s Problem \#1139,
 \url{https://www.erdosproblems.com/forum/thread/1139}.
+\bibitem{claim} L.~Price, proof claim for Erd\H{o}s Problem \#1139, submitted 15 July 2026,
+\url{https://www.erdosproblems.com/forum/thread/1139/proof-claims}.
 \bibitem{gist} gavinsherry,
 \url{https://gist.github.com/gavinsherry/59208407035b37acc83b4165305a88b5}.
 \bibitem{FGKMT} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao, \emph{Long gaps between
@@ -307,7 +321,10 @@ primes}, J. Amer. Math. Soc. \textbf{31} (2018), 65--105.
 \url{https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/long_gaps.pdf}.
 \bibitem{OpenAIrepo} OpenAI, \emph{LongGapsBetweenPrimes} (Lean 4),
 \url{https://github.com/openai/LongGapsBetweenPrimes}, commit \lean{03a1190}.
-\bibitem{Lee} B.~Lee, Palomar registry entry PALOMAR-2026-11-24-000011,
+\bibitem{Zenodo} L.~Eberwein, Lean proof of Erd\H{o}s Problem \#1139, release 1139-v2.0,
+Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24241059}.
+\bibitem{Lee} B.~Lee, \emph{Erd\H{o}s Problem 1139: unbounded gaps between integers with at most
+two prime factors}, Palomar registry, PALOMAR-2026-11-24-000011 v1, 24 November 2026,
 \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-24-000011}.
 \bibitem{EPAD} Erd\H{o}s Problem a Day,
 \url{https://erdosproblemaday.com/day/1139-eberwein-lean-proof-rebuilt}.
