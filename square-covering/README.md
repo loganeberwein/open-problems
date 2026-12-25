@@ -18,7 +18,13 @@ translate.
 * `k = 1, 2`: known, cited, not formalized.
 
 This is the statement listed as Soifer's conjecture on the Open Problem Garden. Soifer's stronger
-form, that `k² + O(1)` unit squares are not enough, is **not** addressed.
+form, that `k² + O(1)` unit squares are not enough, is not addressed by the work in this folder. It is
+proved for all sufficiently large `n` in the Lean development
+[lean4human/L4H-…-UnitSquareCoverExcessTendsToInfinity](https://github.com/lean4human/L4H-20261216-232551-51B7-UnitSquareCoverExcessTendsToInfinity)
+(commit `cd6e110`): for every `K` there is an `N` such that for all `n ≥ N` no square of side greater
+than `n` is covered by `n² + K` unit squares. Our result covers every `k ≥ 3` for `n² + 1`. We built
+it with its pinned toolchain (Lean 4.35.0); its final theorem `wishpool_solution` depends only on
+`propext`, `Classical.choice` and `Quot.sound`.
 
 ## What has been checked, and how
 
