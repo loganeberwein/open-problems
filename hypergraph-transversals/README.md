@@ -55,7 +55,7 @@ Numbers are those of the [degree-three paper](../papers/degree-three-hypergraphs
 | I 5.6: 44τ ≤ 9n+7m on two classes | `henningYeo_noTwoBig`, `henningYeo_fewBig` | none |
 | I 6.1 (Füredi) | `furedi_three` | Lean takes rational weights; the paper does not restrict them to be rational |
 | I 6.2: 10τ ≤ n+3m, 7-uniform, Δ ≤ 3 | `cm7` | none |
-| I 6.3: 3/14 ≤ θ₃,₇ ≤ 8/35 | `theta37_ge`, `theta37_le_CM` | none |
+| I 6.3: 3/14 ≤ θ₃,₇ ≤ 67/294 | `theta37_ge`, `theta37_le` | none |
 | II 3.3: Δ ≤ 4 gives 270τ+n₄ ≤ 45n+60m | `sharper` | none |
 | II 3.4: 270τ ≤ 48n+55m, 243τ ≤ 46(n+m), 4-regular 135τ ≤ 46n | `twoSeventy_unconditional`, `twoFortyThree_unconditional`, `fourRegular_fortySix` | none |
 | II: c₅ ≤ 46/243; θ₄,₅ ≤ 46/135 | `c5_upper_fortySix`, `sSup_ratios4_le_fortySix` | none |

@@ -30,7 +30,7 @@ and $\tau\le 3n/10$ for $3$-regular hypergraphs, which is best possible: $\theta
 This settles the case $k=5$ of two conjectures of Henning and Yeo (their Conjectures 12 and
 13 in \cite{HY}), also for edge multisets. We give a $3$-regular $k$-uniform example with
 $\tau=3$ and $n=2k$ for every odd $k\ge5$, so that the bound of Conjecture 13, if true, is attained
-for every $k\ge2$; we show $3/14\le\theta_{3,7}\le 8/35$. We also give several further classes on which $44\tau\le 9n+7m$ holds, and the bound
+for every $k\ge2$; we show $3/14\le\theta_{3,7}\le 67/294$. We also give several further classes on which $44\tau\le 9n+7m$ holds, and the bound
 $85\tau\le 18n+14m$. All theorems are unconditional and formalized in Lean~4.
 \end{abstract}
 
@@ -63,7 +63,7 @@ by an explicit example for every odd $k\ge5$, and hence, with the examples of
 \item Theorem \ref{thm:two} and Section \ref{sec:partial}: $288\tau\le51n+59m$ for
 all $5$-uniform hypergraphs, $85\tau\le18n+14m$ in general, and $44\tau\le9n+7m$ on further
 classes.
-\item Section \ref{sec:seven}: $3/14\le\theta_{3,7}\le8/35$, and a $6$-uniform example with
+\item Section \ref{sec:seven}: $3/14\le\theta_{3,7}\le67/294$, and a $6$-uniform example with
 $\Delta=3$ and $8\tau=n+2m+1$.
 \end{itemize}
 
@@ -472,12 +472,26 @@ gives $\tau\le m-|M|$. Finally $7m=\sum d\le n+e(G)$.
 \end{proof}
 
 \begin{theorem}\label{thm:37}
-$3/14\le\theta_{3,7}\le8/35$.
+$3/14\le\theta_{3,7}\le67/294$.
 \end{theorem}
 \begin{proof}
-The lower bound is Theorem \ref{thm:odd} with $k=7$. For the upper bound apply Theorem
-\ref{thm:cm} to a $3$-regular hypergraph, where $7m=3n$.
+The lower bound is Theorem \ref{thm:odd} with $k=7$. For the upper bound let $H$ be
+$3$-regular, so $7m=3n$. View each vertex as the set of its three edges; this is a
+$3$-uniform multi-hypergraph on $E$, and weight $1/7$ on every vertex is a fractional
+matching of it. Theorem \ref{thm:furedi} gives a set $X$ of vertices of $H$, no two in a
+common edge, with $|X|\ge 3n/49$. Delete from each edge the vertex it has in $X$, or any
+vertex if it has none. The result is a $6$-uniform hypergraph on $V\setminus X$ with at most
+$m$ edges and $\Delta\le3$, and a transversal of it is a transversal of $H$. By the bound
+$6\tau\le n+m$ for such hypergraphs \cite{Six},
+\[
+6\tau(H)\le n-|X|+m\le n-\frac{3n}{49}+\frac{3n}{7}=\frac{67}{49}\,n .\qedhere
+\]
 \end{proof}
+
+A separate paper \cite{Six} claims that $\theta_{3,7}=3/14$. Its argument for uniformity
+seven is not yet verified in Lean, and it is not used here.
+
+Theorem \ref{thm:cm} by itself gives $\theta_{3,7}\le8/35$.
 
 \begin{proposition}
 There is a $6$-uniform hypergraph with $n=27$, $m=10$, $\Delta=3$ and $\tau=6$. Thus
@@ -520,7 +534,8 @@ Theorem \ref{thm:classes} & \lean{Hypergraph.henningYeo_noTwoBig}, \lean{Hypergr
 Theorem \ref{thm:all} & \lean{HypergraphK.conjecture13_attained}\\
 Theorem \ref{thm:furedi} & \lean{furedi_three}\\
 Shannon's theorem, Theorem \ref{thm:cm} & \lean{Shannon.shannon}, \lean{HypergraphK.cm7}\\
-Theorem \ref{thm:37} & \lean{HypergraphK.theta37_ge}, \lean{HypergraphK.theta37_le_CM}\\
+Theorem \ref{thm:37} & \lean{HypergraphK.theta37_ge}, \lean{HypergraphK.theta37_le}\\
+$6\tau\le n+m$ \cite{Six}; $\theta_{3,7}\le8/35$ & \lean{HypergraphK.six_tau_le}, \lean{HypergraphK.theta37_le_CM}\\
 Uniformity-six example & \lean{HypergraphK.T27_obstruction}\\
 \bottomrule
 \end{longtable}
@@ -546,6 +561,9 @@ Combinatorica 1 (1981), 155--162.
 J.\ Graph Theory 105 (2024), 468--485.
 \bibitem{Shan} E.~Shan, \emph{Upper bounds on the transversal number of intersecting
 hypergraphs and applications to finite geometry}, arXiv:2612.20621 (2026).
+\bibitem{Six} L.~Eberwein, \emph{Transversals in $6$-, $7$- and $9$-uniform hypergraphs of
+maximum degree three}, manuscript (2026), \url{https://github.com/loganeberwein/open-problems},
+\texttt{papers/degree-three-seven-nine}.
 \bibitem{Sh} C.~E.~Shannon, \emph{A theorem on coloring the lines of a network}, J.\ Math.\ Phys.\ 28
 (1949), 148--151.
 \bibitem{St} M.~Stehl\'ik, \emph{Minimal connected $\tau$-critical hypergraphs}, Graphs
