@@ -142,3 +142,6 @@ import CliqueFactors
 #print axioms CliqueFactors.Three.Rt.hits
 #print axioms CliqueFactors.Three.Rt.exchange
 #print axioms CliqueFactors.Three.Rt.lemmaK
+#print axioms CliqueFactors.Three.Rt.move
+#print axioms CliqueFactors.Three.Rt.exact
+#print axioms CliqueFactors.Three.Rt.gain
