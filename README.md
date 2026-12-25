@@ -31,9 +31,9 @@ that failed are recorded too, so nobody has to repeat them.
 
 ## Partial results
 
-See [`partial/README.md`](partial/README.md) for the index: 35 folders so far, including
-the Althöfer Collatz-variant prizes. Apart from one AI-checked note (`erdos-sos-alternative-proof`), nothing in `partial/` claims to solve the problem it
-is filed under.
+See [`partial/README.md`](partial/README.md) for the index. It includes Erdős #1141, proved there
+only conditionally on GRH. Nothing in `partial/` claims to solve the problem it is filed under
+unconditionally.
 
 ## AI use
 
