@@ -11,6 +11,7 @@ import Hypergraph5.Target2
 import Hypergraph5.Target4Sup
 import Hypergraph5.Theta3
 import Hypergraph5.PairGadget
+import Hypergraph5.Theta6Base
 
 open Hypergraph
 
@@ -573,3 +574,8 @@ end
 #print axioms HypergraphK.split
 #print axioms HypergraphK.forced_apart
 #print axioms HypergraphK.pair_gadget
+#print axioms HypergraphK.sum_deg_eq_mul
+#print axioms HypergraphK.defect_eq_sum
+#print axioms HypergraphK.defect_nonneg
+#print axioms HypergraphK.two_k_le_defect_of_one
+#print axioms HypergraphK.three_edges_card

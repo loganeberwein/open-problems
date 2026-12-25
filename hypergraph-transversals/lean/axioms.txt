@@ -711,3 +711,8 @@ Hypergraph.section5_connected_critical (H : Hypergraph) (hviol : 3 * (H.V.card +
 'HypergraphK.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HypergraphK.forced_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HypergraphK.pair_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.sum_deg_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.defect_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.defect_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.two_k_le_defect_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.three_edges_card' depends on axioms: [propext, Classical.choice, Quot.sound]

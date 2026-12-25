@@ -35,3 +35,4 @@ import Hypergraph5.Q5
 import Hypergraph5.Restore
 import Hypergraph5.Theta3
 import Hypergraph5.PairGadget
+import Hypergraph5.Theta6Base
