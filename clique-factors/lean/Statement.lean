@@ -2,6 +2,7 @@ import CliqueFactors.Sharp
 import CliqueFactors.Target6
 import CliqueFactors.Target7
 import CliqueFactors.Target9
+import CliqueFactors.Two.Final
 
 /-!
 # The headline statements, with the definitions they depend on
@@ -108,5 +109,18 @@ theorem theorem_C_unconditional (G : SimpleGraph V) [DecidableRel G.Adj]
     (T : Finset V) (hT : T.card = m) (indep : ∀ a ∈ T, ∀ b ∈ T, ¬ G.Adj a b) :
     HasCliqueFactor G 4 :=
   CliqueFactors.theorem_C_unconditional G m e he h T hT indep
+
+/-- two vertices below `(r - 1) m` allowed: all `r ≥ 2`, `m ≥ 1` -/
+theorem bkt_two_deficient (G : SimpleGraph V) [DecidableRel G.Adj] (r m : ℕ) (hr : 2 ≤ r)
+    (hm : 1 ≤ m) (e : Fin (r * m) ≃ V) (hmono : Monotone fun i => G.degree (e i))
+    (hbkt : BKT G r m e) (h3 : ∀ i : Fin (r * m), i.val = 2 → (r - 1) * m ≤ G.degree (e i)) :
+    HasCliqueFactor G r :=
+  CliqueFactors.bkt_two_deficient G r m hr hm e hmono hbkt h3
+
+/-- the Balogh–Kostochka–Treglown conjecture for `m ≤ 3` and every `r ≥ 2` -/
+theorem bkt_m_le_three (G : SimpleGraph V) [DecidableRel G.Adj] (r m : ℕ) (hr : 2 ≤ r)
+    (hm : 1 ≤ m) (hm3 : m ≤ 3) (e : Fin (r * m) ≃ V) (hmono : Monotone fun i => G.degree (e i))
+    (hbkt : BKT G r m e) : HasCliqueFactor G r :=
+  CliqueFactors.bkt_m_le_three G r m hr hm hm3 e hmono hbkt
 
 end Statement

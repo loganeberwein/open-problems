@@ -15,8 +15,8 @@
 
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 
-\title{Degree sequences and clique factors: one deficient vertex for all $r$,\\
-the case $r=3$, and an independent-set case for $r=4$}
+\title{Degree sequences and clique factors: two deficient vertices for all $r$,\\
+and the Balogh--Kostochka--Treglown conjecture for $m\le3$}
 \author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
 \date{December 2026}
 
@@ -26,13 +26,12 @@ the case $r=3$, and an independent-set case for $r=4$}
 \begin{abstract}
 Balogh, Kostochka and Treglown conjectured that a graph on $rm$ vertices whose sorted
 degrees satisfy $d_i\ge (r-2)m+i$ for $i<m$ and $d_{m+1}\ge (r-1)m$ has a $K_r$-factor.
-We prove it when only one vertex has degree below $(r-1)m$: if $d_1\ge (r-2)m+1$ and
-$d_2\ge (r-1)m$ then there is a $K_r$-factor, for every $r\ge 2$. For $r=4$ the bound on
-$d_1$ cannot be lowered when $m\ge 2$. We also prove the conjecture for $r=4$ when the
-graph has an independent set of size $m$, and for $r=4$, $m=2$. The case $r=3$, used
-for the independent-set result, is a theorem of Li and Zhang; we include a proof, following
-theirs, because it is part of the machine-checked chain. All statements are verified in
-Lean~4 with Mathlib.
+We prove it when at most two vertices have degree below $(r-1)m$, for every $r\ge2$ and
+$m\ge1$, and we prove the full conjecture for $m\le3$ and every $r\ge2$. For $r=4$ the bound
+on $d_1$ cannot be lowered when $m\ge2$. We also prove the conjecture for $r=4$ when the
+graph has an independent set of size $m$. The case $r=3$, used for the last result, is a
+theorem of Li and Zhang; we include a proof, following theirs, because it is part of the
+machine-checked chain. All theorems are verified in Lean~4 with Mathlib.
 \end{abstract}
 
 \section{Introduction}
@@ -57,18 +56,18 @@ bounds is sharp.
 
 \paragraph{Results.}
 \begin{itemize}[nosep]
-\item \textbf{One deficient vertex} (Theorem~\ref{thm:B}): for all $r\ge2$, $m\ge1$,
-$d_1\ge (r-2)m+1$ and $d_2\ge (r-1)m$ imply a $K_r$-factor. We are not aware of an earlier
-statement of this for all $r$.
+\item \textbf{Two deficient vertices} (Theorem~\ref{thm:two}): for all $r\ge2$, $m\ge1$,
+$\mathrm{BKT}(r,m)$ together with $d_3\ge (r-1)m$ implies a $K_r$-factor. We are not aware of
+an earlier statement of this for all $r$.
+\item \textbf{The conjecture for $m\le3$} (Theorem~\ref{thm:mthree}): for every $r\ge2$.
 \item \textbf{Sharpness} (Theorem~\ref{thm:sharp}): for $r=4$ and $m\ge2$ the bound on
 $d_1$ cannot be lowered; at $m=1$ it can.
 \item \textbf{$r=4$ with a large independent set} (Theorem~\ref{thm:C}): if $G$ satisfies
 $\mathrm{BKT}(4,m)$ and has an independent set of size $m$, then $G$ has a $K_4$-factor.
-\item \textbf{$r=4$, $m=2$} (Theorem~\ref{thm:D}).
 \item Sharpness examples for individual indices of $\mathrm{BKT}(4,m)$
 (Section~\ref{sec:sharp}); the phenomenon itself is in \cite{BKT}.
 \end{itemize}
-The general conjecture for $r=4$, including $m=3$, is not settled here.
+The conjecture for $m\ge4$ is not settled here.
 
 \section{The complement form}
 
@@ -230,6 +229,66 @@ In $\overline G$ the first vertex has degree at most $rm-1-(r-2)m-1=2m-2$ and al
 most $m-1$. Apply Theorem~\ref{thm:aux}.
 \end{proof}
 
+\section{Two deficient vertices, and $m\le3$}\label{sec:two}
+
+Throughout this section $F$ is the complement, $D$ is the degree in $F$, a vertex is
+\emph{normal} if $D(v)\le m-1$, and ``equitable'' means a proper colouring with $m$ classes of
+size $r$.
+
+\begin{theorem}\label{thm:F}
+Let $F$ have $rm$ vertices and let $u\ne w$ with $D(u)\le 2m-2$, $D(w)\le 2m-3$ and every
+other vertex normal. Then $F$ has an equitable colouring.
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+Let $r\ge2$, $m\ge1$, and let $G$ satisfy $\mathrm{BKT}(r,m)$ and $d_3\ge(r-1)m$. Then $G$
+has a $K_r$-factor.
+\end{theorem}
+
+For $m=1$ the complement has no edges. For $m=2$ the two exceptional vertices may both have
+$D=2$, which is treated directly. For $m\ge3$ this is Theorem~\ref{thm:F} applied to
+$\overline G$.
+
+\begin{theorem}\label{thm:mthree}
+Let $r\ge2$ and $1\le m\le3$. Every graph on $rm$ vertices satisfying $\mathrm{BKT}(r,m)$
+has a $K_r$-factor.
+\end{theorem}
+
+For $m\le2$ this follows from Theorem~\ref{thm:two}, since $d_3\ge d_{m+1}$.
+
+\subsection*{Outline of the proofs}
+The following is an outline; the complete argument is the Lean development. A \emph{state} with
+root $S$ (independent, $|S|=r-1$) is a proper $m$-colouring in which $S$ is a class, one other
+class has $r+1$ vertices and the rest have $r$, with arcs, the set $\mathcal A$ of accessible
+classes, $a=|\mathcal A|$, $q=m-a$ and $B$ as in the proof of Theorem~\ref{thm:A}. The root never
+changes, so that $a$ can be used as a potential.
+
+\smallskip\noindent\textbf{Two counts.} For a class $V\in\mathcal A$, summing over $z\in V$
+gives $2|B|\le\sum_{z\in V}\bigl(N_B(z)+\#\{y:z\text{ is solo for }y\}\bigr)$, where $N_B(z)$
+is the number of neighbours of $z$ in $B$. For a set of accessible classes, each avoidable by
+all the others, one counts solo partners of the vertices of $B$ as in steps 5 and 6 of
+Theorem~\ref{thm:A}.
+
+\smallskip\noindent\textbf{One unrestricted vertex.} If every vertex outside $S\cup\{w\}$ is
+normal, and some state with root $S$ has $w$ in an accessible class and $a\ge3$, then $F$ has
+an equitable colouring, whatever $D(w)$ is. One takes a state with $a$ maximum and, among
+those, with the class of $w$ nearest the root, and applies the two counts to a minimal set of
+classes cut off by one class.
+
+\smallskip\noindent\textbf{Theorem~\ref{thm:F}.} Since $D(u)+(r-2)(m-1)\le r(m-1)$, a root
+$S\ni u$, $S\not\ni w$ always has $a\ge2$. If $w$ is accessible and $a\ge3$, use the statement
+above. If $w$ is accessible and $a=2$, either $a$ can be increased, or the half count on the
+class of $w$ reads $2(qr+1)\le 2qr+1$; this is where $D(w)\le 2m-3$ is needed. If $w\in B$,
+either one exchange makes $w$ accessible with $a\ge3$, or the two counts apply again; this
+uses a description of the non-equitable graphs on $qr$ vertices with one vertex of degree at
+most $2q-1$ and the rest of degree at most $q-1$ (\lean{exceptional}). A state with a suitable
+root is obtained by induction on the number of edges.
+
+\smallskip\noindent\textbf{$m=3$.} The degrees in $F$ are at most $4,3,3$ and then at most
+$2$. For a root that is not dominating one has $a=2$, $q=1$ and $B$ independent, and exchanges
+together with the half count give a contradiction. The remaining roots are changed as above
+or coloured by Theorem~\ref{thm:aux}.
+
 \section{Sharpness}\label{sec:sharp}
 
 In each construction below, the vertex set is split into parts, and two different parts are
@@ -281,7 +340,7 @@ $3m-1$. A vertex outside $T$ has $m+1$ neighbours in $T$ and at least $(3m-2)-(m
 outside, so degree at least $3m$.
 \end{proof}
 
-\section{$r=4$ with $m=2$}
+\section{A direct proof for $r=4$, $m=2$}
 
 \begin{theorem}[Theorem D]\label{thm:D}
 Every graph on $8$ vertices satisfying $\mathrm{BKT}(4,2)$ has a $K_4$-factor.
@@ -569,6 +628,10 @@ Theorem~\ref{thm:HS}, factor form & \lean{hajnal_szemeredi_cliqueFactor}\\
 Theorem~\ref{thm:HS}, equitable form & \lean{hajnal_szemeredi_equitable}\\
 Theorem~\ref{thm:aux} & \lean{theorem_B_aux}\\
 Theorem~\ref{thm:B} & \lean{theorem_B}\\
+Theorem~\ref{thm:F} & \lean{twoHigh}\\
+Theorem~\ref{thm:two} & \lean{bkt_two_deficient}\\
+Theorem~\ref{thm:mthree} & \lean{bkt_m_le_three}\\
+One unrestricted vertex (Section~\ref{sec:two}) & \lean{inside}\\
 Complement equivalences & \lean{bkt_iff_star}, \lean{cliqueFactor_iff_equitable}\\
 Theorem~\ref{thm:sharp} & \lean{sharpness}\\
 Remark on $m=1$ & \lean{sharp_degree_B_one}, \lean{m_one_factor}\\

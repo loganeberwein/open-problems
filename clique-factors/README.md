@@ -1,10 +1,17 @@
-# Clique factors: Hajnal–Szemerédi in Lean and an exact case of the Balogh–Kostochka–Treglown conjecture
+# Clique factors: the Balogh–Kostochka–Treglown conjecture for two deficient vertices and for m ≤ 3
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313
 
 ## Results
 
-Theorem numbers are those of the [paper](../papers/clique-factors/paper.pdf). Lean names are in the namespace `CliqueFactors`.
+The two headline results:
+
+- **Two deficient vertices, every r ≥ 2 and m ≥ 1:** BKT(r,m) and d₃ ≥ (r−1)m give a K_r-factor (`bkt_two_deficient`).
+- **The conjecture for m ≤ 3, every r ≥ 2** (`bkt_m_le_three`).
+
+The complement form behind them is `twoHigh` (D(u) ≤ 2m−2, D(w) ≤ 2m−3, all other degrees ≤ m−1 give an equitable colouring). See also [TWO-DEFICIENT-NOTES.md](TWO-DEFICIENT-NOTES.md), whose section 5 is not part of the verified results.
+
+Theorem numbers below are those of the [paper](../papers/clique-factors/paper.pdf). Lean names are in the namespace `CliqueFactors`.
 
 | Paper | Statement | Lean |
 |---|---|---|
@@ -19,7 +26,7 @@ Theorem numbers are those of the [paper](../papers/clique-factors/paper.pdf). Le
 | Theorem 7.1 (r = 3, Li–Zhang) | BKT(3,m) on 3m vertices gives a triangle factor | `liZhang_r3` |
 | Theorem 8.1 (C) | BKT(4,m) with an independent set of size m gives a K₄-factor | `theorem_C_unconditional` |
 
-Theorem B is the case of the Balogh–Kostochka–Treglown conjecture (Electron. J. Combin. 2013, Conjecture 7) in which at most one vertex has degree below (r−1)m. For r = 2 it follows from Chvátal's theorem and for r = 3 from Li–Zhang (arXiv:2612.07708); for r ≥ 4 we found no prior result implying it. The general r = 4 conjecture remains open.
+Theorem B is the case of the Balogh–Kostochka–Treglown conjecture (Electron. J. Combin. 2013, Conjecture 7) in which at most one vertex has degree below (r−1)m; `bkt_two_deficient` extends it to two such vertices. For r = 2 it follows from Chvátal's theorem and for r = 3 from Li–Zhang (arXiv:2612.07708); for r ≥ 4 we found no prior result implying it. The conjecture for m ≥ 4 is not settled here.
 
 We found no earlier formalization of the Hajnal–Szemerédi theorem in Lean, Isabelle or Coq; Mathlib v4.37.1 lists only its title.
 
@@ -31,6 +38,8 @@ A K_r-factor is `HasCliqueFactor G r`; an equitable m-colouring with classes of 
 
 | Paper | Lean statement | Difference |
 |---|---|---|
+| two deficient vertices: BKT(r,m) and d₃ ≥ (r−1)m give a K_r-factor | `bkt_two_deficient` | none |
+| the conjecture for m ≤ 3, every r ≥ 2 | `bkt_m_le_three` | none |
 | 3.1 (A): F on km vertices, S independent of size k−1, x ∉ S, F−(S∪{x}) equitably (m−1)-colourable, d(v) ≤ m−1 off S, Σ_S d ≤ k(m−1), and Hajnal–Szemerédi for fewer colours. Then F is equitably m-colourable | `theorem_A` | **Lean is stronger:** it has no Hajnal–Szemerédi hypothesis |
 | 3.2 (Hajnal–Szemerédi), three forms | `hajnal_szemeredi_complement`, `..._cliqueFactor`, `..._equitable` | none |
 | 4.2 (B): r ≥ 2, d₁ ≥ (r−2)m+1 and d₂ ≥ (r−1)m give a K_r-factor | `theorem_B` | none |

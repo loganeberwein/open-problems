@@ -115,3 +115,20 @@ import CliqueFactors
 #print axioms CliqueFactors.LiZhang.factor_of_seq
 #print axioms CliqueFactors.liZhang_r3
 #print axioms CliqueFactors.theorem_C_unconditional
+
+/-! ### Two deficient vertices, `m ≤ 3`, and the obstruction at three deficient vertices -/
+#print axioms CliqueFactors.main1
+#print axioms CliqueFactors.oneHigh
+#print axioms CliqueFactors.exceptional
+#print axioms CliqueFactors.inside
+#print axioms CliqueFactors.two_classes
+#print axioms CliqueFactors.main2
+#print axioms CliqueFactors.twoHigh
+#print axioms CliqueFactors.threeHigh
+#print axioms CliqueFactors.bkt_two_deficient
+#print axioms CliqueFactors.bkt_m_le_three
+#print axioms CliqueFactors.Stuck.degrees
+#print axioms CliqueFactors.Stuck.start
+#print axioms CliqueFactors.Stuck.root_dom
+#print axioms CliqueFactors.Stuck.no_exchange
+#print axioms CliqueFactors.Stuck.colourable

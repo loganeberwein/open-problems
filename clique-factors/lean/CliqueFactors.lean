@@ -10,3 +10,5 @@ import CliqueFactors.LiZhang.Main
 import CliqueFactors.LiZhang.L35
 import CliqueFactors.LiZhang.Path
 import CliqueFactors.Target9
+import CliqueFactors.Two.Final
+import CliqueFactors.Two.Stuck

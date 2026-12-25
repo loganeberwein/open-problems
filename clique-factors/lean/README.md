@@ -15,21 +15,13 @@ Lean 4.37.1, Mathlib v4.37.1.
 | 4. Sharpness, r = 4 | **Proved for m ≥ 2. The statement as given is false at m = 1** (below). |
 | 5. Complement reformulation | Proved for every r ≥ 2. |
 | 6. Sharpness at every index | Proved: the five-part graphs, K_{m+1,m,m,m−1}, and T ∨ H. |
-| 7. Theorem D, small m | **Proved for m = 2 only. m = 3 is not formalized** (below). |
+| 7. Theorem D, small m | Proved for every m ≤ 3 and every r ≥ 2 (`bkt_m_le_three`); `m_two` is the earlier direct proof for r = 4, m = 2. |
+| 10. Two deficient vertices | Proved for every r ≥ 2 and m ≥ 1 (`bkt_two_deficient`; complement form `twoHigh`). |
 | 8. Theorem C | Proved with the external theorem as the named hypothesis `LiZhang_r3`. |
 | 9. Li–Zhang (arXiv:2612.07708) | **Proved.** `liZhang_r3 : LiZhang_r3`, so `theorem_C_unconditional` has no external hypothesis. |
 
 The only results that carry a named external hypothesis are `theorem_C`, `theorem_C_complement` and
 `colour_rest` (hypothesis `LiZhang_r3`), and `liZhang_r3` discharges it.
-
-### Target 7 at m = 3
-
-The certified search asked for was not run in Lean. The research computation for this case visits
-16,411,769 labelled configurations on 12 vertices, which was judged far too large for kernel `decide`
-(not tried). Two parts of m = 3 already follow from the theorems
-here: a complement with at most one vertex of degree ≥ 3 (`theorem_B`), and a complement containing a
-triangle, that is, G with an independent set of size 3 (`theorem_C_unconditional`). The triangle-free
-complements with two or three vertices of degree ≥ 3 are not covered.
 
 ### Target 9: how the Lean proof relates to the paper
 
