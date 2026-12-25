@@ -31,9 +31,9 @@ that failed are recorded too, so nobody has to repeat them.
 
 ## Partial results
 
-See [`partial/README.md`](partial/README.md) for the index. It includes Erdős #1141, proved there
-only conditionally on GRH. Nothing in `partial/` claims to solve the problem it is filed under
-unconditionally.
+See [`partial/README.md`](partial/README.md) for the index. It includes Erdős #1141, derived there from GRH for
+Dirichlet L-functions (public Lean proof, not yet refereed); that derivation is not yet formalized, so
+the result is not yet fully Lean-verified.
 
 ## AI use
 

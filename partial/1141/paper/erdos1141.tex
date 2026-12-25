@@ -10,9 +10,11 @@
 \date{24 November 2026}
 \begin{document}
 \begin{abstract}
-Let $S$ be the set of integers $n\ge 2$ such that $n-k^2$ is prime for every $k\ge1$ with $k^2<n$ and $(k,n)=1$. Alexeev, Putterman, Sawhney, Sellke and Valiant proved that $S$ is finite, but their argument goes through Siegel's theorem and gives no bound. Assuming the Generalized Riemann Hypothesis for Dirichlet $L$-functions, which has since been proved by Alp\"oge, we show that $S$ consists of exactly the $41$ known terms of OEIS A214583; in particular $1722$ is the largest. The proof combines an explicit Ankeny-type bound for a small prime $p\nmid n$ modulo which $n$ is a square, a sieve count over residue classes modulo $6p$, and an exhaustive search below $1.18\cdot10^{12}$.
+Let $S$ be the set of integers $n\ge 2$ such that $n-k^2$ is prime for every $k\ge1$ with $k^2<n$ and $(k,n)=1$. Alexeev, Putterman, Sawhney, Sellke and Valiant proved that $S$ is finite, but their argument goes through Siegel's theorem and gives no bound. Assuming the Generalized Riemann Hypothesis for Dirichlet $L$-functions, we show that $S$ consists of exactly the $41$ known terms of OEIS A214583; in particular $1722$ is the largest. The proof combines an explicit Ankeny-type bound for a small prime $p\nmid n$ modulo which $n$ is a square, a sieve count over residue classes modulo $6p$, and an exhaustive search below $1.18\cdot10^{12}$.
 \end{abstract}
 \maketitle
+
+\noindent\textbf{Erratum (December 2026).} Lemma~\ref{A} below is erroneous: it uses $C_1=0.047$, a typo in Table~1 of \cite{LM}, whereas their formula (1) gives $C_1=0.0869$ at $X_0=2^{11}$; and their table of $C_2$ was read transposed. Sections~3--5 and the threshold $1.165\cdot10^{12}$ should not be relied on. A corrected argument in exact arithmetic, with threshold $n\ge1{,}499{,}758{,}878$, is in the folder \texttt{exact/} next to this paper. The derivation of the theorem from GRH is not yet verified in Lean.
 
 \section{Statement}
 Erd\H{o}s asked (see \cite{Va99} and Erd\H{o}s Problem \#1141) whether $968$ is the largest $n$ with this property. That is false ($968-9=7\cdot137$), and the computationally known terms (A214583) end at $1722$. The question of infinitude was settled in \cite{APSSV} via a theorem of Pollack \cite{Po17}.
@@ -22,7 +24,7 @@ Assume GRH for Dirichlet $L$-functions. Then
 \[S=\{3,4,6,8,12,14,18,20,24,30,32,38,42,48,54,60,62,68,72,80,84,90,98,108,110,132,138,140,\]
 \[150,180,182,198,252,318,360,398,468,570,572,930,1722\}.\]
 \end{theorem}
-Since GRH for Dirichlet $L$-functions is now a theorem \cite{Al26}, the conclusion holds unconditionally, to the extent that \cite{Al26} is accepted.
+GRH for Dirichlet $L$-functions was announced by Alp\"oge \cite{Al26} and has a public Lean proof (\url{https://github.com/leanprover-community/riemann-hypothesis}); it is not yet refereed. Our derivation from it is not yet formalized.
 
 Throughout, $\omega(n)$ is the number of distinct prime factors of $n$, $\Lambda$ the von Mangoldt function and $\psi(y)=\sum_{m\le y}\Lambda(m)$.
 
@@ -39,7 +41,7 @@ $\bigl|\sum_{k\le X}\Lambda(k)\chi(k)(1-k/X)\bigr|\le C_2(m_0,X_0)\sqrt X\log m$
 For $X_0=2^{11}$: $C_1=0.047$, and (taking the larger of the even and odd tables) $C_2=1.541,1.381,1.217,1.105,1.026,0.969,0.927,0.896,0.874$ for $m_0=10,16,32,\dots,2048$.
 \end{lemma}
 
-\begin{lemma}\label{A}
+\begin{lemma}[erroneous, see the erratum]\label{A}
 Let $q=4n$, $\omega=\omega(n)$, and let $x>2^{11}$. Suppose every prime $p\le x$ with $p\nmid q$ has $\chi(p)=-1$. Then
 \[ \frac x2-0.047\sqrt x-2\omega\log x-A\sqrt x-2.07766\sqrt x\le 0, \]
 where $A=\max_{\text{rows } m_0\le f} C_2(m_0)\log\min(m_0',f)$, with $m_0'$ the next row ($m_0'=\infty$ for the last row). In particular $A\le\max(6.9,\;0.874\log 4n)$ when $f\ge10$.

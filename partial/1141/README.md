@@ -1,18 +1,28 @@
-# Erdős Problem #1141: 1722 is the largest [Conditional on GRH]
+# Erdős Problem #1141: 1722 is the largest [Reduction: from GRH; not yet fully Lean-verified]
 
 **Problem** ([erdosproblems.com/1141](https://www.erdosproblems.com/1141), OEIS [A214583](https://oeis.org/A214583)). Call $n$ *good* if $n-k^2$ is prime for every $k$ with $k^2<n$ and $\gcd(k,n)=1$. Erdős asked whether a specific number is the largest good $n$; the number he named (968) is wrong, and the known good numbers end at 1722. Alexeev–Putterman–Sawhney–Sellke–Valiant (arXiv:2604.06609) proved there are only finitely many, but their argument is ineffective (it goes through Siegel's theorem).
 
-**Result.** Assuming GRH for Dirichlet L-functions (announced by Alpöge, Nov 2026: Lean-certified, not yet refereed), the good $n \ge 2$ are exactly the 41 terms of A214583, so **1722 is the largest**.
+**Result.** From GRH for Dirichlet L-functions it follows that the good $n \ge 2$ are exactly the 41 terms of A214583, so **1722 is the largest**.
+
+**GRH.** GRH for Dirichlet L-functions was announced by Alpöge (November 2026) and has a public Lean proof, [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), whose own Comparator check allows only `propext`, `Classical.choice` and `Quot.sound`; we did not build it. The Lean FRO and Mathlib Initiative [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) certifies the Riemann Hypothesis and does not mention GRH. It is not yet refereed.
+
+**Our step.** Our own derivation from GRH, including the Lippmann–McGown explicit bound, is not yet formalized, so the #1141 result is **not yet fully Lean-verified**.
+
+**Correction (December 2026): the old Lemma A is erroneous.** The first version used $C_1=0.047$, which comes from a typo in Table 1 of Lippmann–McGown; their own formula (1) at $X_0=2^{11}$ gives $\gamma+2-\log4\pi+1.84/\sqrt{X_0}=0.0869$. It also read their $C_2$ table transposed. The corrected argument, in exact rational arithmetic, is in [`exact/`](exact/); it gives the threshold $n\ge1{,}499{,}758{,}878$. The files in `paper/` and `code/` are the old argument, kept for the record; only the exhaustive search (`code/s.c` and its logs) is still used.
 
 **Proof in plain terms.**
 1. Every good $n>4$ is even and not a perfect square (look at $k=1$).
-2. For such $n$, GRH gives a small prime $p$, at most about $4(\log 4n)^2$, with $p\nmid n$ and $n$ a square mod $p$. This uses the explicit bounds of Lippmann–McGown.
-3. Then $p$ divides $n-k^2$ for two residue classes of $k$ mod $p$. A sieve count shows at least two such $k<\sqrt n$ coprime to $n$ whenever $n\ge1.165\cdot10^{12}$. At most one of them can give $n-k^2=p$, so some $n-k^2$ is composite and $n$ is not good.
-4. A computer search of every $n<1.18\cdot10^{12}$ finds only the 41 known terms.
+2. For such $n$, GRH for $L(s,\chi_D)$ and Lippmann–McGown Prop. 1(2) give a small prime $p\nmid n$ with $n$ a square mod $p$.
+3. Then $p$ divides $n-k^2$ for $k$ in two residue classes mod $p$. A count shows that for every $n\ge1{,}499{,}758{,}878$ some such $k<\sqrt n$ coprime to $n$ has $n-k^2$ composite. The range up to $10^{500}$ is covered by exact computer sweeps and the rest by a hand argument (see [`exact/README.md`](exact/README.md)).
+4. The computer search of every $n<1.18\cdot10^{12}$ (`code/s.c`) finds only the 41 known terms.
 
-**Status.** Written proof: `paper/erdos1141.pdf`. Not machine-checked in Lean. The numerical parts (step 3 for $1.165\cdot10^{12}\le n\le10^{20050}$, and step 4) are computer verifications; the code and logs are in `code/`.
+**Status.** **No part of our derivation is verified in Lean yet**: Lippmann–McGown Prop. 1(2) is not in current Mathlib. Formalizing the implication from that explicit bound would be a first step and would not by itself verify the result. The written argument is `exact/README.md`; there is no corrected paper yet. The numerical parts are computer verifications.
 
-**Files** (`code/`)
+**Files** (`exact/`, current)
+- `exact1141.py`, `sweep3.py`, `final_sweep.py`, `block_sweep.py`: the exact sweeps (need `sympy`).
+- `maxcov.c`, `jm.py`, `bf.py`: the exact cover table and its brute-force cross-check.
+
+**Files** (`code/`, old argument)
 - `s.c`: exhaustive search. Build with `gcc -O3 -o s s.c`, run with `./s LO HI`.
 - `lemA2.py`, `final2.py`: floating-point verification of Lemmas A and B (mpmath at 50 digits; no interval arithmetic). They import `n0.py` and `final.py`; run `python3 final2.py`.
 - `tail.py`: sanity check of the tail inequalities ($n\ge10^{20050}$).
