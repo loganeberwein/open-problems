@@ -33,7 +33,8 @@ that failed are recorded too, so nobody has to repeat them.
 
 See [`partial/README.md`](partial/README.md) for the index. It includes Erdős #1141, derived there from GRH for
 Dirichlet L-functions (public Lean proof, not yet refereed); that derivation is not yet formalized, so
-the result is not yet fully Lean-verified.
+the result is not yet fully Lean-verified. Apart from erdos-sos-alternative-proof, a Lean-checked second proof of a
+problem others solved first, nothing in partial/ claims to solve the problem it is filed under.
 
 ## AI use
 

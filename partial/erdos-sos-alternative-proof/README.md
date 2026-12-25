@@ -72,6 +72,6 @@ The last command should reproduce `axioms.txt`. `lake env leanchecker ErdosSos` 
 
 ## AI use
 
-The argument, this rewrite, the formalisation and the checks were made with Claude (Anthropic). Claude is a tool, not an author. No human expert has reviewed the text; the Lean statements are what to check.
+The proof was found and checked with Claude (Anthropic) and formalized in Lean with Claude; the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

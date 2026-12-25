@@ -1,6 +1,6 @@
 # Partial results
 
-Partial results, reductions, verified computations and documented dead ends from an AI-assisted research program on open problems, mostly Erdős problems (erdosproblems.com). Lean-verified results live in the folders at the top level of this repository. Nothing here claims to solve the problem it is filed under, with one exception: `erdos-sos-alternative-proof` is a Lean-checked second proof of a problem that others solved first. Claims of a full proof that are not yet formalized are kept off `main`, on the branch `unverified`.
+Partial results, reductions, verified computations and documented dead ends from an AI-assisted research program on open problems, mostly Erdős problems (erdosproblems.com). Lean-verified results live in the folders at the top level of this repository. Nothing here claims to solve the problem it is filed under, with one exception: `erdos-sos-alternative-proof` is a Lean-checked second proof of a problem that others solved first.
 
 Every item in every folder carries exactly one label:
 - **[Proved]**: full argument given, plus how it was checked (by hand, by a fresh adversarial AI referee, or by brute force on small cases).
