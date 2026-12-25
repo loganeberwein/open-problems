@@ -53,11 +53,8 @@ theorem erdos_1139 :
 \end{alltt}
 Here $\Omega(n)$ is the number of prime factors of $n$ counted with multiplicity, so the
 sequence is that of the $n\ge1$ with $\Omega(n)\le2$: the integer $1$, the primes, and the
-products of two primes, squares of primes included. The website's text does not say whether
-prime factors are counted with multiplicity. We follow \cite{FC}. If instead one counted
-distinct primes, the sequence would also contain every prime power and every $p^aq^b$; the
-proof below does not treat that variant. The term $1$ is included under either reading, and
-removing or adding one term does not change the limit superior.
+products of two primes, squares of primes included. The statement counts prime factors with
+multiplicity, as in OEIS A037143 \cite{OEIS} (linked from the problem page).
 
 \begin{theorem}\label{thm:main}
 $\displaystyle\limsup_{k\to\infty}\frac{u_{k+1}-u_k}{\log k}=\infty.$
@@ -306,6 +303,9 @@ says ``The proof is due to GPT 6 Astra.''
 \begin{thebibliography}{99}
 \bibitem{EP} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#1139},
 \url{https://www.erdosproblems.com/1139}, accessed 2026-12-25.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+sequence A037143, ``Numbers with at most 2 prime factors (counted with multiplicity)'',
+\url{https://oeis.org/A037143}.
 \bibitem{FC} Google DeepMind, \emph{formal-conjectures},
 \lean{FormalConjectures/ErdosProblems/1139.lean}; Copyright 2026 The Formal Conjectures
 Authors, Apache-2.0, \url{https://github.com/google-deepmind/formal-conjectures}.
