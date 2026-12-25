@@ -1,6 +1,6 @@
 # Partial results
 
-Partial results, reductions, verified computations and documented dead ends from an AI-assisted research program on open problems, mostly Erdős problems (erdosproblems.com). Lean-verified results live in the folders at the top level of this repository. Nothing here claims to solve the problem it is filed under. Claims of a full proof that are not yet formalized are kept off `main`, on the branch `unverified`.
+Partial results, reductions, verified computations and documented dead ends from an AI-assisted research program on open problems, mostly Erdős problems (erdosproblems.com). Lean-verified results live in the folders at the top level of this repository. Nothing here claims to solve the problem it is filed under, with one exception: `erdos-sos-alternative-proof` is a Lean-checked second proof of a problem that others solved first. Claims of a full proof that are not yet formalized are kept off `main`, on the branch `unverified`.
 
 Every item in every folder carries exactly one label:
 - **[Proved]**: full argument given, plus how it was checked (by hand, by a fresh adversarial AI referee, or by brute force on small cases).
@@ -43,6 +43,7 @@ Each folder also lists the routes that were tried and why they failed. They are 
 | abc-cluster | Erdős #850, #364, #366, #367/#935, #936 | Catalog of abc reductions with novelty status and the finite check each needs if the announced abc is effective |
 | althofer-9n1 | Althöfer 9n+1 prize | [Computed] no positive cycle with minimum < 4·10^6 and length ≤ 300 |
 | althofer-stochastic-collatz | Althöfer stochastic Collatz prize | [Reduction] prize ⇐ block-drift lemma; [Computed] the lemma holds with margin on every start tested |
+| [erdos-sos-alternative-proof](erdos-sos-alternative-proof/) | Erdős–Sós conjecture (first proved by GPT-6 Astra, Sept 2026, with an existing Lean verification by T. Adamczewski; short proof by Riordan–Scott) | [Proved] second proof, checked in Lean, through a weighted vertex inequality (Claim W: possibly new, not a priority claim); found after those proofs were public, so not independent of them |
 | green-harper | Green–Harper conjecture (composite in A + B) | Barrier map: count-only sieves stop at √N (squares fake); toy lemma on squares (known special case) |
 | prize-triage-2026-12 | 56 Left to Solve problems | Provisional triage of all 56 (one short subagent run each, some sources blocked); [Computed] #128 (no counterexample among weighted blow-ups of triangle-free graphs ≤ 12 vertices), #101/#588 search |
 | roots-erdos-turan-squarefree | Roots of #28/#40/#66 and #208/#145 | [Reduction] finite form of Erdős–Turán; [Computed] K-bounded bases exist up to N = 5 (K = 1), 55 (K = 2) |

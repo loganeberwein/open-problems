@@ -1,0 +1,64 @@
+@ErdosSos.erdos_sos : ∀ {V : Type u_1} [inst : Fintype V] {W : Type u_2} [inst_1 : Fintype W] (G : SimpleGraph V)
+  [inst_2 : Fintype ↑G.edgeSet] {T : SimpleGraph W},
+  T.IsTree → (↑(Fintype.card W) - 2) * ↑(Fintype.card V) < 2 * ↑G.edgeFinset.card → T.IsContained G
+@ErdosSos.erdos_sos_averageDegree : ∀ {V : Type u_1} [inst : Fintype V] {W : Type u_2} [Nonempty V] [inst_2 : Fintype W]
+  (G : SimpleGraph V) [Fintype ↑G.edgeSet] {T : SimpleGraph W},
+  T.IsTree → ∀ {k : ℕ}, Fintype.card W = k + 1 → ↑k - 1 < (∑ v, ↑(G.degree v)) / ↑(Fintype.card V) → T.IsContained G
+@ErdosSos.weighted_failure_bound : ∀ {V : Type u_1} [inst : Fintype V] {W : Type u_2} (G : SimpleGraph V)
+  (t : ErdosSos.RTree W),
+  ∑ v, (↑(G.degree v) + 1) * ErdosSos.hit (Finset.univ.erase v) (ErdosSos.RTree.Hosts G t v) ≤
+    (↑t.size - 1) * ↑(Fintype.card V) ^ 2
+@ErdosSos.weighted_failure_bound_tree : ∀ {V : Type u_1} [inst : Fintype V] {W : Type u_2} [inst_1 : Fintype W]
+  (G : SimpleGraph V) {T : SimpleGraph W},
+  T.IsTree →
+    ∀ (z : W),
+      ∑ v, (↑(G.degree v) + 1) * ErdosSos.hit (Finset.univ.erase v) (ErdosSos.EmbedsAt G T z v) ≤
+        (↑(Fintype.card W) - 1) * ↑(Fintype.card V) ^ 2
+@ErdosSos.non_jumping_bound : ∀ {V : Type u_1} [inst : Fintype V] {W : Type u_2} [inst_1 : Fintype W]
+  (G : SimpleGraph V) {T : SimpleGraph W},
+  T.IsTree →
+    ∀ (z : W),
+      ∑ v, ∑ u ∈ G.neighborFinset v, ErdosSos.del (Finset.univ.erase v) (ErdosSos.EmbedsAt G T z v) u ≤
+        (↑(Fintype.card W) - 1) * ↑(Fintype.card V) ^ 2
+'ErdosSos.w_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.w_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.w_succ_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.w_succ_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.w_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.ind_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.ind_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.ind_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.sum_insert_powerset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.sum_swap_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.sum_swap_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.Glue.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_le_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.sum_del_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.planting_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.planting_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.hit_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.Plant.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.nbr_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.Q_plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.hosts_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.root_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.mem_of_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.Hosts.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.exists_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.RTree.exists_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.weighted_failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.EmbedsAt.of_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.weighted_failure_bound_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.EmbedsAt.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.non_jumping_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.erdos_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.erdos_sos_averageDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSos.off_by_one_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
