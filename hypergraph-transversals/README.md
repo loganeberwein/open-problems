@@ -21,6 +21,7 @@ Papers: [degree three](../papers/degree-three-hypergraphs/paper.pdf),
 | 7-uniform, Δ ≤ 3: 10τ ≤ n + 3m, so θ₃,₇ ≤ 8/35 | `cm7`, `theta37_le_CM` |
 | 6-uniform, Δ ≤ 3: 6τ ≤ n + m | `six_tau_le` |
 | θ₃,₇ ≤ 67/294 | `theta37_bound`, `theta37_le` |
+| case results for c₅ = 3/16 (not a proof of it; hypotheses in [lean/README.md](lean/README.md)): reducible configurations in the triangle, 2-cycle and crowded-edge cases | `theorem16`, `theorem17`, `theorem18`, `theorem20`, `theorem21`, `lemma22` |
 | Füredi's theorem for 3-uniform multi-hypergraphs; Shannon's theorem | `furedi_three`, `Shannon.shannon` |
 | 85τ ≤ 18n + 14m | `eightyFive` |
 | 288τ ≤ 51n + 59m | `theoremD` |

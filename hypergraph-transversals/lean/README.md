@@ -138,6 +138,29 @@ python scripts/th_hash.py
 | connected critical 6-uniform, `Δ ≤ 3`, `m = 2τ−1`: `3n − 6m ≥ 9`, and `≥ 12` unless `m = 3` | `HypergraphK.defect_ge_six` | none |
 | `294τ ≤ 67n`, 3-regular 7-uniform; `θ₃,₇ ≤ 67/294` | `HypergraphK.theta37_bound`, `theta37_le` (`Theta37Bound.lean`) | none |
 
+### `c₅ = 3/16` program: proved case results (`C5Reduce.lean`)
+
+These are case results. They do **not** prove `c₅ = 3/16`; the cases `L = 2`, `L = 3` and (b) are
+open. `W_u = Σ a(d v) + 3|E|` with `a = 0, 25/9, 26/9, 3, 3, …`; the Lean states nine times it
+(`W9`, `margin9`). `Q` is the set of degree-4 vertices. "No `Q`-2-cycle" (`NoTwo`) means two
+vertices of `Q` share at most one edge. All hypotheses listed are case hypotheses.
+
+| Result | Theorem in namespace `Hypergraph` |
+|---|---|
+| gain formula; weighted isolation (Lemmas 1, 19); isolation (Lemma 5) | `gain_formula`, `weighted_isolation`, `isolation` |
+| reduction step; a minimal counterexample has no set of nonnegative margin (Lemma 2) | `reduce`, `margin_neg_of_minimal` |
+| `16τ ≤ W_u` gives `16τ ≤ 3(n+m)`; a vertex of degree ≥ 5 has positive margin | `of_weight_bound`, `margin_pos_of_deg_five` |
+| blocking lemma (Lemma 7) | `blocking` |
+| `L = 3`, candidates avoiding other `Q`-triangles (Theorem 16) | `theorem16` |
+| `L = 3`, `T ∪ N(T)` of degree 4 and at most one other triangle nearby (Theorem 17) | `theorem17` |
+| `L = 2`, candidates avoiding `Q`-cycles of length 2 and 3 (Theorem 18) | `theorem18` |
+| crowded edge with three apexes, and the general count (Theorem 20) | `theorem20`, `theorem20_general` |
+| crowded edge, one fully blocked vertex (Theorem 21) | `theorem21` |
+| two edges at a degree-4 vertex never block each other (Lemma 22) | `lemma22` |
+
+`lemma22` assumes that the common vertex `x` has degree 4. Without that the claim `e ∩ e′ = {x}`
+fails: `e` and `e′` may share `x` and one vertex of `Q` when `x` has degree at most 3.
+
 ### Conditional results (not part of the library)
 
 [`Hypergraph5/Conditional.lean`](Hypergraph5/Conditional.lean) holds every theorem that takes an
@@ -194,6 +217,7 @@ enumerated directly, and no reduction small enough for `decide` was built.
 | `Hypergraph5/Target17.lean` | Target 17 |
 | `Hypergraph5/Target18.lean` | Target 18 |
 | `Hypergraph5/Target19.lean` … `Target22.lean`, `LemmaE.lean` | Targets 19–22 |
+| `Hypergraph5/C5Reduce.lean` | reducibility case results for `c₅` |
 | `AxiomCheck.lean`, `axioms.txt` | axiom check and its output |
 
 ## Definitions
