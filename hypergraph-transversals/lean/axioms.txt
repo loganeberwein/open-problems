@@ -1,1 +1,713 @@
-AxiomCheck.lean:1:0: error: object file 'D:\cleanbuild\hg\.lake\build\lib\lean\Hypergraph5\Main.olean' of module Hypergraph5.Main does not exist
+Hypergraph.theorem1 (H : Hypergraph) : 18 * H.τ ≤ 3 * H.V.card + 4 * H.E.card
+'Hypergraph.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.corollary1 (H : Hypergraph) (hΔ : H.maxDeg ≤ 3) : 44 * H.τ ≤ 9 * H.V.card + 7 * H.E.card
+'Hypergraph.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.corollary2 (H : Hypergraph) (h3 : ∀ v ∈ H.V, H.deg v = 3) : 10 * H.τ ≤ 3 * H.V.card
+'Hypergraph.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.lemmaA {H : Hypergraph} (hc : H.Critical) {e : Finset ℕ} (he : e ∈ H.E) {w : ℕ} (hw : w ∈ e) :
+  ∃ T, H.MinT T ∧ w ∈ T
+'Hypergraph.lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.lemmaB {H : Hypergraph} {v : ℕ} {K : Hypergraph} (s : H.Setup v K) (hcon : H.Connected) (hc : H.Critical)
+  {U : Finset (Finset ℕ)} (hU : U ⊆ K.comps) (hbig : ∀ C ∈ U, K.Big C) (hne : U.Nonempty) :
+  U.card + 1 ≤ (H.touching K U).card
+'Hypergraph.lemmaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.lemmaC (H : Hypergraph) (hcon : H.Connected) (hc : H.Critical) : 2 * H.τ ≤ H.E.card + 1
+'Hypergraph.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.gadget {G : Hypergraph} (hcrit : G.Critical) (hcov : ∀ w ∈ G.V, ∃ e ∈ G.E, w ∈ e)
+  (IH : ∀ (G' : Hypergraph), G'.V.card + G'.E.card ≤ G.V.card + G.E.card + 5 → 0 ≤ G'.Ψ) {μ : ℕ} (hμ2 : 2 ≤ μ)
+  (hμ5 : μ ≤ 5) (hΨ : G.Ψ + 5 - 3 * ↑μ < 0) {A B : Finset ℕ} (hA : A ⊆ G.V) (hB : B ⊆ G.V) (hAc : μ ≤ A.card)
+  (hBc : μ ≤ B.card) : ∃ T, G.MinT T ∧ (T ∩ A).Nonempty ∧ (T ∩ B).Nonempty
+'Hypergraph.gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_uniform (e : Finset ℕ) : e ∈ F.E → e.card = 5
+'Hypergraph.F_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_regular (v : ℕ) : v ∈ F.V → F.deg v = 3
+'Hypergraph.F_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_τ : F.τ = 3
+'Hypergraph.F_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_theorem1_sharp : 18 * F.τ = 3 * F.V.card + 4 * F.E.card
+'Hypergraph.F_theorem1_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_corollary2_sharp : 10 * F.τ = 3 * F.V.card
+'Hypergraph.F_corollary2_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_edges_eq_labelClasses :
+  F.E = Finset.image (fun j => {i ∈ Finset.range 10 | j ∈ Ftriples.getD i []}) (Finset.Icc 1 6)
+'Hypergraph.F_edges_eq_labelClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_card_V : F.V.card = 10
+'Hypergraph.F_card_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_card_E : F.E.card = 6
+'Hypergraph.F_card_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.isGreatest_ratios3 : IsGreatest ratios3 (3 / 10)
+'Hypergraph.isGreatest_ratios3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theta35 : sSup ratios3 = 3 / 10
+'Hypergraph.theta35' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.G8_τ : G8.τ = 2
+'Hypergraph.G8_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.G8_theorem1_sharp : 18 * G8.τ = 3 * G8.V.card + 4 * G8.E.card
+'Hypergraph.G8_theorem1_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theorem2 (H : Hypergraph) (hcon : H.Connected) : 288 * H.τ ≤ 51 * H.V.card + 59 * H.E.card + 1
+'Hypergraph.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular (H : Hypergraph) (h : ∀ v ∈ H.V, H.deg v = 4) : 35 * H.τ ≤ 12 * H.V.card
+'Hypergraph.fourRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_strong (H : Hypergraph) (h : ∀ v ∈ H.V, H.deg v = 4) :
+  1440 * H.τ ≤ 491 * H.V.card + 5 * H.comps.card
+'Hypergraph.fourRegular_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_all (H : Hypergraph) (h : ∀ v ∈ H.V, H.deg v = 4) : 120 * H.τ ≤ 41 * H.V.card
+'Hypergraph.fourRegular_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_asymptotic (ε : ℝ) (hε : 0 < ε) :
+  ∃ N, ∀ (H : Hypergraph), H.Connected → (∀ v ∈ H.V, H.deg v = 4) → N ≤ H.V.card → ↑H.τ / ↑H.V.card ≤ 491 / 1440 + ε
+'Hypergraph.fourRegular_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_sup (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v = 4) : 1440 * H.τ ≤ 491 * H.V.card
+'Hypergraph.fourRegular_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sSup_ratios4_le : sSup ratios4 ≤ 491 / 1440
+'Hypergraph.sSup_ratios4_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theorem3 (H : Hypergraph) (hcon : H.Connected) : 2592 * H.τ ≤ 491 * (H.V.card + H.E.card) + 9
+'Hypergraph.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F_vertex_minT (v : ℕ) : v ∈ F.V → ∃ T, F.MinT T ∧ v ∈ T
+'Hypergraph.F_vertex_minT' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_uniform (k : ℕ) (e : Finset ℕ) : e ∈ (Hk k).E → e.card = 5
+'Hypergraph.Hk_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_connected (k : ℕ) : (Hk k).Connected
+'Hypergraph.Hk_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_card_V (k : ℕ) : (Hk k).V.card = 40 * k + 10
+'Hypergraph.Hk_card_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_card_E (k : ℕ) : (Hk k).E.card = 25 * k + 6
+'Hypergraph.Hk_card_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_τ_ge (k : ℕ) : 12 * k + 3 ≤ (Hk k).τ
+'Hypergraph.Hk_τ_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_τ (k : ℕ) : (Hk k).τ = 12 * k + 3
+'Hypergraph.Hk_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Hk_identity (k : ℕ) : 65 * (Hk k).τ = 12 * ((Hk k).V.card + (Hk k).E.card) + 3
+'Hypergraph.Hk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.q_lower (q : ℚ) (hq : q < 12 / 65) (C : ℚ) : ∃ k, q * (↑(Hk k).V.card + ↑(Hk k).E.card) + C < ↑(Hk k).τ
+'Hypergraph.q_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.q_upper (H : Hypergraph) (hcon : H.Connected) : ↑H.τ ≤ 491 / 2592 * (↑H.V.card + ↑H.E.card) + 9 / 2592
+'Hypergraph.q_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.erdos_tuza_q5 :
+  (∀ q < 12 / 65, ∀ (C : ℚ), ∃ H, H.Connected ∧ q * (↑H.V.card + ↑H.E.card) + C < ↑H.τ) ∧
+    ∃ C, ∀ (H : Hypergraph), H.Connected → ↑H.τ ≤ 491 / 2592 * (↑H.V.card + ↑H.E.card) + C
+'Hypergraph.erdos_tuza_q5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.link_connected {G : Hypergraph} {w M k : ℕ} (hw : w ∈ G.V) (hM : ∀ x ∈ G.V, x < M) (hG : G.Connected) :
+  (G.link w M k hw hM).Connected
+'Hypergraph.link_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.le_τ_link {G : Hypergraph} {w M k : ℕ} (hw : w ∈ G.V) (hM : ∀ x ∈ G.V, x < M) :
+  (4 * k + 1) * G.τ ≤ (G.link w M k hw hM).τ
+'Hypergraph.le_τ_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.link_n_add_m {G : Hypergraph} {w M k : ℕ} (hw : w ∈ G.V) (hM : ∀ x ∈ G.V, x < M) :
+  (G.link w M k hw hM).V.card + (G.link w M k hw hM).E.card = (4 * k + 1) * (G.V.card + G.E.card) + k
+'Hypergraph.link_n_add_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.linking_lemma (G : Hypergraph) (hG : G.Connected) (k : ℕ) :
+  ∃ L, L.Connected ∧ (4 * k + 1) * G.τ ≤ L.τ ∧ L.V.card + L.E.card = (4 * k + 1) * (G.V.card + G.E.card) + k
+'Hypergraph.linking_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.linking_violates {G : Hypergraph} (hG : G.Connected) (h : 3 * (G.V.card + G.E.card) + 1 ≤ 16 * G.τ) (k : ℕ) :
+  ∃ L, L.Connected ∧ 12 * (L.V.card + L.E.card) + 3 < 65 * L.τ
+'Hypergraph.linking_violates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.q_requires_sixteen (h : ∀ (H : Hypergraph), H.Connected → 65 * H.τ ≤ 12 * (H.V.card + H.E.card) + 3)
+  (G : Hypergraph) : G.Connected → 16 * G.τ ≤ 3 * (G.V.card + G.E.card)
+'Hypergraph.q_requires_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.linking_asymptotic {G : Hypergraph} (hG : G.Connected) (h : 3 * (G.V.card + G.E.card) + 1 ≤ 16 * G.τ)
+  (C : ℚ) : ∃ L, L.Connected ∧ 12 / 65 * (↑L.V.card + ↑L.E.card) + C < ↑L.τ
+'Hypergraph.linking_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.q_requires_sixteen_asymptotic
+  (h : ∃ C, ∀ (H : Hypergraph), H.Connected → ↑H.τ ≤ 12 / 65 * (↑H.V.card + ↑H.E.card) + C) (G : Hypergraph) :
+  G.Connected → 16 * G.τ ≤ 3 * (G.V.card + G.E.card)
+'Hypergraph.q_requires_sixteen_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.section5 (H : Hypergraph) (hviol : 3 * (H.V.card + H.E.card) < 16 * H.τ)
+  (hmin : ∀ (G : Hypergraph), 3 * (G.V.card + G.E.card) < 16 * G.τ → H.V.card + H.E.card ≤ G.V.card + G.E.card) :
+  H.maxDeg = 4 ∧ H.Φ = -1 ∧ ∀ v ∈ H.V, H.deg v = 4 → (H.delV v).Connected ∧ (H.delV v).Critical ∧ (H.delV v).Φ = 0
+'Hypergraph.section5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_τ : X9.τ = 3
+'Hypergraph.X9_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_critical : X9.Critical
+'Hypergraph.X9_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_maxDeg : X9.maxDeg = 4
+'Hypergraph.X9_maxDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_deg_four : X9.deg 4 = 4
+'Hypergraph.X9_deg_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_delV_connected : (X9.delV 4).Connected
+'Hypergraph.X9_delV_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_delV_τ : (X9.delV 4).τ = 2
+'Hypergraph.X9_delV_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.X9_delV_critical : (X9.delV 4).Critical
+'Hypergraph.X9_delV_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremC (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) : 306 * H.τ ≤ 51 * H.V.card + 68 * H.E.card - H.n4
+'Hypergraph.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremC_add (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) :
+  306 * H.τ + H.n4 ≤ 51 * H.V.card + 68 * H.E.card
+'Hypergraph.theoremC_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.corollaryC (H : Hypergraph) : 34 * H.τ ≤ 6 * H.V.card + 7 * H.E.card
+'Hypergraph.corollaryC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremD (H : Hypergraph) : 288 * H.τ ≤ 51 * H.V.card + 59 * H.E.card
+'Hypergraph.theoremD' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.tuza_upper (H : Hypergraph) : 2592 * H.τ ≤ 491 * (H.V.card + H.E.card)
+'Hypergraph.tuza_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.tuza_lower_block : F.τ = 3 ∧ F.V.card + F.E.card = 16
+'Hypergraph.tuza_lower_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.c5_lower : 3 / 16 ≤ c5
+'Hypergraph.c5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.c5_upper : c5 ≤ 491 / 2592
+'Hypergraph.c5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_edges :
+  Y30.E =
+    {{1, 14, 19, 23, 25}, {2, 9, 12, 14, 22}, {2, 3, 7, 17, 24}, {8, 9, 19, 24, 28}}.biUnion fun b =>
+      Finset.image (fun k => Finset.image (fun x => 6 * (x / 6) + (x % 6 + k) % 6) b) (Finset.range 6)
+'Hypergraph.Y30_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_card_V : Y30.V.card = 30
+'Hypergraph.Y30_card_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_card_E : Y30.E.card = 24
+'Hypergraph.Y30_card_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_regular (v : ℕ) : v ∈ Y30.V → Y30.deg v = 4
+'Hypergraph.Y30_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_linear (e : Finset ℕ) : e ∈ Y30.E → ∀ f ∈ Y30.E, e ≠ f → (e ∩ f).card ≤ 1
+'Hypergraph.Y30_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_τ : Y30.τ = 8
+'Hypergraph.Y30_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_critical : Y30.Critical
+'Hypergraph.Y30_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_delV_τ (v : ℕ) : v ∈ Y30.V → (Y30.delV v).τ = 7
+'Hypergraph.Y30_delV_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_delV_critical (v : ℕ) : v ∈ Y30.V → (Y30.delV v).Critical
+'Hypergraph.Y30_delV_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Y30_delV_connected (v : ℕ) : v ∈ Y30.V → (Y30.delV v).Connected
+'Hypergraph.Y30_delV_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.toK_τ (H : Hypergraph) : H.toK.τ = H.τ
+'Hypergraph.toK_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.ext' {k : ℕ} [NeZero k] {G H : HypergraphK k} (hV : G.V = H.V) (hE : G.E = H.E) : G = H
+'HypergraphK.ext'' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.edge_nonempty {k : ℕ} [NeZero k] {H : HypergraphK k} {e : Finset ℕ} (he : e ∈ H.E) : e.Nonempty
+'HypergraphK.edge_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.mem_transversals {k : ℕ} [NeZero k] {H : HypergraphK k} {T : Finset ℕ} :
+  T ∈ H.transversals ↔ H.IsTransversal T
+'HypergraphK.mem_transversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.τ_le {k : ℕ} [NeZero k] {H : HypergraphK k} {T : Finset ℕ} (h : H.IsTransversal T) : H.τ ≤ T.card
+'HypergraphK.τ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.exists_minT {k : ℕ} [NeZero k] (H : HypergraphK k) : ∃ T, H.MinT T
+'HypergraphK.exists_minT' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.le_τ {k : ℕ} [NeZero k] {H : HypergraphK k} {t : ℕ} (h : ∀ (T : Finset ℕ), H.IsTransversal T → t ≤ T.card) :
+  t ≤ H.τ
+'HypergraphK.le_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.τ_mono {k : ℕ} [NeZero k] {G H : HypergraphK k} (hV : G.V = H.V) (hE : G.E ⊆ H.E) : G.τ ≤ H.τ
+'HypergraphK.τ_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.τ_delE_le {k : ℕ} [NeZero k] {H : HypergraphK k} (e : Finset ℕ) : (H.delE e).τ ≤ H.τ
+'HypergraphK.τ_delE_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.τ_le_delV {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} (hv : v ∈ H.V) : H.τ ≤ (H.delV v).τ + 1
+'HypergraphK.τ_le_delV' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.τ_le_delE {k : ℕ} [NeZero k] {H : HypergraphK k} {e : Finset ℕ} (he : e ∈ H.E) : H.τ ≤ (H.delE e).τ + 1
+'HypergraphK.τ_le_delE' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.τ_of_E_empty {k : ℕ} [NeZero k] {H : HypergraphK k} (h : H.E = ∅) : H.τ = 0
+'HypergraphK.τ_of_E_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.restrict_V {k : ℕ} [NeZero k] {H : HypergraphK k} (S : Finset ℕ) : (H.restrict S).V = S
+'HypergraphK.restrict_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.mem_restrict_E {k : ℕ} [NeZero k] {H : HypergraphK k} {S e : Finset ℕ} :
+  e ∈ (H.restrict S).E ↔ e ∈ H.E ∧ e ⊆ S
+'HypergraphK.mem_restrict_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Closed.mono {k : ℕ} [NeZero k] {G H : HypergraphK k} (hE : G.E ⊆ H.E) {S : Finset ℕ} (h : H.Closed S) :
+  G.Closed S
+'HypergraphK.Closed.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Closed.sub_of_mem {k : ℕ} [NeZero k] {H : HypergraphK k} {S e : Finset ℕ} (h : H.Closed S) (he : e ∈ H.E)
+  {x : ℕ} (hx : x ∈ e) (hxS : x ∈ S) : e ⊆ S
+'HypergraphK.Closed.sub_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.mem_part {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)} (hP : H.IsPartition P)
+  {x : ℕ} (hx : x ∈ H.V) : ∃ C ∈ P, x ∈ C
+'HypergraphK.IsPartition.mem_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.part_subset {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) {C : Finset ℕ} (hC : C ∈ P) : C ⊆ H.V
+'HypergraphK.IsPartition.part_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.eq_of_mem {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)} (hP : H.IsPartition P)
+  {C D : Finset ℕ} (hC : C ∈ P) (hD : D ∈ P) {x : ℕ} (hxC : x ∈ C) (hxD : x ∈ D) : C = D
+'HypergraphK.IsPartition.eq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.edge_part {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)} (hP : H.IsPartition P)
+  {e : Finset ℕ} (he : e ∈ H.E) : ∃ C ∈ P, e ⊆ C
+'HypergraphK.IsPartition.edge_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.sum_card_V {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) : ∑ C ∈ P, C.card = H.V.card
+'HypergraphK.IsPartition.sum_card_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.sum_card_E {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) : ∑ C ∈ P, (H.restrict C).E.card = H.E.card
+'HypergraphK.IsPartition.sum_card_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.isTransversal_biUnion {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) {T : Finset ℕ → Finset ℕ} (hT : ∀ C ∈ P, (H.restrict C).IsTransversal (T C)) :
+  H.IsTransversal (P.biUnion T)
+'HypergraphK.IsPartition.isTransversal_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.isTransversal_inter {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) {T : Finset ℕ} (hT : H.IsTransversal T) {C : Finset ℕ} (_hC : C ∈ P) :
+  (H.restrict C).IsTransversal (T ∩ C)
+'HypergraphK.IsPartition.isTransversal_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.sum_card_inter_le {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) (T : Finset ℕ) : ∑ C ∈ P, (T ∩ C).card ≤ T.card
+'HypergraphK.IsPartition.sum_card_inter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.sum_τ {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)} (hP : H.IsPartition P) :
+  ∑ C ∈ P, (H.restrict C).τ = H.τ
+'HypergraphK.IsPartition.sum_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.card_biUnion_le_τ {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)}
+  (hP : H.IsPartition P) {T : Finset ℕ → Finset ℕ} (hT : ∀ C ∈ P, (H.restrict C).MinT (T C)) : (P.biUnion T).card ≤ H.τ
+'HypergraphK.IsPartition.card_biUnion_le_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Linked.symm' {k : ℕ} [NeZero k] {H : HypergraphK k} {u w : ℕ} (h : H.Linked u w) : H.Linked w u
+'HypergraphK.Linked.symm'' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.reach_symm {k : ℕ} [NeZero k] {H : HypergraphK k} {u w : ℕ} (h : Relation.ReflTransGen H.Linked u w) :
+  Relation.ReflTransGen H.Linked w u
+'HypergraphK.reach_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.mem_compOf {k : ℕ} [NeZero k] {H : HypergraphK k} {v w : ℕ} :
+  w ∈ H.compOf v ↔ w ∈ H.V ∧ Relation.ReflTransGen H.Linked v w
+'HypergraphK.mem_compOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.mem_compOf_self {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} (hv : v ∈ H.V) : v ∈ H.compOf v
+'HypergraphK.mem_compOf_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.compOf_subset {k : ℕ} [NeZero k] {H : HypergraphK k} (v : ℕ) : H.compOf v ⊆ H.V
+'HypergraphK.compOf_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.closed_compOf {k : ℕ} [NeZero k] {H : HypergraphK k} (v : ℕ) : H.Closed (H.compOf v)
+'HypergraphK.closed_compOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.compOf_subset_of_closed {k : ℕ} [NeZero k] {H : HypergraphK k} {S : Finset ℕ} (hS : H.Closed S) {v : ℕ}
+  (hv : v ∈ S) : H.compOf v ⊆ S
+'HypergraphK.compOf_subset_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.compOf_eq_of_mem {k : ℕ} [NeZero k] {H : HypergraphK k} {v w : ℕ} (hw : w ∈ H.compOf v) :
+  H.compOf w = H.compOf v
+'HypergraphK.compOf_eq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.mem_comps {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} : C ∈ H.comps ↔ ∃ v ∈ H.V, H.compOf v = C
+'HypergraphK.mem_comps' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.compOf_mem_comps {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} (hv : v ∈ H.V) : H.compOf v ∈ H.comps
+'HypergraphK.compOf_mem_comps' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.comp_eq_compOf {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} (hC : C ∈ H.comps) {x : ℕ}
+  (hx : x ∈ C) : C = H.compOf x
+'HypergraphK.comp_eq_compOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.comp_nonempty {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} (hC : C ∈ H.comps) : C.Nonempty
+'HypergraphK.comp_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.comp_subset {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} (hC : C ∈ H.comps) : C ⊆ H.V
+'HypergraphK.comp_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.comp_closed {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} (hC : C ∈ H.comps) : H.Closed C
+'HypergraphK.comp_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.comp_minimal {k : ℕ} [NeZero k] {H : HypergraphK k} {C S : Finset ℕ} (hC : C ∈ H.comps) (hSC : S ⊆ C)
+  (hS : H.Closed S) (hne : S.Nonempty) : S = C
+'HypergraphK.comp_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.isPartition_comps {k : ℕ} [NeZero k] (H : HypergraphK k) : H.IsPartition H.comps
+'HypergraphK.isPartition_comps' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.connected_iff {k : ℕ} [NeZero k] {H : HypergraphK k} :
+  H.Connected ↔ H.V.Nonempty ∧ ∀ S ⊆ H.V, S.Nonempty → H.Closed S → S = H.V
+'HypergraphK.connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.connected_restrict {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} (hC : C ∈ H.comps) :
+  (H.restrict C).Connected
+'HypergraphK.connected_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.comp_persists {k : ℕ} [NeZero k] {G G' : HypergraphK k} {C : Finset ℕ} (hC : C ∈ G.comps) (hV : C ⊆ G'.V)
+  (hE : ∀ e ∈ G.E, e ⊆ C → e ∈ G'.E) {x : ℕ} (hx : x ∈ C) : C ⊆ G'.compOf x
+'HypergraphK.comp_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.exists_edge_of_big {k : ℕ} [NeZero k] {H : HypergraphK k} {C : Finset ℕ} (hC : C ∈ H.comps) (hb : H.Big C)
+  {w : ℕ} (hw : w ∈ C) : ∃ e ∈ (H.restrict C).E, w ∈ e
+'HypergraphK.exists_edge_of_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.lemmaA {k : ℕ} [NeZero k] {H : HypergraphK k} (hc : H.Critical) {e : Finset ℕ} (he : e ∈ H.E) {w : ℕ}
+  (hw : w ∈ e) : ∃ T, H.MinT T ∧ w ∈ T
+'HypergraphK.lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.exists_critical {k : ℕ} [NeZero k] (H : HypergraphK k) : ∃ K, K.V = H.V ∧ K.E ⊆ H.E ∧ K.Critical ∧ K.τ = H.τ
+'HypergraphK.exists_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.critical_restrict {k : ℕ} [NeZero k] {H : HypergraphK k} (hc : H.Critical) {C : Finset ℕ}
+  (hC : C ∈ H.comps) : (H.restrict C).Critical
+'HypergraphK.critical_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.exists_setup {k : ℕ} [NeZero k] {H : HypergraphK k} (hc : H.Critical) {v : ℕ} {e : Finset ℕ} (he : e ∈ H.E)
+  (hv : v ∈ e) : (H.delV v).τ + 1 = H.τ ∧ ∃ K, H.Setup v K
+'HypergraphK.exists_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Setup.E_sub_H {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} {K : HypergraphK k} (s : H.Setup v K) :
+  K.E ⊆ H.E
+'HypergraphK.Setup.E_sub_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Setup.not_mem_V {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} {K : HypergraphK k} (s : H.Setup v K) :
+  v ∉ K.V
+'HypergraphK.Setup.not_mem_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Setup.no_choice {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} {K : HypergraphK k} (s : H.Setup v K)
+  {T : Finset ℕ → Finset ℕ} (hT : ∀ C ∈ K.comps, (K.restrict C).MinT (T C))
+  (hmeet : ∀ f ∈ H.E \ K.E, (f ∩ K.comps.biUnion T).Nonempty) : False
+'HypergraphK.Setup.no_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Setup.choice {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} {K : HypergraphK k} (s : H.Setup v K)
+  (hc : H.Critical) {f : Finset ℕ} (hf : f ∈ H.E \ K.E) :
+  ∃ Q, (∀ C ∈ K.comps, (K.restrict C).MinT (Q ∩ C)) ∧ ∀ g ∈ H.E \ K.E, g ≠ f → ∃ w ∈ g, w ∈ Q ∧ w ∈ K.V
+'HypergraphK.Setup.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.lemmaB {k : ℕ} [NeZero k] {H : HypergraphK k} {v : ℕ} {K : HypergraphK k} (s : H.Setup v K)
+  (hcon : H.Connected) (hc : H.Critical) {U : Finset (Finset ℕ)} (hU : U ⊆ K.comps) (hbig : ∀ C ∈ U, K.Big C)
+  (hne : U.Nonempty) : U.card + 1 ≤ (H.touching K U).card
+'HypergraphK.lemmaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.sum_big_τ {k : ℕ} [NeZero k] (K : HypergraphK k) [DecidablePred K.Big] :
+  ∑ C ∈ K.comps with K.Big C, (K.restrict C).τ = K.τ
+'HypergraphK.sum_big_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.sum_big_E {k : ℕ} [NeZero k] (K : HypergraphK k) [DecidablePred K.Big] :
+  ∑ C ∈ K.comps with K.Big C, (K.restrict C).E.card = K.E.card
+'HypergraphK.sum_big_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.lemmaC {k : ℕ} [NeZero k] (H : HypergraphK k) (hcon : H.Connected) (hc : H.Critical) :
+  2 * H.τ ≤ H.E.card + 1
+'HypergraphK.lemmaC' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.length_oddTriples (j : ℕ) : (HypergraphK.oddTriples j).length = 10 + 4 * j
+'HypergraphK.length_oddTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.card_filter_getD (p : List ℕ → Prop) [DecidablePred p] (l : List (List ℕ)) :
+  {i ∈ Finset.range l.length | p (l.getD i [])}.card = List.countP (fun t => decide (p t)) l
+'HypergraphK.card_filter_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.card_oddEdge (j : ℕ) {ℓ : ℕ} (hℓ : ℓ ∈ Finset.Icc 1 6) : (HypergraphK.oddEdge j ℓ).card = 5 + 2 * j
+'HypergraphK.card_oddEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.getD_oddTriples_base (j : ℕ) {i : ℕ} (hi : i < 10) :
+  (HypergraphK.oddTriples j).getD i [] = HypergraphK.baseTriples.getD i []
+'HypergraphK.getD_oddTriples_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.getD_oddTriples_mem (j : ℕ) {i : ℕ} (hi : i < 10 + 4 * j) :
+  (HypergraphK.oddTriples j).getD i [] ∈ HypergraphK.baseTriples
+'HypergraphK.getD_oddTriples_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.mem_oddEdge {j ℓ i : ℕ} :
+  i ∈ HypergraphK.oddEdge j ℓ ↔ i < 10 + 4 * j ∧ ℓ ∈ (HypergraphK.oddTriples j).getD i []
+'HypergraphK.mem_oddEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.oddEdge_injOn (j : ℕ) : Set.InjOn (HypergraphK.oddEdge j) ↑(Finset.Icc 1 6)
+'HypergraphK.oddEdge_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_card_V (j : ℕ) : (HypergraphK.Fodd j).V.card = 10 + 4 * j
+'HypergraphK.Fodd_card_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_card_E (j : ℕ) : (HypergraphK.Fodd j).E.card = 6
+'HypergraphK.Fodd_card_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_uniform (j : ℕ) (e : Finset ℕ) : e ∈ (HypergraphK.Fodd j).E → e.card = 5 + 2 * j
+'HypergraphK.Fodd_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_regular (j : ℕ) : (HypergraphK.Fodd j).IsRegular 3
+'HypergraphK.Fodd_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.three_le_of_pairs {k : ℕ} (H : HypergraphK k) (hk : 0 < k) (hV : H.V.Nonempty)
+  (h : ∀ a ∈ H.V, ∀ b ∈ H.V, ∃ e ∈ H.E, a ∉ e ∧ b ∉ e) : 3 ≤ H.τ
+'HypergraphK.three_le_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_transversal (j : ℕ) : (HypergraphK.Fodd j).IsTransversal {4, 3, 5}
+'HypergraphK.Fodd_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_pairs (j a : ℕ) :
+  a ∈ (HypergraphK.Fodd j).V → ∀ b ∈ (HypergraphK.Fodd j).V, ∃ e ∈ (HypergraphK.Fodd j).E, a ∉ e ∧ b ∉ e
+'HypergraphK.Fodd_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_τ (j : ℕ) : (HypergraphK.Fodd j).τ = 3
+'HypergraphK.Fodd_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_sharp (j : ℕ) : 2 * (5 + 2 * j) * (HypergraphK.Fodd j).τ = 3 * (HypergraphK.Fodd j).V.card
+'HypergraphK.Fodd_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.sharp_every_odd (k : ℕ) (hk : 5 ≤ k) (hodd : Odd k) :
+  ∃ H, H.V.Nonempty ∧ H.E.card = 6 ∧ H.IsRegular 3 ∧ H.τ = 3 ∧ 2 * k * H.τ = 3 * H.V.card
+'HypergraphK.sharp_every_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_one_check :
+  (HypergraphK.Fodd 1).V.card = 14 ∧
+    (HypergraphK.Fodd 1).E.card = 6 ∧
+      (∀ e ∈ (HypergraphK.Fodd 1).E, e.card = 7) ∧
+        (∀ v ∈ (HypergraphK.Fodd 1).V, (HypergraphK.Fodd 1).deg v = 3) ∧
+          (HypergraphK.Fodd 1).IsTransversal {4, 3, 5} ∧
+            ∀ a ∈ (HypergraphK.Fodd 1).V, ∀ b ∈ (HypergraphK.Fodd 1).V, ∃ e ∈ (HypergraphK.Fodd 1).E, a ∉ e ∧ b ∉ e
+'HypergraphK.Fodd_one_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.Fodd_one_τ : (HypergraphK.Fodd 1).τ = 3
+'HypergraphK.Fodd_one_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.sum_deg {k : ℕ} (H : HypergraphK k) : ∑ x ∈ H.V, H.deg x = k * H.E.card
+'HypergraphK.sum_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.IsPartition.sum_Ψ {k : ℕ} [NeZero k] {H : HypergraphK k} {P : Finset (Finset ℕ)} (hP : H.IsPartition P) :
+  ∑ C ∈ P, (H.restrict C).Ψ = H.Ψ
+'HypergraphK.IsPartition.sum_Ψ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.exists_reduced {k : ℕ} [NeZero k] (H : HypergraphK k) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 3) (hΨ : H.Ψ < 0) :
+  ∃ K, K.V ⊆ H.V ∧ K.E ⊆ H.E ∧ (∀ v ∈ K.V, K.deg v ≤ 3) ∧ K.Connected ∧ K.Critical ∧ (∀ v ∈ K.V, 0 < K.deg v) ∧ K.Ψ < 0
+'HypergraphK.exists_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.theoremR (k : ℕ) (hk : 0 < k) (H : HypergraphK k) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 3)
+  (hviol : 6 * H.V.card + H.E.card < 2 * (2 * k + 1) * H.τ) :
+  ∃ K,
+    K.V ⊆ H.V ∧
+      K.E ⊆ H.E ∧
+        K.Connected ∧
+          K.Critical ∧ (∀ v ∈ K.V, 0 < K.deg v) ∧ K.E.card + 1 = 2 * K.τ ∧ 3 * ↑K.V.card - ↑k * ↑K.E.card ≤ ↑k
+'HypergraphK.theoremR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.noTr_sound (k : ℕ) (L : List (List ℕ)) (S : Finset ℕ) :
+  T17.noTr L k = true → (∀ e ∈ L, ∃ x ∈ e, x ∈ S) → k < S.card
+'Hypergraph.T17.noTr_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.le_τ_of_noTr {H : Hypergraph} {L : List (List ℕ)} {k : ℕ} (hL : ∀ e ∈ L, e.toFinset ∈ H.E)
+  (h : T17.noTr L k = true) : k + 1 ≤ H.τ
+'Hypergraph.T17.le_τ_of_noTr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.TauCert.tau {H : Hypergraph} {L : List (List ℕ)} {k : ℕ} {S : Finset ℕ} (h : T17.TauCert H L k S) :
+  H.τ = k
+'Hypergraph.T17.TauCert.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.connected_of_grow {H : Hypergraph} (d : ℕ) (hV : H.V.Nonempty)
+  (h : ∀ s ∈ H.V, H.V ⊆ (T17.grow H)^[d] {s}) : H.Connected
+'Hypergraph.T17.connected_of_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Cert.spec {H : Hypergraph} {L : List (List ℕ)} {k : ℕ} {S : Finset ℕ} {ws : List (Finset ℕ)}
+  (h : T17.Cert H L k S ws) : H.Connected ∧ H.Critical ∧ H.τ = k
+'Hypergraph.T17.Cert.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_cert :
+  T17.Cert T17.J T17.JL 4 {0, 1, 4, 5}
+    [{2, 4, 5}, {2, 3, 4}, {1, 4, 5}, {0, 5, 8}, {0, 4, 5}, {0, 3, 8}, {0, 2, 10}, {0, 2, 8}, {1, 5, 7}, {1, 3, 11}]
+'Hypergraph.T17.J_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_connected_critical : T17.J.Connected ∧ T17.J.Critical ∧ T17.J.τ = 4
+'Hypergraph.T17.J_connected_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_degrees :
+  T17.J.V.card = 13 ∧
+    T17.J.E.card = 10 ∧ T17.J.deg 0 = 3 ∧ T17.J.deg 4 = 3 ∧ ∀ v ∈ T17.J.V, v ≠ 0 → v ≠ 4 → T17.J.deg v = 4
+'Hypergraph.T17.J_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_pairs (a : ℕ) :
+  a ∈ T17.J.V → ∀ b ∈ T17.J.V, T17.J.deg a = 4 → T17.J.deg b = 4 → a ≠ b → ∃ e ∈ T17.J.E, a ∈ e ∧ b ∈ e
+'Hypergraph.T17.J_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Jv_cert (v : ℕ) :
+  v ∈ T17.J.V →
+    T17.J.deg v = 4 →
+      T17.Cert (T17.J.delV v) (List.filter (fun e => !e.contains v) T17.JL) 3 (T17.JvT v) (T17.JvW v) ∧
+        ∀ u ∈ (T17.J.delV v).V, (T17.J.delV v).deg u ≠ 4
+'Hypergraph.T17.Jv_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.J_delV (v : ℕ) (hv : v ∈ T17.J.V) (hd : T17.J.deg v = 4) :
+  (T17.J.delV v).Connected ∧
+    (T17.J.delV v).Critical ∧ (T17.J.delV v).τ = 3 ∧ ∀ u ∈ (T17.J.delV v).V, (T17.J.delV v).deg u ≠ 4
+'Hypergraph.T17.J_delV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_cert :
+  T17.Cert T17.Hstar T17.HstarL 5 {0, 1, 2, 3, 5}
+    [{5, 6, 10, 16}, {1, 4, 11, 13}, {2, 3, 7, 14}, {1, 3, 5, 10}, {0, 5, 6, 10}, {0, 2, 6, 7}, {0, 8, 13, 14},
+      {0, 5, 6, 8}, {0, 5, 9, 10}, {0, 10, 15, 16}, {0, 7, 9, 11}, {0, 3, 8, 14}, {0, 1, 4, 11}, {0, 2, 5, 6}]
+'Hypergraph.T17.Hstar_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_connected_critical : T17.Hstar.Connected ∧ T17.Hstar.Critical ∧ T17.Hstar.τ = 5
+'Hypergraph.T17.Hstar_connected_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_degrees :
+  T17.Hstar.V.card = 18 ∧ T17.Hstar.E.card = 14 ∧ (∀ v ∈ Finset.range 17, T17.Hstar.deg v = 4) ∧ T17.Hstar.deg 17 = 2
+'Hypergraph.T17.Hstar_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar0_cert :
+  T17.Cert (T17.Hstar.delV 0) (List.filter (fun e => !e.contains 0) T17.HstarL) 4 {1, 2, 3, 5}
+    [{5, 6, 10}, {2, 6, 7}, {8, 13, 14}, {5, 6, 8}, {5, 9, 10}, {10, 15, 16}, {7, 9, 11}, {3, 8, 14}, {1, 4, 11},
+      {2, 5, 6}]
+'Hypergraph.T17.Hstar0_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.Hstar_delV_zero : (T17.Hstar.delV 0).Connected ∧ (T17.Hstar.delV 0).Critical ∧ (T17.Hstar.delV 0).τ = 4
+'Hypergraph.T17.Hstar_delV_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.A_τ : T17.A.τ = 3
+'Hypergraph.T17.A_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.A_regular (v : ℕ) : v ∈ T17.A.V → T17.A.deg v = 4
+'Hypergraph.T17.A_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.B_τ : T17.B.τ = 4
+'Hypergraph.T17.B_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.T_τ : T17.T.τ = 2
+'Hypergraph.T17.T_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_eq (H : Hypergraph) (f g : ℕ → ℝ) (a b : Multiset ℕ) (ha : Multiset.map H.deg H.V.val = a)
+  (hb : Multiset.map (fun e => {v ∈ e | H.deg v = 4}.card) H.E.val = b) :
+  T17.weight H f g = (Multiset.map f a).sum + (Multiset.map g b).sum
+'Hypergraph.T17.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_Hstar (f g : ℕ → ℝ) : T17.weight T17.Hstar f g = 17 * f 4 + f 2 + 12 * g 5 + 2 * g 4
+'Hypergraph.T17.weight_Hstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_Hstar0 (f g : ℕ → ℝ) : T17.weight (T17.Hstar.delV 0) f g = 16 * f 3 + f 2 + 10 * g 0
+'Hypergraph.T17.weight_Hstar0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_F (f g : ℕ → ℝ) : T17.weight F f g = 10 * f 3 + 6 * g 0
+'Hypergraph.T17.weight_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_A (f g : ℕ → ℝ) : T17.weight T17.A f g = 10 * f 4 + 8 * g 5
+'Hypergraph.T17.weight_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.weight_B (f g : ℕ → ℝ) : T17.weight T17.B f g = 13 * f 4 + f 3 + 3 * g 4 + 8 * g 5
+'Hypergraph.T17.weight_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.certificate (f₀ f₁ f₂ f₃ f₄ g₀ g₁ g₂ g₃ g₄ g₅ : ℝ) :
+  ¬(44 ≤ 17 * f₄ - 16 * f₃ + 12 * g₅ + 2 * g₄ - 10 * g₀ ∧
+      132 ≤ 10 * f₃ + 6 * g₀ ∧ 10 * f₄ + 8 * g₅ ≤ 146 ∧ 13 * f₄ + f₃ + 3 * g₄ + 8 * g₅ ≤ 203)
+'Hypergraph.T17.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.T17.no_weight (f g : ℕ → ℝ) :
+  ¬(44 * (↑T17.Hstar.τ - ↑(T17.Hstar.delV 0).τ) ≤ T17.weight T17.Hstar f g - T17.weight (T17.Hstar.delV 0) f g ∧
+      44 * ↑F.τ ≤ T17.weight F f g ∧
+        T17.weight T17.A f g ≤ 9 * ↑T17.A.V.card + 7 * ↑T17.A.E.card ∧
+          T17.weight T17.B f g ≤ 9 * ↑T17.B.V.card + 7 * ↑T17.B.E.card)
+'Hypergraph.T17.no_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_uniform (e : Finset ℕ) : e ∈ F'.E → e.card = 5
+'Hypergraph.F'_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_cards : F'.V.card = 10 ∧ F'.E.card = 6
+'Hypergraph.F'_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_regular (v : ℕ) : v ∈ F'.V → F'.deg v = 3
+'Hypergraph.F'_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_cert : T17.Cert F' F'L 3 {0, 2, 4} [{5, 7}, {3, 8}, {2, 4}, {0, 4}, {0, 8}, {0, 3}]
+'Hypergraph.F'_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_connected_critical : F'.Connected ∧ F'.Critical ∧ F'.τ = 3
+'Hypergraph.F'_connected_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_sharp : 18 * F'.τ = 3 * F'.V.card + 4 * F'.E.card
+'Hypergraph.F'_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.HasMeet.map {H K : Hypergraph} {k : ℕ} (h : H.Isomorphic K) (hm : H.HasMeet k) : K.HasMeet k
+'Hypergraph.HasMeet.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.F'_not_iso_F : ¬F'.Isomorphic F
+'Hypergraph.F'_not_iso_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.τ_restrict_le {H : Hypergraph} {P : Finset (Finset ℕ)} (hP : H.IsPartition P) {C : Finset ℕ} (hC : C ∈ P) :
+  (H.restrict C).τ ≤ H.τ
+'Hypergraph.τ_restrict_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.gadgetΦ_bounded {G : Hypergraph} (hΦ : G.Φ ≤ 0)
+  (IH : ∀ (G' : Hypergraph), G'.V.card + G'.E.card ≤ G.V.card + G.E.card + 5 → G'.τ ≤ G.τ + 1 → 0 ≤ G'.Φ) {μ : ℕ}
+  (hμ : μ ≤ 4) (S : Finset (Finset ℕ)) (hS : ∀ A ∈ S, A ⊆ G.V ∧ A.card = μ) (hSc : S.card ≤ μ) :
+  ∃ T, G.MinT T ∧ ∀ A ∈ S, (A ∩ T).Nonempty
+'Hypergraph.gadgetΦ_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.section5_bounded (H : Hypergraph) (hviol : 3 * (H.V.card + H.E.card) < 16 * H.τ)
+  (hmin :
+    ∀ (G : Hypergraph), 3 * (G.V.card + G.E.card) < 16 * G.τ → G.τ ≤ H.τ → H.V.card + H.E.card ≤ G.V.card + G.E.card) :
+  H.Connected ∧
+    H.Critical ∧
+      H.maxDeg = 4 ∧ H.Φ = -1 ∧ ∀ v ∈ H.V, H.deg v = 4 → (H.delV v).Connected ∧ (H.delV v).Critical ∧ (H.delV v).Φ = 0
+'Hypergraph.section5_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.violator_bounds (H : Hypergraph) (hviol : 3 * (H.V.card + H.E.card) < 16 * H.τ)
+  (hmin :
+    ∀ (G : Hypergraph), 3 * (G.V.card + G.E.card) < 16 * G.τ → G.τ ≤ H.τ → H.V.card + H.E.card ≤ G.V.card + G.E.card) :
+  25 ≤ 5 * ↑H.E.card - 3 * ↑H.V.card ∧ 25 ≤ {v ∈ H.V | H.deg v = 4}.card ∧ 10 ≤ H.τ
+'Hypergraph.violator_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.minimal_violator (H : Hypergraph) (hviol : 3 * (H.V.card + H.E.card) < 16 * H.τ)
+  (hmin : ∀ (G : Hypergraph), 3 * (G.V.card + G.E.card) < 16 * G.τ → H.V.card + H.E.card ≤ G.V.card + G.E.card) :
+  25 ≤ 5 * ↑H.E.card - 3 * ↑H.V.card ∧ 25 ≤ {v ∈ H.V | H.deg v = 4}.card ∧ 10 ≤ H.τ
+'Hypergraph.minimal_violator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sixteen_of_τ_le_nine (H : Hypergraph) (hτ : H.τ ≤ 9) : 16 * H.τ ≤ 3 * (H.V.card + H.E.card)
+'Hypergraph.sixteen_of_τ_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+LemmaE.mem_indeps.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  {S : Finset V} : S ∈ LemmaE.indeps G ↔ ∀ a ∈ S, ∀ b ∈ S, ¬G.Adj a b
+'LemmaE.mem_indeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+LemmaE.mem_maxIndeps.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  {S : Finset V} : S ∈ LemmaE.maxIndeps G ↔ S ∈ LemmaE.indeps G ∧ ∀ T ∈ LemmaE.indeps G, T.card ≤ S.card
+'LemmaE.mem_maxIndeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+LemmaE.maxIndeps_nonempty.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+  (LemmaE.maxIndeps G).Nonempty
+'LemmaE.maxIndeps_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+LemmaE.count.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (ω : ℕ)
+  (hω : G.CliqueFree (ω + 1)) (v : V) :
+  2 * (LemmaE.maxIndeps G).card ≤
+    ∑ S ∈ LemmaE.maxIndeps G, ((if v ∈ S then ω + 1 else 0) + (Finset.filter (G.Adj v) S).card)
+'LemmaE.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+LemmaE.lemmaE.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (Δ ω : ℕ)
+  (hΔ : ∀ (v : V), G.degree v ≤ Δ) (hω : G.CliqueFree (ω + 1)) :
+  ∃ S, (∀ a ∈ S, ∀ b ∈ S, ¬G.Adj a b) ∧ 2 * Fintype.card V ≤ (Δ + 1 + ω) * S.card
+'LemmaE.lemmaE' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.five_mul_card_E_add_D₃ {H : Hypergraph} (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) :
+  5 * H.E.card + H.D₃ = 3 * H.V.card + H.n₄
+'Hypergraph.five_mul_card_E_add_D₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.eighteen_of_indep4 {H : Hypergraph} {X : Finset ℕ} (hX : X ⊆ {v ∈ H.V | H.deg v = 4}) (hind : H.Indep X) :
+  18 * H.τ + X.card ≤ 3 * H.V.card + 4 * H.E.card
+'Hypergraph.eighteen_of_indep4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.henningYeo_of_indep4 {H : Hypergraph} (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) {X : Finset ℕ}
+  (hX : X ⊆ {v ∈ H.V | H.deg v = 4}) (hind : H.Indep X) (ht : 5 * (H.n₄ - H.D₃) ≤ 22 * X.card) :
+  44 * H.τ ≤ 9 * H.V.card + 7 * H.E.card
+'Hypergraph.henningYeo_of_indep4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.target19_one {H : Hypergraph} (hΔ : H.maxDeg ≤ 4) (X : Finset ℕ) (hX : X ⊆ {v ∈ H.V | H.deg v = 4})
+  (hind : H.Indep X) (_hmax : ∀ v ∈ {v ∈ H.V | H.deg v = 4}, v ∉ X → ¬H.Indep (insert v X))
+  (ht : 5 * (H.n₄ - H.D₃) ≤ 22 * X.card) : 44 * H.τ ≤ 9 * H.V.card + 7 * H.E.card
+'Hypergraph.target19_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.deg_delV_le {H : Hypergraph} (v w : ℕ) : (H.delV v).deg w ≤ H.deg w
+'Hypergraph.deg_delV_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.induct_delV (a b c : ℕ) (habc : a ≤ b + 5 * c) (P : Hypergraph → Prop)
+  (hP : ∀ (G : Hypergraph), ∀ v ∈ G.V, P G → P (G.delV v))
+  (base : ∀ (G : Hypergraph), P G → (∀ v ∈ G.V, G.deg v ≤ 4) → a * G.τ ≤ b * G.V.card + c * G.E.card) (H : Hypergraph)
+  (h : P H) : a * H.τ ≤ b * H.V.card + c * H.E.card
+'Hypergraph.induct_delV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.henningYeo_noTwoBig (H : Hypergraph) (h : H.NoTwoBig) : 44 * H.τ ≤ 9 * H.V.card + 7 * H.E.card
+'Hypergraph.henningYeo_noTwoBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.henningYeo_fewBig (H : Hypergraph) (h : H.FewBig) : 44 * H.τ ≤ 9 * H.V.card + 7 * H.E.card
+'Hypergraph.henningYeo_fewBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.eightyFive (H : Hypergraph) : 85 * H.τ ≤ 18 * H.V.card + 14 * H.E.card
+'Hypergraph.eightyFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.filter_meeting {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) {p : ℕ} (hp : p ∈ W) :
+  {e ∈ H.meeting W | p ∈ e ∩ W} = {e ∈ H.E | p ∈ e}
+'Hypergraph.Clique14.filter_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.point_four {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) {p : ℕ} (hp : p ∈ W) :
+  {e ∈ H.meeting W | p ∈ e ∩ W}.card = 4
+'Hypergraph.Clique14.point_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.through {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) {p : ℕ} (hp : p ∈ W) :
+  17 ≤ ∑ e ∈ H.E with p ∈ e, (e ∩ W).card
+'Hypergraph.Clique14.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.trace_ge_two {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) {e : Finset ℕ}
+  (he : e ∈ H.meeting W) : 2 ≤ (e ∩ W).card
+'Hypergraph.Clique14.trace_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.sum_traces {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) : ∑ e ∈ H.meeting W, (e ∩ W).card = 56
+'Hypergraph.Clique14.sum_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.card_meeting {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) :
+  12 ≤ (H.meeting W).card ∧ (H.meeting W).card ≤ 15
+'Hypergraph.Clique14.card_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.Clique14.hitting {H : Hypergraph} {W : Finset ℕ} (c : H.Clique14 W) (hT : TraceHitting) :
+  ∃ Y ⊆ W, (Y.card ≤ if (H.meeting W).card = 12 then 4 else 5) ∧ ∀ e ∈ H.meeting W, (e ∩ Y).Nonempty
+'Hypergraph.Clique14.hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sharper_of_no_clique {H : Hypergraph} (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) (hW : ∀ (W : Finset ℕ), ¬H.Clique14 W) :
+  270 * H.τ + H.n₄ ≤ 45 * H.V.card + 60 * H.E.card
+'Hypergraph.sharper_of_no_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sharper (hT : TraceHitting) (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) :
+  270 * H.τ + H.n₄ ≤ 45 * H.V.card + 60 * H.E.card
+'Hypergraph.sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoSeventy_D₃ {H : Hypergraph} (hT : TraceHitting) (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) :
+  270 * H.τ + H.D₃ ≤ 48 * H.V.card + 55 * H.E.card
+'Hypergraph.twoSeventy_D₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoSeventy (hT : TraceHitting) (H : Hypergraph) : 270 * H.τ ≤ 48 * H.V.card + 55 * H.E.card
+'Hypergraph.twoSeventy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoFortyThree (hT : TraceHitting) (H : Hypergraph) : 243 * H.τ ≤ 46 * (H.V.card + H.E.card)
+'Hypergraph.twoFortyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.sharp37 : ∃ H, H.V.card = 14 ∧ H.IsRegular 3 ∧ H.τ = 3
+'HypergraphK.sharp37' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.bddAbove_ratios37 : BddAbove HypergraphK.ratios37
+'HypergraphK.bddAbove_ratios37' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.theta37_ge : 3 / 14 ≤ sSup HypergraphK.ratios37
+'HypergraphK.theta37_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.SB_regular : HypergraphK.SB.IsRegular 2
+'HypergraphK.SB_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.SB_transversal : HypergraphK.SB.IsTransversal {0, 3}
+'HypergraphK.SB_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.SB_two {T : Finset ℕ} (hT : ∀ e ∈ HypergraphK.SB.E, (e ∩ T).Nonempty) : 2 ≤ T.card
+'HypergraphK.SB_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.SB_τ : HypergraphK.SB.τ = 2
+'HypergraphK.SB_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.T27_cards : HypergraphK.T27.V.card = 27 ∧ HypergraphK.T27.E.card = 10
+'HypergraphK.T27_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.T27_maxDeg : HypergraphK.T27.maxDeg = 3
+'HypergraphK.T27_maxDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.T27_transversal : HypergraphK.T27.IsTransversal {0, 3, 9, 12, 18, 21}
+'HypergraphK.T27_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.copy_two {T : Finset ℕ} (s : ℕ)
+  (h : ∀ e ∈ HypergraphK.SB.E, (Finset.image (fun x => x + s) e ∩ T).Nonempty) :
+  2 ≤ (T ∩ Finset.image (fun x => x + s) (Finset.range 9)).card
+'HypergraphK.copy_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.T27_τ : HypergraphK.T27.τ = 6
+'HypergraphK.T27_τ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HypergraphK.T27_obstruction :
+  HypergraphK.T27.maxDeg = 3 ∧
+    8 * HypergraphK.T27.τ = HypergraphK.T27.V.card + 2 * HypergraphK.T27.E.card + 1 ∧
+      ¬8 * HypergraphK.T27.τ ≤ HypergraphK.T27.V.card + 2 * HypergraphK.T27.E.card ∧
+        6 * HypergraphK.T27.τ ≤ HypergraphK.T27.V.card + HypergraphK.T27.E.card
+'HypergraphK.T27_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+TH.traceHitting : TraceHitting
+'TH.traceHitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sharper_unconditional (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v ≤ 4) :
+  270 * H.τ + H.n₄ ≤ 45 * H.V.card + 60 * H.E.card
+'Hypergraph.sharper_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoSeventy_unconditional (H : Hypergraph) : 270 * H.τ ≤ 48 * H.V.card + 55 * H.E.card
+'Hypergraph.twoSeventy_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.twoFortyThree_unconditional (H : Hypergraph) : 243 * H.τ ≤ 46 * (H.V.card + H.E.card)
+'Hypergraph.twoFortyThree_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.fourRegular_fortySix (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v = 4) : 135 * H.τ ≤ 46 * H.V.card
+'Hypergraph.fourRegular_fortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.sSup_ratios4_le_fortySix : sSup ratios4 ≤ 46 / 135
+'Hypergraph.sSup_ratios4_le_fortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.c5_upper_fortySix : c5 ≤ 46 / 243
+'Hypergraph.c5_upper_fortySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+furedi_three : Furedi
+'furedi_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.west_bound_five (H : Hypergraph) (hΔ : H.maxDeg ≤ 3) : 30 * H.τ ≤ 6 * H.V.card + 5 * H.E.card
+'Hypergraph.west_bound_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.conjecture13_five (H : Hypergraph) (h3 : ∀ v ∈ H.V, H.deg v = 3) : 10 * H.τ ≤ 3 * H.V.card
+'Hypergraph.conjecture13_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.conjecture19_five (H : Hypergraph) (h4 : ∀ v ∈ H.V, H.deg v = 4) : 35 * H.τ ≤ 12 * H.V.card
+'Hypergraph.conjecture19_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.criterion (H : Hypergraph) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 4) {X : Finset ℕ} (hX : X ⊆ H.Q)
+  (hind : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ¬H.Adj x y) : 18 * H.τ + X.card ≤ 3 * H.V.card + 4 * H.E.card
+'Hypergraph.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.exists_indep_Q (H : Hypergraph) (hΔ : ∀ v ∈ H.V, H.deg v ≤ 4) (K : ℕ) (hK1 : 1 ≤ K)
+  (hK : ∀ P ⊆ H.Q, (∀ x ∈ P, ∀ y ∈ P, x ≠ y → H.Adj x y) → P.card ≤ K) :
+  ∃ X ⊆ H.Q, (∀ x ∈ X, ∀ y ∈ X, x ≠ y → ¬H.Adj x y) ∧ 2 * H.Q.card ≤ (17 + K) * X.card
+'Hypergraph.exists_indep_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremB (H : Hypergraph) (ht : H.NoTriangle) : 66 * H.τ ≤ 12 * H.V.card + 13 * H.E.card
+'Hypergraph.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.theoremC_girth (H : Hypergraph) (hg : H.GirthQ) : 16 * H.τ ≤ 3 * (H.V.card + H.E.card)
+'Hypergraph.theoremC_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.le_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_le_c5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.q5_gt_of_violator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.sixteen_of_q5_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shannon.shannon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.cm7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.theta37_le_CM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.conjecture13_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'furedi_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hypergraph.section5_connected_critical (H : Hypergraph) (hviol : 3 * (H.V.card + H.E.card) < 16 * H.τ)
+  (hmin : ∀ (G : Hypergraph), 3 * (G.V.card + G.E.card) < 16 * G.τ → H.V.card + H.E.card ≤ G.V.card + G.E.card) :
+  H.Connected ∧ H.Critical
+'Hypergraph.section5_connected_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.west_bound_five_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.exists_indep_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.gadgetΦ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.fiveUniform_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.fourRegular_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.theta37_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.theta37_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.six_τ_le_of_HY9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.theta37_le_of_HY9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.F_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.Greedy.exists_indep_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.Greedy.one_eighth_lt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.Pair.lemmaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.clique_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.conjecture13_five_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.exists_indep4_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.exists_indep_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.five_E_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypergraph.west_bound_five_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.six_τ_le_of_HY9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.theta37_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.sum_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.defect_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.forced_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HypergraphK.pair_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]

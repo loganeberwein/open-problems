@@ -10,7 +10,7 @@ import Hypergraph5.Target11
 import Hypergraph5.Target2
 import Hypergraph5.Target4Sup
 import Hypergraph5.Theta3
-import Hypergraph5.Gadget
+import Hypergraph5.PairGadget
 
 open Hypergraph
 

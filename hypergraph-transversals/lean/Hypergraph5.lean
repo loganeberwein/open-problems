@@ -34,4 +34,4 @@ import Hypergraph5.TheoremC
 import Hypergraph5.Q5
 import Hypergraph5.Restore
 import Hypergraph5.Theta3
-import Hypergraph5.Gadget
+import Hypergraph5.PairGadget
