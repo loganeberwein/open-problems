@@ -30,3 +30,5 @@ desktop.ini
 # generated TraceHitting certificates
 hypergraph-transversals/lean/Hypergraph5/TH/Data/
 __pycache__/
+clique-factors/certificates/cert/
+clique-factors/lean/certificates/

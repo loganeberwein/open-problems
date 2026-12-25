@@ -5,7 +5,7 @@
 Lean-verified results in extremal combinatorics:
 
 * [**Hypergraph transversals**](hypergraph-transversals/): bounds on transversals and on the Tuza constant of 5-uniform hypergraphs.
-* [**Clique factors**](clique-factors/): the Balogh–Kostochka–Treglown conjecture for two deficient vertices and for m ≤ 3, and the Hajnal–Szemerédi theorem.
+* [**Clique factors**](clique-factors/): the Balogh–Kostochka–Treglown conjecture for two deficient vertices and for m ≤ 4 (for r = 3 see Li–Zhang, arXiv:2612.07708), and the Hajnal–Szemerédi theorem.
 * [**Type B moduli**](type-b-moduli/): real-rootedness and interlacing for Conjecture 4.13 of Ferroni–Pagaria–Vecchi.
 * [**Square covering**](square-covering/): k² + 1 unit squares cannot cover a square of side greater than k (k ≥ 3).
 * [**Erdős #1139**](1139/): gaps between integers with at most two prime factors.
@@ -24,7 +24,7 @@ that failed are recorded too, so nobody has to repeat them.
 | Result | Statement | Paper | Lean |
 |---|---|---|---|
 | [Hypergraph transversals](hypergraph-transversals/) (not an Erdős-site problem) | θ₃,₅ = 3/10 and θ₄,₅ ≤ 46/135 < 12/35 (Henning–Yeo conjectures); Tuza constant 3/16 ≤ c₅ ≤ 46/243; 12/65 ≤ q(5) ≤ 46/243. Every listed result is proved in Lean | [degree three](papers/degree-three-hypergraphs/paper.pdf), [Tuza constant](papers/tuza-constant-five/paper.pdf) | [`hypergraph-transversals/lean/`](hypergraph-transversals/lean/) |
-| [Clique factors](clique-factors/) (not an Erdős-site problem) | Balogh–Kostochka–Treglown conjecture for every r with at most two vertices of degree below (r−1)m, and for every r when m ≤ 3, with a Lean formalization of the Hajnal–Szemerédi theorem. Complete Lean proof | [paper](papers/clique-factors/paper.pdf) | [`clique-factors/lean/`](clique-factors/lean/) |
+| [Clique factors](clique-factors/) (not an Erdős-site problem) | Balogh–Kostochka–Treglown conjecture for every r with at most two vertices of degree below (r−1)m, and for every r when m ≤ 4 (for r = 3 see Li–Zhang, arXiv:2612.07708; the case m = 4 is not yet in the paper), with a Lean formalization of the Hajnal–Szemerédi theorem. Complete Lean proof | [paper](papers/clique-factors/paper.pdf) | [`clique-factors/lean/`](clique-factors/lean/) |
 | [Type B moduli](type-b-moduli/) (not an Erdős-site problem) | Conjecture 4.13 of Ferroni–Pagaria–Vecchi (real-rootedness of B_n), proved with strict interlacing and ultra-log-concavity. Complete Lean proof for the recursively defined B_n | [paper](papers/type-b-moduli/paper.pdf) | [`type-b-moduli/lean/`](type-b-moduli/lean/) |
 | [Square covering](square-covering/) (Soifer's k² + 1 conjecture as listed on Open Problem Garden; not an Erdős-site problem) | Proof that k² + 1 unit squares cannot cover a square of side greater than k: new for k ≥ 5, new proofs for k = 3, 4. Lean: the theorem for all k ≥ 3, with no assumptions, standard axioms only | [paper](papers/square-covering/paper.pdf) | [`square-covering/lean/`](square-covering/lean/) |
 | [#1139](https://www.erdosproblems.com/1139) | A second proof (Price has priority); complete Lean proof of the formal-conjectures statement (release [1139-v2.0](https://github.com/loganeberwein/open-problems/releases/tag/1139-v2.0)) | [paper](papers/erdos-1139/paper.pdf) | [`1139/lean/`](1139/lean/) |

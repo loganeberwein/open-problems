@@ -132,3 +132,5 @@ import CliqueFactors
 #print axioms CliqueFactors.Stuck.root_dom
 #print axioms CliqueFactors.Stuck.no_exchange
 #print axioms CliqueFactors.Stuck.colourable
+#print axioms CliqueFactors.bkt_four_of_rooted
+#print axioms CliqueFactors.rootedFour_step

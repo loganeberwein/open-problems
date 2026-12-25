@@ -4,10 +4,11 @@ Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313
 
 ## Results
 
-The two headline results:
+The headline results:
 
 - **Two deficient vertices, every r ≥ 2 and m ≥ 1:** BKT(r,m) and d₃ ≥ (r−1)m give a K_r-factor (`bkt_two_deficient`).
 - **The conjecture for m ≤ 3, every r ≥ 2** (`bkt_m_le_three`).
+- **The conjecture for m = 4, every r ≥ 2** (`Cert.bkt_four`; r = 3 is also Li–Zhang, arXiv:2612.07708). This is not yet in the paper; see [BKT-M4-NOTES.md](BKT-M4-NOTES.md).
 
 The complement form behind them is `twoHigh` (D(u) ≤ 2m−2, D(w) ≤ 2m−3, all other degrees ≤ m−1 give an equitable colouring). See also [TWO-DEFICIENT-NOTES.md](TWO-DEFICIENT-NOTES.md), whose section 5 is not part of the verified results.
 
@@ -26,7 +27,7 @@ Theorem numbers below are those of the [paper](../papers/clique-factors/paper.pd
 | Theorem 7.1 (r = 3, Li–Zhang) | BKT(3,m) on 3m vertices gives a triangle factor | `liZhang_r3` |
 | Theorem 8.1 (C) | BKT(4,m) with an independent set of size m gives a K₄-factor | `theorem_C_unconditional` |
 
-Theorem B is the case of the Balogh–Kostochka–Treglown conjecture (Electron. J. Combin. 2013, Conjecture 7) in which at most one vertex has degree below (r−1)m; `bkt_two_deficient` extends it to two such vertices. For r = 2 it follows from Chvátal's theorem and for r = 3 from Li–Zhang (arXiv:2612.07708); for r ≥ 4 we found no prior result implying it. The conjecture for m ≥ 4 is not settled here.
+Theorem B is the case of the Balogh–Kostochka–Treglown conjecture (Electron. J. Combin. 2013, Conjecture 7) in which at most one vertex has degree below (r−1)m; `bkt_two_deficient` extends it to two such vertices. For r = 2 it follows from Chvátal's theorem and for r = 3 from Li–Zhang (arXiv:2612.07708); for r ≥ 4 we found no prior result implying it. The conjecture for m ≥ 5 is not settled here.
 
 We found no earlier formalization of the Hajnal–Szemerédi theorem in Lean, Isabelle or Coq; Mathlib v4.37.1 lists only its title.
 
@@ -60,6 +61,15 @@ cd lean
 lake exe cache get
 lake build
 lake env lean AxiomCheck.lean
+```
+
+The m = 4 result also needs two small sets of SAT certificates, checked by the Lean kernel (not part of the default target):
+
+```
+cd lean
+tar xJf certificates.tar.xz
+lake build CliqueFactors.Cert.AllR
+lake env lean CertAxiomCheck.lean
 ```
 
 ## AI use

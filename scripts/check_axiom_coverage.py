@@ -63,15 +63,22 @@ def covers(checked, name):
     return any(c == name or c.endswith('.' + name) for c in checked)
 
 
+def check_files(lean_dir):
+    return sorted(glob.glob(os.path.join(lean_dir, '*AxiomCheck*.lean')))
+
+
 def axiom_report(lean_dir):
-    out = subprocess.run(['lake', 'env', 'lean', 'AxiomCheck.lean'], cwd=lean_dir,
-                         capture_output=True, text=True, encoding='utf-8')
+    code, stdout = 0, ''
+    for f in check_files(lean_dir):
+        out = subprocess.run(['lake', 'env', 'lean', os.path.basename(f)], cwd=lean_dir,
+                             capture_output=True, text=True, encoding='utf-8')
+        code, stdout = code or out.returncode, stdout + out.stdout
     report = {}
-    for name, axioms in re.findall(r"'([^\n]+?)' depends on axioms: \[([^\]]*)\]", out.stdout):
+    for name, axioms in re.findall(r"'([^\n]+?)' depends on axioms: \[([^\]]*)\]", stdout):
         report[name] = sorted(a.strip() for a in axioms.split(',') if a.strip())
-    for name in re.findall(r"'([^\n]+?)' does not depend on any axioms", out.stdout):
+    for name in re.findall(r"'([^\n]+?)' does not depend on any axioms", stdout):
         report[name] = []
-    return out.returncode, report, out.stdout
+    return code, report, stdout
 
 
 def main():
@@ -92,9 +99,8 @@ def main():
                 continue
             for name in named_in(doc, theorems):
                 listed.setdefault(name, []).append(os.path.relpath(doc, ROOT).replace('\\', '/'))
-        check_file = os.path.join(lean_dir, 'AxiomCheck.lean')
-        checked = set(re.findall(r'^#print axioms\s+(\S+)', read(check_file), re.M)) \
-            if os.path.exists(check_file) else set()
+        checked = {n for f in check_files(lean_dir)
+                   for n in re.findall(r'^#print axioms\s+(\S+)', read(f), re.M)}
         missing = sorted(n for n in listed if not covers(checked, n))
         print(f'== {project}: {len(listed)} theorems named, {len(missing)} missing from AxiomCheck.lean')
         for name in missing:

@@ -11,8 +11,8 @@ Complement form throughout. F is a graph on rm vertices, D is the degree in F, a
 | **G.** BKT(r,m) for m ≤ 3, every r ≥ 2 | Lean | `bkt_m_le_three` (`threeHigh`, `twoHigh_two`) |
 | **E.** Fixed-root theorem with one unrestricted vertex w | Lean | `inside` |
 | One-exchange obstruction, r = 4, m = 4, three deficient vertices | Lean | `CliqueFactors.Stuck` |
-| **R.** Reduction of BKT(4,m) to BKT(4,m−1) plus a fixed-root statement | proof below, not in Lean | section 5 |
-| **BKT(4,4)** | computer-assisted (R + SAT, two solvers), not in Lean | section 5 |
+| **R.** Theorem R at m = 4: Rooted(r,4) ⇒ BKT(r,4) | Lean | `bkt_four_of_rooted` |
+| **BKT(r,4)** for every r ≥ 2 (r = 3: also Li–Zhang, arXiv:2612.07708) | Lean | `Cert.bkt_four`; see [BKT-M4-NOTES.md](BKT-M4-NOTES.md) |
 
 All Lean theorems use only `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -63,6 +63,8 @@ For m = 2 the second vertex may have D = 2 = m; `twoHigh_two` treats this direct
 Degrees ≤ 4, 3, 3, then ≤ 2. For a state whose root does not dominate, a = 2, q = 1 and B is independent. No z in the second class V is solo for two vertices (else exchange z for both). If both middle vertices are in V, every y ∈ B is solo and |B| ≤ r, a contradiction. If not, the half count gives 2(r+1) ≤ 2r+1. Roots containing a middle vertex and dominating are changed as in section 3; the rest is coloured by Theorem 4.1 of the paper.
 
 ## 5. Three or more deficient vertices
+
+This section records where the two-vertex argument stops. For m = 4 the gap is closed by a different argument, see [BKT-M4-NOTES.md](BKT-M4-NOTES.md).
 
 **Where the argument stops.** Two high vertices outside the root can share a class. For a = 2, with V containing the high vertices x_i, i ∈ I, where D(x_i) ≤ 2m−1−i, and a normal witness to the root, the half count is contradictory exactly when
 
