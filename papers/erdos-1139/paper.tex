@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,alltt}
+\emergencystretch=2em
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{Large gaps between integers with at most two prime factors\\
+(Erd\H{o}s Problem \#1139)}
+\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $u_1<u_2<\cdots$ be the positive integers with at most two prime factors, counted with
+multiplicity. We prove that $\limsup_{k\to\infty}(u_{k+1}-u_k)/\log k=\infty$, answering
+Erd\H{o}s Problem \#1139. A claimed solution by Liam Price, by a different method, was posted
+earlier; this is a second proof. The argument is an Erd\H{o}s--Rankin covering construction in
+which most positions receive two small prime divisors and the few positions that receive only
+one are given a second, larger one by a strengthened form of the ``short translates''
+proposition from OpenAI's work on long gaps between primes. The theorem, in the form stated in
+the formal-conjectures repository, is verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{The problem}
+
+The formal-conjectures repository of Google DeepMind \cite{FC} states Problem \#1139 of
+\cite{EP} as follows:
+\begin{quote}
+Let $1\leq u_1 < u_2 < \cdots$ be the sequence of integers with at most $2$ prime factors.
+Is it true that $$\limsup_{k \to \infty} \frac{u_{k+1}-u_k}{\log k}=\infty?$$
+\end{quote}
+with the formal statement
+\begin{alltt}
+theorem erdos_1139 :
+    letI u := Nat.nth (fun n \(\mapsto\) 0 < n \(\wedge\) \(\Omega\) n \(\le\) 2)
+    atTop.limsup (fun k : \(\mathbb{N}\) \(\mapsto\)
+      (((u (k + 1) : \(\mathbb{R}\)) - (u k : \(\mathbb{R}\))) / Real.log (\(\uparrow\)k + 1) : EReal)) = \(\top\)
+\end{alltt}
+Here $\Omega(n)$ is the number
+of prime factors of $n$ counted with multiplicity, so the sequence is that of the $n\ge1$ with
+$\Omega(n)\le2$: the integer $1$, the primes, and the products of two primes.
+
+\begin{theorem}\label{thm:main}
+$\displaystyle\limsup_{k\to\infty}\frac{u_{k+1}-u_k}{\log k}=\infty.$
+\end{theorem}
+
+Throughout, $x$ is a large real number, $Q$ is the product of all primes $p\le x$,
+$\log_2=\log\log$ and $\log_3=\log\log\log$, and ``for large $x$'' means for all $x$ beyond a
+bound that may depend on the constants fixed before it.
+
+\section{Prior work}
+
+Long runs of composite integers are built by the Erd\H{o}s--Rankin covering construction;
+see Ford, Green, Konyagin, Maynard and Tao \cite{FGKMT} and, most recently, OpenAI
+\cite{OpenAI}. From the discussion of Problem \#1139 \cite{forum}:
+\begin{itemize}
+\item Przemek Chojecki (28 January 2026) reformulated the problem as a $2$-fold covering
+problem: if residue classes with distinct primes cover every $j\in[1,n]$ at least twice, the
+Chinese remainder theorem gives an interval of integers with $\Omega\ge3$. Earlier comments by
+Chojecki and Terence Tao connected the problem to Erd\H{o}s--Rankin and
+Maynard/Ford--Green--Konyagin--Tao prime-gap methods and to Problem \#689. Woett surveyed the
+literature.
+\item gavinsherry (29 April 2026) posted an AI-assisted covering-reduction note
+\cite{gist} with a threefold sparse-cover criterion and a twofold small-prime criterion.
+\item Liam Price (19 June 2026) posted a claimed solution produced with GPT Pro, using a
+hypergraph-covering argument based on the Green--Tao linear forms theorem. Nat Sothanaphan
+screened it and found no issues apart from a typo. That proof has priority over this one.
+\item Linmiao Xu (5 October 2026) posted a Lean proof of the formal-conjectures statement
+conditional on a hypothesis standing in for the Green--Tao theorem.
+\end{itemize}
+A Lean proof of the same statement by Bruce Lee, using residue averaging, smooth-number bounds
+and a second-moment argument, was entered in the Palomar registry on 24 November 2026
+\cite{Lee}; it was not used here.
+
+\section{Short translates with a prime divisor}
+
+Let $\delta_0=1/(64K_{\mathrm w})$ be the constant \lean{sieveDelta} of the Lean formalization
+\cite{OpenAIrepo} of \cite{OpenAI}, where $K_{\mathrm w}>1$ is the weight constant defined
+there; so $0<\delta_0<1/2$. Put $Y=\lfloor\exp(x/(\log x)^5)\rfloor$.
+
+\begin{lemma}\label{lem:sizeQ}
+For large $x$, $Y\lfloor x\rfloor<Q$, and in particular $\lfloor x\rfloor^2<Q$.
+\end{lemma}
+
+\begin{proof}
+By Chebyshev's estimates $\log Q\ge x\log2-o(x)$, while
+$\log(Y\lfloor x\rfloor)\le x/(\log x)^5+\log x=o(x)$. The second inequality follows because
+$Y\ge x$.
+\end{proof}
+
+\begin{proposition}\label{prop:translates}
+For large $x$ the following holds. Let $H$ be an integer with $x<H\le x(\log x)^2$, let
+$S\subseteq[1,H]$ with $|S|\le\delta_0x$, and let $0\le b<Q$. Then there is an integer $t$ with
+$1\le t\le e^x$ such that for every $s\in S$ there is a prime $p$ with
+\[
+x^6<p\le\exp\bigl(x/(\log x)^5\bigr),\quad \lfloor x\rfloor<p,\quad
+p\lfloor x\rfloor<b+Qt+s,\quad p\mid b+Qt+s .
+\]
+\end{proposition}
+
+\begin{proof}
+This is Proposition~1.2 of \cite{OpenAI}, which states that every $b+Qt+s$ is composite, with
+the prime produced by its proof kept in the conclusion. Let $P$ be the set of primes in
+$(\lfloor x^6\rfloor,Y]$. Since $H<\lfloor x^6\rfloor<p$ for $p\in P$, each such $p$ is
+coprime to $Q$, and the $s\in S$ are distinct modulo $p$. Hence for each $p\in P$ the
+congruences $p\mid b+Q(n+1)+s$, $s\in S$, have pairwise distinct solutions
+$n\equiv r_s(p)\pmod p$. The sieve theorem of \cite{OpenAIrepo}
+(\lean{eventually_simultaneous_roots}) says that for large $x$, for at most $\delta_0x$
+indices and any such choice of distinct roots, there is an $n<e^x$ such that every $s\in S$
+has some $p\in P$ with $n\equiv r_s(p)\pmod p$. Take $t=n+1$. The size bound follows from
+$p\le Y$, Lemma~\ref{lem:sizeQ} and $t\ge1$. (For $S$ empty take $t=1$.)
+\end{proof}
+
+\section{The covering construction}
+
+A \emph{residue system} is a choice of $a_p\in\{0,\dots,p-1\}$ for each prime $p\le x$; say
+$p$ \emph{hits} $j$ if $j\equiv a_p\pmod p$.
+
+\begin{proposition}\label{prop:cover}
+Let $C\ge1$ and $\delta>0$. For large $x$ and every integer $H\in[x/4,3Cx]$ there is a residue
+system such that every $j\in[1,H]$ is hit, and at most $\delta x$ integers $j\in[1,H]$ are hit
+exactly once.
+\end{proposition}
+
+The proof uses a sieve at scale $y=x/4$ with the parameters of \cite{OpenAIrepo}. Let
+$c_E=(1-2^{-1/2})^{-1}$, $K=3c_E+10$, and
+\[
+W=\lfloor(\log y)^4\rfloor,\qquad
+Z=\Bigl\lfloor\exp\frac{\log y\,\log_3y}{K\log_2y}\Bigr\rfloor,
+\]
+let $P_0$ consist of the primes $p\le W$ and the primes $Z<p\le y/2$, and let $P_1$ consist of
+the primes in $(W,Z]$. We quote two estimates proved in \cite{OpenAIrepo} for large $y$:
+\begin{itemize}
+\item[(A)] if $y\le H\le y(\log y)^2$, at most $(\log4+2)H/\log y$ integers in $[1,H]$ are
+divisible by no prime of $P_0$ (\lean{eventually_zeroSurvivors_bound});
+\item[(B)] $\displaystyle\prod_{p\in P_1}\Bigl(1-\frac1p\Bigr)\le
+\frac{10Ke^6(\log_2y)^2}{\log y\,\log_3y}$ (\lean{eventually_greedy_product_bound}).
+\end{itemize}
+
+\begin{lemma}\label{lem:top}
+For large $x$ there are at least $x/(4\log x)$ primes in $(x/4,x]$.
+\end{lemma}
+
+\begin{proof}
+With $\theta$ Chebyshev's function, $\theta(x)\ge x\log2-o(x)$ and
+$\theta(x/4)\le(x/4)\log4=(x/2)\log2$, so the sum of $\log p$ over $(x/4,x]$ is at least
+$x/4$ for large $x$. Each term is at most $\log x$.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+Let $F$ be a finite set of primes with $s=\sum_{p\in F}1/p\ge1$, and $H\ge0$. The number $T$
+of $j\in[1,H]$ divisible by at most one prime of $F$ satisfies
+$T(s-1)^2\le Hs+2s|F|$.
+\end{lemma}
+
+\begin{proof}
+Let $X(j)$ be the number of $p\in F$ dividing $j$. Then
+$\sum_jX(j)=\sum_{p\in F}\lfloor H/p\rfloor\ge Hs-|F|$, and
+$\sum_jX(j)^2=\sum_{p,q\in F}\#\{j:p\mid j,\ q\mid j\}\le Hs+Hs^2$. Hence
+$\sum_{j\le H}(X(j)-s)^2\le Hs+2s|F|$. Every $j$ counted by $T$ has $(X(j)-s)^2\ge(s-1)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cover}]
+\emph{The fixed set.} Since $\sum1/p$ diverges, choose a finite set $F$ of primes,
+independent of $x$, with $s=\sum_{p\in F}1/p\ge2+24C/\delta$.
+
+\emph{Residues.} Take $a_p=0$ for $p\in P_0$. Let $U_0$ be the set of $j\in[1,H]$ hit by no
+prime of $P_0$. Treat the primes of $P_1$ one at a time: the $p$ residue classes partition the
+integers still unhit, so one class contains at least a fraction $1/p$ of them; take it for
+$a_p$. The set $U$ of integers hit by no prime of $P_0\cup P_1$ then has
+$|U|\le|U_0|\prod_{p\in P_1}(1-1/p)$.
+
+\emph{Survivors.} For large $x$ we have $y\le H\le 3Cx=12Cy\le y(\log y)^2$, so (A) and (B)
+give
+\[
+|U|\le\frac{(\log4+2)H}{\log y}\cdot\frac{10Ke^6(\log_2y)^2}{\log y\,\log_3y}
+\ll_C\frac{x(\log_2x)^2}{(\log x)^2}\le\frac{x}{4\log x}
+\]
+for large $x$. By Lemma~\ref{lem:top} we may give each $u\in U$ its own prime $p\in(x/4,x]$
+and set $a_p=u\bmod p$. These primes lie outside $P_0\cup P_1$. All remaining primes get
+residue $0$. Every $j\in[1,H]$ is now hit.
+
+\emph{Positions hit once.} For large $x$, $F\subseteq[1,W]$, so $a_p=0$ for $p\in F$. A
+position hit exactly once is therefore divisible by at most one prime of $F$. By
+Lemma~\ref{lem:moment} and $(s-1)^2\ge s^2/4$, their number $c$ satisfies
+$cs\le4(H+2|F|)\le12Cx+8|F|$. For $x\ge8|F|/\delta$ this is at most
+$12Cx+\delta x\le\delta xs$, since $\delta s\ge24C+2\delta$. Hence $c\le\delta x$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}\label{lem:omega}
+If $p\ne q$ are primes dividing $n\ge1$ and $pq<n$, then $\Omega(n)\ge3$.
+\end{lemma}
+
+\begin{proof}
+$n=pqm$ with $m\ge2$.
+\end{proof}
+
+\begin{proposition}\label{prop:run}
+Let $C\ge1$ and $H=\lfloor3Cx\rfloor$. For large $x$ there is an integer $N$ with
+$Q\le N\le2e^{4x}$ such that $\Omega(N+j)\ge3$ for all $j\in[1,H]$.
+\end{proposition}
+
+\begin{proof}
+Note $x<H\le x(\log x)^2$ for large $x$. Apply Proposition~\ref{prop:cover} with
+$\delta=\delta_0$. By the Chinese remainder theorem there is $b$, $0\le b<Q$, with
+$p\mid b+a_p$ for all $p\le x$; then $p$ divides $b+Qt+j$ whenever $p$ hits $j$. Let $S$ be the
+set of positions hit exactly once, apply Proposition~\ref{prop:translates} to $S$ and $b$, and
+put $N=b+Qt$. Then $N\ge Q$, and $Q\le4^{\lfloor x\rfloor}\le e^{3x}$ gives
+$N\le Q(1+e^x)\le2e^{4x}$. Let $j\in[1,H]$.
+
+If $j\in S$, some prime $q\le x$ hits $j$, so $q\mid N+j$, and there is a prime
+$p>\lfloor x\rfloor$ dividing $N+j$ with $p\lfloor x\rfloor<N+j$. Thus $p\ne q$ and $pq<N+j$.
+
+If $j\notin S$, two distinct primes $q_1,q_2\le x$ hit $j$. Both divide $N+j$, and
+$q_1q_2\le\lfloor x\rfloor^2<Q\le N$.
+
+In both cases Lemma~\ref{lem:omega} gives $\Omega(N+j)\ge3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The sequence $(u_k)$ is infinite, since it contains the primes. Let $M$ be real, put
+$R=|M|+1$ and $C=2R+2$, and take $x$ large and $N$ as in Proposition~\ref{prop:run}. Let $k$
+be the number of terms $u_i\le N$. Then $u_k\le N$ and $u_{k+1}>N+H$, so
+$u_{k+1}-u_k\ge H\ge3Cx-1$. Since $k\le N\le2e^{4x}$ we have $\log k\le4x+2$, and
+\[
+(M+1)\log k\le R(4x+2)\le3Cx-1\le u_{k+1}-u_k .
+\]
+As $x\to\infty$ we have $N\ge Q\to\infty$, so $k\to\infty$ and $k\ge2$ eventually. Hence
+$(u_{k+1}-u_k)/\log k>M$ for infinitely many $k$.
+\end{proof}
+
+\section{Verification}
+
+The formalization is in the folder \lean{1139/lean} of \cite{repo}, built with Lean 4.33.0 and
+Mathlib at the revision pinned there. It extends the Apache-2.0 formalization
+\cite{OpenAIrepo} of \cite{OpenAI} by three declarations in \lean{LongGapsBetweenPrimes.lean},
+without changing any existing statement or proof, and adds \lean{Erdos1139Cover.lean} and
+\lean{Erdos1139Sketch.lean}. The file \lean{Erdos1139Official.lean} contains the statement of
+\cite{FC} at commit \lean{7db2ea3} and proves it; \lean{Statement.lean} restates it with its
+definitions. The proofs contain no \lean{sorry} and no \lean{native_decide}, and
+\lean{erdos_1139} depends only on the axioms \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. Erd\H{o}s Problem a Day rebuilt release 1139-v2.0 on 16 November 2026 and
+confirmed those axioms \cite{EPAD}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+Statement here & Lean name \\
+\midrule
+\endhead
+Theorem~\ref{thm:main} & \lean{Erdos1139.erdos_1139}; \lean{Statement.erdos_1139} \\
+Lemma~\ref{lem:sizeQ} & \lean{eventually_sieveY_mul_floor_lt_primorial}; \lean{eventually_floor_mul_floor_lt_primorial} \\
+Proposition~\ref{prop:translates} & \lean{short_translates_divisor_with_sieveDelta}; \lean{short_translates_divisor} \\
+(A), (B) & \lean{eventually_zeroSurvivors_bound}; \lean{eventually_greedy_product_bound} \\
+Lemma~\ref{lem:top} & \lean{eventually_card_top_primes} \\
+Lemma~\ref{lem:moment} & \lean{few_divisors_card_mul_le} \\
+Proposition~\ref{prop:cover} & \lean{eventually_cover_residues} \\
+Lemma~\ref{lem:omega} & \lean{three_le_cardFactors_of_two_primes} \\
+Proposition~\ref{prop:run} & \lean{eventually_long_run} \\
+\bottomrule
+\end{longtable}
+
+The Lean statement of Theorem~\ref{thm:main} indexes the sequence from $0$: its \lean{u k} is
+$u_{k+1}$ here, and its term $(u(k+1)-u(k))/\log(k+1)$ is the term of index $k+1$ here. The
+quotient and limit superior are taken in the extended reals, where the term with $\log 1=0$
+has the value $0$; one term does not affect a limit superior.
+\lean{short_translates_divisor_with_sieveDelta} is Proposition~\ref{prop:translates} with
+$\delta_0=$ \lean{sieveDelta}; the shorter \lean{short_translates_divisor} asserts only that some
+$\delta\in(0,1/2)$ exists and omits the bounds on $p$ from $x^6$ and the exponential.
+
+\section*{Statement on AI use}
+
+The proofs were found with Claude Opus 5.5 (Anthropic) and checked with ChatGPT (OpenAI), and
+formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem
+selection, direction and all verification decisions are the author's. Claude is not an author.
+
+The key input is OpenAI's Proposition~1.2 and its Lean formalization. That paper's abstract
+says ``The proof is due to GPT 6 Astra.''
+
+\begin{thebibliography}{99}
+\bibitem{EP} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#1139},
+\url{https://www.erdosproblems.com/1139}.
+\bibitem{FC} Google DeepMind, \emph{formal-conjectures},
+\lean{FormalConjectures/ErdosProblems/1139.lean}; Copyright 2026 The Formal Conjectures
+Authors, Apache-2.0, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{forum} Discussion thread of Erd\H{o}s Problem \#1139,
+\url{https://www.erdosproblems.com/forum/thread/1139}.
+\bibitem{gist} gavinsherry,
+\url{https://gist.github.com/gavinsherry/59208407035b37acc83b4165305a88b5}.
+\bibitem{FGKMT} K.~Ford, B.~Green, S.~Konyagin, J.~Maynard and T.~Tao, \emph{Long gaps between
+primes}, J. Amer. Math. Soc. \textbf{31} (2018), 65--105.
+\bibitem{OpenAI} OpenAI, \emph{Improved long gaps between primes}, 2026,
+\url{https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/long_gaps.pdf}.
+\bibitem{OpenAIrepo} OpenAI, \emph{LongGapsBetweenPrimes} (Lean 4),
+\url{https://github.com/openai/LongGapsBetweenPrimes}, commit \lean{03a1190}.
+\bibitem{Lee} B.~Lee, Palomar registry entry PALOMAR-2026-11-24-000011,
+\url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-24-000011}.
+\bibitem{EPAD} Erd\H{o}s Problem a Day,
+\url{https://erdosproblemaday.com/day/1139-eberwein-lean-proof-rebuilt}.
+\bibitem{repo} L.~Eberwein, \url{https://github.com/loganeberwein/open-problems}.
+\end{thebibliography}
+\end{document}
