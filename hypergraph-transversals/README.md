@@ -35,6 +35,42 @@ Papers: [degree three](../papers/degree-three-hypergraphs/paper.pdf),
 The Lean project also states some theorems with unproved hypotheses as explicit arguments; see
 [`lean/README.md`](lean/README.md). They are not listed here and not used in the papers.
 
+## Paper statements and Lean statements
+
+[`lean/Statement.lean`](lean/Statement.lean) restates the definitions and the theorems below.
+Numbers are those of the [degree-three paper](../papers/degree-three-hypergraphs/paper.pdf) (I) and the
+[Tuza paper](../papers/tuza-constant-five/paper.pdf) (II).
+
+| Paper | Lean statement | Difference |
+|---|---|---|
+| I 3.1, II 1.1: 18τ ≤ 3n+4m | `theorem1` | none |
+| I 4.1, 4.3: Δ ≤ 3 | `corollary1`, `west_bound_five` | none (multiset edges: `west_bound_five_multi` in the project) |
+| I: θ₃,₅ = 3/10 | `theta35` | none |
+| I 4.5, 4.6: sharp 3-regular examples | `sharp_every_odd`, `conjecture13_attained` | none |
+| I 5.3, II 2.3: 288τ ≤ 51n+59m | `theoremD` | none |
+| I 5.4: 85τ ≤ 18n+14m | `eightyFive` | none |
+| I 5.6: 44τ ≤ 9n+7m on two classes | `henningYeo_noTwoBig`, `henningYeo_fewBig` | none |
+| I 6.1 (Füredi) | `furedi_three` | Lean takes rational weights; the paper does not restrict them to be rational |
+| I 6.2: 10τ ≤ n+3m, 7-uniform, Δ ≤ 3 | `cm7` | none |
+| I 6.3: 3/14 ≤ θ₃,₇ ≤ 8/35 | `theta37_ge`, `theta37_le_CM` | none |
+| II 3.3: Δ ≤ 4 gives 270τ+n₄ ≤ 45n+60m | `sharper` | none |
+| II 3.4: 270τ ≤ 48n+55m, 243τ ≤ 46(n+m), 4-regular 135τ ≤ 46n | `twoSeventy_unconditional`, `twoFortyThree_unconditional`, `fourRegular_fortySix` | none |
+| II: c₅ ≤ 46/243; θ₄,₅ ≤ 46/135 | `c5_upper_fortySix`, `sSup_ratios4_le_fortySix` | none |
+| II 4.3 (B), 4.5 (C) | `theoremB`, `theoremC_girth` | none |
+| II 5.3: 12/65 ≤ q(5) ≤ 46/243, q(5) ≤ c₅ | `q5_lower`, `q5_upper`, `q5_le_c5` | q(5) is the infimum of the asymptotically admissible constants |
+| II 6.1: a minimal violator is connected and critical, Δ = 4, 3(n+m)−16τ = −1, and each H−v at a degree-4 vertex is connected, critical, with 3(n+m)−16τ = 0 | `section5`, `section5_connected_critical` | `section5` alone **was weaker**: it omits that H itself is connected and critical. `section5_connected_critical` was added for that part |
+| II, the theorem after 6.1: a minimal violator has 5m−3n ≥ 25, 25 vertices of degree 4, τ ≥ 10; so τ ≤ 9 gives 16τ ≤ 3(n+m) | `minimal_violator`, `sixteen_of_τ_le_nine` | none |
+
+Definitions used in Lean:
+
+- A hypergraph is a finite vertex set of **natural numbers** with a **set** of edges, each of size 5
+  (or k). The papers allow any finite vertex set; this loses nothing. Repeated edges are not
+  represented, as in the papers' definition.
+- `Connected` means exactly one component, so the empty hypergraph is not connected.
+- τ is the minimum size of a transversal.
+
+Not restated in `Statement.lean`: I 4.2, I 5.5, II 2.4 (implied by II 3.4), II 3.2 (`TH.traceHitting`), and the constructions listed in II's table.
+
 ## Verification
 
 See [`lean/README.md`](lean/README.md) (Lean 4.37.1, Mathlib v4.37.1). No `sorry`, `admit`, added

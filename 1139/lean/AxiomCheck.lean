@@ -1,0 +1,22 @@
+import Erdos1139Cover
+import Erdos1139Official
+import Erdos1139Sketch
+import LongGapsBetweenPrimes
+import Statement
+
+-- Every theorem named in a README or paper (scripts/check_axiom_coverage.py).
+#print axioms Erdos1139.erdos_1139
+#print axioms Erdos1139Cover.eventually_card_top_primes
+#print axioms Erdos1139Cover.eventually_cover_residues
+#print axioms Erdos1139Cover.few_divisors_card_mul_le
+#print axioms Erdos1139Sketch.erdos_1139
+#print axioms Erdos1139Sketch.eventually_floor_mul_floor_lt_primorial
+#print axioms Erdos1139Sketch.eventually_long_run
+#print axioms Erdos1139Sketch.three_le_cardFactors_of_two_primes
+#print axioms LongGapsBetweenPrimes.eventually_greedy_product_bound
+#print axioms LongGapsBetweenPrimes.eventually_sieveY_mul_floor_lt_primorial
+#print axioms LongGapsBetweenPrimes.eventually_simultaneous_roots
+#print axioms LongGapsBetweenPrimes.eventually_zeroSurvivors_bound
+#print axioms LongGapsBetweenPrimes.short_translates_divisor
+#print axioms LongGapsBetweenPrimes.short_translates_divisor_with_sieveDelta
+#print axioms Statement.erdos_1139

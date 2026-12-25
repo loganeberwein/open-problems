@@ -7,7 +7,14 @@ with multiplicity (that is, $\Omega(u_k) \le 2$). Is it true that
 
 $$\limsup_{k\to\infty} \frac{u_{k+1}-u_k}{\log k} = \infty \;?$$
 
-- Problem page: <https://www.erdosproblems.com/1139>
+The statement counts prime factors with multiplicity, as in
+[OEIS A037143](https://oeis.org/A037143) (linked from the problem page).
+
+The result is a complete, machine-checked proof, by a route different from Liam Price's
+earlier proof claim. Everything used beyond Mathlib, including the input from OpenAI's work
+on long gaps between primes, is proved in [`lean/`](lean/); nothing is assumed.
+
+- Problem page: T. F. Bloom, Erdős Problem #1139, <https://www.erdosproblems.com/1139>, accessed 2026-12-25
 - Forum thread: <https://www.erdosproblems.com/forum/thread/1139>
 - Formal statement (google-deepmind/formal-conjectures):
   <https://google-deepmind.github.io/formal-conjectures/FormalConjectures/ErdosProblems/1139.html>
@@ -42,6 +49,23 @@ infinite.
    small prime $q \le \lfloor x \rfloor$ that hits $s$, this gives two distinct primes
    whose product is below the number, so again $\Omega \ge 3$. **This strengthened
    proposition is verified in Lean in this folder.**
+
+## Statement in Lean compared with the paper
+
+[`lean/Statement.lean`](lean/Statement.lean) restates the headline theorem with its one definition.
+The paper is [`papers/erdos-1139/paper.pdf`](../papers/erdos-1139/paper.pdf).
+
+| Paper (Theorem 1.1) | Lean (`Statement.erdos_1139`) |
+|---|---|
+| $\limsup_{k\to\infty}(u_{k+1}-u_k)/\log k=\infty$, with $u_1<u_2<\cdots$ the integers having $\Omega\le2$ | `atTop.limsup (fun k => ((u (k+1) - u k) / Real.log (k+1) : EReal)) = ⊤`, with `u = Nat.nth (fun n => 0 < n ∧ Ω n ≤ 2)` |
+
+Differences:
+
+- **Indexing.** `Nat.nth` counts from 0, so Lean's `u k` is the paper's $u_{k+1}$, and Lean's term `k` is the paper's term $k+1$.
+- **First term.** The paper's term at $k=1$ divides by $\log 1=0$ and is undefined. In Lean, division in the extended reals gives it the value 0. One term does not affect a limit superior.
+- **Values.** The quotient and limsup are taken in `EReal`, so `⊤` is the paper's $\infty$.
+- **"At most two prime factors"** is read as $\Omega(n)\le 2$, counted with multiplicity, including $n=1$. This is the reading of the formal-conjectures statement, which Lean copies verbatim.
+- No hypotheses are added, and the Lean statement is neither weaker nor stronger.
 
 ## Verification status
 
@@ -91,28 +115,25 @@ September 2026. That paper's abstract says "The proof is due to GPT 6 Astra."
 rebuilt release 1139-v2.0 on 16 November 2026 and confirmed that `erdos_1139` depends
 only on `propext`, `Classical.choice` and `Quot.sound`. They checked the statement against
 Formal Conjectures' statement compiled with only Mathlib in scope, and Lean rejected the
-proof at three altered statements. They called it the first complete Lean proof of #1139
-they know of that assumes nothing. Their check is a machine check.
+proof at three altered statements. Their check is a machine check.
 
 ## Prior work and credits
 
-From the [forum thread](https://www.erdosproblems.com/forum/thread/1139):
-
-- **Przemek Chojecki** ([28 Jan 2026](https://www.erdosproblems.com/forum/thread/1139#post-3873))
-  reformulated the problem as a 2-fold covering problem: if residue classes with distinct
-  primes cover every $j \in [1, n]$ at least twice, CRT gives an interval of integers with
-  $\Omega \ge 3$. Earlier comments by Chojecki and **Terence Tao** connected the problem
-  to Erdős–Rankin and Maynard / Ford–Green–Konyagin–Tao prime-gap methods and to
-  Problem #689. **Woett** surveyed the literature.
-- **gavinsherry** ([29 Apr 2026](https://www.erdosproblems.com/forum/thread/1139#post-6015))
-  posted an AI-assisted covering-reduction note as a
-  [GitHub Gist](https://gist.github.com/gavinsherry/59208407035b37acc83b4165305a88b5). It
-  gives a threefold sparse-cover criterion and a twofold small-prime criterion.
-- **Liam Price** ([19 Jun 2026](https://www.erdosproblems.com/forum/thread/1139#post-7063))
-  posted a claimed solution produced with GPT Pro, using a different (Green–Tao based)
-  hypergraph-covering argument. **Nat Sothanaphan** screened it and found no issues apart
-  from a typo. Erdős Problem a Day reported that it could not audit
-  this proof.
-- **Linmiao Xu** (5 Oct 2026) posted a Lean proof of the Formal Conjectures statement that
-  is conditional on a hypothesis standing in for Green and Tao's linear-forms theorem,
-  which is not in Mathlib.
+On the [forum thread](https://www.erdosproblems.com/forum/thread/1139), Przemek Chojecki
+reformulated the problem as a 2-fold covering problem on 28 January 2026
+([post](https://www.erdosproblems.com/forum/thread/1139#post-3873)), and comments by Chojecki and
+Terence Tao related it to Erdős–Rankin and Maynard / Ford–Green–Konyagin–Tao prime-gap methods
+and to Problem #689; Woett surveyed the literature. gavinsherry posted covering criteria on
+29 April 2026 ([gist](https://gist.github.com/gavinsherry/59208407035b37acc83b4165305a88b5)).
+Liam Price posted a proof produced with GPT Pro on 19 June 2026, using Green–Tao's theorem on
+linear equations in primes through a hypergraph covering, and submitted it as a
+[proof claim](https://www.erdosproblems.com/forum/thread/1139/proof-claims) on 15 July 2026;
+Nat Sothanaphan reported a screening that found a typo, and we know of no verification of it.
+Linmiao Xu posted a Lean proof on 5 October 2026 conditional on a hypothesis standing in for the
+Green–Tao theorem. The Lean proof here was archived on Zenodo on 15 November 2026
+([10.5281/zenodo.24241059](https://doi.org/10.5281/zenodo.24241059)) and is credited to Logan
+Eberwein by
+[Erdős Problem a Day](https://erdosproblemaday.com/day/1139-eberwein-lean-proof-rebuilt).
+Bruce Lee registered a Lean proof on Palomar on 24 November 2026
+([entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-24-000011)); it follows a
+third route, neither Price's nor this one.

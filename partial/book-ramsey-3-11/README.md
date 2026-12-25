@@ -2,6 +2,9 @@
 
 `B_s` is the book of `s` triangles on a common edge. **R(B3, B11) = 28.**
 
+Lean theorem: `Book.book_ramsey_B3_B11` (in `lean/Book/Main.lean`). At present it also trusts the
+Lean compiler through `native_decide`; see "Lean proof" below.
+
 **This value is not new.** [Leaps in Bounds](https://leapsinbounds.org/constants/book-ramsey-3-11/)
 already lists it: lower bound 28 (kimu3-slime, 2026-11-30), upper bound 28 with a Lean proof by
 Ruslan Varfolomeev ([PR 392](https://github.com/daniel-munro/leaps-in-bounds/pull/392), merged

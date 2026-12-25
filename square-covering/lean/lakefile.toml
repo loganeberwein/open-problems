@@ -1,6 +1,7 @@
 name = "SquareCover"
 version = "0.1.0"
 defaultTargets = ["SquareCover"]
+allowNonModules = true
 
 [[require]]
 name = "mathlib"

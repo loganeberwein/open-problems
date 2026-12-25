@@ -1,6 +1,6 @@
 name = "LongGapsBetweenPrimes"
 version = "0.1.0"
-defaultTargets = ["LongGapsBetweenPrimes", "Erdos1139Cover", "Erdos1139Sketch", "Erdos1139Official"]
+defaultTargets = ["LongGapsBetweenPrimes", "Erdos1139Cover", "Erdos1139Sketch", "Erdos1139Official", "Statement"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -38,3 +38,6 @@ name = "Erdos1139Sketch"
 
 [[lean_lib]]
 name = "Erdos1139Official"
+
+[[lean_lib]]
+name = "Statement"

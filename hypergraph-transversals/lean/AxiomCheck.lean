@@ -1,5 +1,14 @@
 import Hypergraph5.Q5
+import Hypergraph5.Conditional
 import Hypergraph5
+import Hypergraph5.Conjectures
+import Hypergraph5.Finish
+import Hypergraph5.Greedy
+import Hypergraph5.GreedyProb
+import Hypergraph5.Indep4
+import Hypergraph5.Target11
+import Hypergraph5.Target2
+import Hypergraph5.Target4Sup
 
 open Hypergraph
 
@@ -455,16 +464,12 @@ open Hypergraph
 #print axioms Hypergraph.twoSeventy
 #check Hypergraph.twoFortyThree
 #print axioms Hypergraph.twoFortyThree
-#check HypergraphK.theta37_bound
-#print axioms HypergraphK.theta37_bound
 #check HypergraphK.sharp37
 #print axioms HypergraphK.sharp37
 #check HypergraphK.bddAbove_ratios37
 #print axioms HypergraphK.bddAbove_ratios37
 #check HypergraphK.theta37_ge
 #print axioms HypergraphK.theta37_ge
-#check HypergraphK.theta37_le
-#print axioms HypergraphK.theta37_le
 #check HypergraphK.SB_regular
 #print axioms HypergraphK.SB_regular
 #check HypergraphK.SB_transversal
@@ -486,7 +491,7 @@ open Hypergraph
 #check HypergraphK.T27_obstruction
 #print axioms HypergraphK.T27_obstruction
 
--- TraceHitting, the conjectures at k = 5, Theorems A and B
+-- TraceHitting, the conjectures at k = 5, Theorem B
 #check TH.traceHitting
 #print axioms TH.traceHitting
 #check Hypergraph.sharper_unconditional
@@ -513,18 +518,8 @@ open Hypergraph
 #print axioms Hypergraph.criterion
 #check Hypergraph.exists_indep_Q
 #print axioms Hypergraph.exists_indep_Q
-#check Hypergraph.theoremA
-#print axioms Hypergraph.theoremA
-#check Hypergraph.fiveUniform_143
-#print axioms Hypergraph.fiveUniform_143
-#check Hypergraph.fourRegular_143
-#print axioms Hypergraph.fourRegular_143
 #check Hypergraph.theoremB
 #print axioms Hypergraph.theoremB
-#check HypergraphK.six_τ_le_of_HY9
-#print axioms HypergraphK.six_τ_le_of_HY9
-#check HypergraphK.theta37_le_of_HY9
-#print axioms HypergraphK.theta37_le_of_HY9
 #check Hypergraph.theoremC_girth
 #print axioms Hypergraph.theoremC_girth
 #print axioms Hypergraph.le_of_admissible
@@ -538,3 +533,36 @@ open Hypergraph
 #print axioms HypergraphK.theta37_le_CM
 #print axioms HypergraphK.conjecture13_attained
 #print axioms furedi_three
+
+#check Hypergraph.section5_connected_critical
+#print axioms Hypergraph.section5_connected_critical
+
+-- Further theorems listed in the READMEs; those in `Conditional.lean` take their hypothesis as an argument.
+section
+open Hypergraph HypergraphK
+#print axioms west_bound_five_multi
+#print axioms exists_indep_sixteen
+#print axioms gadgetΦ
+#print axioms theoremA
+#print axioms fiveUniform_143
+#print axioms fourRegular_143
+#print axioms theta37_bound
+#print axioms theta37_le
+#print axioms six_τ_le_of_HY9
+#print axioms theta37_le_of_HY9
+end
+
+-- Named in a README or paper (scripts/check_axiom_coverage.py).
+#print axioms Hypergraph.F_connected
+#print axioms Hypergraph.Greedy.exists_indep_girth
+#print axioms Hypergraph.Greedy.one_eighth_lt_integral
+#print axioms Hypergraph.Pair.lemmaD
+#print axioms Hypergraph.clique_le_five
+#print axioms Hypergraph.conjecture13_five_multi
+#print axioms Hypergraph.exists_indep4_low
+#print axioms Hypergraph.exists_indep_sixteen
+#print axioms Hypergraph.five_E_le
+#print axioms Hypergraph.theoremA
+#print axioms Hypergraph.west_bound_five_multi
+#print axioms HypergraphK.six_τ_le_of_HY9
+#print axioms HypergraphK.theta37_bound

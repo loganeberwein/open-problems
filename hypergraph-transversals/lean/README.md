@@ -102,7 +102,6 @@ denominators cleared.
 | 20 reduction, no 14-clique | `Hypergraph.sharper_of_no_clique` | none |
 | 20 `270τ + n₄ ≤ 45n + 60m` (Δ ≤ 4) | `Hypergraph.sharper_unconditional` | none |
 | 20 `270τ ≤ 48n + 55m`, `243τ ≤ 46(n+m)` | `Hypergraph.twoSeventy_unconditional`, `twoFortyThree_unconditional` | none |
-| 21 `294τ ≤ 67n`, `θ₃,₇ ≤ 67/294` | `HypergraphK.theta37_bound`, `theta37_le` | **`HY_Thm9`** (see below; `Furedi` is proved: `furedi_three`) |
 | 21 `θ₃,₇ ≥ 3/14` | `HypergraphK.sharp37`, `theta37_ge` | none |
 | 22 | `HypergraphK.T27_obstruction` | none |
 
@@ -133,15 +132,25 @@ python scripts/th_hash.py
 | Result | Theorem | Unproved hypothesis |
 |---|---|---|
 | `18τ + |X| ≤ 3n + 4m`, `X` independent in `Q`, `Δ ≤ 4` | `Hypergraph.criterion` | none |
-| `84τ ≤ 15n + 17m` | `Hypergraph.theoremA` | **`NoTwelve`** |
-| `756τ ≤ 143(n+m)`, `420τ ≤ 143n` (4-regular) | `fiveUniform_143`, `fourRegular_143` | **`NoTwelve`** |
 | `66τ ≤ 12n + 13m`, no triangle on `Q` | `Hypergraph.theoremB` | none |
 | `16τ ≤ 3(n+m)`, no Berge cycle of length 2–10 on `Q` | `Hypergraph.theoremC_girth` (`TheoremC.lean`) | none |
-| `6τ ≤ n + m`, `θ₃,₇ ≤ 67/294` | `HypergraphK.six_τ_le_of_HY9`, `theta37_le_of_HY9` | **`HY_Thm9`** |
+
+### Conditional results (not part of the library)
+
+[`Hypergraph5/Conditional.lean`](Hypergraph5/Conditional.lean) holds every theorem that takes an
+unproved hypothesis as an argument. `Hypergraph5.lean` does not import it, no published result
+depends on it, and `AxiomCheck.lean` does not list it. Build it with
+`lake build Hypergraph5.Conditional`.
+
+| Result | Theorem | Unproved hypothesis |
+|---|---|---|
+| `84τ ≤ 15n + 17m` | `Hypergraph.theoremA` | `NoTwelve` |
+| `756τ ≤ 143(n+m)`, `420τ ≤ 143n` (4-regular) | `fiveUniform_143`, `fourRegular_143` | `NoTwelve` |
+| `294τ ≤ 67n`, `θ₃,₇ ≤ 67/294` | `HypergraphK.theta37_bound`, `theta37_le` | `HY_Thm9_consequence` (`Furedi` is proved) |
+| `6τ ≤ n + m`, `θ₃,₇ ≤ 67/294` | `HypergraphK.six_τ_le_of_HY9`, `theta37_le_of_HY9` | `HY_Thm9` |
 
 `NoTwelve` is the finite fact that 12 pairwise-adjacent degree-4 vertices always contain a
-reducible set. It is **not proved in Lean**. `HY_Thm9` is Theorem 9 of Henning and Yeo, whose
-proof is not formalized.
+reducible set. `HY_Thm9` is Theorem 9 of Henning and Yeo, whose proof is not formalized.
 
 `Q` is the set of vertices of degree 4. `GreedyTables.lean` is written by
 `python scripts/greedy_tables.py`.
@@ -2118,16 +2127,7 @@ Hypergraph.twoFortyThree (hT : TraceHitting) (H : Hypergraph) : 243 * H.τ ≤ 4
 
 Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
 
-## Target 21 — upper bound carries `HY_Thm9_consequence` and `Furedi` — `Hypergraph5/Target21.lean`
-
-### `HypergraphK.theta37_bound` — **conditional on `HY_Thm9_consequence`, `Furedi`**
-
-```lean
-HypergraphK.theta37_bound (hHY : HY_Thm9_consequence) (hF : Furedi) (H : HypergraphK 7) (hreg : H.IsRegular 3) :
-  294 * H.τ ≤ 67 * H.V.card
-```
-
-Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
+## Target 21 — `Hypergraph5/Target21.lean` (the conditional upper bound is in `Conditional.lean`)
 
 ### `HypergraphK.sharp37` — fully proved
 
@@ -2149,14 +2149,6 @@ Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ```lean
 HypergraphK.theta37_ge : 3 / 14 ≤ sSup HypergraphK.ratios37
-```
-
-Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]
-
-### `HypergraphK.theta37_le` — **conditional on `HY_Thm9_consequence`, `Furedi`**
-
-```lean
-HypergraphK.theta37_le (hHY : HY_Thm9_consequence) (hF : Furedi) : sSup HypergraphK.ratios37 ≤ 67 / 294
 ```
 
 Axioms: depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,7 @@
 name = "Hypergraph5"
 version = "0.1.0"
 defaultTargets = ["Hypergraph5"]
+allowNonModules = true
 
 [[require]]
 name = "mathlib"

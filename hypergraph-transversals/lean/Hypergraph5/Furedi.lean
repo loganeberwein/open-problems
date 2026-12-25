@@ -344,11 +344,3 @@ theorem furedi_three : Furedi := by
   obtain ⟨M, _, hM, h⟩ := FurediProof.round t ht Finset.univ w
     ⟨fun i _ => hw i, fun v => hl v⟩
   exact ⟨M, hM, h⟩
-
-namespace HypergraphK
-
-/-- `θ₃,₇ ≤ 67/294`, now conditional only on the Henning–Yeo 6-uniform bound. -/
-theorem theta37_le_of_HY (hHY : HY_Thm9_consequence) : sSup ratios37 ≤ 67 / 294 :=
-  theta37_le hHY furedi_three
-
-end HypergraphK

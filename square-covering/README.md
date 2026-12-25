@@ -72,6 +72,19 @@ checker with `-ffp-contract=off`. The Python verifier does not depend on any rou
 The `k = 5` certificate is also checked by `original/verify_k5_exact.py` (run from `original/`):
 22 angles, 716 points, maximum weight 988 ≤ 1000, total 26100.
 
+## Paper statements and Lean statements
+
+[`lean/Statement.lean`](lean/Statement.lean) restates the definitions and these theorems.
+
+| Paper | Lean statement | Difference |
+|---|---|---|
+| Theorem, first part: for k ≥ 3, μ_k(Q) ≤ 1 for every open unit square Q | `mass_le_one` | μ_k is stated as the function Q ↦ mass (area integral plus segment integrals), not as a measure object; the project also has the measure `mu` |
+| Covering a square of side > k takes at least k²+2 unit squares | `no_cover_sq_add_one`: k²+1 closed unit squares do not cover [0,L]² for any L > k | same content; fewer than k²+1 squares is the special case with repeated squares |
+| S(k²+1) = k, where S(n) is the supremum of the coverable sides | `square_cover_sq_add_one`: k is the **greatest** coverable side | **Lean is stronger:** the supremum is attained |
+| S(10) = 3, S(17) = 4, S(26) = 5 | `S10`, `S17`, `S26` | as above |
+
+Squares are closed, placed by a centre and a unit direction; the covered square is [0,L]².
+
 ## Verification
 
 [`lean/`](lean/): Lean 4.37.1, Mathlib v4.37.1. No `sorry`, `admit`, new axioms, `unsafe` or
