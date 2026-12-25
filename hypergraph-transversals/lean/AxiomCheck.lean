@@ -10,6 +10,7 @@ import Hypergraph5.Target11
 import Hypergraph5.Target2
 import Hypergraph5.Target4Sup
 import Hypergraph5.Theta3
+import Hypergraph5.Gadget
 
 open Hypergraph
 
@@ -571,3 +572,4 @@ end
 #print axioms HypergraphK.defect_setup
 #print axioms HypergraphK.split
 #print axioms HypergraphK.forced_apart
+#print axioms HypergraphK.pair_gadget
