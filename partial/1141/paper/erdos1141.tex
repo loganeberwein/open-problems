@@ -53,8 +53,9 @@ hypothesis (GRH) for Dirichlet $L$-functions.
 
 \medskip\noindent\textbf{Status.} GRH for Dirichlet $L$-functions was announced by Alp\"oge and has a
 public Lean proof \cite{Al26}, which we did not build. The joint statement of the Lean FRO and the
-Mathlib Initiative \cite{FRO} certifies the Riemann Hypothesis and does not mention GRH. The proof is
-not yet refereed. Our derivation from (H), including the Lippmann--McGown explicit bound
+Mathlib Initiative \cite{FRO} certifies the Riemann Hypothesis and does not mention GRH. Sutherland's
+published checks of Alp\"oge's original library \cite{Su26}, with independent kernels, do cover the
+Dirichlet $L$-function statements. The proof is not yet refereed. Our derivation from (H), including the Lippmann--McGown explicit bound
 (Proposition~\ref{prop:LM}), is not yet formalized, so Theorem~\ref{thm:main} without (H) is
 \emph{not yet fully Lean-verified}.
 
@@ -270,6 +271,8 @@ $L$-functions (2026), \url{https://alpo.ge/remark.pdf}; maintained at
 \url{https://github.com/leanprover-community/riemann-hypothesis}.
 \bibitem{FRO} Lean FRO and Mathlib Initiative, joint statement on the Riemann Hypothesis (2026),
 \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+\bibitem{Su26} A. V. Sutherland, Verification files for the Lean proof of the Riemann Hypothesis
+(2026), \url{https://math.mit.edu/~drew/grh/}.
 \bibitem{APSSV} B. Alexeev, M. Putterman, M. Sawhney, M. Sellke, G. Valiant, Short proofs in
 combinatorics, probability and number theory II, arXiv:2604.06609 (2026).
 \bibitem{LM} M. E. Lippmann, K. J. McGown, The counting function for Elkies primes, J. Number

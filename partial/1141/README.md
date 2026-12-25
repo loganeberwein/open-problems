@@ -4,7 +4,7 @@
 
 **Result.** From GRH for the real characters $\chi_D$, $D>0$, it follows that no $n\ge1{,}499{,}758{,}878$ is good, and with an exhaustive search that the good $n\ge2$ are exactly the 41 terms of A214583, so **1722 is the largest**. The Riemann Hypothesis for $\zeta$ is not used.
 
-**GRH.** GRH for Dirichlet L-functions was announced by Alpöge (November 2026) and has a public Lean proof, [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), whose own Comparator check allows only `propext`, `Classical.choice` and `Quot.sound`; we did not build it. The Lean FRO and Mathlib Initiative [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) certifies the Riemann Hypothesis and does not mention GRH. It is not yet refereed.
+**GRH.** GRH for Dirichlet L-functions was announced by Alpöge (November 2026) and has a public Lean proof, [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), whose own Comparator check allows only `propext`, `Classical.choice` and `Quot.sound`; we did not build it. The Lean FRO and Mathlib Initiative [joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) certifies the Riemann Hypothesis and does not mention GRH. Andrew Sutherland's [published checks](https://math.mit.edu/~drew/grh/) of Alpöge's original library, with independent kernels and Comparator against a Mathlib-only challenge, do cover the Dirichlet L-function statements. It is not yet refereed.
 
 **Our step.** Our own derivation from GRH, including the Lippmann–McGown explicit bound, is not yet formalized, so the #1141 result is **not yet fully Lean-verified**.
 
