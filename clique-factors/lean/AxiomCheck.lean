@@ -136,3 +136,9 @@ import CliqueFactors
 #print axioms CliqueFactors.rootedFour_step
 #print axioms CliqueFactors.Three.half_count
 #print axioms CliqueFactors.Three.clique_count
+#print axioms CliqueFactors.Three.last_class
+#print axioms CliqueFactors.Three.Rt.finish
+#print axioms CliqueFactors.Three.Rt.card_bk
+#print axioms CliqueFactors.Three.Rt.hits
+#print axioms CliqueFactors.Three.Rt.exchange
+#print axioms CliqueFactors.Three.Rt.lemmaK
