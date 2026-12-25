@@ -12,6 +12,8 @@ The headline results:
 
 The complement form behind them is `twoHigh` (D(u) ≤ 2m−2, D(w) ≤ 2m−3, all other degrees ≤ m−1 give an equitable colouring). See also [TWO-DEFICIENT-NOTES.md](TWO-DEFICIENT-NOTES.md), whose section 5 is not part of the verified results.
 
+[notes/](notes/README.md) holds unrefereed written proofs that go further (three deficient vertices). They are not among the results of this folder.
+
 Theorem numbers below are those of the [paper](../papers/clique-factors/paper.pdf). Lean names are in the namespace `CliqueFactors`.
 
 | Paper | Statement | Lean |

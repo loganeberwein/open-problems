@@ -1,3 +1,5 @@
+> **Unrefereed working notes and written proofs. Not in Lean except where a Lean name is given.** See [README.md](README.md).
+
 # Three deficient vertices (t = 3), m ≥ 5
 
 Li and Zhang (arXiv:2612.07708) settle r = 3 for all m, and m = 4 is `M4-ALL-R-PROOF.md`. Written proofs below; not in Lean except where a Lean name is given.
@@ -13,7 +15,7 @@ Let a(c) ≥ 1 be the number of accessible classes of size r in a state c.
 **Theorem T.** Let (H, Z) be a counterexample to Rooted₃(r,m), m ≥ 5, with r least. Then r ≥ 3, and one of these holds:
  (I) some state has a(c) ≥ 2;
  (II) every state has a(c) = 1, 3 ≤ r ≤ m−3, and in every state x_2 and x_3 both lie in the accessible class.
-For **m = 5 only (I) is left.**
+For m = 5 only (I) is left, and `T3-M5-PROOF.md` excludes it.
 
 In terms of the three cases left last time: "a high vertex outside the accessible classes" is closed when a = 1; "both in the accessible class" shrinks from r ≤ m−1 to r ≤ m−3; "two or more accessible classes" is open, with one lemma below.
 
@@ -49,15 +51,6 @@ For x_2 ∈ Z (x_3 ∈ Z) the value is at most 2q+1 (2q) plus the number of bad 
 
 **Case 4: x_2, x_3 ∈ V.** B is normal, all good. If some vertex of Z∩V is normal: 2qr+2 ≤ (3q−1)+(3q−2)+(q+1)+(r−3)(2q−1) = 2qr−r+q+1. If only high vertices of V are in Z, the sum is at most the same (replace 3q−1 by 2q+1 or 3q−2 by 2q and q+1 by 2q−1). So r ≤ q−1 = m−3. ∎
 
-## Two or more accessible classes
+## Status after v5
 
-W is *avoidable* if every other accessible class of size r reaches Z without W. (There is one: a class at largest distance.)
-
-**Lemma Q.** Let all classes of size r be accessible (q = 1 in the notation of the potential: X_0 is the only other class). Then every avoidable class contains x_2 or x_3.
-*Proof.* Let W be avoidable and normal. X_0 is independent and disjoint from Z; each y ∈ X_0 has a neighbour in each of the p−1 classes of size r, so a normal y has exactly one in each. Let z ∈ W be solo for y. Then z ∉ Z, and z has a neighbour in each other class X of size r: otherwise y → W, z → X, shift from X to Z avoiding W. So z has at most p−1−(p−2) = 1 neighbour in X_0. If b vertices of X_0 are not solo-partnered in W, then W has b−1 vertices that are not solo. So b ≥ 1, and such a y has two neighbours in W, both not solo, so b ≥ 3. But these y are x_2 or x_3. ∎
-
-So at most two classes are avoidable there, and `inside` (Theorem E) does not apply when both contain a high vertex.
-
-## What is left
-1. (I): a(c) ≥ 2 with x_2, x_3 both high. m = 5 is the first case: 2 or 3 accessible classes of size r. For m = 4 this is Lemma A; its proof uses that a solo vertex has at most two neighbours in X_0, which fails for x_2, x_3 when m ≥ 5.
-2. (II): 3 ≤ r ≤ m−3, for each m finitely many graphs, first (r,m) = (3,6).
+**All of m ≥ 6 is settled in `T3-ALL-M-PROOF.md`**, for every number of accessible classes and every r, by one argument with no search over m. In particular possibility (II) of Theorem T (one accessible class, 3 ≤ r ≤ m−3) is excluded there in section 6. With `T3-M5-PROOF.md` and `M4-ALL-R-PROOF.md`: BKT holds for graphs with at most three deficient vertices, for all r and m (written proofs, not refereed; m = 5 uses two finite computations). `T3-ALL-M-PROOF.md` does not use Theorem T; it uses only Lemma K (sharpened), Proposition 1 of `T3-M5-PROOF.md` and the Lean lemmas `hs_all`, `oneHigh`, `twoHigh`, `exceptional`.

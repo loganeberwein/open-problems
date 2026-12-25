@@ -6,7 +6,7 @@
 | Rooted(r,4) for r = 1, 2 (certificates) | **Lean** `Cert.rooted1`, `Cert.rooted2` |
 | Rooted(r,4) for every r | **Lean** `Cert.rootedFour` |
 | **BKT(r,4) for every r ≥ 2**, including BKT(4,4) | **Lean, no hypotheses** `Cert.bkt_four`, `Cert.bkt_four_four` |
-| t = 3, m ≥ 5 | partial, `T3-NOTES.md` |
+| t = 3, m ≥ 5 | partial, `notes/T3-NOTES.md` |
 
 The case r = 3 (all m) is Li and Zhang's theorem, arXiv:2612.07708.
 
@@ -60,7 +60,7 @@ The certificates (17 KB unpacked) are in `lean/certificates.tar.xz`. In `lean/`:
 The default target does not include `Cert`, so `lake build` alone needs no certificates.
 
 ## 4. All r: the Lean proof
-`M4-ALL-R-PROOF.md` is formalised: `Two/Balance.lean` (the balancing step), `Two/AllR.lean` (`Cx.lemmaA` is section 1, `Cx.tri` is 2.6, `Cx.final` is sections 3–5, `rootedFour_step` is the induction step for r ≥ 3). The certificates for class sizes 3 and 4 are no longer needed and are not in the repository.
+`notes/M4-ALL-R-PROOF.md` is formalised: `Two/Balance.lean` (the balancing step), `Two/AllR.lean` (`Cx.lemmaA` is section 1, `Cx.tri` is 2.6, `Cx.final` is sections 3–5, `rootedFour_step` is the induction step for r ≥ 3). The certificates for class sizes 3 and 4 are no longer needed and are not in the repository.
 
 ## 5. Theorem R for general m (written proof)
 

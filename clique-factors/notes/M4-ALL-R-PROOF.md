@@ -1,3 +1,5 @@
+> **Unrefereed written proof.** The theorem itself is also formalised in Lean, as stated below; the written text has not been refereed. See [README.md](README.md).
+
 # BKT(r,4) for every r: full proof
 
 Every step is numbered so that it can be attacked separately. Nothing here uses a certificate for r ≥ 3. In fact the argument shows that a smallest counterexample has **r ≤ 2**, not only r ≤ 4, and r ≤ 2 is known.
