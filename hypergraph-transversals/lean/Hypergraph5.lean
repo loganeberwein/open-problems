@@ -33,3 +33,4 @@ import Hypergraph5.Indep4
 import Hypergraph5.TheoremC
 import Hypergraph5.Q5
 import Hypergraph5.Restore
+import Hypergraph5.Theta3

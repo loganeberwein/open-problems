@@ -9,6 +9,7 @@ import Hypergraph5.Indep4
 import Hypergraph5.Target11
 import Hypergraph5.Target2
 import Hypergraph5.Target4Sup
+import Hypergraph5.Theta3
 
 open Hypergraph
 
@@ -566,3 +567,7 @@ end
 #print axioms Hypergraph.west_bound_five_multi
 #print axioms HypergraphK.six_τ_le_of_HY9
 #print axioms HypergraphK.theta37_bound
+#print axioms HypergraphK.sum_defect
+#print axioms HypergraphK.defect_setup
+#print axioms HypergraphK.split
+#print axioms HypergraphK.forced_apart
