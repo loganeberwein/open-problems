@@ -117,10 +117,20 @@ Fixed after the review:
 - Root README: Conjecture 4.13 is described as real-rootedness, proved with interlacing; #1139 is
   described as a second proof.
 
+Fixed since (25 December 2026):
+
+- Hypergraphs: `lean/axioms.txt` refreshed from a clean build (285 results). Results resting on
+  unproved statements are in `Conditional.lean`.
+- Type B: the unused `→ True` statement and the unused `Inv` are removed.
+- #1139: the paper is now `papers/erdos-1139/paper.tex` and `paper.pdf`, with source in the repository.
+- Hypergraphs and square covering: `lake build` had a stack overflow in Lake; `allowNonModules = true`
+  fixes it, and both build from an empty `.lake/build`.
+
 Open:
 
-- Hypergraphs: refresh `axioms.txt`.
 - Square covering: `forced4` and `bound5` need a completeness lemma for the integer test.
-- Type B: remove the unused `→ True` statement and the unused `Inv`.
-- #1139: the PDF prints raw LaTeX and has a stale abstract and repository link; no source for it is in
-  the repository. `formalization.yaml` and `comparator.json` still describe the upstream project.
+- #1139: `formalization.yaml` and `comparator.json` still describe the upstream project.
+- Book Ramsey (`partial/`): `Book.book_ramsey_B3_B11` still uses `native_decide` (28 uses); to be
+  replaced by kernel-checked LRAT before any publication.
+
+The review above covers the five results at commit `93141cd`; later additions are not covered by it.

@@ -250,7 +250,6 @@ theorem right_half {n : ℕ} (hn : 1 ≤ n) :
     rw [e] at this
     exact this
   have hpi := Real.pi_pos
-  have c0 : ∀ k : ℕ, Real.cos (a + k * π) = 0 → True := fun _ _ => trivial
   have cosa : Real.cos a = 0 := by
     rw [ha, show 2 * π * ((n:ℝ) - 1) - π / 2 = -(π / 2) + ((n - 1 : ℕ) : ℝ) * (2 * π) by
       rw [Nat.cast_sub hn]; push_cast; ring, Real.cos_add_nat_mul_two_pi, Real.cos_neg,
@@ -652,11 +651,6 @@ theorem B_two : B 2 = X - C (-1) := by
   have h := B_succ 1
   rw [h]
   simp [B_one, B_zero, add_comm]
-
-/-- the induction hypothesis -/
-def Inv (n : ℕ) : Prop :=
-  ∃ τ : Fin (n - 1) → ℝ, StrictMono τ ∧ (∀ i, τ i < 0) ∧ B n = ∏ i, (X - C (τ i)) ∧
-    ∀ i : Fin (n - 1), 0 < (-1) ^ (n - 2 - i.val) * (B (n - 1)).eval (τ i)
 
 theorem step_up (m : ℕ) (hm : 1 ≤ m) (τ : Fin m → ℝ) (hτ : StrictMono τ) (hneg : ∀ i, τ i < 0)
     (hB : B (m + 1) = ∏ i, (X - C (τ i)))
