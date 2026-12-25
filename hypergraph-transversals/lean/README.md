@@ -176,6 +176,11 @@ depends on it, and `AxiomCheck.lean` does not list it. Build it with
 `NoTwelve` is the finite fact that 12 pairwise-adjacent degree-4 vertices always contain a
 reducible set.
 
+The case where every point lies in at most four of the twelve sets is proved, without
+assumptions: `Hypergraph.noTwelve_maxDegree_four` in
+[`Hypergraph5/Indep4.lean`](Hypergraph5/Indep4.lean). The case of a point in five sets is still
+open in Lean, so the two results above remain conditional.
+
 `Q` is the set of vertices of degree 4. `GreedyTables.lean` is written by
 `python scripts/greedy_tables.py`.
 

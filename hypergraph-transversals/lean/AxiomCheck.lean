@@ -600,3 +600,4 @@ end
 #print axioms Hypergraph.theorem20
 #print axioms Hypergraph.theorem21
 #print axioms Hypergraph.lemma22
+#print axioms Hypergraph.noTwelve_maxDegree_four
