@@ -302,36 +302,21 @@ theorem Rt.exact (h : Rt F Y m k x0 c) (hno : ¬ Finish F Y Z m k) {q i X : ℕ}
 def Rkeep (F : SimpleGraph α) (Y Z : Finset α) (c : α → ℕ) (m i : ℕ) (y : α) (a b : ℕ) : Prop :=
   Rf F Y Z c m a b ∧ a ≠ i ∧ (b = i → ∃ v ∈ cls Y c a, (∀ w ∈ cls Y c i, ¬ F.Adj v w) ∧ ¬ F.Adj v y)
 
-/-- **1.3 (gain).** Let `z` in the class `i` have at most `q` neighbours outside the accessible
-part, `q` being the number of the other classes, and let `y1`, `y2` be non-adjacent vertices there
-whose only neighbour in `i` is `z`. If every accessible class keeps a path, then either we are done
-or there is a state with more accessible classes, the other old classes unchanged. -/
-theorem Rt.gain (h : Rt F Y m k x0 c) (hno : ¬ Finish F Y Z m k) {q i X : ℕ}
-    (hq : q + (Ac F Y Z c m).card = m) (hi : i ∈ Ac F Y Z c m) {y1 y2 z u : α} {d : α → ℕ}
+/-- Move `z` of the class `i` outside and `y1` into the class. If the outside can then be coloured
+with one class too large, this is a state, and the class of `y2` has an arc to the new class. -/
+theorem Rt.trade (h : Rt F Y m k x0 c) (hno : ¬ Finish F Y Z m k) {q i n0 : ℕ}
+    (hq : q + (Ac F Y Z c m).card = m) (hi : i ∈ Ac F Y Z c m) {y1 y2 z : α} {d' : α → ℕ}
     (hy1 : y1 ∈ Bk Y c (Ac F Y Z c m)) (hy2 : y2 ∈ Bk Y c (Ac F Y Z c m)) (hne : y1 ≠ y2)
     (hyy : ¬ F.Adj y1 y2) (hz : z ∈ cls Y c i)
     (s1 : ∀ w ∈ cls Y c i, F.Adj y1 w → w = z) (s2 : ∀ w ∈ cls Y c i, F.Adj y2 w → w = z)
-    (hzy1 : F.Adj y1 z) (hN : deg F (Bk Y c (Ac F Y Z c m)) z ≤ q)
-    (hd : Equit F ((Bk Y c (Ac F Y Z c m)).erase y1) q k d)
-    (hu : u ∈ cls Y c i) (huz : u ≠ z) (hX : ReflTransGen (Rav F Y Z c m i) X m)
-    (hmiss : (X = m ∧ u ∈ Z) ∨ (X < m ∧ ∀ w ∈ cls Y c X, ¬ F.Adj u w))
-    (keep : ∀ j ∈ Ac F Y Z c m, ReflTransGen (Rkeep F Y Z c m i y1) j m ∨
-      ReflTransGen (Rkeep F Y Z c m i y1) j i) :
-    ∃ c' x0', Rt F Y m k x0' c' ∧ Ac F Y Z c m ⊂ Ac F Y Z c' m ∧
+    (ov : Over F (insert z ((Bk Y c (Ac F Y Z c m)).erase y1)) q k n0 d') :
+    ∃ c' x0', Rt F Y m k x0' c' ∧
       (∀ j ∈ Ac F Y Z c m, j ≠ i → cls Y c' j = cls Y c j) ∧
-      cls Y c' i = insert y1 ((cls Y c i).erase z) := by
+      cls Y c' i = insert y1 ((cls Y c i).erase z) ∧
+      ∃ t < m, t ∉ Ac F Y Z c m ∧ c' y2 = t ∧ Arc F Y c' t i := by
   set A := Ac F Y Z c m with hA
   have disj : ∀ j ∈ A, ∀ v ∈ cls Y c j, v ∉ Bk Y c A := fun j hj v hv hvB =>
     (mem_bk.1 hvB).2 ((mem_cls.1 hv).2 ▸ hj)
-  have zB : z ∉ (Bk Y c A).erase y1 := fun hm => disj i hi z hz (mem_of_mem_erase hm)
-  have zdeg : deg F ((Bk Y c A).erase y1) z < q := by
-    have e : ((Bk Y c A).erase y1).filter (F.Adj z) = ((Bk Y c A).filter (F.Adj z)).erase y1 :=
-      filter_erase _ _ _
-    have mem : y1 ∈ (Bk Y c A).filter (F.Adj z) := mem_filter.2 ⟨hy1, hzy1.symm⟩
-    have := card_erase_add_one mem
-    unfold deg at hN ⊢
-    rw [e]; omega
-  obtain ⟨d', n0, ov⟩ := insert_free hd zB zdeg
   set R := insert z ((Bk Y c A).erase y1) with hR
   set I : ℕ → Finset α := fun j => if j = i then insert y1 ((cls Y c i).erase z) else cls Y c j
     with hI
@@ -427,7 +412,59 @@ theorem Rt.gain (h : Rt F Y m k x0 c) (hno : ¬ Finish F Y Z m k) {q i X : ℕ}
   have keepcls : ∀ j ∈ A, j ≠ i → cls Y c' j = cls Y c j := fun j hj hji => by
     rw [h6 j hj, Io j hji]
   have newi : cls Y c' i = insert y1 ((cls Y c i).erase z) := by rw [h6 i hi, Ii]
-  refine ⟨c', e n0, new, ?_, keepcls, newi⟩
+  -- the class of `y2` has an arc into the new class `i`
+  have y2R : y2 ∈ R := mem_insert_of_mem (mem_erase.2 ⟨hne.symm, hy2⟩)
+  set t := c' y2 with ht
+  have y2Y : y2 ∈ Y := (mem_bk.1 hy2).1
+  have tm : t < m := h3 y2 y2Y
+  have tA : t ∉ A := by
+    intro htA
+    have : y2 ∈ cls Y c' t := mem_cls.2 ⟨y2Y, rfl⟩
+    rw [h6 t htA] at this
+    rcases memI t htA y2 this with ⟨_, e'⟩ | ⟨_, hv⟩
+    · exact hne e'.symm
+    · exact disj t htA y2 hv hy2
+  refine ⟨c', e n0, new, keepcls, newi, t, tm, tA, rfl,
+    arc_iff.2 ⟨fun e' => tA (e' ▸ hi), y2, mem_cls.2 ⟨y2Y, rfl⟩, fun w hw => ?_⟩⟩
+  rw [newi] at hw
+  rcases mem_insert.1 hw with e' | hw
+  · exact e' ▸ fun ha => hyy ha.symm
+  · obtain ⟨h1', h2'⟩ := mem_erase.1 hw
+    exact fun ha => h1' (s2 w h2' ha)
+
+/-- **1.3 (gain).** Let `z` in the class `i` have at most `q` neighbours outside the accessible
+part, `q` being the number of the other classes, and let `y1`, `y2` be non-adjacent vertices there
+whose only neighbour in `i` is `z`. If every accessible class keeps a path, then either we are done
+or there is a state with more accessible classes, the other old classes unchanged. -/
+theorem Rt.gain (h : Rt F Y m k x0 c) (hno : ¬ Finish F Y Z m k) {q i X : ℕ}
+    (hq : q + (Ac F Y Z c m).card = m) (hi : i ∈ Ac F Y Z c m) {y1 y2 z u : α} {d : α → ℕ}
+    (hy1 : y1 ∈ Bk Y c (Ac F Y Z c m)) (hy2 : y2 ∈ Bk Y c (Ac F Y Z c m)) (hne : y1 ≠ y2)
+    (hyy : ¬ F.Adj y1 y2) (hz : z ∈ cls Y c i)
+    (s1 : ∀ w ∈ cls Y c i, F.Adj y1 w → w = z) (s2 : ∀ w ∈ cls Y c i, F.Adj y2 w → w = z)
+    (hzy1 : F.Adj y1 z) (hN : deg F (Bk Y c (Ac F Y Z c m)) z ≤ q)
+    (hd : Equit F ((Bk Y c (Ac F Y Z c m)).erase y1) q k d)
+    (hu : u ∈ cls Y c i) (huz : u ≠ z) (hX : ReflTransGen (Rav F Y Z c m i) X m)
+    (hmiss : (X = m ∧ u ∈ Z) ∨ (X < m ∧ ∀ w ∈ cls Y c X, ¬ F.Adj u w))
+    (keep : ∀ j ∈ Ac F Y Z c m, ReflTransGen (Rkeep F Y Z c m i y1) j m ∨
+      ReflTransGen (Rkeep F Y Z c m i y1) j i) :
+    ∃ c' x0', Rt F Y m k x0' c' ∧ Ac F Y Z c m ⊂ Ac F Y Z c' m ∧
+      (∀ j ∈ Ac F Y Z c m, j ≠ i → cls Y c' j = cls Y c j) ∧
+      cls Y c' i = insert y1 ((cls Y c i).erase z) := by
+  set A := Ac F Y Z c m with hA
+  have disj : ∀ j ∈ A, ∀ v ∈ cls Y c j, v ∉ Bk Y c A := fun j hj v hv hvB =>
+    (mem_bk.1 hvB).2 ((mem_cls.1 hv).2 ▸ hj)
+  have zB : z ∉ (Bk Y c A).erase y1 := fun hm => disj i hi z hz (mem_of_mem_erase hm)
+  have zdeg : deg F ((Bk Y c A).erase y1) z < q := by
+    have e : ((Bk Y c A).erase y1).filter (F.Adj z) = ((Bk Y c A).filter (F.Adj z)).erase y1 :=
+      filter_erase _ _ _
+    have mem : y1 ∈ (Bk Y c A).filter (F.Adj z) := mem_filter.2 ⟨hy1, hzy1.symm⟩
+    have := card_erase_add_one mem
+    unfold deg at hN ⊢
+    rw [e]; omega
+  obtain ⟨d', n0, ov⟩ := insert_free hd zB zdeg
+  obtain ⟨c', x0', new, keepcls, newi, t, tm, tA, -, tarc⟩ :=
+    h.trade hno hq hi hy1 hy2 hne hyy hz s1 s2 ov
+  refine ⟨c', x0', new, ?_, keepcls, newi⟩
   -- the surviving arcs
   have keptA : ∀ a b, Rkeep F Y Z c m i y1 a b → (b = m ∨ b ∈ A) → a ∈ A := by
     rintro a b ⟨⟨ha, hab⟩, _, _⟩ hb
@@ -493,25 +530,7 @@ theorem Rt.gain (h : Rt F Y m k x0 c) (hno : ¬ Finish F Y Z m k) {q i X : ℕ}
     rcases keep j hj with p | p
     · exact (lift m (Or.inl rfl) j p).2
     · exact (lift i (Or.inr hi) j p).2.trans pi
-  refine (ssubset_iff_of_subset old).2 ?_
-  -- the class of `y2` has an arc into the new class `i`
-  have y2R : y2 ∈ R := mem_insert_of_mem (mem_erase.2 ⟨hne.symm, hy2⟩)
-  set t := c' y2 with ht
-  have y2Y : y2 ∈ Y := (mem_bk.1 hy2).1
-  have tm : t < m := h3 y2 y2Y
-  have tA : t ∉ A := by
-    intro htA
-    have : y2 ∈ cls Y c' t := mem_cls.2 ⟨y2Y, rfl⟩
-    rw [h6 t htA] at this
-    rcases memI t htA y2 this with ⟨_, e'⟩ | ⟨_, hv⟩
-    · exact hne e'.symm
-    · exact disj t htA y2 hv hy2
-  refine ⟨t, mem_ac.2 ⟨tm, pi.head ⟨tm, Or.inr ⟨(mem_ac.1 hi).1, arc_iff.2
-    ⟨fun e' => tA (e' ▸ hi), y2, mem_cls.2 ⟨y2Y, rfl⟩, fun w hw => ?_⟩⟩⟩⟩, tA⟩
-  rw [newi] at hw
-  rcases mem_insert.1 hw with e' | hw
-  · exact e' ▸ fun ha => hyy ha.symm
-  · obtain ⟨h1', h2'⟩ := mem_erase.1 hw
-    exact fun ha => h1' (s2 w h2' ha)
+  refine (ssubset_iff_of_subset old).2
+    ⟨t, mem_ac.2 ⟨tm, pi.head ⟨tm, Or.inr ⟨(mem_ac.1 hi).1, tarc⟩⟩⟩, tA⟩
 
 end CliqueFactors.Three

@@ -17,3 +17,4 @@ import CliqueFactors.Two.AllR
 import CliqueFactors.Three.Count
 import CliqueFactors.Three.State
 import CliqueFactors.Three.Moves
+import CliqueFactors.Three.Throw
