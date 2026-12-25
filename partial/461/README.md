@@ -355,6 +355,7 @@ Eighteen errors were caught; each row says what it affected. Check any inherited
 - [Long intervals without distinct multiples of the first n positive integers (arXiv 2607.10431)](https://arxiv.org/pdf/2607.10431)
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

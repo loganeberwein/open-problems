@@ -11,6 +11,8 @@ its coefficients are ultra-log-concave.
 - Lean: [`lean/`](lean/) — `TypeB.conjecture_4_13`, `TypeB.B_splits`, `TypeB.B_ultraLogConcave`,
   `TypeB.newton`
 
+## Verification
+
 B_n is defined in Lean by the published recursion. Lean 4.37.1, Mathlib v4.37.1; no `sorry`,
 added axiom or `native_decide`; axioms used: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -20,4 +22,4 @@ lake exe cache get
 lake build
 ```
 
-**AI use:** the proof was obtained with Claude Opus 5.6 and formalized with Claude Code.
+**AI use:** The proofs were found with Claude Opus 5.6 (Anthropic) and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.

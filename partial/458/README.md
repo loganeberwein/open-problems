@@ -46,6 +46,7 @@ The original scripts were lost; both were rewritten for this release and reprodu
 - `sweep_b5.py`: the item 6 sweep, using cypari2. Run: `python3 sweep_b5.py 2`. Log: `sweep_1e30.log`.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

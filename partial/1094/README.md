@@ -47,6 +47,7 @@
 The run logs from the original session were not preserved. The sources here were recovered from the session record and recompiled on 2026-12-09; `./search1094 1 40 100000` reproduces exactly the 14 known exceptions.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review (a separate Claude instance refereed items 1–4 and caught a wrong reduction to #1093, now removed); it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

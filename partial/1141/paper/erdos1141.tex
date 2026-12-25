@@ -76,7 +76,7 @@ $\log(a\varphi')-\omega\log2\ge0.41t-3\log(t+2)-4$, which is increasing in $t$ a
 An exhaustive search (\texttt{s.c}) tests every $n$ in $[2,1.18\cdot10^{12})$ with $n-1$ prime. It uses a segmented sieve whose window covers $n-k^2$ for $k<200$, and deterministic Miller--Rabin with the first $12$ prime bases (valid below $3.18\cdot10^{23}$) for larger $k$. It finds exactly the $41$ elements of Theorem~\ref{main}, all below $10^9$; about $4.4\cdot10^{10}$ candidates $n$ were tested. Logs are in \texttt{search\_logs.txt}. The search output on $[2,2\cdot10^6)$ was checked against an independent brute force. This, with Section~5, proves Theorem~\ref{main}. \qed
 
 \section*{Use of AI tools}
-Claude (Anthropic) was used as a tool: it wrote the search and verification code, carried out the numerical checks, and ran two independent adversarial reviews of the argument, whose findings (an incorrect transcription of the term list, a misstated class-size bound in Lemma~\ref{B}, and the missing tail and small-conductor cases) were corrected. The author takes responsibility for the result.
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 \begin{thebibliography}{99}
 \bibitem{Al26} L. Alp\"oge, Note on the Riemann Hypothesis (2026), \url{https://alpo.ge/remark.pdf}.

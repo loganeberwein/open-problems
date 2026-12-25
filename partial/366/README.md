@@ -37,6 +37,7 @@
 - `retry.py`: PARI `ellrank` retry for curves where mwrank could not certify a basis. Log: `retry.log`.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review (a separate Claude instance refereed items 2–9 and corrected item 8's local factor and item 5's reasoning); it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

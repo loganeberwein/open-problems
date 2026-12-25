@@ -1,6 +1,6 @@
 # K_k-factors: Hajnal–Szemerédi, rooted augmentation, and a degree-sequence bound
 
-Lean 4.37.1, Mathlib v4.37.1. No `sorry`, `admit`, new axioms, `unsafe` or `native_decide`.
+Lean 4.37.1, Mathlib v4.37.1. 
 
     lake build
     lake env lean AxiomCheck.lean

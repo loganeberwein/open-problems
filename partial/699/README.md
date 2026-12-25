@@ -32,6 +32,7 @@ Notation: a "strict counterexample" is (n, i, j) with no prime p > i dividing bo
 Original scripts not preserved. The sources name s699.c (exhaustive search), smooth.c / smooth128.c (smooth near-pairs), check.py (exact checker), lemA.py (Lemma A test), ls.py (Laishram–Shorey spot check).
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

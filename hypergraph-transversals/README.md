@@ -35,7 +35,7 @@ Papers: [degree three](../papers/degree-three-hypergraphs/paper.pdf),
 The Lean project also states some theorems with unproved hypotheses as explicit arguments; see
 [`lean/README.md`](lean/README.md). They are not listed here and not used in the papers.
 
-## Checking
+## Verification
 
 See [`lean/README.md`](lean/README.md) (Lean 4.37.1, Mathlib v4.37.1). No `sorry`, `admit`, added
 axiom, `unsafe` or `native_decide`; the final theorems depend only on `propext`, `Classical.choice`
@@ -44,19 +44,20 @@ and `Quot.sound` (`lean/axioms.txt`).
 ```
 cd lean
 lake exe cache get
+python scripts/th_gen.py   # generates the certificates (105 MB, not committed)
+python scripts/th_hash.py
 lake build
 lake env lean AxiomCheck.lean
 ```
 
 ## AI use
 
-The proofs were found with Claude Opus 5.6 (Anthropic), checked by Claude Opus 5.5, and formalized
-in Lean with Claude Code. Problem selection, direction and verification decisions were made by the
-author.
+The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 ## References
 
-- M. A. Henning and A. Yeo, *Transversals in Hypergraphs* (Springer), Conjecture 18.6, and their conjectures on θ₃,ₖ and θ₄,ₖ for regular uniform hypergraphs.
+- M. A. Henning and A. Yeo, *Transversals in regular uniform hypergraphs*, J. Graph Theory 105 (2024), 468–485 (Conjectures 12 and 13).
+- M. A. Henning and A. Yeo, *Transversals in Hypergraphs* (Springer), Conjecture 18.6, a second reference.
 - E. Shan, Upper bounds on the transversal number of intersecting hypergraphs and applications to finite geometry, arXiv:2612.20621 (2026).
 - J. M. Campbell, On a problem of Erdős and Tuza concerning hypergraph transversals, arXiv:2612.09852 (2026). The gadget idea and Lemma B extend this paper's Lemmas 2 and 4.
 - M. Stehlík, critical hypergraphs satisfy m ≥ 2τ − 1 (as cited by Campbell).

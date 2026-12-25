@@ -43,6 +43,7 @@ Each problem tagged in pass 1 as possibly finite was checked against the site's 
 **Outcome.** No prize on the list can be settled by a finite computation at present. The only cash item that is both reachable and finite is auditing Zhang's claimed proof of Erdős 114.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the triage, computation and review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

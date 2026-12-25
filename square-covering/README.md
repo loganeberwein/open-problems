@@ -1,19 +1,18 @@
-# Squares of side greater than k cannot be covered by k² + 1 unit squares (claimed)
+# Squares of side greater than k cannot be covered by k² + 1 unit squares
 
 **Author:** Logan Eberwein, Independent Researcher, ORCID
 [0009-0004-5650-9313](https://orcid.org/0009-0004-5650-9313)
 
-**AI use:** proofs found with Claude Opus 5.6 (Anthropic), checked by Claude Opus 5.5, formalized
-and verified with Claude Code. The formalization was done with Claude Sonnet 5.6; a hostile review
-of the paper was done with Claude Opus.
+**AI use:** The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
-## Claim
+## Result
 
-[`proof.pdf`](proof.pdf) ([source](proof.tex)): `S(k² + 1) = k` for every `k ≥ 3`, where `S(n)` is
+The paper is [`../papers/square-covering/paper.pdf`](../papers/square-covering/paper.pdf) ([source](../papers/square-covering/paper.tex)); it was formerly `proof.pdf` in this folder.
+It proves `S(k² + 1) = k` for every `k ≥ 3`, where `S(n)` is
 the supremum of the sides of squares coverable by `n` closed unit squares that may rotate and
 translate.
 
-* **`k ≥ 5`: claimed as new.**
+* **`k ≥ 5`: new, as far as we know.**
 * `k = 3, 4`: new proofs of known results (Januszewski 2009; Sriswasdi,
   [arXiv:2609.15876](https://arxiv.org/abs/2609.15876)).
 * `k = 1, 2`: known, cited, not formalized.
@@ -73,7 +72,7 @@ checker with `-ffp-contract=off`. The Python verifier does not depend on any rou
 The `k = 5` certificate is also checked by `original/verify_k5_exact.py` (run from `original/`):
 22 angles, 716 points, maximum weight 988 ≤ 1000, total 26100.
 
-## Lean
+## Verification
 
 [`lean/`](lean/): Lean 4.37.1, Mathlib v4.37.1. No `sorry`, `admit`, new axioms, `unsafe` or
 `native_decide`. `lean/axioms.txt` lists the axioms of the final theorems: only `propext`,

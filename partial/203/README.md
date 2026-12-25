@@ -22,6 +22,7 @@ Note on sources: this write-up is drawn from a summary record of the work; the o
 Original scripts not preserved (the sources name verify203.py for item 4).
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

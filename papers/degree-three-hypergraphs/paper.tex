@@ -60,8 +60,8 @@ $\Delta\le3$, and $\theta_{3,5}=3/10$.
 \item Theorem \ref{thm:odd}: $\theta_{3,k}\ge 3/(2k)$, the bound of Conjecture 13, is reached
 by an explicit example for every odd $k\ge5$, and hence, with the examples of
 \cite[Proposition 10]{HY}, for every $k\ge2$ (Theorem \ref{thm:all}).
-\item Theorem \ref{thm:two} and Section \ref{sec:partial}: $288\tau\le51n+59m+1$ for
-connected hypergraphs, $85\tau\le18n+14m$ in general, and $44\tau\le9n+7m$ on further
+\item Theorem \ref{thm:two} and Section \ref{sec:partial}: $288\tau\le51n+59m$ for
+all $5$-uniform hypergraphs, $85\tau\le18n+14m$ in general, and $44\tau\le9n+7m$ on further
 classes.
 \item Section \ref{sec:seven}: $3/14\le\theta_{3,7}\le8/35$, and a $6$-uniform example with
 $\Delta=3$ and $8\tau=n+2m+1$.
@@ -332,23 +332,54 @@ $2k\tau=2tp(5-t)=12p=3n$. Every other $k\ge2$ is odd and at least $5$; use Theor
 
 \section{Partial results without a degree bound}\label{sec:partial}
 
-\begin{lemma}\label{lem:indep}
-Let $H$ be connected with $\Delta\le4$ and let $n_4$ be the number of vertices of degree
-$4$. There is a set $X$ of degree-$4$ vertices, no two in a common edge, with
-$n_4\le16|X|+1$.
+\begin{lemma}\label{lem:indep4}
+Let $H$ be connected with $\Delta\le4$ and with a vertex of degree at most $3$. Then there is
+an independent set $X$ of degree-$4$ vertices with $n_4\le16|X|$.
 \end{lemma}
 \begin{proof}
-Let $D_4$ be the set of degree-$4$ vertices; for such a set $X$ let $S(X)$ be the union of
-the edges meeting $X$ and $L(X)$ the vertices of $S(X)$ of degree at most $3$. Among
-independent $X\subseteq D_4$ with $|S(X)|\le16|X|+1+|L(X)|$ (for example $X=\emptyset$),
-take one of maximum size. We claim $D_4\subseteq S(X)$. Let $B=D_4\setminus S(X)\ne\emptyset$.
-For $w\in B$ the set $X\cup\{w\}$ is independent and $|S(\{w\})|\le17$. If $X=\emptyset$,
-$X\cup\{w\}$ satisfies the inequality. Otherwise $S(X)\ne\emptyset$ and, by connectivity,
-some edge contains a vertex $w\in B$ and a vertex $z\notin B$. If $z\in S(X)$ then adding
-$w$ enlarges $S$ by at most $16$. If $z\notin S(X)$ then $z\notin D_4$, so adding $w$
-enlarges $S$ by at most $17$ and $L$ by at least $1$. In both cases $X\cup\{w\}$ qualifies,
-contradicting maximality. Now $D_4$ and $L(X)$ are disjoint subsets of $S(X)$, so
-$n_4\le|S(X)|-|L(X)|\le16|X|+1$.
+Let $D$ be the set of degree-$4$ vertices. For $X\subseteq D$ put
+$S(X)=\bigcup_{x\in X}N[x]$ and let $L(X)$ be the set of vertices of $S(X)$ of degree at most
+$3$. Among the independent $X\subseteq D$ with $|S(X)|\le16|X|+|L(X)|$ take one of maximum
+size. Suppose $D\not\subseteq S(X)$. By connectivity, and since there is a vertex outside
+$D$, some edge contains a vertex $w\in D\setminus S(X)$ and a vertex $z\notin D\setminus
+S(X)$. Then $X\cup\{w\}$ is independent. If $z\in S(X)$, then $N[w]$ overlaps $S(X)$, so $S$
+grows by at most $16$. If $z\notin S(X)$, then $z$ has degree at most $3$, so $S$ grows by at
+most $17$ and $L$ by at least $1$. In both cases $X\cup\{w\}$ still satisfies the inequality,
+a contradiction. Hence $D\subseteq S(X)\setminus L(X)$ and $n_4\le|S(X)|-|L(X)|\le16|X|$.
+\end{proof}
+
+\begin{lemma}\label{lem:sixteen}
+Let $H$ be connected and $4$-regular. Then there is an independent set $X$ with $n\le16|X|$.
+\end{lemma}
+\begin{proof}
+Growing an independent set greedily, each new vertex chosen next to the part already covered,
+gives independent $X$ with $n\le16|X|+1$; take such an $X$ of maximum size and suppose
+$n=16|X|+1$. If some vertex lies outside $S(X)$ it can be added to $X$, and we are done. So
+$S(X)=V$. Call $u\in N[x]$ \emph{private} to $x$ if it lies in no other $N[x']$, $x'\in X$,
+and let $k_u\ge1$ be the number of $x\in X$ with $u\in N[x]$. Then
+\[
+\sum_{x\in X}\bigl(|\mathrm{priv}(x)|+|N[x]|\bigr)=\sum_{u\in V}\bigl([k_u=1]+k_u\bigr)\ge
+2n>32|X| .
+\]
+So some $x$ has $|\mathrm{priv}(x)|+|N[x]|\ge33$. Hence $|N[x]|=17$, which means that the
+four edges at $x$ meet only in $x$, and at most one vertex of $N[x]$ is not private. Let
+$w\ne x$ be that vertex (or any vertex of $N[x]\setminus\{x\}$ if all are private), and
+$P=N[x]\setminus\{x,w\}$, a set of $15$ private vertices.
+
+If two vertices $y,z\in P$ lie in no common edge, then $(X\setminus\{x\})\cup\{y,z\}$ is
+independent and larger than $X$, with $n\le16(|X|+1)$, and we are done. We show that such a
+pair exists. Suppose not. Let $e_0$ be the edge at $x$ containing $w$, let
+$A=e_0\setminus\{x,w\}$ ($3$ vertices) and $B=P\setminus A$ ($12$ vertices). Each $a\in A$
+must be adjacent to all of $B$ through its three edges other than $e_0$. These have only $12$
+further places, so they consist of $a$ and vertices of $B$, each $b\in B$ appearing once.
+This gives $9$ distinct edges $f$, each with one vertex of $A$ and four of $B$. Each $b\in B$
+lies in one edge $g(b)$ at $x$, $g(b)\ne e_0$, and in three of the nine edges (one for each
+$a\in A$), which accounts for its degree. Each $f$ has four vertices of $B$ distributed over
+the three edges at $x$ other than $e_0$, so the set $W(f)$ of vertices $b\in f\cap B$ for
+which some other $b'\in f\cap B$ has $g(b')=g(b)$ has at least two elements. The sets $W(f)$
+are disjoint: if $b\in W(f)\cap W(f')$, then the $12$ places in the three edges at $b$ other
+than $g(b)$ include two wasted on vertices of $g(b)$, leaving at most $10$ for the $11$
+vertices of $P\setminus g(b)$. Hence $18\le\sum_f|W(f)|\le|B|=12$, a contradiction.
 \end{proof}
 
 For an independent set $X$ of degree-$4$ vertices, apply Theorem \ref{thm:main} to the
@@ -359,14 +390,15 @@ transversal:
 \end{equation}
 
 \begin{theorem}\label{thm:two}
-Every connected $5$-uniform hypergraph satisfies $288\tau\le 51n+59m+1$.
+Every $5$-uniform hypergraph satisfies $288\tau\le 51n+59m$.
 \end{theorem}
 \begin{proof}
-Induction on $n+m$. If $d(v)=d\ge5$, then $H-v$ has at most $4d$ components (each contains a
-neighbour of $v$); summing the bound over them gives
-$288\tau\le288+51(n-1)+59(m-d)+4d\le 51n+59m$, since $55d\ge 237$. If $\Delta\le4$, take $X$
-from Lemma \ref{lem:indep}. Counting incidences, $5m\le3n+n_4\le3n+16|X|+1$. By
-\eqref{eq:X}, $288\tau\le48n+64m-16|X|\le51n+59m+1$.
+Induction on $n$. If some $d(v)\ge5$, apply induction to $H-v$: the right side drops by at
+least $51+5\cdot59>288$. Let $\Delta\le4$. In each component there is an independent set $X$
+of degree-$4$ vertices with (degree-$4$ vertices of the component)${}\le16|X|$, by Lemma
+\ref{lem:indep4} or, if the component is $4$-regular, Lemma \ref{lem:sixteen}. Their union
+$X$ satisfies $n_4\le16|X|$. By \eqref{eq:X}, $18\tau\le3n+4m-|X|$, hence
+$288\tau\le48n+64m-n_4$. Counting incidences, $5m\le3n+n_4$, so $n_4\ge5m-3n$.
 \end{proof}
 
 \begin{theorem}\label{thm:85}
@@ -375,8 +407,8 @@ Every $5$-uniform hypergraph satisfies $85\tau\le18n+14m$.
 \begin{proof}
 If $d(v)\ge5$, induct on $H-v$: $85\le18+14d$. So let $\Delta\le4$; by additivity it
 suffices to treat a component with an edge. There $n\ge5$ and $5m\le4n$, and Theorem
-\ref{thm:two} gives $288\cdot85\tau\le85(51n+59m+1)\le288(18n+14m)$, the last step being
-$983m+85\le849n$.
+\ref{thm:two} gives $288\cdot85\tau\le85(51n+59m)\le288(18n+14m)$, the last step being
+$983m\le849n$.
 \end{proof}
 
 Let $\Delta\le4$, let $n_4$ be as above and $D_3=\sum_v\max(0,3-d(v))$, so that
@@ -480,7 +512,8 @@ The same for edge multisets & \lean{Hypergraph.west_bound_five_multi}, \lean{Hyp
 $F$, $G_8$ & \lean{F_theorem1_sharp}, \lean{G8_theorem1_sharp}\\
 $\theta_{3,5}=3/10$ & \lean{Hypergraph.theta35}\\
 Theorem \ref{thm:odd} & \lean{HypergraphK.sharp_every_odd}\\
-Lemma \ref{lem:indep}, Theorem \ref{thm:two} & \lean{Hypergraph.exists_indep4}, \lean{Hypergraph.theorem2}\\
+Lemmas \ref{lem:indep4}, \ref{lem:sixteen} & \lean{Hypergraph.exists_indep4_low}, \lean{Hypergraph.exists_indep_sixteen}\\
+Theorem \ref{thm:two} & \lean{Hypergraph.theoremD}\\
 Theorem \ref{thm:85} & \lean{Hypergraph.eightyFive}\\
 Proposition \ref{prop:t19} & \lean{Hypergraph.henningYeo_of_indep4}, \lean{Hypergraph.target19_one}\\
 Theorem \ref{thm:classes} & \lean{Hypergraph.henningYeo_noTwoBig}, \lean{Hypergraph.henningYeo_fewBig}\\
@@ -494,10 +527,10 @@ Uniformity-six example & \lean{HypergraphK.T27_obstruction}\\
 
 \section*{Statement on AI use}
 
-The proofs were found with Claude Opus 5.6 (Anthropic) and checked by Claude Opus 5.5; they
-were formalized and verified with Claude Code. This text was written by Claude Sonnet 5.6
-from the Lean sources and the written proofs. The Lean statements are machine-checked; this
-prose translation and the claims about prior work are not.
+The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+
+The Lean statements are machine-checked; this prose translation and the claims about prior
+work are not.
 
 \begin{thebibliography}{9}
 \bibitem{CL} Y.~H.~Chan and L.~C.~Lau, \emph{On linear and semidefinite programming relaxations

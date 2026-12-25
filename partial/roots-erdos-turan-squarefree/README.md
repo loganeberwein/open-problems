@@ -47,6 +47,7 @@ Example for K = 2: {0, 1, 2, 4, 5, 7, 11, 16, 19, 24, 32, 40, 45, 52, 55} covers
 - `et.py N`: prints, for K = 1, 2, …, the largest N for which a K-bounded basis of [0, N] exists, searching up to N. Needs `pip install python-sat`.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the literature review, mathematics and computation; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

@@ -14,7 +14,9 @@ run here.
 > To rebuild the Lean proof only `lean/` is needed. The DRAT runs described below were done
 > locally and cannot be re-checked from this folder alone.
 >
-> **AI use:** produced with Claude (Anthropic) as a tool. Author: Logan Eberwein.
+> **AI use:** The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+>
+> Author: Logan Eberwein.
 
 ## Lower bound: R >= 28
 

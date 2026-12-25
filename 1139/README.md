@@ -79,17 +79,11 @@ build on GitHub's runners and finishes in about 3 minutes. It fails if `sorry`, 
 
 ## AI assistance
 
-- **Claude Opus 5.5** (Anthropic), in chat, did the mathematical work: it found the route
-  through OpenAI's Proposition 1.2 and worked out the argument and the paper.
-- **ChatGPT** (OpenAI) reviewed and expanded the estimates in Lemmas 2–5 of the paper.
-- **Claude Code** (Anthropic, also on Opus 5.5) built OpenAI's Lean project, extended it
-  with the new theorems, and wrote the formalization of `erdos_1139`.
-- The key input is OpenAI's Proposition 1.2 (*Short translates*) and its Lean
-  formalization in [openai/LongGapsBetweenPrimes](https://github.com/openai/LongGapsBetweenPrimes),
-  released in September 2026. The paper's abstract says "The proof is due to GPT 6 Astra."
+The proofs were found with Claude Opus 5.5 (Anthropic) and checked with ChatGPT (OpenAI), and formalized in Lean with Claude Code; the text was drafted with Claude Opus 5.5 and ChatGPT. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
-The author directed the work, checked it, and takes responsibility for everything posted
-here. AI tools are not authors.
+The key input is OpenAI's Proposition 1.2 (*Short translates*) and its Lean formalization in
+[openai/LongGapsBetweenPrimes](https://github.com/openai/LongGapsBetweenPrimes), released in
+September 2026. That paper's abstract says "The proof is due to GPT 6 Astra."
 
 ## Independent check
 

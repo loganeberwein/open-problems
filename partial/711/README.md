@@ -88,6 +88,7 @@ All in this folder; Python 3 + numpy, gcc.
 - The earlier session's scripts (`search711.py`, `shear.py`, `checkB.py`) were not preserved. Results 4 and 5 rest on the outputs recorded in that session.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

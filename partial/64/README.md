@@ -39,6 +39,7 @@ Against the known bounds above, the budgets 16, 32, 64, 128 are far below 24, 78
 Original scripts not preserved. The search was a single C program: random graph with the given degree sequence by stub matching, simulated annealing with double-edge switches, energy W4·c4 + W8·c8 + c16 with exact DFS cycle counts (working weights W4 = 100000, W8 = 5000).
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

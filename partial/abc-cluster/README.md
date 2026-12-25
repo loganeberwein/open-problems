@@ -30,6 +30,7 @@ Labels follow the repository convention: [Proved], [Reduction], [Computed], [Heu
 [Reduction] For #850, #364 and #366, an ineffective abc gives only finiteness, which does not answer the question. An explicit κ and ε turns each into the finite check in the table, and the computed ranges already cover part of it: for #850, any κ below about 10⁸ at ε = 0.1 settles the problem outright.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the screening and derivations; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

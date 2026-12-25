@@ -4,18 +4,26 @@ Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313
 
 ## Results
 
-| Result | Statement | Lean |
+Theorem numbers are those of the [paper](../papers/clique-factors/paper.pdf). Lean names are in the namespace `CliqueFactors`.
+
+| Paper | Statement | Lean |
 |---|---|---|
-| Hajnal–Szemerédi theorem | every graph with maximum degree at most r has an equitable (r+1)-colouring; equivalently, a graph on km vertices with minimum degree at least (k−1)m has a K_k-factor | `hajnal_szemeredi_equitable`, `hajnal_szemeredi_complement`, `hajnal_szemeredi_cliqueFactor` |
-| Theorem A (rooted augmentation) | an almost-equitable colouring with one short class of total complement degree at most k(m−1) extends to an equitable one, for classes of any size k | `theorem_A` |
-| Theorem B (exact BKT case, one deficient vertex) | for every r ≥ 2 and m ≥ 1, if a graph on rm vertices has d₁ ≥ (r−2)m + 1 and d₂ ≥ (r−1)m, it has a K_r-factor | `theorem_B` |
-| Sharpness (r = 4) | for every m ≥ 2 the bound d₁ ≥ 2m + 1 cannot be lowered; at m = 1 it can | `sharpness`, `m_one_factor` |
+| Theorem 3.1 (A) | F on km vertices; S independent of size k−1, x outside S; F−(S∪{x}) has an equitable (m−1)-colouring with classes of size k; every vertex outside S has degree at most m−1; the degrees in S sum to at most k(m−1); the Hajnal–Szemerédi statement holds for fewer colours. Then F has an equitable m-colouring with classes of size k | `theorem_A` |
+| Theorem 3.2 (Hajnal–Szemerédi) | maximum degree at most m−1 on km vertices gives an equitable m-colouring with classes of size k; minimum degree at least (k−1)m gives a K_k-factor; maximum degree at most Δ gives an equitable (Δ+1)-colouring | `hajnal_szemeredi_complement`, `hajnal_szemeredi_cliqueFactor`, `hajnal_szemeredi_equitable` |
+| Theorem 4.1 | F on rm vertices, one vertex of degree at most 2m−2, all others at most m−1: equitable m-colouring with classes of size r | `theorem_B_aux` |
+| Theorem 4.2 (B) | r ≥ 2: a graph on rm vertices with d₁ ≥ (r−2)m+1 and d₂ ≥ (r−1)m has a K_r-factor | `theorem_B` |
+| Theorem 5.1, Remark 5.2 | for r = 4 and m ≥ 2 the bound d₁ ≥ 2m+1 cannot be lowered; at m = 1 it can | `sharpness`, `sharp_degree_B_one`, `m_one_factor` |
+| Proposition 5.3 | sharpness at each single index of BKT(4,m) | `sharpness_index` |
+| Proposition 5.4 | the join examples, including K_{m+1,m,m,m−1} | `sharpness_join`, `sharpness_multipartite` |
+| Theorem 6.1 (D) | BKT(4,2) on 8 vertices gives a K₄-factor | `m_two` |
+| Theorem 7.1 (r = 3, Li–Zhang) | BKT(3,m) on 3m vertices gives a triangle factor | `liZhang_r3` |
+| Theorem 8.1 (C) | BKT(4,m) with an independent set of size m gives a K₄-factor | `theorem_C_unconditional` |
 
 Theorem B is the case of the Balogh–Kostochka–Treglown conjecture (Electron. J. Combin. 2013, Conjecture 7) in which at most one vertex has degree below (r−1)m. For r = 2 it follows from Chvátal's theorem and for r = 3 from Li–Zhang (arXiv:2612.07708); for r ≥ 4 we found no prior result implying it. The general r = 4 conjecture remains open.
 
 We found no earlier formalization of the Hajnal–Szemerédi theorem in Lean, Isabelle or Coq; Mathlib v4.37.1 lists only its title.
 
-## Verification status
+## Verification
 
 Everything above is formalized in `lean/` (Lean 4.37.1, Mathlib v4.37.1). `lake build` succeeds with no `sorry`, `admit`, new axiom, `unsafe` or `native_decide`; every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (see `lean/axioms.txt`).
 
@@ -28,7 +36,9 @@ lake env lean AxiomCheck.lean
 
 ## AI use
 
-The proofs of Theorems A and B were found with Claude Opus 5.6 (Anthropic), adapting the method of Kierstead and Kostochka, checked by Claude Opus 5.5, and formalized in Lean with Claude Code. Problem selection, direction and verification decisions were made by the author.
+The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+
+The proof of Theorem A adapts the method of Kierstead and Kostochka; the proof of Theorem 7.1 is Li and Zhang's.
 
 ## References
 

@@ -92,6 +92,7 @@ Labels follow the repository convention: [Proved], [Reduction], [Computed], [Heu
 `code/` holds the C and Python sources named above, plus `near_solutions.txt` and `levels_integer_toy_pairs.txt`. Compile the C files with `gcc -O2`; the Python files use cypari2.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

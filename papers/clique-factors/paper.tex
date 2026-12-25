@@ -557,8 +557,7 @@ $k'=1$, $t$ has $m-1\ge|X|$ colours; if $k'\ge2$, $|X|\le m-k'$.
 The results are formalized in Lean~4 with Mathlib (project \texttt{clique-factors}, all
 names in the namespace \texttt{CliqueFactors}). There is no \texttt{sorry}, no added axiom
 and no \texttt{native\_decide}; \texttt{\#print axioms} reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. Theorem~\ref{thm:C} was first proved in
-Lean with Theorem~\ref{thm:LZ} as a named hypothesis; that hypothesis is now discharged.
+\texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \begin{longtable}{ll}
 \toprule
@@ -583,11 +582,10 @@ Theorem~\ref{thm:C} & \lean{theorem_C_unconditional}\\
 
 \section*{Statement on AI use}
 
-The proofs were found with Claude Opus 5.6 (Anthropic) and checked by Claude Opus 5.5; they
-were formalized and verified with Claude Code. This text was written by Claude Sonnet 5.6
-from the Lean sources. The proof of Theorem~\ref{thm:LZ} is Li and Zhang's. The Lean
-statements are machine-checked; this prose translation and the claims about prior work are
-not.
+The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+
+The proof of Theorem~\ref{thm:LZ} is Li and Zhang's. The Lean statements are machine-checked;
+this prose translation and the claims about prior work are not.
 
 \begin{thebibliography}{9}
 \bibitem{BKT} J.~Balogh, A.~V.~Kostochka and A.~Treglown, \emph{On perfect packings in

@@ -1,12 +1,14 @@
 \documentclass[11pt]{article}
-\usepackage[margin=2.4cm]{geometry}\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
-\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{prop}{Proposition}
 \newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}\newcommand{\La}{\Lambda}
-\title{$k^2+1$ unit squares cannot cover a square of side greater than $k$}\author{Logan Eberwein\\Independent Researcher\\ORCID \href{https://orcid.org/0009-0004-5650-9313}{0009-0004-5650-9313}}\date{22 December 2026; revised 24 December 2026}
+\title{$k^2+1$ unit squares cannot cover a square of side greater than $k$}\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+\emergencystretch=3em
 \begin{document}\maketitle
 \begin{abstract}\noindent
-Let $S(n)$ be the supremum of the sides of squares that can be covered by $n$ closed unit squares, freely rotated and translated. We prove $S(k^2+1)=k$ for every $k\ge 3$. This is new for $k\ge5$, in particular $S(26)=5$; for $k=3,4$ it gives new proofs of known results. With the known values for $k=1,2$ this gives all $k\ge1$. The proof puts on $[0,k]^2$ a measure of total mass $k^2+1.02$ that gives every open unit square mass at most $1$. The measure is Lebesgue measure, thinned in the unit bands along the sides and compensated by line masses on short segments standing at the integer boundary points. Validity is proved by hand for tilt at most $0.06$ and by a box subdivision in integer arithmetic for larger tilt. The theorem is formalized in Lean~4, the subdivision being checked by the kernel. Second proofs of $S(10)=3$, $S(17)=4$ and $S(26)=5$ use finitely many weighted points only.
+Let $S(n)$ be the supremum of the sides of squares that can be covered by $n$ closed unit squares, freely rotated and translated. We prove $S(k^2+1)=k$ for every $k\ge 3$. This is new for $k\ge5$, in particular $S(26)=5$; for $k=3,4$ it gives new proofs of known results. With the known values for $k=1,2$ this gives all $k\ge1$. The proof puts on $[0,k]^2$ a measure of total mass $k^2+1.02$ that gives every open unit square mass at most $1$. The measure is Lebesgue measure, thinned in the unit bands along the sides and compensated by line masses on short segments standing at the integer boundary points. Validity is proved directly for tilt at most $0.06$ and by a box subdivision in integer arithmetic for larger tilt. The theorem is formalized in Lean~4, the subdivision being checked by the kernel. Second proofs of $S(10)=3$, $S(17)=4$ and $S(26)=5$ use finitely many weighted points only.
 \end{abstract}
 
 \section*{Introduction}
@@ -132,9 +134,11 @@ Source:~\cite{sris}. The target has side $k+\eps$. The \emph{grid} is the $2(k+1
 \item A gain confined to one corner is impossible. Let $r<1$, and let $\mu$ be a measure that is at most area on $[0,k]^2\setminus[0,r]^2$ and gives every open unit square at most $1$. Then $\mu([0,k]^2)\le k^2$ (\texttt{corner\_no\_gain}). The gain here comes from segments with period $1$ along a whole side, which detect that closed $[0,k]$ contains $k+1$ integers.
 \end{itemize}
 \section*{Machine verification}
+\sloppy\hbadness=10000
+\renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
 The Lean~4 project (with Mathlib) accompanying this paper proves, without \texttt{sorry}, new axioms or \texttt{native\_decide}; all names are in the namespace \texttt{SquareCover}: Theorem~\ref{main} and $S(k^2+1)=k$ for $k\ge3$ (\texttt{square\_cover\_sq\_add\_one}, \texttt{no\_cover\_sq\_add\_one}); (S) and (C) at every tilt (\texttt{Final.localS}, \texttt{Final.localC}); Lemma~\ref{dual} with the scaling step (\texttt{weight\_principle}, \texttt{covers\_box\_of\_covers\_closedSq}); and the statements cited by name above.
 
-\paragraph{Use of AI.} Proofs were found with Claude Opus 5.6 (Anthropic) and checked by Claude Opus 5.5; the formalization was done with Claude Sonnet 5.6 in Claude Code.
+\paragraph{Use of AI.} The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 \begin{thebibliography}{9}
 \bibitem{dlt} G.~D\'osa, Z.~L\'angi and Zs.~Tuza, Covering a square by congruent squares, arXiv:2601.16535 (2026).

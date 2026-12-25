@@ -91,6 +91,6 @@ Python 3; `pip install sympy` for `few_additions.py` and `verify_fa.py`.
 
 ## AI use
 
-Claude (Anthropic) was used as a tool for literature search, computation and drafting. A separate Claude instance acted as adversarial referee and found two defects (Lemma B's restriction step and the dial's quantifiers), both fixed above. Claude is not an author.
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

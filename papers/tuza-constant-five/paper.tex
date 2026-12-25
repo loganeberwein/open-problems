@@ -29,11 +29,12 @@ vertices, $m$ edges and transversal number $\tau$. For $k=5$ the published bound
 $3/16\le c_5\le 5/22$. We prove $c_5\le 46/243$, so that $3/16\le c_5\le 46/243$, and for the
 corresponding Erd\H{o}s--Tuza constant of connected hypergraphs $12/65\le q(5)\le 46/243$.
 For $4$-regular $5$-uniform hypergraphs we obtain $\tau\le 46n/135<12n/35$, which settles the
-case $k=5$ of a conjecture of Henning and Yeo. The sharpest constants rest on a finite
+case $k=5$ of a conjecture of Henning and Yeo (the bound $\tau\le491n/1440$, proved without
+computer certificates, already settles it). The sharpest constants rest on a finite
 statement about fourteen points that is proved by SAT certificates checked inside the Lean
 kernel. We also prove $66\tau\le12n+13m$ when the vertices of degree at least $4$ form no
-triangle, and $16\tau\le3(n+m)$ when they span no Berge cycle of length at most $10$. We reduce the question $q(5)=12/65$ to
-structural information about a minimal violator of $16\tau\le 3(n+m)$, and record examples
+triangle, and $16\tau\le3(n+m)$ when they span no Berge cycle of length at most $10$. The equality $q(5)=12/65$ would imply $16\tau\le3(n+m)$;
+we give structural information about a minimal violator of that inequality, and record examples
 that rule out several natural approaches. All statements are formalized in Lean~4.
 \end{abstract}
 
@@ -556,7 +557,7 @@ and adding them with multipliers $6,10,-5,-4$ gives $0\ge42$.
 
 {\sloppy
 The statements were formalized in Lean~4.37.1 with Mathlib. They contain no \lean{sorry}, no
-added axioms and no \lean{native_decide}; \lean{#print axioms} reports only \lean{propext},
+added axioms and no \lean{native_decide}; \texttt{\#print axioms} reports only \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}. Names are in the namespace
 \lean{Hypergraph} unless they carry another prefix, and $q(5)$ is \lean{q5}.\par}
 
@@ -600,10 +601,7 @@ $H^*$, $A$, $B$, weights & \lean{T17.Hstar_connected_critical}, \texttt{T17.A\_$
 \bottomrule
 \end{longtable}
 
-\paragraph{AI use.} The proofs were found with Claude Opus 5.6 (Anthropic) and checked by
-Claude Opus 5.5; they were formalized and verified with Claude Code. This text was written by
-Claude Sonnet 5.6 from the Lean sources and the written proofs; the certificate pipeline for
-Theorem \ref{thm:trace} was also built in Claude Code with Claude Sonnet 5.6.
+\paragraph{AI use.} The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 \begin{thebibliography}{99}
 \bibitem{Al} N.~Alon, \emph{Transversal numbers of uniform hypergraphs}, Graphs Combin.\ 6
@@ -615,7 +613,7 @@ Combinatorica 12 (1992), 19--26.
 \bibitem{DH} M.~Dorfling and M.~A.~Henning, \emph{Transversals in $5$-uniform hypergraphs and
 total domination in graphs with minimum degree five}, Quaest.\ Math.\ 38 (2015), 155--180.
 \bibitem{E} L.~Eberwein, \emph{Transversals in $5$-uniform hypergraphs of small degree},
-companion paper (2026).
+companion paper (2026), \url{https://github.com/loganeberwein/open-problems}.
 \bibitem{ET} P.~Erd\H{o}s and Zs.~Tuza, \emph{Vertex coverings of the edge set in a connected
 graph}, in: Graph Theory, Combinatorics, and Algorithms (Kalamazoo, MI, 1992), Wiley, 1995,
 1179--1187.

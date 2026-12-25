@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent check of (S) and (C') for tilt 0.06 <= theta <= pi/4, in exact rationals.
 
-Written from the statements in proof.pdf (Sections 1-2 and 4), not from verify_gadget.cpp.
+Written from the statements in the paper (papers/square-covering/paper.pdf) (Sections 1-2 and 4), not from verify_gadget.cpp.
 No floating point is used anywhere in the accept/reject decisions.
 
 Unit square Q: centre (X,Y), tilt theta, t = tan(theta/2), c = (1-t^2)/(1+t^2), s = 2t/(1+t^2).

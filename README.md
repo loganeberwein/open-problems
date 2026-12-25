@@ -2,27 +2,32 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24241058.svg)](https://doi.org/10.5281/zenodo.24241058)
 
-Proofs, partial results, verified computations and documented dead ends on open
-mathematical problems, mostly Erdős problems ([erdosproblems.com](https://www.erdosproblems.com))
-and other problems with cash prizes. Complete solutions live in numbered top-level
-folders, named by the problem's number on erdosproblems.com. Everything short of a
-solution lives in [`partial/`](partial/), where every item carries exactly one label:
-[Proved], [Reduction], [Computed], [Heuristic]/[Conjecture], or [Unreproduced] (done, but the code or logs are missing). The routes that failed are
-recorded too, so nobody has to repeat them.
+Lean-verified results in extremal combinatorics:
+
+* [**Hypergraph transversals**](hypergraph-transversals/): bounds on transversals and on the Tuza constant of 5-uniform hypergraphs.
+* [**Clique factors**](clique-factors/): a case of the Balogh–Kostochka–Treglown conjecture, and the Hajnal–Szemerédi theorem.
+* [**Type B moduli**](type-b-moduli/): real-rootedness and interlacing for Conjecture 4.13 of Ferroni–Pagaria–Vecchi.
+* [**Square covering**](square-covering/): k² + 1 unit squares cannot cover a square of side greater than k (k ≥ 3).
+* [**Erdős #1139**](1139/): gaps between integers with at most two prime factors.
+
+Second come other Erdős problems ([erdosproblems.com](https://www.erdosproblems.com)) and related
+open problems. Everything short of a solution lives in [`partial/`](partial/), where every item
+carries exactly one label: [Proved], [Conditional on GRH], [Reduction], [Computed],
+[Heuristic]/[Conjecture], or [Unreproduced] (done, but the code or logs are missing). The routes
+that failed are recorded too, so nobody has to repeat them.
 
 **Author:** Logan Eberwein, Independent Researcher, ORCID
 [0009-0004-5650-9313](https://orcid.org/0009-0004-5650-9313)
 
-## Solutions
+## Lean-verified results
 
-| Problem | Status | Paper | Lean |
+| Result | Statement | Paper | Lean |
 |---|---|---|---|
-| [#1139](https://www.erdosproblems.com/1139) | Proof posted; complete Lean proof of the formal-conjectures statement (release [1139-v2.0](https://github.com/loganeberwein/open-problems/releases/tag/1139-v2.0)) | [`1139/paper/`](1139/paper/) | [`1139/lean/`](1139/lean/) |
-| [#1141](https://www.erdosproblems.com/1141) | 1722 is the largest good number, assuming GRH for Dirichlet L-functions (announced by Alpöge, Nov 2026; Lean-certified, not yet refereed); not machine-checked | [`1141/paper/`](1141/paper/) | none |
 | [Hypergraph transversals](hypergraph-transversals/) (not an Erdős-site problem) | θ₃,₅ = 3/10 and θ₄,₅ ≤ 46/135 < 12/35 (Henning–Yeo conjectures); Tuza constant 3/16 ≤ c₅ ≤ 46/243; 12/65 ≤ q(5) ≤ 46/243. Every listed result is proved in Lean | [degree three](papers/degree-three-hypergraphs/paper.pdf), [Tuza constant](papers/tuza-constant-five/paper.pdf) | [`hypergraph-transversals/lean/`](hypergraph-transversals/lean/) |
 | [Clique factors](clique-factors/) (not an Erdős-site problem) | Exact case of the Balogh–Kostochka–Treglown conjecture for every r (at most one vertex of degree below (r−1)m), with a Lean formalization of the Hajnal–Szemerédi theorem. Complete Lean proof | [paper](papers/clique-factors/paper.pdf) | [`clique-factors/lean/`](clique-factors/lean/) |
-| [Type B moduli](type-b-moduli/) (not an Erdős-site problem) | Conjecture 4.13 of Ferroni–Pagaria–Vecchi: real-rootedness and interlacing of B_n, with ultra-log-concavity. Complete Lean proof for the recursively defined B_n | [paper](papers/type-b-moduli/paper.pdf) | [`type-b-moduli/lean/`](type-b-moduli/lean/) |
-| [Square covering](square-covering/) (Soifer's k² + 1 conjecture as listed on Open Problem Garden; not an Erdős-site problem) | **Claimed** proof that k² + 1 unit squares cannot cover a square of side greater than k: new for k ≥ 5, new proofs for k = 3, 4. Lean: the theorem for all k ≥ 3, with no assumptions, standard axioms only | [`square-covering/proof.pdf`](square-covering/proof.pdf) | [`square-covering/lean/`](square-covering/lean/) |
+| [Type B moduli](type-b-moduli/) (not an Erdős-site problem) | Conjecture 4.13 of Ferroni–Pagaria–Vecchi (real-rootedness of B_n), proved with strict interlacing and ultra-log-concavity. Complete Lean proof for the recursively defined B_n | [paper](papers/type-b-moduli/paper.pdf) | [`type-b-moduli/lean/`](type-b-moduli/lean/) |
+| [Square covering](square-covering/) (Soifer's k² + 1 conjecture as listed on Open Problem Garden; not an Erdős-site problem) | Proof that k² + 1 unit squares cannot cover a square of side greater than k: new for k ≥ 5, new proofs for k = 3, 4. Lean: the theorem for all k ≥ 3, with no assumptions, standard axioms only | [paper](papers/square-covering/paper.pdf) | [`square-covering/lean/`](square-covering/lean/) |
+| [#1139](https://www.erdosproblems.com/1139) | A second proof (Price has priority); complete Lean proof of the formal-conjectures statement (release [1139-v2.0](https://github.com/loganeberwein/open-problems/releases/tag/1139-v2.0)) | [`1139/paper/`](1139/paper/) | [`1139/lean/`](1139/lean/) |
 
 ## Partial results
 
@@ -32,9 +37,7 @@ is filed under.
 
 ## AI use
 
-AI tools (Claude, ChatGPT, Claude Code) are used as tools, not authors. Each folder
-states exactly how they were used for that problem, and credits prior human and
-AI-assisted work.
+The proofs were found and checked with Claude (Anthropic), and those listed as Lean-verified were formalized in Lean with Claude Code; the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author. Each folder lists its models and credits prior human and AI-assisted work.
 
 ## Layout
 

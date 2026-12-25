@@ -29,6 +29,7 @@ Notation: L = log n; a_p = p − (n mod p) ∈ [1, p], the distance from n up to
 Original scripts not preserved. The sources name f684.c and f684b.c (exact f(n)), lemc.c (Lemma C check), ecost.c (excess cost), check_small.py, analyze.py.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

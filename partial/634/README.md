@@ -28,6 +28,7 @@ Missing primitive: a scale-dependent certificate of non-tileability that rules o
 Original scripts not preserved. The analysis was a short Python script: read the census file, compute j and the squarefree core of each value with sympy.factorint, tally cores mod 12.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

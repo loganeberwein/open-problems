@@ -1,4 +1,4 @@
-# Erdős Problem #1141: 1722 is the largest
+# Erdős Problem #1141: 1722 is the largest [Conditional on GRH]
 
 **Problem** ([erdosproblems.com/1141](https://www.erdosproblems.com/1141), OEIS [A214583](https://oeis.org/A214583)). Call $n$ *good* if $n-k^2$ is prime for every $k$ with $k^2<n$ and $\gcd(k,n)=1$. Erdős asked whether a specific number is the largest good $n$; the number he named (968) is wrong, and the known good numbers end at 1722. Alexeev–Putterman–Sawhney–Sellke–Valiant (arXiv:2604.06609) proved there are only finitely many, but their argument is ineffective (it goes through Siegel's theorem).
 
@@ -18,7 +18,7 @@
 - `tail.py`: sanity check of the tail inequalities ($n\ge10^{20050}$).
 - `search_logs.txt`: search output for $[2,1.18\cdot10^{12})$, with no gaps.
 
-**AI use.** Claude (Anthropic) was used as a tool to write the code, run the computations, and act as an adversarial referee in two independent review passes. The findings of those passes were fixed and are listed in the paper. Claude is not an author.
+**AI use.** The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 **Credits.** APSSV for finiteness; Pollack for the input they used; Alpöge for GRH; Lippmann–McGown, Bennett–Martin–O'Bryant–Rechnitzer, Robin, and Rosser–Schoenfeld for the explicit estimates.
 

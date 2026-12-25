@@ -38,6 +38,7 @@
 - `rec680.c`: records of k(n) and the exceptional n. Build `gcc -O3 -o rec680 rec680.c`; run `./rec680 200000000` (about 800 MB). Log: `rec680_2e8.log`.
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review (an independent Claude instance re-derived items 1–4 with separate code, and corrected the derivation in item 6, the Iwaniec and CRT statements, and a wrong claim that composite witnesses are never needed); it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

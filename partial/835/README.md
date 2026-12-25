@@ -37,6 +37,7 @@ Nothing below resolves any case k ≥ 16. All nonexistence facts for k ≤ 15 ar
 Original scripts not preserved. The sources name tt.py (tile-twist SAT test), t7.py, tv.py, tau.py, lsts.py (sign law checks), f1.py (cross-colour counts), saD.py (Sherali–Adams), sym.py and norm.py (symmetry classification), verify.py (non-flat corner).
 
 ## AI use
-Claude (Anthropic) was used as a tool for the mathematics, computation and adversarial review; it is not an author.
+
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 Author: Logan Eberwein, Independent Researcher, ORCID 0009-0004-5650-9313

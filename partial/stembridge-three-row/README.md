@@ -44,4 +44,6 @@ On Windows `long` is 32 bits and `kl` prints a meaningless `min` value; replace 
 - `orb 6 2000 1 4 1 1` and `orb 6 2000 1 2 2 1`: no negative drift, no mismatch in the drift
   identity (λ = (2,2,1) has non-monotone orbits, so monotonicity is not the reason).
 
-AI use: Claude (Anthropic) was used as a tool; it is not an author. Author: Logan Eberwein.
+AI use: The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+
+Author: Logan Eberwein.
