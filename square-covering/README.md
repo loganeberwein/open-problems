@@ -26,6 +26,25 @@ than `n` is covered by `n² + K` unit squares. Our result covers every `k ≥ 3`
 it with its pinned toolchain (Lean 4.35.0); its final theorem `wishpool_solution` depends only on
 `propext`, `Classical.choice` and `Quot.sound`.
 
+## k² + 2 (in progress)
+
+The aim is `S(k² + 2) = k` for every `k ≥ 3`. **It is not yet proved in Lean for `k ≥ 7`.**
+
+| Part | Range | Status |
+|---|---|---|
+| `S(11) = 3`, `S(18) = 4`, `S(27) = 5`, `S(38) = 6` (`SquareCover.Grid12.K3.S11`, `K4.S18`, `K5.S27`, `K6.S38`) | k = 3–6 | [Proved] in Lean, no assumptions |
+| The layer measure has total mass `k² + 2.279` (`SquareCover.Layer.layer_mass`) | k ≥ 7 | [Proved] in Lean |
+| Counting principle for that measure (`SquareCover.Layer.tolerant_principle`, `count_patches`) and `SquareCover.Layer.S_layer` | k ≥ 7 | [Proved] in Lean **assuming** the two inequalities below |
+| `SquareCover.Layer.SideInequality`: a square missing the corner patches has mass at most 1 | k ≥ 7 | [Computed]: exact sign certificate; not yet in Lean |
+| `SquareCover.Layer.CornerInequality`: every square has mass at most `1 + 1/500` | k ≥ 7 | [Computed]: integer box certificate; not yet in Lean |
+| `S(k² + 2) = k` (`SquareCover.S_sq_add_two_of_inequalities`) | k ≥ 3 | [Proved] in Lean **assuming** the two inequalities for k ≥ 7 |
+
+The case k = 2 (`S(6) = 2`) is not part of this work: it was conjectured by Dósa, Lángi and Tuza
+([arXiv:2601.16535](https://arxiv.org/abs/2601.16535), Conjecture 1.1) and proved, partly by computer,
+in a preprint of Chao Xu and Yajie Zhao ([arXiv:2612.22711](https://arxiv.org/abs/2612.22711)).
+
+The axioms of these theorems are listed by `lean/LayerAxiomCheck.lean` and `lean/Grid12AxiomCheck.lean`.
+
 ## What has been checked, and how
 
 ### 1. Checked in Lean, with no assumptions

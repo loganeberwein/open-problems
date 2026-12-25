@@ -11,3 +11,6 @@ import SquareCover.GeneralK
 import SquareCover.Large.Tree
 import SquareCover.Final
 import SquareCover.Main
+import SquareCover.AllK
+import SquareCover.ImprovedThreshold
+import SquareCover.SideMass
