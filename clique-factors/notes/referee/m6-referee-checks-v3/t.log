@@ -1,0 +1,13 @@
+1.3 m=5 r=2: allowed graphs 1 (realised: 0), forbidden graphs not refuted: 0
+1.3 m=6 r=2: allowed graphs 3 (realised: 0), forbidden graphs not refuted: 0
+1.3 m=7 r=2: allowed graphs 13 (realised: 0), forbidden graphs not refuted: 0
+m=7 r=2 control 1.1: SAT (5 cuts, 0s)
+m=7 r=2 1.1 partner is an outlet or in Z: UNSAT (1263 cuts, 3s)
+m=7 r=2 1.1 partner misses a class: UNSAT (682 cuts, 2s)
+m=7 r=2 control 1.2: UNSAT   <<< expected SAT (368 cuts, 1s)
+m=7 r=2 1.2 shape of u: UNSAT (372 cuts, 1s)
+m=7 r=2 1.2 V_k-neighbour of u is a normal partner: UNSAT (186 cuts, 0s)
+m=7 r=2 1.4 N(x)=2: UNSAT (2307 cuts, 6s)
+m=7 r=3 control 1.1: SAT (5 cuts, 0s)
+m=7 r=3 1.1 partner is an outlet or in Z: timeout   <<< expected UNSAT (203 cuts, 90s)
+m=7 r=3 1.1 partner misses a class: timeout   <<< expected UNSAT (3008 cuts, 90s)
