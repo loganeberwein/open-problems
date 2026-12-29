@@ -154,3 +154,4 @@ import CliqueFactors
 #print axioms CliqueFactors.Three.Rt.gap
 #print axioms CliqueFactors.AllM.replace_card
 #print axioms CliqueFactors.AllM.insertion
+#print axioms CliqueFactors.Three.Rt.lemmaK_hall

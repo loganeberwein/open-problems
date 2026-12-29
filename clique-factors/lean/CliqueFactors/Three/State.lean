@@ -390,11 +390,9 @@ theorem Rt.exchange (h : Rt F Y m k x0 c) {q i X : ℕ} (hq : q + (Ac F Y Z c m)
 
 /-! ### Lemma K -/
 
-/-- **Lemma K.** Let `K` avoid `Z`, have one vertex in each class of a state, and at most `m - 1`
-edges leaving it. If the rooted statement holds for class size `k - 1` on `Y \ K`, we are done. -/
-theorem Rt.lemmaK (h : Rt F Y m k x0 c) (hk : 1 ≤ k) {K : Finset α} (hKY : K ⊆ Y)
+theorem Rt.lemmaK_hall (h : Rt F Y m k x0 c) (hk : 1 ≤ k) {K : Finset α} (hKY : K ⊆ Y)
     (hKZ : ∀ v ∈ K, v ∉ Z) (hone : ∀ i < m, (K.filter fun v => c v = i).card = 1)
-    (hedge : ∑ v ∈ K, deg F (Y \ K) v < m)
+    (hH : ∀ S ⊆ K, S.Nonempty → ∃ v ∈ S, S.card + deg F (Y \ K) v ≤ m)
     (IH : Rt F (Y \ K) m (k - 1) x0 c → Finish F (Y \ K) Z m (k - 1)) : Finish F Y Z m k := by
   have sub : Rt F (Y \ K) m (k - 1) x0 c := by
     refine ⟨fun v hv => h.lt v (mem_sdiff.1 hv).1,
@@ -419,39 +417,29 @@ theorem Rt.lemmaK (h : Rt F Y m k x0 c) (hk : 1 ≤ k) {K : Finset α} (hKY : K 
     (range m).filter fun j => ∀ w ∈ W, F.Adj v.1 w → d w ≠ j with hfree
   have hall : ∀ S : Finset ↥K, S.card ≤ (S.biUnion free).card := by
     intro S
-    by_contra hS
-    push Not at hS
-    have hSm : S.card ≤ m := by
-      refine (card_le_univ S).trans ?_
-      rw [Fintype.card_coe, cK]
-    have each : ∀ v ∈ S, m - (S.biUnion free).card ≤ deg F (Y \ K) v.1 := by
-      intro v hv
-      have h1 : range m \ free v ⊆ (W.filter (F.Adj v.1)).image d := by
-        intro j hj
-        obtain ⟨hj1, hj2⟩ := mem_sdiff.1 hj
-        rw [hfree] at hj2
-        simp only [mem_filter, hj1, true_and, not_forall, not_not] at hj2
-        obtain ⟨w, hw, ha, e⟩ := hj2
-        exact mem_image.2 ⟨w, mem_filter.2 ⟨hw, ha⟩, e⟩
-      have h2 : free v ⊆ range m := filter_subset _ _
-      have h3 := (card_le_card h1).trans card_image_le
-      rw [card_sdiff_of_subset h2, card_range] at h3
-      have h4 := card_le_card (subset_biUnion_of_mem free hv)
-      have h5 : (W.filter (F.Adj v.1)).card ≤ deg F (Y \ K) v.1 :=
-        card_le_card (filter_subset_filter _ (erase_subset _ _))
-      omega
-    have total : S.card * (m - (S.biUnion free).card) < m := by
-      rw [← smul_eq_mul, ← sum_const]
-      refine lt_of_le_of_lt ((sum_le_sum each).trans ?_) hedge
-      rw [← sum_coe_sort K]
-      exact sum_le_sum_of_subset (subset_univ S)
-    obtain ⟨t, ht⟩ : ∃ t, m = S.card + t := ⟨m - S.card, by omega⟩
-    have h1 : t + 1 ≤ m - (S.biUnion free).card := by omega
-    have h2 : m ≤ S.card * (t + 1) := by
-      have h3 : t ≤ S.card * t := Nat.le_mul_of_pos_left t (by omega)
-      rw [Nat.mul_succ]
-      omega
-    exact absurd (h2.trans (Nat.mul_le_mul_left _ h1)) (not_le.2 total)
+    rcases S.eq_empty_or_nonempty with rfl | hS
+    · simp
+    obtain ⟨v, hv, hle⟩ := hH (S.map (Function.Embedding.subtype _)) (by
+      intro u hu
+      obtain ⟨w, _, rfl⟩ := mem_map.1 hu
+      exact w.2) (hS.map)
+    obtain ⟨v, hvS, rfl⟩ := mem_map.1 hv
+    rw [card_map] at hle
+    refine le_trans ?_ (card_le_card (subset_biUnion_of_mem free hvS))
+    have h1 : range m \ free v ⊆ (W.filter (F.Adj v.1)).image d := by
+      intro j hj
+      obtain ⟨hj1, hj2⟩ := mem_sdiff.1 hj
+      rw [hfree] at hj2
+      simp only [mem_filter, hj1, true_and, not_forall, not_not] at hj2
+      obtain ⟨w, hw, ha, e⟩ := hj2
+      exact mem_image.2 ⟨w, mem_filter.2 ⟨hw, ha⟩, e⟩
+    have h2 : free v ⊆ range m := filter_subset _ _
+    have h3 := (card_le_card h1).trans card_image_le
+    rw [card_sdiff_of_subset h2, card_range] at h3
+    have h5 : (W.filter (F.Adj v.1)).card ≤ deg F (Y \ K) v.1 :=
+      card_le_card (filter_subset_filter _ (erase_subset _ _))
+    simp only [Function.Embedding.coe_subtype] at hle
+    omega
   obtain ⟨f, finj, fmem⟩ := (all_card_le_biUnion_card_iff_exists_injective free).1 hall
   have fm : ∀ v, f v < m := fun v => mem_range.1 (mem_filter.1 (fmem v)).1
   set e : α → ℕ := fun v => if hv : v ∈ K then f ⟨v, hv⟩ else d v with he
@@ -506,5 +494,33 @@ theorem Rt.lemmaK (h : Rt F Y m k x0 c) (hk : 1 ≤ k) {K : Finset α} (hKY : K 
       (mem_sdiff.1 (mem_of_mem_erase (mem_cls.1 hm).1)).2 v.2
     rw [eq, card_insert_of_notMem this, hd.2.2 i hi]
     omega
+
+/-- **Lemma K.** Let `K` avoid `Z`, have one vertex in each class of a state, and at most `m - 1`
+edges leaving it. If the rooted statement holds for class size `k - 1` on `Y \ K`, we are done. -/
+theorem Rt.lemmaK (h : Rt F Y m k x0 c) (hk : 1 ≤ k) {K : Finset α} (hKY : K ⊆ Y)
+    (hKZ : ∀ v ∈ K, v ∉ Z) (hone : ∀ i < m, (K.filter fun v => c v = i).card = 1)
+    (hedge : ∑ v ∈ K, deg F (Y \ K) v < m)
+    (IH : Rt F (Y \ K) m (k - 1) x0 c → Finish F (Y \ K) Z m (k - 1)) : Finish F Y Z m k := by
+  refine h.lemmaK_hall hk hKY hKZ hone (fun S hSK hS => ?_) IH
+  have cK : K.card = m := by
+    rw [card_eq_sum_card_fiberwise (f := c) (t := range m)
+      fun v hv => mem_coe.2 (mem_range.2 (h.lt v (hKY hv))),
+      sum_congr rfl fun i hi => hone i (mem_range.1 hi), sum_const, card_range, smul_eq_mul,
+      mul_one]
+  have hSm : S.card ≤ m := cK ▸ card_le_card hSK
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨t, ht⟩ : ∃ t, m = S.card + t := ⟨m - S.card, by omega⟩
+  have each : ∀ v ∈ S, t + 1 ≤ deg F (Y \ K) v := fun v hv => by
+    have := hcon v hv
+    omega
+  have h1 := (sum_le_sum each).trans (sum_le_sum_of_subset (f := fun v => deg F (Y \ K) v) hSK)
+  rw [sum_const, smul_eq_mul] at h1
+  have h2 : m ≤ S.card * (t + 1) := by
+    have := Nat.le_mul_of_pos_left t hS.card_pos
+    have := hS.card_pos
+    rw [Nat.mul_succ]
+    omega
+  omega
 
 end CliqueFactors.Three
