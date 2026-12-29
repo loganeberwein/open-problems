@@ -152,3 +152,5 @@ import CliqueFactors
 #print axioms CliqueFactors.Three.nbr_split
 #print axioms CliqueFactors.Three.Rt.moveN
 #print axioms CliqueFactors.Three.Rt.gap
+#print axioms CliqueFactors.AllM.replace_card
+#print axioms CliqueFactors.AllM.insertion
