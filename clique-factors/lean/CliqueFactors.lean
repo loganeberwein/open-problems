@@ -19,3 +19,4 @@ import CliqueFactors.Three.State
 import CliqueFactors.Three.Moves
 import CliqueFactors.Three.Throw
 import CliqueFactors.Three.Clean
+import CliqueFactors.Three.Gap

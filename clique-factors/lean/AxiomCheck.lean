@@ -149,3 +149,6 @@ import CliqueFactors
 #print axioms CliqueFactors.Three.Rt.throwOut
 #print axioms CliqueFactors.Three.outlet
 #print axioms CliqueFactors.Three.Rt.clean
+#print axioms CliqueFactors.Three.nbr_split
+#print axioms CliqueFactors.Three.Rt.moveN
+#print axioms CliqueFactors.Three.Rt.gap
