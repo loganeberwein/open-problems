@@ -28,16 +28,31 @@ it with its pinned toolchain (Lean 4.35.0); its final theorem `wishpool_solution
 
 ## k² + 2 (in progress)
 
-The aim is `S(k² + 2) = k` for every `k ≥ 3`. **It is not yet proved in Lean for `k ≥ 7`.**
+The aim is `S(k² + 2) = k` for every `k ≥ 3`. **It is not yet proved in Lean for `k ≥ 7`:** one of the
+two inequalities it needs, `CornerInequality`, is checked only outside Lean.
 
 | Part | Range | Status |
 |---|---|---|
 | `S(11) = 3`, `S(18) = 4`, `S(27) = 5`, `S(38) = 6` (`SquareCover.Grid12.K3.S11`, `K4.S18`, `K5.S27`, `K6.S38`) | k = 3–6 | [Proved] in Lean, no assumptions |
-| The layer measure has total mass `k² + 2.279` (`SquareCover.Layer.layer_mass`) | k ≥ 7 | [Proved] in Lean |
-| Counting principle for that measure (`SquareCover.Layer.tolerant_principle`, `count_patches`) and `SquareCover.Layer.S_layer` | k ≥ 7 | [Proved] in Lean **assuming** the two inequalities below |
-| `SquareCover.Layer.SideInequality`: a square missing the corner patches has mass at most 1 | k ≥ 7 | [Computed]: exact sign certificate; not yet in Lean |
-| `SquareCover.Layer.CornerInequality`: every square has mass at most `1 + 1/500` | k ≥ 7 | [Computed]: integer box certificate; not yet in Lean |
-| `S(k² + 2) = k` (`SquareCover.S_sq_add_two_of_inequalities`) | k ≥ 3 | [Proved] in Lean **assuming** the two inequalities for k ≥ 7 |
+| The layer measure has total mass `k² + 2.279` (`SquareCover.Layer.layer_mass`) | k ≥ 6 | [Proved] in Lean |
+| Counting principle for that measure (`SquareCover.Layer.tolerant_principle`, `count_patches`) and `SquareCover.Layer.S_layer` | k ≥ 6 | [Proved] in Lean **assuming** the two inequalities below |
+| `SquareCover.Layer.SideInequality`: a square missing the corner patches has mass at most 1 (`SquareCover.Layer.Side.sideInequality`) | k ≥ 6 | [Proved] in Lean |
+| `SquareCover.Layer.CornerInequality`: every square has mass at most `1 + 1/500` | k ≥ 6 | [Computed]: integer box certificate; not yet in Lean |
+| `S(k² + 2) = k` (`SquareCover.S_sq_add_two_of_inequalities`) | k ≥ 3 | [Proved] in Lean **assuming** `CornerInequality` and `SideInequality` for k ≥ 7 |
+
+## k² + 3
+
+| Statement | Range | Status |
+|---|---|---|
+| 12 unit squares cover a square of side 3.007, so `S(12) > 3` (`SquareCover.C3.S12_gt_three`) | k = 3 | [Proved] in Lean |
+| `S(k² + 3) = k` | k ≥ 5 | [Computed]: exact integer checks in [`certificates-c3/`](certificates-c3/), too large for the Lean kernel as they stand |
+| `S(19) = 4` | k = 4 | Open |
+
+A cover of a square of side `3.01362…` by 12 unit squares, larger than ours, was found earlier by
+R. Chi and is reported on [MathWorld](https://mathworld.wolfram.com/SquareCovering.html) (citing Pegg,
+2026). The `certificates-c3` checks were not run again here. The principles used with them
+(`SquareCover.C3.uniform_principle`, `count_patches`, `tolerant_principle`, `no_two_sides`) are proved
+in Lean, and `lean/C3AxiomCheck.lean` lists their axioms.
 
 The case k = 2 (`S(6) = 2`) is not part of this work: it was conjectured by Dósa, Lángi and Tuza
 ([arXiv:2601.16535](https://arxiv.org/abs/2601.16535), Conjecture 1.1) and proved, partly by computer,

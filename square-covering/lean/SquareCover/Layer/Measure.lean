@@ -1,5 +1,5 @@
 /-
-  The measure `layer k`, for every `k ≥ 7`, and its mass `k² + 2.279`.
+  The measure `layer k`, for every `k ≥ 6`, and its mass `k² + 2.279`.
 
   Weights are in units `1/10000`; lengths in units `1/4`.
   * area density 1 on `[3/2, k - 3/2]²`;
@@ -104,10 +104,10 @@ theorem quarter (i : ℝ) : ENNReal.ofReal ((i + 1) / 4 - i / 4) = 4⁻¹ := by
   rw [show (i + 1) / 4 - i / 4 = (4 : ℝ)⁻¹ by ring, ENNReal.ofReal_inv_of_pos (by norm_num)]
   norm_num
 
-theorem cornerPart_mass (k : ℕ) (hk : 7 ≤ k) (σ τ : Bool) :
+theorem cornerPart_mass (k : ℕ) (hk : 6 ≤ k) (σ τ : Bool) :
     cornerPart k σ τ (box k)
       = 2 * (68173 * (4⁻¹ / 10000)) + 1943 * (1 / 10000) := by
-  have hk' : (7 : ℝ) ≤ k := by exact_mod_cast hk
+  have hk' : (6 : ℝ) ≤ k := by exact_mod_cast hk
   have sH : (patchH.map fun d => d.2.2).sum = 68173 := by decide
   have sP : (patchP.map fun d => d.2.2).sum = 1943 := by decide
   have h1 : (patchH.map fun d => seg d.2.2 (d.1 / 4) ((d.1 + 1) / 4)
@@ -152,10 +152,10 @@ theorem cornerPart_mass (k : ℕ) (hk : 7 ≤ k) (σ τ : Bool) :
   push_cast; ring
 
 theorem sidePart_mass (n : ℕ) (τ : Bool) :
-    sidePart (n + 7) τ (box (n + 7 : ℕ))
-      = (n + 4) * (2 * (28672 * (4⁻¹ / 10000))) + 2 * (7832 * ((n + 3) / 10000)) := by
-  set k := n + 7 with hk
-  have hk' : (k : ℝ) = n + 7 := by rw [hk]; push_cast; ring
+    sidePart (n + 6) τ (box (n + 6 : ℕ))
+      = (n + 3) * (2 * (28672 * (4⁻¹ / 10000))) + 2 * (7832 * ((n + 2) / 10000)) := by
+  set k := n + 6 with hk
+  have hk' : (k : ℝ) = n + 6 := by rw [hk]; push_cast; ring
   have n0 : (0 : ℝ) ≤ n := Nat.cast_nonneg _
   have sL : (lineW.map fun d => d.2).sum = 28672 := by decide
   have sB : (layerW.map fun d => d.2).sum = 7832 := by decide
@@ -181,15 +181,15 @@ theorem sidePart_mass (n : ℕ) (τ : Bool) :
     · rw [seg_box _ _ _ _ _ (measurable_const.prodMk (refl_measurable τ k)) ?_, quarter]
       rintro t ⟨t1, t2⟩
       exact ⟨⟨x0, x1⟩, refl_mem τ k t (by linarith) (by linarith)⟩
-  have len : ENNReal.ofReal ((k : ℝ) - 2 - 2) = n + 3 := by
-    rw [show (k : ℝ) - 2 - 2 = ((n + 3 : ℕ) : ℝ) by rw [hk']; push_cast; ring,
+  have len : ENNReal.ofReal ((k : ℝ) - 2 - 2) = n + 2 := by
+    rw [show (k : ℝ) - 2 - 2 = ((n + 2 : ℕ) : ℝ) by rw [hk']; push_cast; ring,
       ENNReal.ofReal_natCast]
     push_cast; ring
   have h2 : ((layerW.map fun d => seg d.2 2 (k - 2) fun t => (t, refl τ k (d.1 / 4))).sum
       + (layerW.map fun d => seg d.2 2 (k - 2) fun t => (refl τ k (d.1 / 4), t)).sum) (box k)
-      = 2 * ((7832 : ℕ) * ((n + 3) / 10000)) := by
-    rw [_root_.add_apply, list_mass _ _ (fun d => d.2) ((n + 3) / 10000) _ ?_,
-      list_mass _ _ (fun d => d.2) ((n + 3) / 10000) _ ?_, sB]
+      = 2 * ((7832 : ℕ) * ((n + 2) / 10000)) := by
+    rw [_root_.add_apply, list_mass _ _ (fun d => d.2) ((n + 2) / 10000) _ ?_,
+      list_mass _ _ (fun d => d.2) ((n + 2) / 10000) _ ?_, sB]
     · ring
     all_goals
       intro d hd
@@ -203,30 +203,30 @@ theorem sidePart_mass (n : ℕ) (τ : Bool) :
       rintro t ⟨t1, t2⟩
       exact ⟨⟨by linarith, by linarith⟩, refl_mem τ k _ (by linarith) (by linarith)⟩
   rw [sidePart, _root_.add_apply, h2, _root_.sum_apply, Finset.sum_congr rfl h1,
-    Finset.sum_const, Nat.card_Icc, show k - 2 + 1 - 2 = n + 4 by omega, nsmul_eq_mul]
+    Finset.sum_const, Nat.card_Icc, show k - 2 + 1 - 2 = n + 3 by omega, nsmul_eq_mul]
   push_cast; ring
 
 theorem area_mass (n : ℕ) :
-    volume.restrict (Icc (3 / 2 : ℝ) ((n + 7 : ℕ) - 3 / 2) ×ˢ Icc (3 / 2 : ℝ) ((n + 7 : ℕ) - 3 / 2))
-      (box (n + 7 : ℕ)) = (n + 4) * (n + 4) := by
+    volume.restrict (Icc (3 / 2 : ℝ) ((n + 6 : ℕ) - 3 / 2) ×ˢ Icc (3 / 2 : ℝ) ((n + 6 : ℕ) - 3 / 2))
+      (box (n + 6 : ℕ)) = (n + 3) * (n + 3) := by
   have n0 : (0 : ℝ) ≤ n := Nat.cast_nonneg _
-  have hs : box ((n + 7 : ℕ) : ℝ) ∩ Icc (3 / 2 : ℝ) ((n + 7 : ℕ) - 3 / 2) ×ˢ Icc (3 / 2 : ℝ) ((n + 7 : ℕ) - 3 / 2)
-      = Icc (3 / 2 : ℝ) ((n + 7 : ℕ) - 3 / 2) ×ˢ Icc (3 / 2 : ℝ) ((n + 7 : ℕ) - 3 / 2) := by
+  have hs : box ((n + 6 : ℕ) : ℝ) ∩ Icc (3 / 2 : ℝ) ((n + 6 : ℕ) - 3 / 2) ×ˢ Icc (3 / 2 : ℝ) ((n + 6 : ℕ) - 3 / 2)
+      = Icc (3 / 2 : ℝ) ((n + 6 : ℕ) - 3 / 2) ×ˢ Icc (3 / 2 : ℝ) ((n + 6 : ℕ) - 3 / 2) := by
     apply inter_eq_right.2
     rintro p ⟨⟨a, b⟩, d, e⟩
     exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
   rw [Measure.restrict_apply (box_measurable _), hs, Measure.volume_eq_prod, Measure.prod_prod,
     Real.volume_Icc,
-    show ((n + 7 : ℕ) : ℝ) - 3 / 2 - 3 / 2 = ((n + 4 : ℕ) : ℝ) by push_cast; ring,
+    show ((n + 6 : ℕ) : ℝ) - 3 / 2 - 3 / 2 = ((n + 3 : ℕ) : ℝ) by push_cast; ring,
     ENNReal.ofReal_natCast]
   push_cast; ring
 
-/-- **The mass**: `layer k [0,k]² = k² + 2.279` for `k = n + 7`. -/
+/-- **The mass**: `layer k [0,k]² = k² + 2.279` for `k = n + 6`. -/
 theorem layer_mass (n : ℕ) :
-    layer (n + 7) (box (n + 7 : ℕ)) = ((((n + 7 : ℕ) : NNReal) ^ 2 + 2279 / 1000 : NNReal) : ENNReal) := by
+    layer (n + 6) (box (n + 6 : ℕ)) = ((((n + 6 : ℕ) : NNReal) ^ 2 + 2279 / 1000 : NNReal) : ENNReal) := by
   rw [layer, _root_.add_apply, _root_.add_apply, area_mass, _root_.sum_apply,
     _root_.sum_apply]
-  simp only [Fintype.sum_bool, _root_.add_apply, cornerPart_mass (n + 7) (by omega), sidePart_mass]
+  simp only [Fintype.sum_bool, _root_.add_apply, cornerPart_mass (n + 6) (by omega), sidePart_mass]
   have e4 : (4⁻¹ : ENNReal) = ((4⁻¹ : NNReal) : ENNReal) := by
     rw [ENNReal.coe_inv (by norm_num)]; norm_num
   have e5 : (4⁻¹ / 10000 : ENNReal) = ((1 / 40000 : NNReal) : ENNReal) := by
@@ -235,7 +235,7 @@ theorem layer_mass (n : ℕ) :
     congr 1; norm_num
   have e6 : (1 / 10000 : ENNReal) = ((1 / 10000 : NNReal) : ENNReal) := by
     rw [ENNReal.coe_div (by norm_num)]; norm_num
-  have e7 : ((n + 3) / 10000 : ENNReal) = (((n + 3) / 10000 : NNReal) : ENNReal) := by
+  have e7 : ((n + 2) / 10000 : ENNReal) = (((n + 2) / 10000 : NNReal) : ENNReal) := by
     rw [ENNReal.coe_div (by norm_num)]; push_cast; ring
   rw [e5, e6, e7]
   norm_cast
@@ -254,8 +254,8 @@ def SideInequality (k : ℕ) : Prop := ∀ (z : ℝ × ℝ) (c s : ℝ), c ^ 2 +
 def CornerInequality (k : ℕ) : Prop := ∀ (z : ℝ × ℝ) (c s : ℝ), c ^ 2 + s ^ 2 = 1 →
   layer k (openSq 1 z c s) ≤ 1 + 1 / 500
 
-/-- **`S(k² + 2) = k` for `k ≥ 7`, given the two inequalities.** -/
-theorem S_layer (k : ℕ) (hk : 7 ≤ k) (h1 : SideInequality k) (h2 : CornerInequality k) :
+/-- **`S(k² + 2) = k` for `k ≥ 6`, given the two inequalities.** -/
+theorem S_layer (k : ℕ) (hk : 6 ≤ k) (h1 : SideInequality k) (h2 : CornerInequality k) :
     IsGreatest {L : ℝ | Covers (k ^ 2 + 2) (box L)} k := by
   constructor
   · obtain ⟨P, hP⟩ := covers_grid k (by omega)
@@ -269,7 +269,7 @@ theorem S_layer (k : ℕ) (hk : 7 ≤ k) (h1 : SideInequality k) (h2 : CornerIne
     push Not at hlt
     refine tolerant_principle (layer k) k (k ^ 2 + 2) 51 L (1 / 500) (by omega) hlt (by omega)
       h1 h2 ?_ hL
-    obtain ⟨n, rfl⟩ : ∃ n, k = n + 7 := ⟨k - 7, by omega⟩
+    obtain ⟨n, rfl⟩ : ∃ n, k = n + 6 := ⟨k - 6, by omega⟩
     rw [layer_mass]
     have e : (1 / 500 : ENNReal) = ((1 / 500 : NNReal) : ENNReal) := by
       rw [ENNReal.coe_div (by norm_num)]; norm_num

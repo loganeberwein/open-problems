@@ -19,6 +19,6 @@ theorem S_sq_add_two_of_inequalities (k : ℕ) (hk : 3 ≤ k)
     · simpa using Grid12.K4.S18
     · simpa using Grid12.K5.S27
     · simpa using Grid12.K6.S38
-  · exact Layer.S_layer k h (h1 h) (h2 h)
+  · exact Layer.S_layer k (by omega) (h1 h) (h2 h)
 
 end SquareCover
