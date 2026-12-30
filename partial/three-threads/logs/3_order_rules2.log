@@ -1,0 +1,6 @@
+$ python3 rules2.py
+3 corners, size<= 24 3001 {'height some tie': 3001, 'height all ties': 2939, 'syt some tie': 2993, 'syt all ties': 2993, 'mean some tie': 2976, 'mean all ties': 2975, 'height or syt': 3001, 'some order': 3001}
+4 corners, size<= 23 1961 {'height some tie': 1961, 'height all ties': 1795, 'syt some tie': 1934, 'syt all ties': 1934, 'mean some tie': 1908, 'mean all ties': 1897, 'height or syt': 1961, 'some order': 1961}
+5 corners, size<= 22 227 {'height some tie': 226, 'height all ties': 168, 'syt some tie': 213, 'syt all ties': 213, 'mean some tie': 208, 'mean all ties': 201, 'height or syt': 226, 'some order': 227}
+    (17, (6, 4, 3, 2, 1, 1), [5, 4, 4, 4, 5], '', False, 24)
+exit 0

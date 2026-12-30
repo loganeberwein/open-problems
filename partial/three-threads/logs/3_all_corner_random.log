@@ -1,0 +1,3 @@
+$ cd scripts/all_rows; python3 hp.py 1 480   (stops by time, so the counts vary)
+seed 1 shapes 774 max size 70 pairs 99245 deletions 3715 violations 0 []
+[exit 0]

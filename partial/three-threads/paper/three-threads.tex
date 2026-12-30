@@ -16,7 +16,7 @@
 \renewcommand{\Re}{\operatorname{Re}}
 \title{Three-row immanants, long cycles, natural descents\\ and balanced arrays: proofs and status}
 \author{Logan Eberwein\\ \small Independent Researcher, ORCID 0009-0004-5650-9313}
-\date{25 December 2026}
+\date{29 December 2026, version 6}
 \begin{document}\sloppy\maketitle
 \noindent\textbf{Labels.} Every numbered statement carries one label. \Pv means a complete argument is given here, possibly citing published theorems, which are named. \Cm means an exact or numerical computation whose range and method are stated; it is not a proof beyond that range. \Cj means unproved.
 
@@ -24,10 +24,10 @@
 \begin{enumerate}[nosep]
 \item[\S1] The first-meeting toggle is injective for $\lambda=(kb,b,\dots,b)$ and for two-row shapes. The drift identity holds for all shapes. It reduces Stembridge's conjecture to a statement about orbits and does not prove the three-row case.
 \item[\S2] For $n\ge6$, every $D_{n,k}$ strictly interlaces every $D_{n+1,k'}$, for all $k,k'\ge3$.
-\item[\S3] The natural-descent polynomial $N_\lambda$ is real-rooted for every partition $\lambda$ with at most three rows, for every four-row partition with $\lambda_4\le2$ or $\lambda_1\ge\lambda_3+2\lambda_4$, and for the transposes of these.
+\item[\S3] The natural-descent polynomial $N_\lambda$ is real-rooted for every partition $\lambda$ with at most four rows or at most four columns, and for $77$ of the $84$ types of five-row shapes (Theorem~\ref{fivethm}); the generic five-row shape is open. For every number of rows it holds for arithmetic progressions and for near-rectangles (Theorems~\ref{ap}, \ref{near}). We also state a stronger conjecture that does not mention rows (Conjecture~\ref{cornerconj}), and prove its corner-removal part for hooks and for two rows (Theorem~\ref{twofam}), and for three of the four removals from three-row shapes with two corners (Theorem~\ref{threecor}).
 \item[\S4] Balanced arrays whose rows are independent sets of direct sums of parallel extensions of uniform matroids, of any rank, are real-rooted and interlace. The step ``contraction interleaves deletion'', which would give all matroids, is false in rank four.
 \end{enumerate}
-\textbf{Verification.} Nothing here is refereed. Checked by the Lean 4 kernel, core library only: the algebra of Theorem~\ref{three} (\texttt{ThreeRow.lean}), of Theorem~\ref{four} (\texttt{FourRowOne.lean}), of Theorem~\ref{fourtwo} (\texttt{FourRowTwo.lean}), and all sign tests of \S\ref{fin}. The other arguments are not formalized.
+\textbf{Verification.} Nothing here is refereed. Checked by the Lean 4 kernel, core library only: the algebra of Theorem~\ref{three} (\texttt{ThreeRow.lean}), of Theorem~\ref{four} (\texttt{FourRowOne.lean}), of Theorem~\ref{fourtwo} (\texttt{FourRowTwo.lean}), of Theorem~\ref{fourgen} (\texttt{FourRowChain}, \texttt{FourRowSigns}, \texttt{FourRowWide}, \texttt{FourRowFamilies}), the polynomial identities and signs for 199 of the 428 cells behind Theorem~\ref{fivethm} (\texttt{PolyCheck5}, \texttt{FiveRow*}), the identities behind Theorem~\ref{twofam} (\texttt{TwoCorner.lean}) and Theorem~\ref{fourid} (\texttt{ThreeRowCorners.lean}), and all sign tests of \S\ref{fin}. The other arguments are not formalized.
 
 %=====================================================================
 \section{Stembridge's conjecture: the toggle and the drift}
@@ -292,7 +292,7 @@ Read from the catalog source dated 24 December 2026. Results of others are cited
 \begin{center}\footnotesize
 \begin{tabular}{@{}p{.27\textwidth}p{.66\textwidth}@{}}\toprule
 Conjecture&Status\\\midrule
-Natural descents, straight shapes&Open in general. Known: rectangles, hooks, two rows. \Pv here: at most three rows or columns (Theorem~\ref{three}); four rows with $\lambda_4\le2$ or $\lambda_1\ge\lambda_3+2\lambda_4$, and transposes (Theorems~\ref{four}--\ref{fourgen}). \Cm all $2{,}984{,}864$ shapes with $|\lambda|\le55$; at most 4 rows and $|\lambda|\le100$; no failure.\\
+Natural descents, straight shapes&Open in general. Known: rectangles, hooks, two rows. \Pv here: at most four rows or columns (Theorems~\ref{three}--\ref{fourgen}); five rows except the open cells of Theorem~\ref{fivethm}; any number of rows for the shapes in Theorems~\ref{ap}, \ref{near}. \Cm all $2{,}984{,}864$ shapes with $|\lambda|\le55$; at most 4 rows and $|\lambda|\le100$; no failure.\\
 Natural descents, skew shapes&Refuted: $(51,44)/(6)$ (Alexandersson).\\
 Ordinary descents, skew shapes&Refuted: $(15,8)/(6)$ (Podoliako; Lavault; in substance Br\"and\'en 2004).\\
 Set partitions by blocks of size $\ge j$&Settled: real-rooted for all $n$ exactly for $j\le8$ (Fang).\\
@@ -326,7 +326,7 @@ Fix $x<0$ off the zeros and put $s=(-1)^{N_X(x)}$, so $sX(x)>0$. By the last sta
 If $f$ has degree $d$ and $f(-1)=\dots=f(-L)=0$, then $\sum_{m\ge0}f(m)t^m=-\sum_{m\ge1}f(-m)t^{-m}$ as rational functions, which is $O(t^{-L-1})$ at infinity. So $(1-t)^{d+1}\sum f(m)t^m$ has degree at most $d-L$, and $d+1-\delta\ge L+1$ in Lemma~\ref{onestep}. Start with $W_\emptyset=1$, multiply by the factors $m+1,\dots,m+L$ in this order, then by those of the other elements of $R$, and last by $m+a$ or $m+a'$. Lemma~\ref{onestep} applies each time.
 \end{proof}
 
-\begin{theorem}[Box lemma]\label{box}\Pv Let $L\ge1$. Let $\beta_0$ and $\beta$, $\beta',\dots$ be multisets of the same size $n$, contained in $[1,L+1]$ and containing $\{1,\dots,L\}$. Suppose that, with all multisets sorted, $\beta_0\le\beta\le\beta_0+1$ elementwise for each $\beta$ in the list. Then every nonnegative combination of the $W_\beta$ has only real zeros, and interleaves $W_{\beta_0}$.
+\begin{theorem}[Box lemma]\label{box}\Pv Let $L\ge1$. Let $\beta_0$ and $\beta$, $\beta',\dots$ be multisets of the same size $n$, contained in $[1,L+1]$ and containing $\{1,\dots,L\}$. Suppose that, with all multisets sorted, $\beta_0\le\beta\le\beta_0+1$ elementwise for each $\beta$ in the list. Then every nonnegative combination of the $W_\beta$ has only real zeros, and interleaves $W_{\beta_0}$. The elements may be arbitrary real numbers.
 \end{theorem}
 \begin{proof}
 It suffices to show $W_\beta\il W_{\beta_0}$ for each $\beta$, by Wagner's lemma. Write $\beta_0=\{1,\dots,L\}\uplus V$ and $\beta=\{1,\dots,L\}\uplus V'$. From $\beta_0\le\beta$ we get $V\le V'$ (compare counting functions). So $\beta$ arises from $\beta_0$ by raises as in Lemma~\ref{raise}, and $N_{W_\beta}\le N_{W_{\beta_0}}$.
@@ -435,25 +435,333 @@ The decomposition and all sign statements for the seven substitutions, and the i
 \end{proof}
 \Cm \texttt{four2\_verify.py} also checks the decompositions, signs and box conditions for all $4{,}480$ other shapes with $3\le l_1\le30$, with the same method as before.
 
-\subsection{Four rows in general}
-\begin{theorem}\label{fourgen}\Pv Let $\lambda=(l_1,l_2,l_3,l_4)$ with $l_4\ge3$ and $l_1\ge l_3+2l_4$. Then $N_\lambda$ and $N_{\lambda'}$ have only real zeros.
+\subsection{Four rows in general: an interior point}\label{interior}
+\begin{theorem}\label{fourgen}\Pv For every partition $\lambda$ with at most four rows, or at most four columns, $N_\lambda$ has only real zeros.
 \end{theorem}
-\begin{proof}
-Now $\Omega_\lambda(m+1)$ is a positive constant times $f_{\beta_0}(m)\,G(m)/\bigl((m+1)^3(m+2)^2(m+3)\bigr)$ and $\deg G=6$. We replace the part $\{1,1,1,2,2,3\}$ of $\beta_0=\biguplus_i[1,l_i]$ by
-\[ 111223,\ \ 11122L_1,\ \ 1112L_2L_1,\ \ 111L_3L_2L_1,\ \ 11L_4L_3L_2L_1,\ \ 13L_4L_3L_2L_1,\ \ 23L_4L_3L_2L_1 . \]
-As before these are successive raises, and Theorem~\ref{box} applies with $L=l_1$. There are unique rational functions $s_0,\dots,s_6$ of $l_1,\dots,l_4$ with
-\[ G=s_0(m+1)^3(m+2)^2(m+3)+\dots+s_6(m+2)(m+3)\textstyle\prod_i(m+L_i). \]
-For instance $s_6=6(l_2+1)(l_2+2)(l_3+1)/l_1$. The others are listed in \texttt{four-row-coefficients.txt}; their denominators are positive for $l_4\ge2$, $l_1\ge3$. The identity was checked as an identity of polynomials in $l_1,\dots,l_4,m$.
+By the previous theorems let $\lambda=(l_1,l_2,l_3,l_4)$ with $l_4\ge3$. Put $L_i=l_i+1$ and
+\[ M=[1,l_1]\uplus[2,l_2]\uplus[3,l_3]\uplus[4,l_4],\qquad M+1=[2,L_1]\uplus[3,L_2]\uplus[4,L_3]\uplus[5,L_4] . \]
+Then $\Omega_\lambda(m+1)$ is a positive constant times $f_M(m)\,G(m)$, where $G$ is the determinant with entries $\prod_{s<j}(m+i-s)\prod_{s>j}(l_i-i+s)$ and $\deg G=6$. We write a multiset $M\uplus\{a_1,\dots,a_6\}$ as $a_1\cdots a_6$.
 
-\emph{Signs.} Let $p=\min(\lfloor4(l_1-l_2)/l_4\rfloor,7)$. As $4(l_1-l_2)+4(l_2-l_3)\ge8l_4$, we have $4(l_1-l_2)\ge p\,l_4$ and $4(l_2-l_3)\ge(7-p)\,l_4$. So with real $x,y,z,w\ge0$
-\[ l_4=w+3,\quad l_3=l_4+x,\quad l_2=l_3+\tfrac{7-p}4l_4+y,\quad l_1=l_2+\tfrac p4l_4+z . \]
-For each $p=0,\dots,7$ and each $i$, the numerator of $s_i$ (for $i=0$ without the factor $(l_1-l_2)(l_1-l_3)(l_1-l_4)\ge0$) is a polynomial in $x,y,z,w$ with nonnegative coefficients. This is an exact integer computation (\texttt{region2.py}, \texttt{four\_general\_verify.py}), not yet done in Lean.
+\emph{Why an interior point.} For $\lambda=(l+3\delta,l+2\delta,l+\delta,l)$ and $l\to\infty$ one finds $G(lu)/l^6\to12\,((1+\delta)u+1)^6$. So all six zeros of $G$ are near $-l/(1+\delta)$, far from both ends of $[-l_1,0]$. By the box condition at most four of the six elements $a_i$ can cross a given level, so no base with elements only near the two ends can work. Theorem~\ref{box} allows real elements, and we use one real parameter near $l/(1+\delta)$.
+
+\begin{lemma}\label{chainbox}\Pv Let $1\le p\le L_2$. The multisets
+\begin{gather*} 1123pp,\quad 1123pL_1,\quad 1123L_2L_1,\quad 112L_3L_2L_1,\quad 11L_4L_3L_2L_1,\quad 1pL_4L_3L_2L_1,\quad ppL_4L_3L_2L_1 \end{gather*}
+satisfy the hypotheses of Theorem~\ref{box} with $L=l_1$ and $\beta_0=1123pp$.
+\end{lemma}
+\begin{proof}
+All contain $[1,l_1]\subset M$ and lie in $[1,L_1]$. Each is a raise of the previous one, so all are at least $\beta_0$. As $M\uplus\{L_1,L_2,L_3,L_4\}=(M+1)\uplus\{1,2,3,4\}$, the last one is $(M+1)\uplus\{1,2,3,4,p,p\}$. This is at most $\beta_0+1=(M+1)\uplus\{2,2,3,4,p+1,p+1\}$. So all are at most $\beta_0+1$.
 \end{proof}
-The proof gives more: $N_\lambda$ is real-rooted whenever the seven explicit numbers $s_i(\lambda)$ are nonnegative. \Cm Among the $2{,}366$ shapes with $3\le l_4<l_1\le16$ this holds for $1{,}565$. In the other $801$ shapes some $s_i<0$. They have several nearly equal parts, and a different $\beta_0$ is needed. Rectangles show this: there the box has $L=l_1+3$, not $L=l_1$.
+\begin{proof}[Proof of Theorem~\ref{fourgen}]
+\emph{(a) Main case.} Let $l_1-l_2\le2l_4$ and
+\[ p=2+\frac{4l_4}{l_1-l_4+4} . \]
+There are unique rational functions $s_0,\dots,s_6$ of $l_1,\dots,l_4$ with
+\begin{align*}
+G={}&(m+1)^2(m+2)(m+3)\bigl[s_0(m+p)^2+s_1(m+p)(m+L_1)+s_2(m+L_1)(m+L_2)\bigr]\\
+&+s_3(m+1)^2(m+2)(m+L_1)(m+L_2)(m+L_3)\\
+&+\bigl[s_4(m+1)^2+s_5(m+1)(m+p)+s_6(m+p)^2\bigr]\textstyle\prod_{i=1}^4(m+L_i) .
+\end{align*}
+They are obtained by evaluating at $-L_1,-L_2,-L_3,-L_4,-1,-p$ in turn. Up to positive factors their denominators are products of $l_1$, $l_1-1$, $l_1-2$, $l_2$, $l_2-1$, $l_2-2$, $l_3$, $l_3-2$, $l_4$, $l_1+3l_4+4$, $L_1-p$ and $L_2-p$. For instance $s_6=G(-1)/\bigl((p-1)^2l_1l_2l_3l_4\bigr)$. The numerators $N_0,\dots,N_6$ (with $340$, $1305$, $1430$, $402$, $221$, $104$, $6$ terms) are printed in \texttt{FourRowChain.lean}.
+
+\emph{Signs.} Write the shape by its gaps. In each of the following cells, substitute $l_4$ and the free gaps by their minimum plus a nonnegative variable:
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+$l_1>l_2>l_3>l_4$, all $N_i$ but $N_1$ & $l_4\ge3$\\
+$l_1>l_2>l_3>l_4$, $N_1$ & $l_1-l_2\in\{2x+1,2x+2\}$, $l_4\ge x+3$;\quad $l_1-l_2=2l_4-j$, $0\le j\le4$\\
+exactly one equality & $l_4\ge3$\\
+$l_1=l_2>l_3=l_4$ & $l_2-l_3=2$, $l_4\ge5$;\quad $l_2-l_3\ge3$\\
+$l_1>l_2=l_3=l_4$ & $l_1-l_2=3$, $l_4\ge5$;\quad $l_1-l_2=4$, $l_4\ge4$;\quad $l_1-l_2\ge5$\\\bottomrule
+\end{tabular}\end{center}
+In every cell every $N_i$ becomes a polynomial with nonnegative coefficients, and $(l_1-l_4+4)(L_2-p)$ becomes one with positive constant term. So $s_i\ge0$ and $2<p<L_2$. Lemma~\ref{chainbox} and Theorem~\ref{box} give the claim. Not covered are the shapes in (c) and (d).
+
+\emph{(b) Wide case.} Let $l_1-l_2\ge2l_4$. Use the chain
+\[ 111223,\ \ 11122L_1,\ \ 1112L_2L_1,\ \ 111L_3L_2L_1,\ \ 11L_4L_3L_2L_1,\ \ 13L_4L_3L_2L_1,\ \ 23L_4L_3L_2L_1 \]
+of successive raises. The last one is $(M+1)\uplus\{1,2,3,4,2,3\}$, at most $\beta_0+1=(M+1)\uplus\{2,2,2,3,3,4\}$. So Theorem~\ref{box} applies with $L=l_1$. The coefficients are listed in \texttt{four-row-coefficients.txt}. After the substitution $l_4=w+3$, $l_3=l_4+z$, $l_2=l_3+y$, $l_1=l_2+2l_4+x$ their numerators have nonnegative coefficients (for $s_0$ after removing $(l_1-l_2)(l_1-l_3)(l_1-l_4)\ge0$).
+
+\emph{(c) Repeated parts.} Rectangles: $\Omega_\lambda(m+1)$ is a constant times $f_\beta$ with $\beta=[1,l]\uplus[2,l+1]\uplus[3,l+2]\uplus[4,l+3]$, and Lemma~\ref{raise} applies.
+
+$(a,a,a,b)$ with $a>b\ge3$: $G$ has the factor $(m+a+1)^2(m+a+2)$, and the cubic factor left is a combination of $(m+1)^2(m+2)$, $(m+1)^2(m+a+1)$, $(m+1)(m+a+1)^2$, $(m+a+1)^2(m+a+2)$. The coefficients (theorem \texttt{G\_aaab}) are nonnegative after $b=w+3$, $a=b+1+x$. Theorem~\ref{box} applies with $L=a+1$.
+
+$(b+1,b+1,b,b)$: with $c=(m+b+1)(m+b+2)^2(m+b+3)$,
+\[ (b+2)^2G=12\,c\,\bigl[(b+3)(3b+4)(m+1)^2+(2b^2+8b+12)(m+1)(m+b+3)+b(b+3)(m+b+3)^2\bigr], \]
+and Theorem~\ref{box} applies with $L=b+2$.
+
+$(b+1,b,b,b)$: $G=48(m+b+1)^2(m+b+2)^2(m+b+3)\bigl(m+1+\tfrac b4\bigr)$. $(b+2,b,b,b)$: $G=12(m+b+1)^2(m+b+2)(m+b+3)\,q$ with $q=10m^2+(8b+30)m+b^2+9b+20$, which has two real zeros in $[-(b+3),0]$. In both cases $\Omega_\lambda(m+1)$ is a constant times a single $f_\beta$ with real $\beta\subset[0,b+3]$ containing $[1,b+3]$, and Lemma~\ref{raise} applies.
+
+\emph{(d)} Left are $(5,5,3,3)$, $(6,6,4,4)$, $(6,3,3,3)$, $(7,4,4,4)$, $(7,3,3,3)$. Exact Sturm counts in \texttt{four\_all\_verify.py} show that all zeros are real and simple.
+\end{proof}
+\emph{Machine check.} The two polynomial identities, all sign statements, their assembly into one statement for all $l_1\ge l_2\ge l_3\ge l_4\ge3$ outside (c) and (d) (\texttt{N0\_nonneg} to \texttt{N6\_nonneg}), and the identities in (c) are theorems accepted by the Lean kernel. The large ones are certified by Kronecker substitution, whose correctness is proved in \texttt{PolyCheck.lean}. Not in Lean: Theorem~\ref{box}, Lemma~\ref{chainbox}, and the Sturm counts.
+
+\Cm \texttt{four\_all\_verify.py} checks independently, with rational numbers, all $3{,}860$ nonrectangular shapes with $3\le l_4\le l_1\le18$: the determinant, the coefficients, their signs and the box conditions.
 
 \begin{conjecture}\label{boxconj}\Cj For every partition $\lambda$, $\Omega_\lambda(m+1)$ is a nonnegative combination of polynomials $f_\beta$ that satisfy the hypotheses of Theorem~\ref{box} for one common $\beta_0$. In particular $N_\lambda$ is real-rooted.
 \end{conjecture}
-\Cm Linear programming in floating point found such combinations for all $195$ four-row shapes tested with parts at most $7$, for $1{,}494$ random four-row samples with parts $3$ to $12$, for $194$ of $196$ five-row shapes with parts at most $6$ (two were too large to run), and for some larger four-row shapes such as $(60,20,18,16)$ and $(100,30,29,28)$. For four rows, what is open is $l_4\ge3$ and $l_1<l_3+2l_4$, apart from the shapes where the formula of Theorem~\ref{fourgen} is still nonnegative.
+\Cm Linear programming in floating point found such combinations for all $195$ four-row shapes tested with parts at most $7$, for $1{,}494$ random four-row samples with parts $3$ to $12$, for $194$ of $196$ five-row shapes with parts at most $6$ (two were too large to run), and for some larger four-row shapes such as $(60,20,18,16)$ and $(100,30,29,28)$. By the proofs above the conjecture holds for all shapes with at most four rows, except possibly the finitely many shapes settled by Sturm counts. The cells of Theorem~\ref{fivethm} are further cases with five rows. For more rows $G$ has degree $\binom r2$, and at most $r$ zeros can cross a level.
+
+\subsection{Five rows}\label{five}
+Let $\lambda=(l_1,\dots,l_5)$ with $l_5\ge1$, and $M=\biguplus_{i=1}^5[i,l_i]$, where $[i,l_i]$ is minus the set $\{l_i+1,\dots,i-1\}$ if $l_i<i-1$. As before $\Omega_\lambda(m+1)$ is a positive constant times $f_M(m)\,G(m)$, where $G$ is the $5\times5$ determinant with entries $\prod_{s<j}(m+i-s)\prod_{s>j}(l_i-i+s)$ and $\deg G=10$.
+
+\emph{One interior point, chains.} For $\lambda=(l+4\delta,\dots,l+\delta,l)$ and $l\to\infty$, $G(lu)/l^{10}$ tends to a constant times $((1+\delta)u+1)^{10}$. In the limit, a chain of this kind that starts with five copies of $p$ and the lows needs $G(-p)\le0$: the only possible term without the factor $m+p$ consists of the five lows and $L_1,\dots,L_5$, and it is negative at $m=-p$. For equal gaps $G$ is a tenth power, and that is never negative. So $p$ must be exactly the tenfold zero. \Cm We tried all $252$ chains $a_1\cdots a_{10}$ that start with $11234$ and five copies of one point $p$ and end with five copies of $p$ and $L_1,\dots,L_5$. In the limit only one of them ever works. So near equal gaps a chain with one interior point has no room for an inequality proof. (Version~2 reported success for $22$ of $24$ random gap patterns. Those runs used a solver tolerance of $10^{-7}$; the margins were of that size, so the number should not be used.) With two interior points all $65$ gap patterns tested, including the two that had failed, have solutions with every coefficient at least $5\cdot10^{-3}$ after scaling. If the terms need not form a chain, one interior point is often enough: 245 of the 428 cells below use at most one.
+
+\emph{Forced factors.} If $b$ consecutive parts equal $a$ and the first of them is $l_i$, then $G$ is divisible by $\prod_{s=1}^{b-1}(m+a+s)^{b-s}$. If the last parts are at most $3$, $G$ also has constant factors $m+2$, $m+3$ or $m+4$. All these are divided out first and their zeros are added to every multiset. This lowers the degree $n$ of what is left, for instance from $10$ to $7$ if $l_5=1$.
+
+\emph{Cells.} A cell is a set of shapes $l_i=c_i+\sum_jc_{ij}x_j$ with integers $c_{ij}\ge0$ and free integers $x_j\ge0$. A formula for a cell consists of the forced factors $F$, a base $\beta_0$ and $n+1$ multisets $\beta_t$ of size $n$. Their elements are integers from $1$ to $6$, numbers $l_i+s$, and at most two interior points of the form
+\[ c+\frac{k\,l_j}{l_i-l_j+e}\qquad(c,k,e\text{ positive integers}). \]
+\begin{lemma}\label{cellcheck}\Pv Suppose that on a cell
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $D\,G=\prod_{a\in F}(m+a)\sum_tN_t\,f_{\beta_t}(m)$ as polynomials in $m$ and the $x_j$, with $D>0$ and $N_t\ge0$ for all integers $x_j\ge0$;
+\item $\beta_0\le\beta_t\le\beta_0+1$ holds after adding $M\uplus F$ to each multiset, for all $t$;
+\item all $M\uplus F\uplus\beta_t$ contain $\{1,\dots,L\}$ and lie in $[1,L+1]$ for one common $L$.
+\end{enumerate}
+Then $N_\lambda$ is real-rooted for every $\lambda$ in the cell.
+\end{lemma}
+\begin{proof}
+By (i), $\Omega_\lambda(m+1)$ is a nonnegative combination of the $f_\beta$ with $\beta=M\uplus F\uplus\beta_t$. By (ii) and (iii) Theorem~\ref{box} applies.
+\end{proof}
+\begin{theorem}\label{fivethm}\Pv \textup{(computer-assisted, exact arithmetic)} Let $\lambda=(l_1,\dots,l_5)$ be a partition with five rows or, after transposing, five columns. Then $N_\lambda$ has only real zeros in each of these cases:
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $l_5\le2$;
+\item $l_4\le3$;
+\item $l_5=3$, $l_4\ge4$, and $l_1,l_2,l_3,l_4$ are not all different;
+\item $l_5\ge4$ and at least two of the four differences $l_i-l_{i+1}$ vanish, except possibly for the type $l_1>l_2=l_3>l_4=l_5$.
+\end{enumerate}
+In the remaining seven types it holds outside the 105 cells listed under \texttt{open} in \texttt{five-row-cells.json}.
+\end{theorem}
+The cells left open are few but large: they contain $48.6\%$ of all five-row shapes with $l_1\le30$, $75.3\%$ for $l_1\le60$ and $93.6\%$ for $l_1\le200$ (exact counts). Most of this is the generic case of five different rows with large gaps.
+\begin{proof}
+If $l_1\le3$ the transpose has at most three rows (Theorem~\ref{three}). If $l_2\le3$, there are $15$ choices of $(l_2,\dots,l_5)$. For each one the coefficients of $N_\lambda$ are polynomials in $l_1$. By Hermite's criterion all zeros are real and simple if the leading principal minors of the Hankel matrix of power sums of the zeros are positive. Each minor times a power of the leading coefficient is a polynomial in $l_1$. Exact root isolation shows that it is positive for all $l_1\ge8$ (\texttt{five\_rows/onerow.py}); Sturm counts treat $l_1\le10$.
+
+For the rest, \texttt{five-row-cells.json} lists 428 cells with formulas and 31 single shapes. The single shapes are settled by exact Sturm counts. For every cell the hypotheses of Lemma~\ref{cellcheck} are proved by \texttt{five\_rows/replay5.py} in exact polynomial arithmetic. In (i) the $N_t$ are found by evaluating at common zeros of all but one term, or by Cramer's rule. Each inequality is reduced to $P(x)\ge0$ for an integer polynomial $P$ and integers $x_j\ge0$, and this is proved in one of three ways: all coefficients are nonnegative; or every negative term $-nx^a$ is paid by terms $cx^b$ with $b\ge a$ and equal support, or by pairs through $c_1x^b+c_2x^{2a-b}\ge2\sqrt{c_1c_2}\,x^a$; or the domain is split by $x_j=0\mid x_j\ge1$ and $x_i\ge x_j\mid x_i<x_j$ and the pieces are treated in the same way. Condition (ii) is a perfect matching between the two multisets in which each pair satisfies such an inequality.
+
+\emph{Coverage.} The cells arise from the types by splits of the same two kinds. As an independent check, the generating function $\sum_\lambda z^\lambda$ of a cell is $z^c/\prod_j(1-z^{c_j})$. The sum over all cells, open cells, single shapes and the shapes with $l_2\le3$ or $l_1\le3$ equals $z_1\cdots z_5\prod_{i\le5}(1-z_1\cdots z_i)^{-1}$. This was verified exactly at three random rational points.
+\end{proof}
+\emph{Independent checks.} \Cm \texttt{five\_rows/check5.py} shares no code with the search or the replay. On random shapes of every cell it recomputes $\Omega_\lambda$ from binomial determinants, solves for the coefficients from scratch with rational numbers, and tests signs and conditions (ii), (iii): $3{,}424$ shapes, no failure. \Cm Certified root isolation for $1{,}013$ random shapes from the open cells found only real, simple zeros. \emph{Lean.} The identity (i), $D>0$ and $N_t\ge0$ are accepted by the Lean kernel for 199 of the 428 cells (\texttt{PolyCheck5.lean} and the files \texttt{FiveRow*.lean}). Theorem \texttt{Cell5.sound} states what a certificate means. Not in Lean: Theorem~\ref{box}, conditions (ii) and (iii), coverage, the Sturm counts, and the other cells.
+
+\subsection{All row counts: exact families}\label{allk}
+Let $k\ge2$ be the number of rows. The determinant with entries $\prod_{s<j}(m+i-s)\prod_{s>j}(l_i-i+s)$, $1\le i,j\le k$, is again called $G$; it has degree $\binom k2$ in $m$, and $\Omega_\lambda(m+1)$ is a positive constant times $f_M(m)G(m)$ with $M=\biguplus_i[i,l_i]$. Write $x^{\underline j}=x(x-1)\cdots(x-j+1)$ and $x^{\overline j}=x(x+1)\cdots(x+j-1)$.
+
+\begin{lemma}\label{points}\Pv Put $x_i=l_i-i$, $y_i=m+i$. Then $G=\det[P_j(x_i,y_i)]$ with $P_j(x,y)=\prod_{s<j}(y-s)\prod_{s>j}(x+s)$. The span of $P_1,\dots,P_k$ is also spanned by
+$(y-1)^{\underline i}\,(x+y+k-1-i)^{\underline{k-1-i}}$, $0\le i\le k-1$, and by $(x+k)^{\underline i}(x+y+k-1-i)^{\underline{k-1-i}}$.
+\end{lemma}
+\begin{proof}
+With $x'=x+k$, $y'=y-1$ we have $P_j=(x')^{\underline{k-j}}(y')^{\underline{j-1}}$. By Vandermonde's identity $(x'+y'-i)^{\underline{r}}=\sum_c\binom rc(x')^{\underline{r-c}}(y'-i)^{\underline c}$. Multiply by $(y')^{\underline i}$ and take $r=k-1-i$: the result is $P_{i+1}$ plus terms $P_{j}$ with $j>i+1$. So the change of basis is triangular. The other statement follows by symmetry.
+\end{proof}
+
+\begin{theorem}[arithmetic progressions]\label{ap}\Pv Let $l_i=l+\delta(k-i)$ with $l\ge1$, $\delta\ge0$. Then
+\[ G=c\prod_{1\le s<t\le k}\bigl((\delta+1)m+l_s+t-s\bigr),\qquad c>0, \]
+and $N_\lambda$ is real-rooted, for every $k$.
+\end{theorem}
+\begin{proof}
+The points $(x_i,y_i)$ lie on the line $x=C-(\delta+1)y$, $C=l_1-1+(\delta+1)(m+1)$. So the entries are $\prod_{s<j}(y_i-s)\prod_{t>j}\bigl(-(\delta+1)y_i+C+t\bigr)$, and Krattenthaler's determinant \cite[Lemma~3]{kra} gives a constant times $\prod_{s<t}\bigl(C+t-(\delta+1)s\bigr)$; the constant is positive because $\Omega_\lambda>0$. Inserting $C$ gives the product. This is the known product formula for plane partitions of such shapes (Proctor; \cite[Exercise 7.101]{ec2}), which can be written as a product over the cells $u=(i,j)$ of $\lambda$ with content $c(u)=j-i$: the factor is $m+k+c(u)$ if $k+c(u)\le l_i$, and $(\delta+1)m+k+c(u)$ otherwise.
+
+In the second form all multiplicities are visibly nonnegative. If $\delta=0$ the zeros are $-(i+j-1)$, and $\{i+j-1\}$ contains $\{1,\dots,L\}$ and lies in $[1,L]$ with $L=k+l-1$. Let $\delta\ge1$ and $L=l_1$. Row~$1$ gives $k,\dots,l_1$. For $1\le v\le k-1$ the cell of row $i=k+1-v$ in column $1$ has $k+c(u)=v\le l_i$. So $\{1,\dots,L\}$ is contained. The other elements $(k+c(u))/(\delta+1)$ lie in $[0,L+1]$. By Lemma~\ref{raise}, $N_\lambda$ is real-rooted.
+\end{proof}
+
+\begin{theorem}[near-rectangles]\label{near}\Pv Let $K=k-1\ge1$, $a\ge b\ge1$, $d=a-b$. For a multiset or interval write $f$ for the product as before, and let $F_c=\prod_{s=1}^{K-1}(m+c+s)^{K-s}$. Up to positive constants
+\begin{align*}
+\lambda=(a,b^{K}):\quad &G=F_b\sum_{j=0}^{\min(K,d)}\binom Kj\frac{K!}{j!}\,d^{\,\underline j}\;f_{[1,j]\uplus[b+j+1,\,b+K]},\\
+\lambda=(a^{K},b):\quad &G=F_a\Bigl(\frac ba\sum_{j=0}^{K-1}\frac{K!}{j!}\,d^{\,\overline j}\;f_{[1,j]\uplus[a+j+1,\,a+K]}+\frac{a+K}a\,d^{\,\overline K}f_{[1,K]}\Bigr).
+\end{align*}
+All coefficients are nonnegative, the box condition of Theorem~\ref{box} holds, and $N_\lambda$ is real-rooted. The same is true for the transposed shapes $(k^b,1^{d})$ and $(k^{b},K^{d})$.
+\end{theorem}
+\begin{proof}
+\emph{First identity.} Expand $G$ along row~$1$: it is $P(x_1,y_1)$ for a $P$ in the span of the $P_j$ that vanishes at the points of rows $2,\dots,k$. These lie on the line $x+y=b+m$. There $P$ is a constant times $\prod_{i=2}^k(y-m-i)=(y'-m-1)^{\underline K}$, with $y'=y-1$. The constant is the determinant for the $K$ equal rows, a positive constant times $F_b\prod_{s=1}^K(m+b+s)$. By Lemma~\ref{points}, $P$ is determined by its values on the line: $(y')^{\underline i}$ on the line extends to $(y')^{\underline i}\,\frac{(N-i)^{\underline{K-i}}}{(N_0-i)^{\underline{K-i}}}$, where $N=x+y+K$ and $N_0=b+m+K$. For row~$1$, $N=N_0+d$ and
+\[ \frac{(N_0+d-i)^{\underline{K-i}}}{(N_0-i)^{\underline{K-i}}}=\sum_j\binom{K-i}j\frac{d^{\,\underline j}}{(b+m+1)^{\overline j}} . \]
+The denominators do not depend on $i$. Summing $(y'-m-1)^{\underline K}=\sum_i\binom Ki(y')^{\underline i}(-m-1)^{\underline{K-i}}$ against this and using $\binom Ki\binom{K-i}j=\binom Kj\binom{K-j}i$ gives
+\[ \sum_j\binom Kj\frac{d^{\,\underline j}}{(b+m+1)^{\overline j}}\,(-m-1)^{\underline j}\,(y'-m-1-j)^{\underline{K-j}} . \]
+At $y'=m$ we have $(-m-1)^{\underline j}(-1-j)^{\underline{K-j}}=(-1)^K(m+1)^{\overline j}\,K!/j!$. The sign is the same for all $j$. Multiplying by $\prod_{s=1}^K(m+b+s)$ gives the first formula.
+
+\emph{Second identity.} Now rows $1,\dots,K$ lie on $x+y=a+m$, $P$ is there a constant times $(y'-m)^{\underline K}$, and row $k$ has $y'=m+K$ and $N=N_0-d$. The same computation gives the terms $e_j\,m^{\overline j}\prod_{s>j}(m+a+s)$ with $e_j=\frac{K!}{j!}d^{\,\overline j}$. Put $h_j=f_{[1,j]\uplus[a+j+1,a+K]}$. From $m=(1+\frac ja)(m+j)-\frac ja(m+a+j)$ the $j$-th term is $e_j\bigl((1+\frac ja)h_j-\frac jah_{j-1}\bigr)$. As $(j+1)e_{j+1}=(d+j)e_j$, the coefficient of $h_j$ for $j<K$ is $e_j\frac{a+j-(d+j)}a=\frac ba e_j$, and that of $h_K$ is $\frac{a+K}ae_K$.
+
+\emph{Box condition, first case.} Let $B=\{i+j:1\le i\le K,1\le j\le b\}$ as a multiset. Then $M\uplus F_b\uplus[b+1,b+K]=[1,a]\uplus B$, so term $j$ belongs to $\beta_j=([1,a]\uplus B\uplus[1,j])\setminus[b+1,b+j]$. The multiplicity of $b+s$ in $B$ is $\min(K,b+s-1)-s+1\ge1$, so $\beta_j$ is a multiset. With $L=\max(a,b+K-1)$ it lies in $[1,L+1]$. It contains $\{1,\dots,L\}$: after the removal $b+s$ with $s<K$ can be missing from $B$ only if $b=1$, and then $b+s=s+1\le j+1\le a$, because $j\le d$. Let $J=\min(K,d)$. The $\beta_j$ decrease with $j$. It remains to see $\beta_0\le\beta_J+1$, that is, for integers $v$, that the number $r(v)$ of elements that cross $v$ is at most the multiplicity of $v+1$ in $\beta_0$. Here $r(v)=\#\{s:\max(1,v-b+1)\le s\le\min(J,v)\}$, and $B$ contains $v+1$ exactly $\#\{i:\max(1,v-b+1)\le i\le\min(K,v)\}\ge r(v)$ times.
+
+\emph{Second case.} If $d=0$ this is a rectangle; let $d\ge1$, so $a\ge2$. Let $B'=\{i+j-1:i\le K,j\le a\}$. Then $M\uplus F_a=B'\uplus[k,b]$, where $[k,b]$ means removal of $b+1,\dots,K$ if $b<K$. The multiplicity of $v$ in $B'$ is $\min(K,v)-\max(0,v-a)$. For $2\le v\le K$ it is at least $\min(v,a)\ge2$, so after the removal every $v\in[1,a+K-1]$ is still present, and we take $L=a+K-1$. Again only $r(v)=\min(K,v)-\max(0,v-a)$ has to be compared with the multiplicity of $v+1$ in $\beta_0$. If $v<a$, that is at least $\min(K,v+1)$, minus $1$ if $v+1\le K$, hence $\ge\min(K,v)$. If $v\ge a$, the element $v+1$ of $[a+1,a+K]$ contributes one more, and the total is at least $\min(K,v+1)-(v-a)$, minus $1$ if $v+1\le K$, hence $\ge r(v)$.
+
+Transposition gives an isomorphic poset. For $k=5$ both identities are proved in Lean for all integers $b,d,m$ (\texttt{NearRectangle5.lean}).
+\end{proof}
+\Cm \texttt{all\_rows/uniform\_check.py} compares both identities, the box conditions and the range with binomial determinants for $2\le k\le9$ and $1{,}008$ shapes; no failure.
+
+\subsection{Where this family stops, and the second family}
+The formulas of Theorem~\ref{near} use only \emph{lows} (bounded elements) and \emph{highs} (elements $l_i+O(1)$). So does Theorem~\ref{three}. For more rows this is impossible.
+\begin{proposition}\label{lower}\Pv Fix positive gaps $g_i=l_i-l_{i+1}$ and let $l=l_k\to\infty$. Suppose that for arbitrarily large $l$ Theorem~\ref{box} applies to $\Omega_\lambda$ with multisets $M\uplus\beta_t$, $|\beta_t|=\binom k2$. Then for some of these $l$ one of the $\beta_t$ has at least $\binom k2-k=\frac{k(k-3)}2$ elements $b$ with $\varepsilon\le b/l\le1-\varepsilon$, where $\varepsilon>0$ does not depend on $l$.
+\end{proposition}
+\begin{proof}
+Let $n=\binom k2$ and $g(u)=\lim G(lu)/l^n$. We may use at most $n+1$ terms (Carath\'eodory). Pass to a subsequence for which the number of terms is constant and all $b/l$ converge in $[0,1]$. The coefficients, scaled by $l^{-n}$ and the products, are nonnegative and bounded, so in the limit $g$ is a nonnegative combination of polynomials $\prod(u+z)$. Between $0$ and $1$ every level of $M$ has multiplicity $k$, so by the box condition the numbers of elements below a level differ by at most $k$ between two terms. Now $g(0)=\prod_{i<j}(j-i)\ne0$ (put $m$ fixed, $l\to\infty$ in $G$), so some term has no zero at $u=0$, and hence every term has at most $k$ elements with limit $0$. By Lemma~\ref{points}, at $m=-l+O(1)$ the leading coefficient of $G$ is $\pm\prod_{i<j}(l_i-l_j)\ne0$, so $g(-1)\ne0$ and every term has at most $k$ elements with limit $1$. A term with no zero at $0$ then has at least $n-k$ elements whose limit is strictly between $0$ and $1$.
+\end{proof}
+So the lows--highs family ends at $k=3$ for distinct rows. The first failure is $k=4$ (at least $2$ interior elements; the four-row formulas use one point $p$ with multiplicity), then $5$ for $k=5$, $9$ for $k=6$ and $14$ for $k=7$. For two row lengths, $\lambda=(a^s,b^r)$, the degree left after the forced factors is $sr$, and the same count gives $sr-(s+r)$ if $a-b\ge r$ (then $g(0),g(-1)\ne0$ after the division; \Cm checked for $s+r\le7$). Theorem~\ref{near} and $(a,a,b,b)$ are the cases where this is $\le0$, and $(a,a,b,b,b)$ and $(a,a,a,b,b)$, with $k=5$, are the first failures of this kind.
+
+\emph{The window family.} For $k$ rows take interior points $0<z_1<\dots<z_J<1$ and integers $a_1\le\dots\le a_{J-1}$. The terms are
+\begin{equation}\label{window} \beta=\{\text{first }i\text{ of }1,1,2,\dots,k-1\}\uplus\{(z_1l)^{x_1},\dots,(z_Jl)^{x_J}\}\uplus\{L_h,\dots,L_1\} \end{equation}
+with $i+\sum x_j+h=\binom k2$, $0\le i,h\le k$ and $a_j\le i+x_1+\dots+x_j\le a_j+k$ for $1\le j<J$. The formulas for four and five rows are of this type, with points that vary with the shape.
+\begin{proposition}\label{windowbox}\Pv \textup{(any $k$)} Let $\beta_0$ be the multiset with $i=k$, $h=0$ and all partial sums equal to $a_j+k$. For fixed gaps and $l$ large, all multisets \eqref{window} satisfy $\beta_0\le\beta\le\beta_0+1$ after adding $M$, contain $\{1,\dots,l_1\}$ and lie in $[1,l_1+1]$. If $g(u)=\sum_tc_t\,u^{i}\prod_j(u+z_j)^{x_j}(u+1)^h$ with $\binom k2+1$ linearly independent terms of this type and all $c_t>0$, then $N_\lambda$ is real-rooted for all sufficiently large $l$.
+\end{proposition}
+\begin{proof}
+Let $D(v)$ be the number of elements $\le v$ in $\beta_0$ minus that in $\beta$. By the choice of $\beta_0$, $D\ge0$. We need that $D(v)$ is at most the multiplicity of $v+1$ in $M\uplus\beta$, for integers $v$. For $1\le v<k$ at most $v+1$ of the lows are $\le v$, and $M$ contains $v+1$ exactly $v+1$ times. For $k\le v<l$ we have $D(v)\le k$, the multiplicity in $M$. For $v\ge l$ only the elements $L_t=l_t+1>v$ with $t\le h$ are missing. $M$ contains $v+1$ once for each $t$ with $l_t\ge v+1$, and $\beta$ contains it once for each $t\le h$ with $l_t=v$. Interior elements that are not integers lie in the middle range, where the same count works for real $v$. The range is clear. For the last claim, the coefficients of $G$ in the terms \eqref{window} solve a linear system which, after scaling $m=lu$, converges to the one for $g$. It is nonsingular, so for large $l$ the coefficients are close to $c_t>0$ up to a positive scaling, and Theorem~\ref{box} applies.
+\end{proof}
+\begin{theorem}\label{sixseven}\Pv \textup{(computer-assisted, exact arithmetic)} For each of the $59$ gap patterns with six rows in \texttt{c6.json} ($J=2$) and the $18$ with seven rows in \texttt{c7.json} ($J=3$), $N_\lambda$ is real-rooted for all sufficiently large $l$.
+\end{theorem}
+\begin{proof}
+The files contain $z_j$, $a_j$, the terms and the rational $c_t>0$.
+\end{proof}
+\Cm As a test on finite shapes, \texttt{vwin.py} takes the same terms with $z_jl$ and solves for the coefficients from binomial determinants, for $l\in\{40,160,640,2560,10240,163840\}$. For every one of the $77$ patterns there is such an $l$ with positive coefficients, and the box condition and the range hold there exactly. (For six rows the smallest such $l$ in the list is $160$ twice, $640$ in $27$ cases, $2560$ in $21$, $10240$ in $7$, $163840$ in $2$.) So $J$ grows: for seven rows with equal gaps $J=2$ failed in all $88$ configurations decided exactly, while $J=3$ works; $J=3$ also works for eight rows with all gaps $1$ or all gaps $3$. \Cj For every $k$ and all gaps there is a formula \eqref{window} with suitable $J$. We have no formula for $z_j$, $a_j$, $c_t$ as functions of $k$, and no uniform bound for $l$. So this family does not prove the conjecture for all shapes.
+
+\subsection{A statement without the number of rows}\label{corners}
+For corners (removable cells) $S$ of $\lambda$ let
+\[ N_{\lambda,S}=\sum_{T\subseteq S}(t-1)^{|T|}N_{\lambda-T}. \]
+Its generating function counts the plane partitions with parts $\le m$ in which no cell of $S$ has the maximal value $m$. So $N_{\lambda,\emptyset}=N_\lambda$, $N_{\lambda,C}=tN_\lambda$ for the set $C$ of all corners, and $N_{\lambda,S\cup c}=N_{\lambda,S}-(1-t)N_{\lambda-c,S}$. Here $f\il g$ is as above, for real-rooted $f,g$.
+\begin{conjecture}[corner conjecture]\label{cornerconj}\Cj For every partition $\lambda$, every set $S$ of corners and every corner $c\notin S$, $N_{\lambda,S}$ is real-rooted, $N_{\lambda,S}\il N_{\lambda,S\cup c}$. Moreover $N_{\lambda-c}\il N_\lambda$.
+\end{conjecture}
+In particular $N_{\lambda-c}\il N_\lambda$: \emph{removing a corner interlaces.} For $S=\emptyset$ this contains the conjecture on natural descents. \Cm All shapes with $|\lambda|\le26$, all $S$ and $c$; $N_{\lambda-c}\il N_\lambda$ for all $|\lambda|\le33$; and $774$ random shapes with $6$ to $9$ rows and $|\lambda|\le70$ ($99{,}245$ pairs). No failure. (Zeros by certified isolation; two zeros closer than a relative $10^{-11}$ were treated as equal.)
+
+The statement uses that the shape is straight. For skew shapes $N_{\lambda-c}\il N_\lambda$ fails for $(20,16)/(9)$, of size $27$, and for the corner of the first row at $(32,27)/(10)$, long before real-rootedness fails, at $(51,44)/(6)$ of size $89$. \Cm
+\begin{proposition}\label{cornerred}\Pv
+\begin{enumerate}[nosep,label=(\alph*)]
+\item For any order $c_1,\dots,c_r$ of the corners and $S=\{c_1,\dots,c_p\}$, let $X_i=N_{\lambda-c_i,\{c_1,\dots,c_{i-1}\}}$. Then $N_{\lambda,S}=t\sum_{i\le p}X_i+\sum_{i>p}X_i$. All $X_i$ have nonnegative coefficients and belong to shapes with $|\lambda|-1$ cells.
+\item If $N_{\mu-c}\il N_\mu$ holds for all $\mu$ with $n$ cells, then for every $\nu$ with $n+1$ cells all nonnegative combinations of the polynomials $N_{\nu-c}$, $c$ a corner of $\nu$, are real-rooted.
+\item Let $c,d\notin S$ be different corners, $A=N_{\lambda-c,S}$, $B=N_{\lambda-d,S}$, $K=N_{\lambda-c-d,S}$, $H=N_{\lambda,S}$ and $Q=AB-KH$. Suppose that $K\il A$, that the zeros of $A$ are real, negative and simple and are not zeros of $K$, and $\deg H\le\deg A+1$. Then $H$ is real-rooted with $A\il H$ if and only if $Q(\xi)\ge0$ at every zero $\xi$ of $A$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) From $N_{\lambda,\{c_1..c_i\}}=N_{\lambda,\{c_1..c_{i-1}\}}-(1-t)X_i$ we get $(1-t)\sum_iX_i=N_\lambda-tN_\lambda$, so $N_\lambda=\sum X_i$, and then $N_{\lambda,S}=N_\lambda-(1-t)\sum_{i\le p}X_i$. Nonnegativity follows by induction on the number of cells.
+(b) For corners $c\ne d$ of $\nu$, $N_{\nu-c-d}$ interlaces both $N_{\nu-c}$ and $N_{\nu-d}$. So these polynomials are pairwise compatible, and by the theorem of Chudnovsky and Seymour \cite{cs} the whole family is.
+(c) At a zero $\xi_i$ of $A$ (in decreasing order), $Q(\xi_i)=-K(\xi_i)H(\xi_i)$, and $K(\xi_i)$ has the sign $(-1)^{i-1}$. So $Q\ge0$ at all $\xi_i$ means that $(-1)^iH(\xi_i)\ge0$ for all $i$. As $H(0)\ge0$ and $\deg H\le\deg A+1$, this is equivalent to $A\il H$.
+\end{proof}
+So the induction step from $n$ to $n+1$ cells is one inequality for each pair of corners, $Q(\xi)\ge0$ at the zeros of $A$. The polynomial $Q$ has a clear structure. \Cm For all $|\lambda|\le15$, all $c,d,S$ ($3{,}836$ cases), all coefficients of $-Q$ are nonnegative. If $\lambda$ has only two corners, even $Q(x)\ge0$ for all $x<0$, and $-Q$ has nonnegative coefficients: tested for $1{,}176$ shapes with $|\lambda|\le36$. With three or more corners this is false (first at $(3,2,1)$), and the inequality is needed only at the zeros of $A$. \Cj $-Q$ has nonnegative coefficients for all $\lambda,c,d,S$. What is missing for a proof is the inequality at the zeros of $A$. It must use that the shape is straight. Section~\ref{twocorners} shows that the coefficient statement is of a different nature: it seems to hold for all posets.
+
+\subsection{Two corners: proofs for two rows and for hooks}\label{twocorners}
+Let $\lambda$ have exactly two corners $c,d$ and let $K=N_{\lambda-c-d}$, $A=N_{\lambda-c}$, $B=N_{\lambda-d}$, $H=N_\lambda$. Then $H=A+B-(1-t)K$, because $N_{\lambda,\{c,d\}}=tN_\lambda$. Write $A=K+ta$ and $B=K+tb$; $a,b$ have nonnegative coefficients (Proposition~\ref{cornerred}(a)). Then
+\begin{equation}\label{twoQ}
+-Q=KH-AB=t\,(K^2-t\,ab),\qquad Q(\xi)=K(\xi)\bigl((1-\xi)K(\xi)-B(\xi)\bigr)\ \text{ if }A(\xi)=0 .
+\end{equation}
+\begin{theorem}[hooks: a count of pairs of tableaux]\label{hookcauchy}\Pv Let $\lambda=(p+2,1^{q+1})$, $p,q\ge0$. Then
+\[ -Q=t\sum_{\mu:\ \mu_1\le2}t^{|\mu|}\,s_\mu(1^p)\,s_\mu(1^q). \]
+So the coefficient of $t^{m+1}$ in $-Q$ is the number of pairs of semistandard tableaux of the same shape with $m$ cells and at most two columns, with entries $\le p$ and $\le q$.
+\end{theorem}
+\begin{proof}
+For a hook, $N_{(x+1,1^y)}=n(x,y):=\sum_i\binom xi\binom yit^i$ (a natural descent is a factor leg--arm). So $K=n(p,q)$, $a=\sum_i\binom p{i}\binom q{i+1}t^i$, $b=\sum_i\binom p{i+1}\binom q{i}t^i$, where $c$ is the end of the arm. Fix $m$ and put $u_i=\binom pi\binom p{m-i}$, $v_i=\binom qi\binom q{m-i}$, $i\in\Z$. Then $[t^m](K^2-t\,ab)=\sum_iu_iv_i-\sum_iu_{i+1}v_i$. As $u_{m-i}=u_i$ and $v_{m-i}=v_i$, also $\sum u_{i+1}v_i=\sum u_iv_{i+1}$, and therefore
+\[ [t^m](K^2-t\,ab)=\tfrac12\sum_i(u_i-u_{i+1})(v_i-v_{i+1})=\sum_{i\ge m/2}(u_i-u_{i+1})(v_i-v_{i+1}), \]
+since the terms $i$ and $m-1-i$ are equal and the term $i=(m-1)/2$ is $0$. For $i\ge m/2$, $u_i-u_{i+1}=e_ie_{m-i}-e_{i+1}e_{m-i-1}$ evaluated at $1^p$, which is $s_\mu(1^p)$ for the shape $\mu$ with columns $i,m-i$ (dual Jacobi--Trudi); the same holds for $v$ and $q$.
+\end{proof}
+\begin{theorem}[corner removal for hooks and two rows]\label{twofam}\Pv If $\lambda$ is a hook, or has at most two rows or at most two columns, then $N_{\lambda-c}\il N_\lambda$ for every corner $c$.
+\end{theorem}
+\begin{proof}
+Induction on $|\lambda|$. Transposition does not change $N_\lambda$. If $\lambda$ is a rectangle, $N_{\lambda-c}=N_\lambda$. Otherwise there are two corners. By induction $K\il A$ and $K\il B$. We use Proposition~\ref{cornerred}(c) and compute the sign of $Q$ at the zeros of $A$ and of $B$ from one linear relation between $K,A,B$.
+
+\emph{Two rows}, $\lambda=(a,b)$, $s=a-b\ge1$, $A=N_{(a-1,b)}$, $B=N_{(a,b-1)}$. By Proposition~\ref{tworow} the coefficients of $K,A,B$ are $\binom ai\binom bi\frac1{i+1}$ times polynomials in $i$. So $K,A,B$ are combinations over $\mathbb Q(t)$ of $F={}_2F_1(-a,-b;2;t)$ and $F'$, and satisfy a linear relation. Comparison of coefficients gives
+\begin{equation}\label{contig}
+(a+1)s(s-1)\,t\,B=\bigl(2b+(s(s^2-1)-2b)t-s(s^2-1)t^2\bigr)K+b\bigl(-2+s(s+1)t\bigr)A .
+\end{equation}
+Let $s\ge2$. At a zero $\xi<0$ of $A$, \eqref{twoQ} and \eqref{contig} give
+\[ Q(\xi)=\frac{b(1-\xi)\bigl(2-s(s-1)\xi\bigr)}{(-\xi)(a+1)s(s-1)}\,K(\xi)^2, \]
+and at a zero $\xi$ of $B$, with the roles exchanged,
+\[ Q(\xi)=\frac{(-\xi)(1-\xi)(a-1)s(s+1)}{b\bigl(2-s(s+1)\xi\bigr)}\,K(\xi)^2 . \]
+Both factors are positive. The Wronskian-type determinants of $(K,A)$ and $(K,B)$ in the basis $F,tF'$ are nonzero multiples of $\frac t{(1-t)^2}$ and $\frac{s(s+1)t-2}{(1-t)^2}$. They do not vanish for $t<0$. So a common zero $\xi<0$ of $K$ and $A$, or of $K$ and $B$, would be a zero of $F$ and $F'$, which is impossible for a solution of a second-order equation that is regular at $\xi$. Hence the zeros of $A$ and of $B$ are not zeros of $K$; they are simple, since $K$ interlaces and would vanish at a double zero. Proposition~\ref{cornerred}(c) applies. If $s=1$, then $A=K$ and $H=B+tK$. So $K\il B$ and $K\il tK$ give $A\il H$, and at the zeros of $B$ we have $Q(\xi)=-\xi K(\xi)^2>0$.
+
+\emph{Hooks}, $\lambda=(p+2,1^{q+1})$: here
+\begin{equation}\label{contighook}
+(p+1)B=(q+1)A+(p-q)(1-t)K,\qquad Q(\xi)=\tfrac{q+1}{p+1}(1-\xi)K(\xi)^2>0\ \text{ if }A(\xi)=0 ,
+\end{equation}
+and symmetrically at the zeros of $B$. The two determinants are nonzero multiples of $\frac1{1-t}$, in the basis given by ${}_2F_1(-p-1,-q-1;1;t)$ and $t$ times its derivative, and the argument is the same.
+\end{proof}
+\noindent The coefficient identities behind \eqref{contig} and \eqref{contighook}, and the formulas for $Q(\xi)$, are checked by the Lean kernel (\texttt{TwoCorner.lean}). \Cm As polynomials, \eqref{contig} holds for $b\le30$, $2\le s\le31$ and \eqref{contighook} for $p,q\le30$; Theorem~\ref{hookcauchy} for $p,q\le10$ (\texttt{check\_two\_hook.py}, \texttt{hooks.py}).
+
+\begin{corollary}\label{twocor}\Pv If $\nu$ is a hook or has two rows, all nonnegative combinations of the polynomials $N_{\nu-c}$, $c$ a corner of $\nu$, are real-rooted.
+\end{corollary}
+
+\textbf{Coefficients of $-Q$ do not see real-rootedness.} For a finite poset $P$ with order ideals $I,J$ add two incomparable maximal elements $c,d$ above exactly $I$ and exactly $J$, and let $K,A,B,H$ be the $P$-Eulerian polynomials (natural labellings) of $P$, $P+c$, $P+d$, $P+c+d$.
+\begin{proposition}\label{fkg}\Pv For every finite poset $P$ with $n$ elements, $(KH-AB)/(1-t)^{2n+4}$ has nonnegative coefficients.
+\end{proposition}
+\begin{proof}
+The coefficient of $t^m$ is $\sum_{i+j=m}\bigl(\Omega_P(i)\Omega_{P+c+d}(j)-\Omega_{P+c}(i)\Omega_{P+d}(j)\bigr)$, where $\Omega(i)$ counts order-preserving maps to $\{0,\dots,i\}$. For such a map $T$ of $P$ let $x=i+1-\max_IT$ and $y=i+1-\max_JT$ be the numbers of choices for $c$ and $d$ (maximum over $\emptyset$: $0$). Summing over pairs $(T,T')$ and symmetrizing in the two factors, twice the coefficient is $\sum_{i+j=m}\sum_{T,T'}(x-x')(y-y')$. For fixed $i,j$ the inner sum is $\Omega_P(i)\Omega_P(j)$ times
+\[ \mathrm{Cov}_i(x,y)+\mathrm{Cov}_j(x,y)+(E_ix-E_jx)(E_iy-E_jy). \]
+The covariances are nonnegative by the FKG inequality on the distributive lattice of order-preserving maps. Replace $T$ by $i-T$: then $x=1+\min_I$ on order-reversing maps to $\{0,\dots,i\}$, and these are the maps to $\{0,\dots,i+1\}$ in a decreasing event. By FKG again, $E_ix\le E_{i+1}x$, and the same holds for $y$. So the last product is nonnegative.
+\end{proof}
+\begin{conjecture}\label{posetconj}\Cj $KH-AB$ itself has nonnegative coefficients for every finite poset $P$ and all $I,J$.
+\end{conjecture}
+\noindent\Cm All naturally labelled posets with at most $4$ elements and all pairs $I,J$; $5{,}100$ random cases with $5$ to $9$ elements (\texttt{posets.py}). For Ferrers shapes this contains the conjecture on $-Q$ in Section~\ref{corners} when $S=\emptyset$. Since the statement does not separate Ferrers posets from others, and $P$-Eulerian polynomials of some naturally labelled posets have nonreal zeros (Stembridge), nonnegative coefficients of $-Q$ cannot by themselves give real-rootedness. They also do not give the sign for $t<0$. That sign is the real content.
+
+\textbf{The remaining statement for two corners.} By \eqref{twoQ}, $A\il H$ says that $K+b$ and $K$ have the same sign at the zeros of $K+ta$. \Cm For all $5{,}036$ shapes with two corners and $|\lambda|\le44$: $a$ and $b$ are zero or real-rooted, and $K,a,b$ are pairwise compatible. In general $a$ and $b$ are not in proper position ($366$ of $1{,}667$ shapes with $|\lambda|\le30$).
+
+\subsection{More corners: which pieces are compatible}\label{manycorners}
+Let $F_{\lambda,c}$ be the part of $N_\lambda$ from tableaux with the largest entry in the corner $c$. In Proposition~\ref{cornerred}(a) it is $X_i$ for the order of the corners from top to bottom.
+\begin{proposition}\label{refinedfail}\Pv \textup{(one explicit pair)} The polynomials $F_{\lambda,c}$ are in general not pairwise compatible: for $\lambda=(4,3,1)$ and the corners in rows $1$ and $3$ they are $2t^4+10t^3+8t^2+t$ and $t^3+6t^2+6t+1$, and some nonnegative combination has nonreal zeros.
+\end{proposition}
+\begin{proof}
+The zeros are $0,-0.1535\ldots,-0.8057\ldots,-4.0406\ldots$ and $-0.208\ldots,-1,-4.791\ldots$. In $[-1,0]$ the first polynomial has three zeros and the second has two; in $[-0.2,0]$ the first has two and the second has none. Compatible polynomials differ by at most one in every such count \cite{cs}.
+\end{proof}
+\noindent\Cm For $|\lambda|\le21$, $338$ of $12{,}929$ pairs are not compatible. So induction with the refined polynomials in this order fails. Another order repairs it in all cases tested.
+\begin{conjecture}\label{orderconj}\Cj For every $\lambda$ the corners have an order $c_1,\dots,c_r$ for which $X_i=N_{\lambda-c_i,\{c_1,\dots,c_{i-1}\}}$, $i=1,\dots,r$, are pairwise compatible. For $r=3$ the order from top to bottom or the order from bottom to top has this property.
+\end{conjecture}
+As $N_\lambda=\sum X_i$, this contains the real-rootedness of $N_\lambda$. \Cm Some order works for every shape with $r\ge3$ and $|\lambda|\le17$. For $r=3$ one of the two monotone orders works for all $1{,}278$ shapes with $|\lambda|\le20$. For $r\ge4$ the monotone orders are not enough: they first fail at $(5,4,3,2)$, where $8$ of the $24$ orders work, for example rows $2,1,3,4$. Among $4{,}119$ random shapes with $3$ to $6$ rows and at most $50$ cells they fail $11$ times, and in the ten different shapes found some other order works. Rules for the order are compared in Section~\ref{orders}.
+
+\textbf{Known results nearby.} The closest theorem known to us is Br\"and\'en's \cite{bra}, Theorem~16: for \emph{column-strict} labellings of Ferrers posets, removing a corner gives interlacing polynomials. There the order polynomial is a product (hook--content formula), and removing the corner removes one linear factor. For natural labellings the order polynomial is a determinant and does not factor, so the proof does not transfer. The same paper proves interlacing after removal of any element for series-parallel posets. This gives Theorem~\ref{twofam} for hooks, whose posets are series-parallel, so for hooks only the formulas are new here. The catalog page \cite{arr} states real-rootedness of $N_\lambda$ but no statement on removing a corner. For coefficients, the nearest results are Bj\"orner's $q$-FKG inequality \cite{bjo} and the cell transfer theorem of Lam and Pylyavskyy \cite{lp}. The latter concerns ordinary products of $P$-partition generating functions, whereas $KH$ and $AB$ correspond to ordinal sums. We found neither Conjecture~\ref{cornerconj} nor the two-row case of Theorem~\ref{twofam} in the literature; the search was not exhaustive.
+
+\subsection{Three rows with two corners}\label{threecorners}
+A shape with three rows and exactly two corners is $(a,b,b)$ or $(a,a,b)$ with $a>b\ge1$. Put $s=a-b$.
+
+\textbf{No determinant identity of low degree.} By \eqref{twoQ}, $KH-AB=t(K^2-t\,ab)$ holds for every shape with two corners, so this $2\times2$ determinant carries no information about the shape. \Cm For $223$ such shapes with three rows ($(a,b,b)$ with $b\ge5$, $s\ge2$; $(a,a,b)$ with $a\ge7$, $b\ge4$, $s\ge2$; at most $44$ cells) we looked for a homogeneous quadratic relation among $K,A,B$ whose coefficients are polynomials in $t$. There is none of degree $\le2$. In degree $3$, where the count of unknowns allowed a test ($194$ shapes), there is none either, except for $12$ shapes $(a,a,4)$; there it is a multiple of a linear relation of degree $3$. The following replaces the two-row relation.
+
+\textbf{The replacement.} For $c\in\{a,b\}$ and $\lambda=(l_1,l_2,l_3)$ let $M$ be the multiset $[1,l_1]\uplus[1,l_2]\uplus[1,l_3]$ with $1,1,2$ removed, $\kappa^{-1}=(l_1+2)!\,(l_2+1)!\,l_3!$, and
+\[ P=\kappa W_{M\uplus\{c+1,c+1,c+2\}},\qquad R=\kappa W_{M\uplus\{1,2,c+1\}},\qquad c=l_2 . \]
+\begin{lemma}\label{extremes}\Pv For $\lambda=(a,b,b)$ (with $R$ omitted if $s=1$) and for $\lambda=(a,a,b)$, $P\il N_\lambda\il R$.
+\end{lemma}
+\begin{proof}
+Theorem~\ref{near} with $K=2$ writes $N_\lambda$ as a nonnegative combination of $W_{\beta_0},W_{\beta_1},W_{\beta_2}$ with $\beta_j=M\uplus\{c+1\}\uplus[1,j]\uplus[c+j+1,c+2]$ (without $\beta_2$ if $\lambda=(a,b,b)$, $s=1$). These multisets decrease with $j$, and $\beta_0\le\beta_2+1$. So by the proof of Theorem~\ref{box}, $W_{\beta_0}\il W_{\beta_j}\il W_{\beta_2}$ for all $j$, and both relations pass to nonnegative combinations. $P$ and $R$ are multiples of $W_{\beta_0}$ and $W_{\beta_2}$.
+\end{proof}
+\begin{theorem}\label{fourid}\Pv Let $H=N_\lambda$. The following are identities of polynomials in $t$, for all $a>b\ge1$ with $a\ge3$.
+\begin{align}
+(1-t)N_{(a,a,b-1)}&=H-(s+1)(s+2)\,t\,P, &&\lambda=(a,a,b),\label{ida}\\
+(1-t)N_{(a,b,b-1)}&=\alpha H+\tfrac{(s+1)(a+2)(3b+2s+1)}{2b(b+1)}(-t)P-\tfrac{s(s^2-1)(b-1)(a+2)}{4b(b+1)}(-t)R, &&\lambda=(a,b,b),\label{idb}\\
+(1-t)N_{(a-1,b,b)}&=\alpha H+\tfrac{(a+2)\left(3(b-1)-s(s-1)(s-2)(a+1)t\right)}{s(a-1)(a-2)}P-\tfrac{3(s-1)(a+2)(3b+2s+1)}{2(a-1)(a-2)}R, &&\lambda=(a,b,b),\label{idc}\\
+(1-t)N_{(a,a-1,b)}&=\alpha H-\tfrac{3b(b-1)\left(4+as(s-1)t\right)}{sa(a-1)(a-2)}P-\tfrac{(a+1)(a+2)\left(12(b-1)-as(s^2-1)t\right)}{2a(a-1)(a-2)}R, &&\lambda=(a,a,b).\label{idd}
+\end{align}
+Here $\alpha$ is a polynomial in $t$ of degree at most $1$, different in each line, given in \texttt{alphas.out}.
+\end{theorem}
+\begin{proof}
+Divide by $(1-t)^{|\lambda|+1}$ and compare the coefficients of $t^m$. By \eqref{lgv}, after division by $\kappa\prod_i(l_i+m-1)!/((m-1)!\,m!\,(m+1)!)$ and multiplication by the denominators, each line is one polynomial identity in $b,s,m$. These four identities are theorems of \texttt{ThreeRowCorners.lean}, for all integers $b,s,m$.
+\end{proof}
+\begin{theorem}\label{threecor}\Pv
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $N_{\lambda-c}\il N_\lambda$ for both corners of $\lambda=(a,b,b)$, for the corner in row $3$ of $\lambda=(a,a,b)$, and for the corner in row $2$ of $(a,a,1)$; also for the transposed shapes.
+\item For $\lambda=(a,a,b)$, $b\ge2$, and the corner in row $2$, the residue of $N_{(a,a-1,b)}/N_\lambda$ is nonnegative at every zero $\xi$ of $N_\lambda$ with $|\xi|\ge\frac4{as(s-1)}$ (empty if $s=1$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$H$ is real-rooted with negative zeros. If $f,H$ have nonnegative coefficients, $\deg f\le\deg H$ and $H$ has only negative zeros, then $f\il H$ holds if and only if $f/H$ has at most simple poles with nonnegative residues (Hermite--Biehler/Obreschkoff; common zeros cancel). By Lemma~\ref{extremes}, $P/H$ has at most simple poles with nonnegative residues, and $R/H$ at most simple poles with nonpositive residues. In \eqref{ida}--\eqref{idd} write $(1-t)N_{\lambda-c}=\alpha H+\beta P+\gamma R$. The term $\alpha$ has no poles. So the residue of $N_{\lambda-c}/H$ at a zero $\xi$ is $(1-\xi)^{-1}$ times $\beta(\xi)\operatorname{Res}(P/H)+\gamma(\xi)\operatorname{Res}(R/H)$, which is nonnegative if $\beta(\xi)\ge0\ge\gamma(\xi)$. For $t<0$ this is visible in \eqref{ida}, \eqref{idb}, and \eqref{idc}, since $s(s-1)(s-2)\ge0$ for integers $s\ge1$, and $\gamma=0$ if $s=1$. In \eqref{idd}, $\gamma\le0$ always, and $\beta\ge0$ if and only if $b=1$ or $as(s-1)|t|\ge4$.
+
+For $a=2$, $\lambda=(2,1,1)$ is a hook and $\lambda=(2,2,1)$ is the transpose of $(3,2)$; these are covered by Theorem~\ref{twofam}. Finally $\deg N_{\lambda-c}\le\deg N_\lambda$, because the degree of $N_\lambda$ is $|\lambda|$ minus the number of elements in a longest chain, and this does not decrease when a cell is added.
+\end{proof}
+\noindent The proof uses no induction on the size. In particular all nonnegative combinations of $N_{(a-1,b,b)}$ and $N_{(a,b,b-1)}$ are real-rooted, since both are $\il N_{(a,b,b)}$. \Pv
+
+\Cm Identities \eqref{ida}--\eqref{idd} were checked as exact polynomial identities for all $446$ shapes with at most $44$ cells ($300$ shapes $(a,b,b)$ and $146$ shapes $(a,a,b)$, $a\ge3$; \texttt{check\_identities.py}).
+
+\textbf{The open case.} $\lambda=(a,a,b)$, $b\ge2$, corner in row $2$. \Cm Interlacing holds for all $280$ shapes $(a,a,b)$ with at most $60$ cells. \Cj It holds always. The sign of $\beta$ changes at exactly $|t|=\frac4{as(s-1)}$. For smaller $|t|$ we found no further polynomial of known sign that helps: neither the corner removals, nor the derivative, nor the products $W_\beta$ obtained from $P$ and $R$ by moving one or two factors (\texttt{hold3.py}).
+
+\textbf{Other three-row shapes.} The same method can be tested point by point, because the generating functions of $N_{\lambda-c}$, $N_\lambda$, $N_{\lambda-c-c'}$, $N_{\lambda-c}'$ and of the products $W_\beta$ lie in a space of dimension three over $\mathbb Q(t)$. \Cm For three-row shapes with $l_3\ge4$ and at most $36$ cells, at $9$ values of $t$: the sign of $N_\lambda$ at a zero of $N_{\lambda-c}$ would follow from the signs of $N_{\lambda-c}'$, of the $N_{\lambda-c-c'}$ and of the two extreme products for all $566$ removals from the last row, for $507$ of $514$ from the first row, and for $288$ of $458$ from the second row. This is not a proof: it would need the interlacing of the $N_{\lambda-c-c'}$ in all three rows at once, and the second row fails.
+
+\subsection{Orders of the corners}\label{orders}
+Number the corners $1,\dots,r$ from top to bottom. For $\lambda=(5,4,3,2)$ the orders $c_1,\dots,c_4$ for which $X_1,\dots,X_4$ are pairwise compatible are
+\[ 2134,\ 2314,\ 3124,\ 3214,\ 4123,\ 4132,\ 4213,\ 4312. \]
+The same eight orders work for $(6,5,4,3)$. For $(4,3,2,1)$ they are $1234,1324,2143,2413,3142,3412,4231,4321$. For $(7,6,5,4)$, $(8,7,6,5)$, $(9,8,7,6)$ the orders $1234,1324,4231,4321$ are added to the eight above. \Cm
+
+\textbf{Rules.} The hook length of a corner is always $1$, so it gives no order. The content orders the corners from top to bottom or back. Two other statistics are much better: the \emph{height} $i+j$ of the corner cell $(i,j)$, and the number $f^{\lambda-c}$ of tableaux without $c$, which is given by hook lengths. \Cm Number of shapes for which the rule gives a good order, for a suitable order of the ties:
+\begin{center}\small\begin{tabular}{lrrrrr}
+\toprule
+corners, size & shapes & some order & decreasing height & decreasing $f^{\lambda-c}$ & content, one of the two directions\\\midrule
+$3$, $|\lambda|\le24$&$3{,}001$&$3{,}001$&$3{,}001$&$2{,}993$&$3{,}001$\\
+$4$, $|\lambda|\le23$&$1{,}961$&$1{,}961$&$1{,}961$&$1{,}934$&$470$ of $476$ ($|\lambda|\le19$)\\
+$5$, $|\lambda|\le22$&$227$&$227$&$226$&$213$&$38$ of $38$ ($|\lambda|\le19$)\\
+\bottomrule
+\end{tabular}\end{center}
+The height rule is not a theorem. It fails for five corners at $(6,4,3,2,1,1)$, for three corners first at $(9,6,5,5)$ and its transpose ($25$ cells), and for four corners first at $(8,6,4,3,3)$ and its transpose ($24$ cells). In each of these cases other orders work. For three corners the statement of Conjecture~\ref{orderconj} (top to bottom, or bottom to top) holds for all $10{,}951$ shapes with $|\lambda|\le32$. For $r\ge4$ we have no rule without exception.
+
+\subsection{What the Neggers--Stanley literature covers}\label{literature}
+The Ferrers poset with its natural labelling is \emph{not} graded in general. It is graded if and only if all corners have the same height $i+j$. These are the rectangles and the shapes with several corners on one antidiagonal, such as $(3,2,1)$ or $(4,4,2,2)$. \Cm $15$ of the $135$ shapes with $14$ cells are graded.
+\begin{itemize}[nosep]
+\item \emph{Br\"and\'en, sign-graded posets} \cite{brasg}. A naturally labelled poset is sign-graded exactly if it is graded. For the shapes above, $N_\lambda=\sum_ia_it^i(1+t)^{d-2i}$ with integers $a_i\ge0$ and $d=\deg N_\lambda$. So $N_\lambda$ is symmetric and unimodal, and $(-1)^{d/2}N_\lambda(-1)\ge0$ for even $d$. Unimodality is due to Reiner and Welker. This is not real-rootedness, which is listed as open for graded posets in \cite{brahb}. For all other shapes the theorem says nothing.
+\item \emph{Brenti} \cite{bre}. For Ferrers posets his theorem is about \emph{column-strict} labellings, that is, ordinary descents. It says nothing about natural descents, except that natural descents of rectangles are covered by his theorem on Gaussian posets, as noted in \cite{arr}.
+\item \emph{Wagner} \cite{wagh}. The Hadamard product of two such sequences belongs to the disjoint union of the posets. With ordinal sums this proves real-rootedness for series-parallel posets, and he also treats labelled forests. A Ferrers poset is connected, and it is series-parallel only for hooks and for $(2,2)$: \Pv every other shape contains $(3,2)$ or $(2,2,1)$, and the cells $(1,2),(1,3),(2,1),(2,2)$ of $(3,2)$ form an induced $N$, also in every larger shape. So this gives natural descents exactly for hooks and $(2,2)$.
+\item \emph{Br\"and\'en's interlacing theorems} \cite{bra}: column-strict Ferrers posets and series-parallel posets; see Section~\ref{manycorners}.
+\end{itemize}
+None of these covers two rows, three rows, near-rectangles or arithmetic progressions with natural descents, and none contains Theorem~\ref{threecor}.
 
 \subsection{Two further results}
 \begin{proposition}\label{tworow}\Pv For $a\ge b\ge1$, $[t^i]N_{(a,b)}=\binom ai\binom bi\frac{a+(a-b-1)i}{a(i+1)}$, and $N_{(a,b)}$ is real-rooted.
@@ -462,7 +770,7 @@ The proof gives more: $N_\lambda$ is real-rooted whenever the seven explicit num
 A tableau is a ballot word, and its natural descents are its $BT$ factors ($T$ top row, $B$ bottom row). The reflection count in \cite{alex} with $d=0$ gives $\binom ai\binom bi-\binom{a-1}{i-1}\binom{b+1}{i+1}$, which simplifies to the formula. If $a>b$, then $\sum_i\binom ai\binom{b+1}{b-i}t^i$ is, up to a change of variable, the Jacobi polynomial $P_b^{(1,a-b)}$. So its zeros are real and negative, and the operator $a+(a-b-1)t\frac d{dt}$ preserves this. If $a=b$, the polynomial is a Narayana polynomial.
 \end{proof}
 (Lavault's repository also has the two-row case.)
-\begin{proposition}\label{longrow}\Pv If $N_\nu$ is real-rooted, then $N_{(a,\nu)}$ is real-rooted for all sufficiently large $a$. In particular this holds for every $\nu$ with at most three rows, and for the $\nu$ of Theorems~\ref{four}--\ref{fourgen}.
+\begin{proposition}\label{longrow}\Pv If $N_\nu$ is real-rooted, then $N_{(a,\nu)}$ is real-rooted for all sufficiently large $a$. In particular this holds for every $\nu$ with at most three rows, and for every $\nu$ with four rows.
 \end{proposition}
 \begin{proof}
 Let $g_i$ be the number of order-preserving surjections from the cells of $\nu$ to $\{1,\dots,i\}$ and $w=|\nu|$. Cut the entries in $\nu$ into maximal runs separated by entries of the first row. Up to $O(a^{i-1})$, a tableau with $i$ natural descents consists of $i$ runs without inner natural descents, each followed by a first-row entry, or of $i+1$ such runs with the last one at the very end. So $[t^i]N_{(a,\nu)}=\frac{a^i}{i!}(g_i+g_{i+1})+O(a^{i-1})$ for $i\le w$, and the degree is $w$. Since $\sum_ig_ix^i$ equals $x(1+x)^{w-1}N_\nu(\frac x{1+x})$, it is $x$ times a product of factors $1+c_ix$ with $c_i\ge1$. So $\sum_i(g_i+g_{i+1})x^i$ is a constant times $\prod_{i=1}^w(1+c_ix)$, all $c_i\ge1$. With $D=d/ds$, $\sum_i\frac{g_i+g_{i+1}}{i!}s^i$ is a constant times $\prod_i(D+c_i)s^w$. Each factor $D+c=e^{-cs}De^{cs}$ preserves real zeros and lowers every multiplicity above one, so this limit has $w$ simple real zeros. Hence $N_{(a,\nu)}(s/a)$ has only real zeros for large $a$.
@@ -577,6 +885,8 @@ The last term is nonnegative because rank-three matroids are Rayleigh \cite{wag}
 \end{conjecture}
 \Cm $6{,}236$ comparisons for representable matroids of rank up to $4$ on at most six elements, among them $M(K_4)$, showed no violation of (\ref{cd}). Proposition~\ref{ray3} shows that the test of Proposition~\ref{ray} cannot refute Conjecture~\ref{r3}; it does not prove it.
 
+A sharper test uses boards whose other rows have one cell each. If column $c$ has $n_c$ such cells and shortage $a_c$, then for the row polynomial $f$ of $M/e$ or $M\setminus e$ the board polynomial is $\sum_kq^k\prod_c\binom{n_c}{k-a_c}\,f(c\,\rho(k))$ with $\rho_c(k)=\frac{k-a_c}{n_c-k+a_c+1}$, that is, $f$ is evaluated along an increasing curve. (\ref{neg}) decides (\ref{cd}) if only two values of $k$ occur, but not for three or more. \Cm Hill climbing against (\ref{cd}) on such boards for rank-three matroids with at most $8$ elements, $536{,}244$ boards with exact coefficients and zeros isolated to $400$ bits, found no violation larger than $10^{-9}$ in the logarithms of the zeros.
+
 \textbf{What stays open.} Proposition~\ref{s8} refutes the method, not the real-rootedness of balanced arrays. We found no matroid $M$ for which the catalog's polynomial has a nonreal zero. \Cm $5{,}387$ polynomials for $1{,}093$ sampled representable matroids with at most six elements were real-rooted. In a two-column model with correlation ratio up to $50$, a numerical search also found no nonreal zeros.
 
 \paragraph{AI use.} The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude. Problem selection and direction are the author's. Claude is not an author.
@@ -593,5 +903,15 @@ The last term is nonnegative because rank-three matroids are Rayleigh \cite{wag}
 \bibitem{wag2} D.~G.~Wagner, Negatively correlated random variables and Mason's conjecture, arXiv:math/0602648.
 \bibitem{zz} Q.~Zhao and X.~Zhou, Every rank-three matroid is $Z$-Rayleigh, arXiv:2611.15512.
 \bibitem{zuo} B.~Zuo, Real zeros of descent polynomials for permutations with a minimum cycle length, 2026, \url{https://github.com/AlexZander-666/cycle-minimum-descent-real-roots}.
+\bibitem{ec2} R.~P.~Stanley, \emph{Enumerative Combinatorics}, vol.~2, Cambridge University Press, 1999.
+\bibitem{kra} C.~Krattenthaler, Advanced determinant calculus, \emph{S\'em.\ Lothar.\ Combin.} 42 (1999), B42q.
+\bibitem{cs} M.~Chudnovsky and P.~Seymour, The roots of the independence polynomial of a clawfree graph, \emph{J. Combin. Theory Ser. B} 97 (2007), 350--357.
+\bibitem{bra} P.~Br\"and\'en, On operators on polynomials preserving real-rootedness and the Neggers--Stanley conjecture, \emph{J. Algebraic Combin.} 20 (2004), 119--130, arXiv:math/0303147.
+\bibitem{bjo} A.~Bj\"orner, A $q$-analogue of the FKG inequality and some applications, arXiv:0906.1389.
+\bibitem{lp} T.~Lam and P.~Pylyavskyy, $P$-partition products and fundamental quasi-symmetric function positivity, arXiv:math/0609249.
+\bibitem{brasg} P.~Br\"and\'en, Sign-graded posets, unimodality of $W$-polynomials and the Charney--Davis conjecture, \emph{Electron. J. Combin.} 11(2) (2004), R9, arXiv:math/0406019.
+\bibitem{brahb} P.~Br\"and\'en, Unimodality, log-concavity, real-rootedness and beyond, in \emph{Handbook of Enumerative Combinatorics}, 2015, arXiv:1410.6601.
+\bibitem{bre} F.~Brenti, \emph{Unimodal, log-concave and P\'olya frequency sequences in combinatorics}, Mem. Amer. Math. Soc. 81 (1989), no.~413.
+\bibitem{wagh} D.~G.~Wagner, Total positivity of Hadamard products, \emph{J. Math. Anal. Appl.} 163 (1992), 459--483.
 \end{thebibliography}
 \end{document}

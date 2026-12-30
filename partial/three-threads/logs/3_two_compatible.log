@@ -1,0 +1,9 @@
+$ python3 kab.py 44
+('a or b zero', 253)
+(('K', 'real-rooted', True), 4783)
+(('Ka', 'compatible', True), 4783)
+(('Kb', 'compatible', True), 4783)
+(('a', 'real-rooted', True), 4783)
+(('ab', 'compatible', True), 4783)
+(('b', 'real-rooted', True), 4783)
+exit 0

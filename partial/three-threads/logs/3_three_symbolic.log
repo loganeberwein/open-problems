@@ -1,0 +1,32 @@
+$ python3 sym8.py
+abb row1: H at zeros of A; beta*q2 - gamma*q0 of A
+   det 4*b**5*(b - 3)**2*(b - 2)**4*(b - 1)**5*(b + 1)**2*(s - 1)*(b + s - 3)*(b + s - 2)*(b + s - 1)*(b + s + 2)/(t - 1)**6
+   alpha (147 chars)
+   beta (b*s**3*t - 3*b*s**2*t + 2*b*s*t - 18*b*s - 12*b - s**3*t + 3*s**2*t - 12*s**2 - 2*s*t - 18*s - 12)/(4*(t - 1))
+   -gamma -(2*b*s**3*t + 3*b*s**2*t - 5*b*s*t - 6*b + 2*s**4*t + 2*s**3*t - 5*s**2*t + s*t + 6)/(2*(s - 1)*(t - 1))
+abb row3: A at zeros of H; beta*q0 - gamma*q2 of H
+   det 4*b**5*s*(b - 3)**2*(b - 2)**4*(b - 1)**5*(b + 1)**2*(b + s)*(b + s - 3)*(b + s - 2)**2*(b + s - 1)**2/(t - 1)**7
+   alpha (102 chars)
+   beta -t*(s + 1)*(b + s + 2)*(3*b + 2*s + 1)/(2*b*(b + 1))
+   -gamma s*t*(b - 1)*(s - 1)*(s + 1)*(b + s + 2)/(4*b*(b + 1))
+abb row1 at zeros of H
+   det 4*b**5*s*(b - 3)**2*(b - 2)**4*(b - 1)**5*(b + 1)**2*(b + s)*(b + s - 3)*(b + s - 2)**2*(b + s - 1)**2/(t - 1)**7
+   alpha (117 chars)
+   beta -(b + s + 2)*(b*s**3*t - 3*b*s**2*t + 2*b*s*t - 3*b + s**4*t - 2*s**3*t - s**2*t + 2*s*t + 3)/(s*(b + s - 2)*(b + s - 1))
+   -gamma -3*(s - 1)*(b + s + 2)*(3*b + 2*s + 1)/(2*(b + s - 2)*(b + s - 1))
+aab row3 at zeros of H
+   det 2*b**2*s*(b - 3)*(b - 2)**2*(b - 1)**2*(b + s)**4*(b + s - 3)**2*(b + s - 2)**4*(b + s - 1)**5*(b + s + 1)**2/(t - 1)**7
+   alpha (1 chars)
+   beta -t*(s + 1)*(s + 2)
+   -gamma 0
+aab row2 at zeros of H
+   det 2*b**2*s*(b - 3)*(b - 2)**2*(b - 1)**2*(b + s)**4*(b + s - 3)**2*(b + s - 2)**4*(b + s - 1)**5*(b + s + 1)**2/(t - 1)**7
+   alpha (218 chars)
+   beta -3*b*(b - 1)*(b*s**2*t - b*s*t + s**3*t - s**2*t + 4)/(s*(b + s)*(b + s - 2)*(b + s - 1))
+   -gamma (b + s + 1)*(b + s + 2)*(b*s**3*t - b*s*t - 12*b + s**4*t - s**2*t + 12)/(2*(b + s)*(b + s - 2)*(b + s - 1))
+aab row3, H at zeros of A
+   det 2*b*(b - 3)*(b - 2)*(b - 1)**2*(b + s)**4*(s + 1)*(b + s - 3)**2*(b + s - 2)**4*(b + s - 1)**5*(b + s + 1)**2/(t - 1)**6
+   alpha (109 chars)
+   beta s*t*(s + 1)*(s + 2)*(b + s + 1)*(b + s + 2)/(2*(b - 1)*(t - 1))
+   -gamma -s*t*(b - 2)*(s + 2)/(t - 1)
+exit 0

@@ -1,0 +1,3 @@
+l1<=30: shapes 278256, in open cells 135291 (48.62%)
+l1<=60: shapes 7624512, in open cells 5738999 (75.27%)
+l1<=200: shapes 2802350040, in open cells 2623516701 (93.62%)

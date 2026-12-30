@@ -1,0 +1,6 @@
+$ python3 check_identities.py 44
+abb1 shapes 300 {True: 300}
+abb3 shapes 300 {True: 300}
+aab3 shapes 146 {True: 146}
+aab2 shapes 146 {True: 146}
+exit 0

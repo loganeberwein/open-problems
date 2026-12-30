@@ -1,4 +1,13 @@
-ThreeRow exit 0
-StembridgeStatements exit 0
-FourRowOne exit 0
-FourRowTwo exit 0
+PolyCheck exit 0, errors 0, sorry 0, 16 s
+FourRowChain exit 0, errors 0, sorry 0, 182 s
+FourRowSigns exit 0, errors 0, sorry 0, 11 s
+FourRowWide exit 0, errors 0, sorry 0, 32 s
+FourRowFamilies exit 0, errors 0, sorry 0, 10 s
+ThreeRow exit 0, errors 0, sorry 0, 40 s
+FourRowOne exit 0, errors 0, sorry 0, 173 s
+FourRowTwo exit 0, errors 0, sorry 0, 248 s
+StembridgeStatements exit 0, errors 0, sorry 0, 1 s
+'FourRowAll.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRowAll.N1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRowAll.decomposition_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRowAll.G_aaab' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,8 @@
 Target statements for Sections 2, 3 and 4 of three-threads.pdf, for Lean 4 + Mathlib.
 NOT COMPILED: Mathlib was not available where this file was written. Expect small elaboration fixes.
 `Stembridge` targets are in StembridgeStatements.lean, which does compile (core Lean 4.36.0).
-The algebra behind Section 3 is proved in ThreeRow.lean, FourRowOne.lean and FourRowTwo.lean (core Lean 4.36.0).
+The algebra behind Section 3 is proved in ThreeRow, FourRowOne, FourRowTwo, FourRowChain, FourRowSigns,
+FourRowWide and FourRowFamilies (core Lean 4.36.0).
 Proposed home for Section 4: a file on top of RealRooted/BalancedArrays (Board.claims).
 -/
 import Mathlib
@@ -65,16 +66,17 @@ def omega {r : ℕ} (l : Fin r → ℕ) (m : ℕ) : ℤ :=
 def IsNumerator (n : ℕ) (w : ℕ → ℤ) (P : ℤ[X]) : Prop :=
   (P : PowerSeries ℤ) = (1 - PowerSeries.X) ^ (n + 1) * PowerSeries.mk w
 
-/-- Numerator data for a multiset `b`: values `∏ (m + b)`. -/
-def fval (b : Multiset ℕ) (m : ℕ) : ℤ := (b.map fun a => ((m + a : ℕ) : ℤ)).prod
+/-- values `∏ (m + b)` for a multiset of real numbers -/
+def fval (b : Multiset ℝ) (m : ℕ) : ℝ := (b.map fun a => (m : ℝ) + a).prod
 
-/-- TARGET 3a (Theorem 3.3, box lemma). Domination of sorted multisets is `List.Forall₂`. -/
-theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℕ) (B : Finset (Multiset ℕ)) (c : Multiset ℕ → ℝ)
+/-- TARGET 3a (Theorem 3.3, box lemma), for real multisets. Domination of sorted multisets is `List.Forall₂`. -/
+theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset (Multiset ℝ)) (c : Multiset ℝ → ℝ)
     (hc : ∀ b ∈ B, 0 ≤ c b)
-    (hB : ∀ b ∈ insert b₀ B, b.card = n ∧ (∀ a ∈ b, 1 ≤ a ∧ a ≤ L + 1) ∧ ∀ a, 1 ≤ a → a ≤ L → a ∈ b)
+    (hB : ∀ b ∈ insert b₀ B, b.card = n ∧ (∀ a ∈ b, 1 ≤ a ∧ a ≤ L + 1) ∧ ∀ a : ℕ, 1 ≤ a → a ≤ L → (a : ℝ) ∈ b)
     (hbox : ∀ b ∈ B, List.Forall₂ (fun x y => x ≤ y ∧ y ≤ x + 1) (b₀.sort (· ≤ ·)) (b.sort (· ≤ ·)))
-    (W : Multiset ℕ → ℤ[X]) (hW : ∀ b ∈ B, IsNumerator n (fval b) (W b)) :
-    (∑ b ∈ B, C (c b) * (W b).map (Int.castRingHom ℝ)).Splits := by
+    (W : Multiset ℝ → ℝ[X])
+    (hW : ∀ b ∈ B, (W b : PowerSeries ℝ) = (1 - PowerSeries.X) ^ (n + 1) * PowerSeries.mk (fval b)) :
+    (∑ b ∈ B, C (c b) * W b).Splits := by
   sorry
 
 /-- TARGET 3b (Theorem 3.5): at most three rows. -/
@@ -92,9 +94,29 @@ theorem four_rows_two (l : Fin 4 → ℕ) (hl : Antitone l) (h2 : l 3 = 2) (P : 
     (hP : IsNumerator (∑ i, l i) (omega l) P) : (P.map (Int.castRingHom ℝ)).Splits := by
   sorry
 
-/-- TARGET 3e (Theorem 3.8): four rows with `l₁ ≥ l₃ + 2 l₄`. -/
-theorem four_rows_gap (l : Fin 4 → ℕ) (hl : Antitone l) (h4 : 3 ≤ l 3) (hgap : l 2 + 2 * l 3 ≤ l 0)
-    (P : ℤ[X]) (hP : IsNumerator (∑ i, l i) (omega l) P) : (P.map (Int.castRingHom ℝ)).Splits := by
+/-- TARGET 3e (Theorem 3.8): at most four rows. The algebra is in FourRowChain, FourRowSigns, FourRowWide and
+FourRowFamilies; Lemma 3.9 gives the box condition with a real parameter, so the box lemma is needed for real multisets. -/
+theorem four_rows (l : Fin 4 → ℕ) (hl : Antitone l) (P : ℤ[X])
+    (hP : IsNumerator (∑ i, l i) (omega l) P) : (P.map (Int.castRingHom ℝ)).Splits := by
+  sorry
+
+/-- TARGET 3f (Theorem 3.12, cases (a), (b); (c), (d) and the single cells are stated in the same way). The identities and signs
+of 179 cells are in five_rows/; what is missing is the box lemma, the box conditions and the covering of all shapes by cells. -/
+theorem five_rows_small (l : Fin 5 → ℕ) (hl : Antitone l) (h : l 4 = 1 ∨ l 3 ≤ 3) (P : ℤ[X])
+    (hP : IsNumerator (∑ i, l i) (omega l) P) : (P.map (Int.castRingHom ℝ)).Splits := by
+  sorry
+
+/-- TARGET 3g (Theorem 3.15): near-rectangles, any number of rows. For k = 5 the identities are in five_rows/NearRectangle5.lean. -/
+theorem near_rectangle (K a b : ℕ) (hb : 1 ≤ b) (hab : b ≤ a) (P Q : ℤ[X])
+    (hP : IsNumerator (a + K * b) (omega fun i : Fin (K + 1) => if (i : ℕ) = 0 then a else b) P)
+    (hQ : IsNumerator (K * a + b) (omega fun i : Fin (K + 1) => if (i : ℕ) = K then b else a) Q) :
+    (P.map (Int.castRingHom ℝ)).Splits ∧ (Q.map (Int.castRingHom ℝ)).Splits := by
+  sorry
+
+/-- TARGET 3h (Theorem 3.14): arithmetic progressions, any number of rows. -/
+theorem arithmetic_progression (k a δ : ℕ) (ha : 1 ≤ a) (P : ℤ[X])
+    (hP : IsNumerator (∑ i : Fin k, (a + δ * (k - 1 - i))) (omega fun i : Fin k => a + δ * (k - 1 - i)) P) :
+    (P.map (Int.castRingHom ℝ)).Splits := by
   sorry
 
 end NaturalDescents

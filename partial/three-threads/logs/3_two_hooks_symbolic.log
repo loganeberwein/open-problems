@@ -1,0 +1,5 @@
+$ python3 hooksign.py
+B=al*A+be*K (q + 1)/(p + 1) -(p - q)*(t - 1)/(p + 1)  1-t-be= -(q + 1)*(t - 1)/(p + 1)
+form coeffs (q + 1)/(p + 1) -(p*t - q*t + 2*q + 2)/(p + 1) -(q + 1)*(t - 1)/(p + 1) disc t*(p**2*t - 2*p*q*t + 4*p*q + 4*p + q**2*t + 4*q + 4)/(p + 1)**2
+W(K,A) -1/((q + 1)*(t - 1))  W(K,B) -1/((p + 1)*(t - 1))
+exit 0

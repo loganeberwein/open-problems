@@ -1,0 +1,17 @@
+$ cd scripts/five_rows; python3 onerow.py
+(3, 3, 3, 3) deg N 12 leading>0 True bad minors [] Sturm a<=10 True
+(3, 3, 3, 2) deg N 11 leading>0 True bad minors [] Sturm a<=10 True
+(3, 3, 3, 1) deg N 10 leading>0 True bad minors [] Sturm a<=10 True
+(3, 3, 2, 2) deg N 10 leading>0 True bad minors [] Sturm a<=10 True
+(3, 3, 2, 1) deg N 9 leading>0 True bad minors [] Sturm a<=10 True
+(3, 3, 1, 1) deg N 8 leading>0 True bad minors [] Sturm a<=10 True
+(3, 2, 2, 2) deg N 9 leading>0 True bad minors [] Sturm a<=10 True
+(3, 2, 2, 1) deg N 8 leading>0 True bad minors [] Sturm a<=10 True
+(3, 2, 1, 1) deg N 7 leading>0 True bad minors [] Sturm a<=10 True
+(3, 1, 1, 1) deg N 6 leading>0 True bad minors [] Sturm a<=10 True
+(2, 2, 2, 2) deg N 8 leading>0 True bad minors [] Sturm a<=10 True
+(2, 2, 2, 1) deg N 7 leading>0 True bad minors [] Sturm a<=10 True
+(2, 2, 1, 1) deg N 6 leading>0 True bad minors [] Sturm a<=10 True
+(2, 1, 1, 1) deg N 5 leading>0 True bad minors [] Sturm a<=10 True
+(1, 1, 1, 1) deg N 4 leading>0 True bad minors [] Sturm a<=10 True
+[exit 0, 5 s]

@@ -1,0 +1,5 @@
+$ python3 families.py
+series-parallel, not a hook, n<=14: [(2, 2)]
+all hooks N-free: see list
+graded / all shapes: {1: [1, 1], 2: [2, 2], 3: [3, 3], 4: [3, 5], 5: [5, 7], 6: [5, 11], 7: [5, 15], 8: [7, 22], 9: [10, 30], 10: [5, 42], 11: [11, 56], 12: [11, 77], 13: [11, 101], 14: [15, 135]}
+exit 0

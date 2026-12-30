@@ -1,0 +1,13 @@
+$ python3 hx.py 22 26; python3 hx.py 27 33 del
+n 22 shapes up to transposition 505 chain pairs 13254 deletions 1768 violations 0 [] 31 s
+n 23 shapes up to transposition 632 chain pairs 18201 deletions 2273 violations 0 [] 45 s
+n 24 shapes up to transposition 793 chain pairs 24492 deletions 2901 violations 0 [] 67 s
+n 25 shapes up to transposition 985 chain pairs 33182 deletions 3693 violations 0 [] 89 s
+n 26 shapes up to transposition 1224 chain pairs 44266 deletions 4673 violations 0 [] 147 s
+n 27 shapes up to transposition 1512 chain pairs 0 deletions 5896 violations 0 [] 39 s
+n 28 shapes up to transposition 1867 chain pairs 0 deletions 7403 violations 0 [] 54 s
+n 29 shapes up to transposition 2291 chain pairs 0 deletions 9267 violations 0 [] 77 s
+n 30 shapes up to transposition 2811 chain pairs 0 deletions 11553 violations 0 [] 93 s
+n 31 shapes up to transposition 3431 chain pairs 0 deletions 14360 violations 0 [] 165 s
+n 32 shapes up to transposition 4186 chain pairs 0 deletions 17786 violations 0 [] 224 s
+n 33 shapes up to transposition 5084 chain pairs 0 deletions 21966 violations 0 [] 206 s

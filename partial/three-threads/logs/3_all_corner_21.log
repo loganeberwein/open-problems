@@ -1,0 +1,22 @@
+$ cd scripts/all_rows; timeout 560 python3 corner_all.py 21
+2 {('real', True): 4, ('incl', 1, True): 2, ('corner', True): 2}
+3 {('real', True): 12, ('incl', 1, True): 8, ('corner', True): 6, ('incl', 2, True): 1}
+4 {('real', True): 26, ('incl', 1, True): 19, ('corner', True): 13, ('incl', 2, True): 3}
+5 {('real', True): 50, ('incl', 1, True): 41, ('corner', True): 25, ('incl', 2, True): 8}
+6 {('real', True): 90, ('incl', 1, True): 81, ('corner', True): 44, ('incl', 2, True): 20, ('incl', 3, True): 1}
+7 {('real', True): 154, ('incl', 1, True): 151, ('corner', True): 74, ('incl', 2, True): 43, ('incl', 3, True): 3}
+8 {('real', True): 254, ('incl', 1, True): 267, ('corner', True): 119, ('incl', 2, True): 86, ('incl', 3, True): 8}
+9 {('real', True): 408, ('incl', 1, True): 458, ('corner', True): 186, ('incl', 2, True): 163, ('incl', 3, True): 18}
+10 {('real', True): 640, ('incl', 1, True): 762, ('corner', True): 283, ('incl', 2, True): 299, ('incl', 3, True): 41, ('incl', 4, True): 1}
+11 {('real', True): 984, ('incl', 1, True): 1236, ('corner', True): 422, ('incl', 2, True): 524, ('incl', 3, True): 82, ('incl', 4, True): 3}
+12 {('real', True): 1488, ('incl', 1, True): 1962, ('corner', True): 617, ('incl', 2, True): 895, ('incl', 3, True): 159, ('incl', 4, True): 8}
+13 {('real', True): 2216, ('incl', 1, True): 3056, ('corner', True): 889, ('incl', 2, True): 1484, ('incl', 3, True): 291, ('incl', 4, True): 18}
+14 {('real', True): 3256, ('incl', 1, True): 4680, ('corner', True): 1262, ('incl', 2, True): 2410, ('incl', 3, True): 518, ('incl', 4, True): 38}
+15 {('real', True): 4728, ('incl', 1, True): 7064, ('corner', True): 1770, ('incl', 2, True): 3836, ('incl', 3, True): 895, ('incl', 4, True): 78, ('incl', 5, True): 1}
+16 {('real', True): 6790, ('incl', 1, True): 10517, ('corner', True): 2454, ('incl', 2, True): 6001, ('incl', 3, True): 1508, ('incl', 4, True): 150, ('incl', 5, True): 3}
+17 {('real', True): 9654, ('incl', 1, True): 15467, ('corner', True): 3369, ('incl', 2, True): 9232, ('incl', 3, True): 2478, ('incl', 4, True): 277, ('incl', 5, True): 8}
+18 {('real', True): 13602, ('incl', 1, True): 22497, ('corner', True): 4581, ('incl', 2, True): 14012, ('incl', 3, True): 3998, ('incl', 4, True): 494, ('incl', 5, True): 18}
+19 {('real', True): 19002, ('incl', 1, True): 32387, ('corner', True): 6178, ('incl', 2, True): 20981, ('incl', 3, True): 6329, ('incl', 4, True): 856, ('incl', 5, True): 38}
+20 {('real', True): 26338, ('incl', 1, True): 46185, ('corner', True): 8265, ('incl', 2, True): 31052, ('incl', 3, True): 9862, ('incl', 4, True): 1443, ('incl', 5, True): 74}
+21 {('real', True): 36242, ('incl', 1, True): 65293, ('corner', True): 10979, ('incl', 2, True): 45458, ('incl', 3, True): 15152, ('incl', 4, True): 2392, ('incl', 5, True): 144, ('incl', 6, True): 1}
+[exit 0, 62 s]

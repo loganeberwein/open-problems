@@ -1,0 +1,4 @@
+$ cd scripts/five_rows; python3 check5.py 8 five-row-cells.json
+A) coverage identity of generating functions: True | cells 428 single shapes 31 open cells 105
+B) random shapes checked 3424 failures 0 []
+C) single shapes with real distinct zeros: 31 of 31

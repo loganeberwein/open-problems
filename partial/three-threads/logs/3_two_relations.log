@@ -1,0 +1,4 @@
+$ python3 check_two_hook.py
+two-row relation exact: 900
+hook relation exact: 961
+exit 0

@@ -1,0 +1,27 @@
+$ timeout 580 python3 compat.py 21
+2 {} 0
+3 {('compatible', True): 1, ('ordered <<', True): 1} 0
+4 {('compatible', True): 3, ('ordered <<', True): 3} 0
+5 {('compatible', True): 8, ('ordered <<', True): 8} 0
+6 {('compatible', True): 17, ('ordered <<', True): 17} 0
+7 {('compatible', True): 34, ('ordered <<', True): 34} 0
+FAIL (4, 3, 1) 0 2 2*x^4 + 10*x^3 + 8*x^2 + x x^3 + 6*x^2 + 6*x + 1
+8 {('compatible', True): 61, ('ordered <<', True): 61, ('compatible', False): 1, ('ordered <<', False): 1} 0
+FAIL (5, 3, 1) 0 2 11*x^4 + 36*x^3 + 21*x^2 + 2*x 4*x^3 + 14*x^2 + 9*x + 1
+9 {('compatible', True): 107, ('ordered <<', True): 107, ('compatible', False): 2, ('ordered <<', False): 2} 0
+FAIL (6, 3, 1) 0 2 35*x^4 + 85*x^3 + 39*x^2 + 3*x 10*x^3 + 25*x^2 + 12*x + 1
+FAIL (5, 4, 1) 0 2 3*x^5 + 25*x^4 + 40*x^3 + 15*x^2 + x x^4 + 10*x^3 + 20*x^2 + 10*x + 1
+10 {('compatible', True): 178, ('ordered <<', True): 177, ('compatible', False): 4, ('ordered <<', False): 5} 0
+FAIL (7, 3, 1) 0 2 85*x^4 + 164*x^3 + 62*x^2 + 4*x 20*x^3 + 39*x^2 + 15*x + 1
+11 {('compatible', True): 288, ('ordered <<', True): 286, ('compatible', False): 8, ('ordered <<', False): 10} 0
+12 {('compatible', True): 453, ('ordered <<', True): 451, ('compatible', False): 13, ('ordered <<', False): 15} 0
+13 {('compatible', True): 699, ('ordered <<', True): 695, ('compatible', False): 20, ('ordered <<', False): 24} 0
+14 {('compatible', True): 1050, ('ordered <<', True): 1042, ('compatible', False): 34, ('ordered <<', False): 42} 0
+15 {('compatible', True): 1561, ('ordered <<', True): 1546, ('compatible', False): 48, ('ordered <<', False): 63} 0
+16 {('compatible', True): 2275, ('ordered <<', True): 2254, ('compatible', False): 72, ('ordered <<', False): 93} 1
+17 {('compatible', True): 3281, ('ordered <<', True): 3252, ('compatible', False): 99, ('ordered <<', False): 128} 1
+18 {('compatible', True): 4667, ('ordered <<', True): 4626, ('compatible', False): 135, ('ordered <<', False): 176} 2
+19 {('compatible', True): 6562, ('ordered <<', True): 6502, ('compatible', False): 188, ('ordered <<', False): 248} 3
+20 {('compatible', True): 9130, ('ordered <<', True): 9045, ('compatible', False): 254, ('ordered <<', False): 339} 5
+21 {('compatible', True): 12591, ('ordered <<', True): 12475, ('compatible', False): 338, ('ordered <<', False): 454} 8
+exit 0
