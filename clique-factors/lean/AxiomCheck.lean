@@ -155,3 +155,8 @@ import CliqueFactors
 #print axioms CliqueFactors.AllM.replace_card
 #print axioms CliqueFactors.AllM.insertion
 #print axioms CliqueFactors.Three.Rt.lemmaK_hall
+#print axioms CliqueFactors.AllM.One.swap_core
+#print axioms CliqueFactors.AllM.One.swap
+#print axioms CliqueFactors.AllM.One.no_second
+#print axioms CliqueFactors.AllM.finish_delete
+#print axioms CliqueFactors.AllM.a_one_impossible
