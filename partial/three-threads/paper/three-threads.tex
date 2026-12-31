@@ -16,7 +16,7 @@
 \renewcommand{\Re}{\operatorname{Re}}
 \title{Three-row immanants, long cycles, natural descents\\ and balanced arrays: proofs and status}
 \author{Logan Eberwein\\ \small Independent Researcher, ORCID 0009-0004-5650-9313}
-\date{29 December 2026, version 6}
+\date{30 December 2026, version 7}
 \begin{document}\sloppy\maketitle
 \noindent\textbf{Labels.} Every numbered statement carries one label. \Pv means a complete argument is given here, possibly citing published theorems, which are named. \Cm means an exact or numerical computation whose range and method are stated; it is not a proof beyond that range. \Cj means unproved.
 
@@ -24,7 +24,7 @@
 \begin{enumerate}[nosep]
 \item[\S1] The first-meeting toggle is injective for $\lambda=(kb,b,\dots,b)$ and for two-row shapes. The drift identity holds for all shapes. It reduces Stembridge's conjecture to a statement about orbits and does not prove the three-row case.
 \item[\S2] For $n\ge6$, every $D_{n,k}$ strictly interlaces every $D_{n+1,k'}$, for all $k,k'\ge3$.
-\item[\S3] The natural-descent polynomial $N_\lambda$ is real-rooted for every partition $\lambda$ with at most four rows or at most four columns, and for $77$ of the $84$ types of five-row shapes (Theorem~\ref{fivethm}); the generic five-row shape is open. For every number of rows it holds for arithmetic progressions and for near-rectangles (Theorems~\ref{ap}, \ref{near}). We also state a stronger conjecture that does not mention rows (Conjecture~\ref{cornerconj}), and prove its corner-removal part for hooks and for two rows (Theorem~\ref{twofam}), and for three of the four removals from three-row shapes with two corners (Theorem~\ref{threecor}).
+\item[\S3] The natural-descent polynomial $N_\lambda$ is real-rooted for every partition $\lambda$ with at most four rows or at most four columns, and for $77$ of the $84$ types of five-row shapes (Theorem~\ref{fivethm}); the generic five-row shape is open. For every number of rows it holds for arithmetic progressions and for near-rectangles (Theorems~\ref{ap}, \ref{near}). We also state a stronger conjecture that does not mention rows (Conjecture~\ref{cornerconj}), and prove its corner-removal part for hooks and for two rows (Theorem~\ref{twofam}), for all three-row shapes with two corners (Theorem~\ref{threecor}), and for near-rectangles with any number of rows (Theorem~\ref{nearthm}).
 \item[\S4] Balanced arrays whose rows are independent sets of direct sums of parallel extensions of uniform matroids, of any rank, are real-rooted and interlace. The step ``contraction interleaves deletion'', which would give all matroids, is false in rank four.
 \end{enumerate}
 \textbf{Verification.} Nothing here is refereed. Checked by the Lean 4 kernel, core library only: the algebra of Theorem~\ref{three} (\texttt{ThreeRow.lean}), of Theorem~\ref{four} (\texttt{FourRowOne.lean}), of Theorem~\ref{fourtwo} (\texttt{FourRowTwo.lean}), of Theorem~\ref{fourgen} (\texttt{FourRowChain}, \texttt{FourRowSigns}, \texttt{FourRowWide}, \texttt{FourRowFamilies}), the polynomial identities and signs for 199 of the 428 cells behind Theorem~\ref{fivethm} (\texttt{PolyCheck5}, \texttt{FiveRow*}), the identities behind Theorem~\ref{twofam} (\texttt{TwoCorner.lean}) and Theorem~\ref{fourid} (\texttt{ThreeRowCorners.lean}), and all sign tests of \S\ref{fin}. The other arguments are not formalized.
@@ -711,31 +711,91 @@ Theorem~\ref{near} with $K=2$ writes $N_\lambda$ as a nonnegative combination of
 (1-t)N_{(a,a,b-1)}&=H-(s+1)(s+2)\,t\,P, &&\lambda=(a,a,b),\label{ida}\\
 (1-t)N_{(a,b,b-1)}&=\alpha H+\tfrac{(s+1)(a+2)(3b+2s+1)}{2b(b+1)}(-t)P-\tfrac{s(s^2-1)(b-1)(a+2)}{4b(b+1)}(-t)R, &&\lambda=(a,b,b),\label{idb}\\
 (1-t)N_{(a-1,b,b)}&=\alpha H+\tfrac{(a+2)\left(3(b-1)-s(s-1)(s-2)(a+1)t\right)}{s(a-1)(a-2)}P-\tfrac{3(s-1)(a+2)(3b+2s+1)}{2(a-1)(a-2)}R, &&\lambda=(a,b,b),\label{idc}\\
-(1-t)N_{(a,a-1,b)}&=\alpha H-\tfrac{3b(b-1)\left(4+as(s-1)t\right)}{sa(a-1)(a-2)}P-\tfrac{(a+1)(a+2)\left(12(b-1)-as(s^2-1)t\right)}{2a(a-1)(a-2)}R, &&\lambda=(a,a,b).\label{idd}
+(1-t)N_{(a,a-1,b)}&=\alpha H+\tfrac{b(s-1)(3b+s-2)}{(a-1)(a-2)}(-t)P-\tfrac{b\left(12(b-1)-as(s^2-1)t\right)}{2(a-1)(a-2)}E, &&\lambda=(a,a,b),\label{idd}
 \end{align}
-Here $\alpha$ is a polynomial in $t$ of degree at most $1$, different in each line, given in \texttt{alphas.out}.
+In \eqref{idd}, $E=\kappa W_{M\uplus\{0,1,a+1\}}$. $\alpha$ is a polynomial in $t$ of degree at most $1$, different in each line, given in \texttt{alphas.out}.
 \end{theorem}
 \begin{proof}
-Divide by $(1-t)^{|\lambda|+1}$ and compare the coefficients of $t^m$. By \eqref{lgv}, after division by $\kappa\prod_i(l_i+m-1)!/((m-1)!\,m!\,(m+1)!)$ and multiplication by the denominators, each line is one polynomial identity in $b,s,m$. These four identities are theorems of \texttt{ThreeRowCorners.lean}, for all integers $b,s,m$.
+Divide by $(1-t)^{|\lambda|+1}$ and compare the coefficients of $t^m$. By \eqref{lgv}, after division by $\kappa\prod_i(l_i+m-1)!/((m-1)!\,m!\,(m+1)!)$ and multiplication by the denominators, each line is one polynomial identity in $b,s,m$. They are theorems of \texttt{ThreeRowCorners.lean} (first three) and \texttt{NearRectangles.lean} (the fourth), for all integers $b,s,m$.
 \end{proof}
-\begin{theorem}\label{threecor}\Pv
-\begin{enumerate}[nosep,label=(\alph*)]
-\item $N_{\lambda-c}\il N_\lambda$ for both corners of $\lambda=(a,b,b)$, for the corner in row $3$ of $\lambda=(a,a,b)$, and for the corner in row $2$ of $(a,a,1)$; also for the transposed shapes.
-\item For $\lambda=(a,a,b)$, $b\ge2$, and the corner in row $2$, the residue of $N_{(a,a-1,b)}/N_\lambda$ is nonnegative at every zero $\xi$ of $N_\lambda$ with $|\xi|\ge\frac4{as(s-1)}$ (empty if $s=1$).
-\end{enumerate}
+\begin{theorem}\label{threecor}\Pv For every shape $\lambda$ with three rows and two corners, and each corner $c$, $N_{\lambda-c}\il N_\lambda$. The same holds for the transposed shapes.
 \end{theorem}
 \begin{proof}
-$H$ is real-rooted with negative zeros. If $f,H$ have nonnegative coefficients, $\deg f\le\deg H$ and $H$ has only negative zeros, then $f\il H$ holds if and only if $f/H$ has at most simple poles with nonnegative residues (Hermite--Biehler/Obreschkoff; common zeros cancel). By Lemma~\ref{extremes}, $P/H$ has at most simple poles with nonnegative residues, and $R/H$ at most simple poles with nonpositive residues. In \eqref{ida}--\eqref{idd} write $(1-t)N_{\lambda-c}=\alpha H+\beta P+\gamma R$. The term $\alpha$ has no poles. So the residue of $N_{\lambda-c}/H$ at a zero $\xi$ is $(1-\xi)^{-1}$ times $\beta(\xi)\operatorname{Res}(P/H)+\gamma(\xi)\operatorname{Res}(R/H)$, which is nonnegative if $\beta(\xi)\ge0\ge\gamma(\xi)$. For $t<0$ this is visible in \eqref{ida}, \eqref{idb}, and \eqref{idc}, since $s(s-1)(s-2)\ge0$ for integers $s\ge1$, and $\gamma=0$ if $s=1$. In \eqref{idd}, $\gamma\le0$ always, and $\beta\ge0$ if and only if $b=1$ or $as(s-1)|t|\ge4$.
+$H$ is real-rooted with negative zeros. If $f,H$ have nonnegative coefficients, $\deg f\le\deg H$ and $H$ has only negative zeros, then $f\il H$ holds if and only if $f/H$ has at most simple poles with nonnegative residues (Hermite--Biehler/Obreschkoff; common zeros cancel). By Lemma~\ref{extremes}, $P/H$ has at most simple poles with nonnegative residues, and $R/H$ at most simple poles with nonpositive residues. If $b\ge2$, the same is true for $E/H$ as for $R/H$: $E$ belongs to a multiset between $\beta_0-1$ and $\beta_2$, so $N_H\le N_R\le N_E\le N_{tP}=N_P+1\le N_H+1$ by Lemma~\ref{raise} with $L=a+1$. In \eqref{ida}--\eqref{idd} write $(1-t)N_{\lambda-c}=\alpha H+\beta P+\gamma R$, with $E$ for $R$ in \eqref{idd}. For $\lambda=(a,a,1)$ and row $2$ the box condition for $E$ fails; this case is contained in Case~4 of Theorem~\ref{nearthm} below, where no $E$ occurs if $b<K$. The term $\alpha$ has no poles. So the residue of $N_{\lambda-c}/H$ at a zero $\xi$ is $(1-\xi)^{-1}$ times $\beta(\xi)\operatorname{Res}(P/H)+\gamma(\xi)\operatorname{Res}(R/H)$, which is nonnegative if $\beta(\xi)\ge0\ge\gamma(\xi)$. For $t<0$ this is visible in all four lines, since $s(s-1)(s-2)\ge0$ for integers $s\ge1$, and $\gamma=0$ in \eqref{idb}, \eqref{idc} if $s=1$. In \eqref{idd} no separate argument near $t=0$ is needed. The element $0$ of $E$ makes the difference: with $R$ in place of $E$, the coefficient of $P$ changes sign at $|t|=\frac4{as(s-1)}$.
 
 For $a=2$, $\lambda=(2,1,1)$ is a hook and $\lambda=(2,2,1)$ is the transpose of $(3,2)$; these are covered by Theorem~\ref{twofam}. Finally $\deg N_{\lambda-c}\le\deg N_\lambda$, because the degree of $N_\lambda$ is $|\lambda|$ minus the number of elements in a longest chain, and this does not decrease when a cell is added.
 \end{proof}
 \noindent The proof uses no induction on the size. In particular all nonnegative combinations of $N_{(a-1,b,b)}$ and $N_{(a,b,b-1)}$ are real-rooted, since both are $\il N_{(a,b,b)}$. \Pv
 
-\Cm Identities \eqref{ida}--\eqref{idd} were checked as exact polynomial identities for all $446$ shapes with at most $44$ cells ($300$ shapes $(a,b,b)$ and $146$ shapes $(a,a,b)$, $a\ge3$; \texttt{check\_identities.py}).
+\Cm Identities \eqref{ida}--\eqref{idd} were checked as exact polynomial identities for all $446$ shapes with at most $44$ cells ($300$ shapes $(a,b,b)$ and $146$ shapes $(a,a,b)$, $a\ge3$; \texttt{check\_identities.py}, and \texttt{check\_row2.py} for \eqref{idd}).
 
-\textbf{The open case.} $\lambda=(a,a,b)$, $b\ge2$, corner in row $2$. \Cm Interlacing holds for all $280$ shapes $(a,a,b)$ with at most $60$ cells. \Cj It holds always. The sign of $\beta$ changes at exactly $|t|=\frac4{as(s-1)}$. For smaller $|t|$ we found no further polynomial of known sign that helps: neither the corner removals, nor the derivative, nor the products $W_\beta$ obtained from $P$ and $R$ by moving one or two factors (\texttt{hold3.py}).
+\textbf{Other three-row shapes.} The same method can be tested point by point, because the generating functions of $N_{\lambda-c}$, $N_\lambda$, $N_{\lambda-c-c'}$, $N_{\lambda-c}'$ and of the products $W_\beta$ lie in a space of dimension three over $\mathbb Q(t)$. \Cm For three-row shapes with $l_3\ge4$ and at most $36$ cells, at $9$ values of $t$: the sign of $N_\lambda$ at a zero of $N_{\lambda-c}$ would follow from the signs of $N_{\lambda-c}'$, of the $N_{\lambda-c-c'}$ and of the two extreme products for all $566$ removals from the last row, for $507$ of $514$ from the first row, and for $288$ of $458$ from the second row. This is not a proof for three corners: it would need the interlacing of the $N_{\lambda-c-c'}$ in all three rows at once, and the second row fails.
 
-\textbf{Other three-row shapes.} The same method can be tested point by point, because the generating functions of $N_{\lambda-c}$, $N_\lambda$, $N_{\lambda-c-c'}$, $N_{\lambda-c}'$ and of the products $W_\beta$ lie in a space of dimension three over $\mathbb Q(t)$. \Cm For three-row shapes with $l_3\ge4$ and at most $36$ cells, at $9$ values of $t$: the sign of $N_\lambda$ at a zero of $N_{\lambda-c}$ would follow from the signs of $N_{\lambda-c}'$, of the $N_{\lambda-c-c'}$ and of the two extreme products for all $566$ removals from the last row, for $507$ of $514$ from the first row, and for $288$ of $458$ from the second row. This is not a proof: it would need the interlacing of the $N_{\lambda-c-c'}$ in all three rows at once, and the second row fails.
+\subsection{Near-rectangles with any number of rows}\label{nearcorners}
+Let $K=k-1\ge1$, $a>b\ge1$, $d=a-b$. Write $H=N_\lambda=\sum_jh_jW_j$ for the decomposition of Theorem~\ref{near}, where $h_j\ge0$ contains the common positive constant and $W_j=W_{\beta_j}$ belongs to the interval product $f_j$: $f_j=f_{[1,j]\uplus[c+j+1,c+K]}$ with $c=b$ for $\lambda=(a,b^K)$ and $c=a$ for $\lambda=(a^K,b)$.
+\begin{lemma}[ratio criterion]\label{ratio}\Pv Let $X$ have nonnegative coefficients, $\deg X\le\deg H$, and let
+\[ (1-t)X=\sum_jx_j(t)\,h_jW_j-\gamma(t)\,W_E, \]
+with polynomials $x_j,\gamma$. Suppose that for every $t<0$ the $x_j(t)$ with $h_j\ne0$ decrease weakly in $j$ and $\gamma(t)\ge0$, and that $\gamma=0$ or $H\il W_E$. Then $X\il H$.
+\end{lemma}
+\begin{proof}
+By the box condition $W_i\il W_j$ for $i\le j$. So $H_{\le i}:=\sum_{j\le i}h_jW_j\il\sum_{j>i}h_jW_j$ by Wagner's lemma, and $H_{\le i}\il H$. With $J$ the last index, $\sum x_jh_jW_j=x_JH+\sum_{i<J}(x_i-x_{i+1})H_{\le i}$. At a zero $\xi<0$ of $H$ the quotients $H_{\le i}/H$ have at most simple poles with nonnegative residues, and $W_E/H$ at most a simple pole with nonpositive residue. So the residue of $X/H$ at $\xi$ is nonnegative.
+\end{proof}
+\noindent\textbf{Where the middle products enter.} For three rows ($K=2$) one can subtract $x_1H$; only the two ends $W_0,W_2$ remain, and their signs at the zeros of $H$ are known. For four rows one of $W_1,W_2$ always remains, and its sign at a zero of $H$ is not determined. The additional condition is $x_1\ge x_2$, and in general the inequalities between neighbours in the interior of the chain. The lemma needs no other information on the $W_j$.
+\begin{theorem}\label{nearthm}\Pv For every near-rectangle $\lambda=(a,b^K)$ or $(a^K,b)$, every $K\ge1$, and every corner $c$ of $\lambda$, $N_{\lambda-c}\il N_\lambda$. The same holds for the transposed shapes $(k^b,1^d)$ and $(k^b,K^d)$. Consequently all nonnegative combinations of the $N_{\lambda-c}$, $c$ a corner of $\lambda$, are real-rooted.
+\end{theorem}
+\noindent For $K=1$ this is Theorem~\ref{twofam}; $b=1$ in $(a,b^K)$ is a hook. Let $K\ge2$, and $b\ge2$ for $(a,b^K)$. In all cases let $\Omega_\lambda(m+1)$ be the coefficient of $t^m$. The coefficient of $t^m$ in $N_{\lambda-c}/(1-t)^{|\lambda|}$ is $\Omega_{\lambda-c}(m+1)$, so $(1-t)N_{\lambda-c}$ and $N_\lambda$ are compared by comparing $\Omega_{\lambda-c}$ with $\Omega_\lambda$. By Pascal's rule $\Omega_\lambda-\Omega_{\lambda-c}$ is the determinant \eqref{lgv} in which the row of $c$ is moved to the point one unit lower in $x$ and $y$, and it is evaluated by the polynomial $P$ from the proof of Theorem~\ref{near}. We write $n=m-1$.
+
+\begin{proof}[Case 1: $(a^K,b)$, corner in the last row]
+Rows $1,\dots,K$ are unchanged and the last row is evaluated at $y'=m+K-1$. There $(y'-m-j)^{\underline{K-j}}=0$ for $j<K$. One product remains:
+\[ (1-t)N_{(a^K,b-1)}=N_{(a^K,b)}-\kappa\,t\,W_{0},\qquad\kappa>0,\qquad W_0=W_{[1,b]\uplus\biguplus_{i=1}^K[i+1,a+i]} . \]
+The coefficients of $W_0$ and of the other $W_j$ are $1+\kappa|t|/h_0$ and $1$.
+\renewcommand{\qedsymbol}{}\end{proof}
+\begin{proof}[Case 2: $(a,b^K)$, corner in row $1$]
+Relative to the common factor, $\Omega_{\lambda-c}$ is $\sum_ju_jf_j(m)$ with $u_j=\frac{a+K}d(d-j)h_j$, and $\Omega_\lambda$ is $(m+a)\sum_jh_jf_j(m)$. Define $y_j$ by
+\[ (a-1-j)y_j=u_j-(b-1)\sum_{i<j}y_i\ (j<K),\qquad a\,y_K=u_K-(b+K)\sum_{i<K}y_i . \]
+With $z_j=(m+b+j)f_j=(m+j)f_{j-1}$ we have $(m+a)f_j=z_j+(d-j)f_j$ and $(b-1)f_j=z_j-z_{j+1}$, so the sums $\sum_{i<j}((m+a)y_i-u_i)f_i=(\sum_{i<j}y_i)z_j$ telescope, and
+\[ \sum_ju_jf_j=(m+a)\sum_jy_jf_j-C\,m\,f_K,\qquad C=\sum_jy_j=\frac{(a+K)(d-1)^{\underline K}\,a^{\overline K}}{a^{\underline{K+1}}}\ge0 . \]
+The value of $C$ follows at $m=-a$ from $\binom{a-1+K}K=\sum_j\binom Kj\binom{a-1}j$. The product $m\,f_K(m)$ belongs to $f_0(m-1)$. So $x_j=y_j/h_j$ for $j\ge1$ and $x_0=y_0/h_0+C|t|/h_0$. If $y_j/h_j=\frac{a+K}d(1-(b-1)w_j)$, the recursion becomes
+\[ w_0=\frac1{a-1},\qquad w_{j+1}=\frac{1+\frac{(j+1)^2}{K-j}w_j}{a-2-j}\quad(j+1<K). \]
+The right side increases with $j$ and with $w_j$, and $w_1\ge\frac1{a-2}>w_0$. So $w$ increases. For $j+1=K$ the value $w_K$ is this expression plus a nonnegative multiple of $C$. If $d<K$, only $j\le d$ occur, $C=0$, and the denominators are at least $a-1-d=b-1>0$.
+\renewcommand{\qedsymbol}{}\end{proof}
+\begin{proof}[Case 3: $(a,b^K)$, corner in the last row]
+Here $P$ vanishes at the points of rows $2,\dots,K$ and at $(b-k,m+K)$. On the line $x+y=b+m$ it is a multiple of $U+\frac{bK}{m+b}V$ with $U=(y'-m-1)^{\underline K}$, $V=(y'-m-1)^{\underline{K-1}}$. Evaluation in row $1$ as in Theorem~\ref{near} gives a positive multiple of
+\[ T=\sum_{i=0}^{K-1}t_iW_{\delta_i},\quad t_i=\binom{K-1}i\binom{d+1}{i+1},\qquad (1-t)N_{\lambda-c}=H-t\,\kappa T, \]
+where, relative to the $f_j$ (in $n$), $\delta_i$ belongs to $(n+a+1)\psi_i$, $\psi_i=f_{[2,i+1]\uplus[b+i+2,b+K]}$. As $f_0=(n+b+1)\psi_0$, $f_{i+1}=(n+1)\psi_i$ and $(n+i+2)\psi_i=(n+b+i+2)\psi_{i+1}$, the same telescoping gives $T=\sum E_jW_j$ with
+\[ (b+i-1)E_i=(i+1)E_{i+1}+(a-1-i)t_i-(d-i+1)t_{i-1} . \]
+Put $E_i/h_i=q(\varepsilon_i-1)$ with the constant $q>0$ that makes the recursion inhomogeneous of the form
+\[ \varepsilon_i=\frac1{b+i-1}\Bigl(\frac{(K-i)(d-i)}{i+1}\,\varepsilon_{i+1}+\frac{(b-1)(K+1)}{i+1}\Bigr),\qquad 0\le i\le\min(K,d). \]
+All terms are nonnegative, and the right side decreases with $i$ and increases with $\varepsilon_{i+1}$. Downward induction from the last index shows that $\varepsilon_i$ decreases in $i$. So $x_j=1+\kappa|t|E_j/h_j$ decreases.
+\renewcommand{\qedsymbol}{}\end{proof}
+\begin{proof}[Case 4: $(a^K,b)$, corner in row $K$]
+Now $P$ vanishes in rows $1,\dots,K-1$ and at the moved point of row $K$. It is a multiple of $U+\frac{(a+1)K}{a+m}V$, $U=(y'-m)^{\underline K}$, $V=(y'-m)^{\underline{K-1}}$, and its value in the last row is, up to the common factor, $\frac{n+b+1}{n+K+1}Y(n)$ with
+\[ Y=\sum_{j=0}^K(K-j+1)\binom{d+j-2}j\,f_{[0,j-1]\uplus[a+j+1,a+K]} . \]
+Let $\varphi_j=f_{[1,j-1]\uplus[a+j+1,a+K]}$, so $f_{j-1}=(n+a+j)\varphi_j$, $f_j=(n+j)\varphi_j$, and for all constants $c$
+\[ a(n+c+1)\varphi_j=(a-c-1+j)f_j+(c+1-j)f_{j-1} . \]
+With $c=K$ one divides $K!\,Y-g_0f_0$ by $n+K+1$, with $c=b$ one multiplies by $n+b+1$. The result is
+\begin{equation}\label{rowKid}
+(1-t)N_{\lambda-c}=\sum_j(1-e_jt)h_jW_j-g_0\kappa\,W_E,\qquad E:\ [0,K-1]\text{ in place of }[1,K]\text{ in }\beta_K,
+\end{equation}
+\[ e_j=\frac{d-1}b\bigl(a(K+1)\,(j\upsilon_j+(b-j)\upsilon_{j+1})-b\bigr)\ (j<K),\quad e_K=\frac{d-1}{a-1},\quad g_0=(K+1)!\,\frac{b^{\underline K}}{(a-1)^{\underline K}}, \]
+($g_0=0$ if $b<K$), where $\upsilon_1,\dots,\upsilon_K$ is the solution of
+\begin{equation}\label{upsrec}
+(a-K-1+j)\,j\,\upsilon_j+(K-j)(d+j-1)\,\upsilon_{j+1}=1 .
+\end{equation}
+For $d=1$, $b\ge K$ all $e_j=0$; for $d=1$, $b<K$ the products $(d-1)\upsilon_j$ are to be read as limits. Iterating \eqref{upsrec} gives a terminating ${}_3F_2(1)$. Two transformations of it have only nonnegative terms ($d\ge2$):
+\begin{align*}
+b\ge K-1,\ \sigma=b-K+1:\quad&K\upsilon_j=\frac1{a-K-1+j}\sum_{i\ge0}\frac{(K-j)^{\underline i}\,\sigma^{\overline i}}{(K-1)^{\underline i}\,(a-K+j)^{\overline i}},\\
+b\le K-1:\quad&K\upsilon_j=\int_0^1x^{d-2}\,\mathbb E\bigl[x^{|S\cap[1,j-1]|}\bigr]dx,\quad S\text{ a uniform }b\text{-subset of }[1,K-1].
+\end{align*}
+In both, $\upsilon_j$ visibly decreases in $j$. Now
+\[ \frac{b(e_{j-1}-e_j)}{(d-1)a(K+1)}=(j-1)(\upsilon_{j-1}-\upsilon_j)+(b-j)(\upsilon_j-\upsilon_{j+1})\qquad(1\le j\le K-1), \]
+which is nonnegative if $j\le b$. If $j>b$, then $b<K-1$. By exchangeability, with $\nu=|S\cap[1,j-1]|$, the right side times $K$ is
+\[ \int_0^1x^{d-2}(1-x)\,\mathbb E\Bigl[\nu x^{\nu-1}-\frac{(j-b)(b-\nu)}{K-j}x^{\nu}\Bigr]dx . \]
+The weights $p(\nu)=\binom{j-1}\nu\binom{K-j}{b-\nu}/\binom{K-1}b$ satisfy $(\nu+1)p(\nu+1)=p(\nu)\frac{(j-1-\nu)(b-\nu)}{K-j-b+\nu+1}$. So the coefficient of $x^\nu$ is nonnegative if $(j-b)(K-j-b+\nu+1)\le(j-1-\nu)(K-j)$, and this holds because $\nu\le b-1$ gives $j-b\le j-1-\nu$ and $K-j-b+\nu+1\le K-j$. Finally $K(a-1)\upsilon_K=1$ and \eqref{upsrec} give $e_{K-1}=\frac{(d-1)(a+2K)}{K(a-2)}\ge\frac{d-1}{a-1}=e_K$. (For $d=1$, $b<K$ the same argument applies with $x^{d-2}dx$ replaced by the point mass at $0$, and $e_K=0\le e_{K-1}$.)
+
+If $g_0\ne0$, then $b\ge K$, and $H\il W_E$: $E$ arises from $\beta_K$ by lowering elements, so $N_H\le N_{W_{\beta_K}}\le N_{W_E}$; and $\beta_0-1\le E$, so $N_{W_E}\le N_{tW_0}=N_{W_0}+1\le N_H+1$ (Lemma~\ref{raise}, with $L=a+K-1$, applied to raises from $\beta_0-1$ to $E$). For $v<a$, $\beta_0-1\le E$ says $\min(K,v+1)\le\min(K,v)+[v<b]$, which is true exactly because $b\ge K$; for $v\ge a$ it is clear.
+\end{proof}
+\noindent\Cm The four identities were checked as identities of order polynomials: Cases 2 and 3 for $310$ shapes with $3$ to $7$ rows (at most $60$ cells; \texttt{recur.py}), Case~4 for $662$ shapes with $3$ to $8$ rows (at most $80$ cells; \texttt{rowKproof.py}), where the forms of $\upsilon_j$, \eqref{upsrec}, the formula for $g_0$ and all monotonicities were also checked for $1{,}014$ parameter triples. The telescoping identities of Cases 2 and 3, the monotonicity of both recursions, the splitting of $(n+c+1)\varphi_j$ and the inequality for the weights are theorems for all $K$ in \texttt{NearRectangles.lean} (Lean 4.37.1). The determinant evaluations, the ${}_3F_2$ transformations and the interlacing argument are not formalized.
 
 \subsection{Orders of the corners}\label{orders}
 Number the corners $1,\dots,r$ from top to bottom. For $\lambda=(5,4,3,2)$ the orders $c_1,\dots,c_4$ for which $X_1,\dots,X_4$ are pairwise compatible are
@@ -745,13 +805,28 @@ The same eight orders work for $(6,5,4,3)$. For $(4,3,2,1)$ they are $1234,1324,
 \textbf{Rules.} The hook length of a corner is always $1$, so it gives no order. The content orders the corners from top to bottom or back. Two other statistics are much better: the \emph{height} $i+j$ of the corner cell $(i,j)$, and the number $f^{\lambda-c}$ of tableaux without $c$, which is given by hook lengths. \Cm Number of shapes for which the rule gives a good order, for a suitable order of the ties:
 \begin{center}\small\begin{tabular}{lrrrrr}
 \toprule
-corners, size & shapes & some order & decreasing height & decreasing $f^{\lambda-c}$ & content, one of the two directions\\\midrule
+corners, size & shapes & some order & decreasing height & decreasing $f^{\lambda-c}$ & content$^*$\\\midrule
 $3$, $|\lambda|\le24$&$3{,}001$&$3{,}001$&$3{,}001$&$2{,}993$&$3{,}001$\\
 $4$, $|\lambda|\le23$&$1{,}961$&$1{,}961$&$1{,}961$&$1{,}934$&$470$ of $476$ ($|\lambda|\le19$)\\
 $5$, $|\lambda|\le22$&$227$&$227$&$226$&$213$&$38$ of $38$ ($|\lambda|\le19$)\\
 \bottomrule
 \end{tabular}\end{center}
-The height rule is not a theorem. It fails for five corners at $(6,4,3,2,1,1)$, for three corners first at $(9,6,5,5)$ and its transpose ($25$ cells), and for four corners first at $(8,6,4,3,3)$ and its transpose ($24$ cells). In each of these cases other orders work. For three corners the statement of Conjecture~\ref{orderconj} (top to bottom, or bottom to top) holds for all $10{,}951$ shapes with $|\lambda|\le32$. For $r\ge4$ we have no rule without exception.
+($^*$ top to bottom or bottom to top.) The height rule is not a theorem. It fails for five corners at $(6,4,3,2,1,1)$, for three corners first at $(9,6,5,5)$ and its transpose ($25$ cells), and for four corners first at $(8,6,4,3,3)$ and its transpose ($24$ cells). In each of these cases other orders work. For three corners the statement of Conjecture~\ref{orderconj} (top to bottom, or bottom to top) holds for all $10{,}951$ shapes with $|\lambda|\le32$. 
+\textbf{What is behind the failures.} For a polynomial $X\ne0$ with nonnegative coefficients put $\mu_X(t)=tX'(t)/X(t)$, $t>0$. For $X=X_i$, $\mu_X(1)$ is the average number of descents.
+\begin{proposition}\label{gap}\Pv If $X$ and $Y$ are compatible, then $|\mu_X(t)-\mu_Y(t)|\le1$ for all $t>0$.
+\end{proposition}
+\begin{proof}
+Let $-u_i$ be the zeros of $X$, and $n_X(u)$ the number of $u_i\le u$. Then $\mu_X(t)=\sum\frac t{t+u_i}=\int_0^\infty n_X(u)\frac{t}{(t+u)^2}du$. Compatibility gives $|n_X-n_Y|\le1$, and $\int_0^\infty\frac t{(t+u)^2}du=1$.
+\end{proof}
+\noindent Call $\Delta=\sup_{t>0}\max_{i,j}|\mu_{X_i}(t)-\mu_{X_j}(t)|$ the \emph{gap} of an order. A good order has gap at most $1$. A rule that uses one number per corner cannot see the gap: for $(8,6,4,3,3)$ both orders with decreasing height have gap $1.001>1$, and the order $1234$ has gap $<1$ in the range below.
+
+\Cm \textbf{Rule of the least gap.} Among all orders take one with the least gap, computed at the $49$ points $t=10^{e/4}$, $|e|\le24$. It is good for all $5{,}139$ shapes with $3$ corners and $|\lambda|\le27$, all $2{,}653$ with $4$ corners and $|\lambda|\le24$, all $132$ with $5$ corners and $|\lambda|\le21$, and all of $700$ random shapes with $3$ or $4$ corners and $28$ to $45$ cells (\texttt{spread2.py}, \texttt{spread3.py}). This includes all shapes at which the height rule fails. Using $t=1$ alone is not enough: it fails first at $(5,3,2,1)$.
+
+The gap condition is necessary but not sufficient. \Cm With exact arithmetic, among the pairs $X_i,X_j$ of all orders for $3$ corners and $|\lambda|\le24$, $52{,}336$ satisfy it and are compatible, $1{,}486$ violate it, and $196$ satisfy it for all $t>0$ but are not compatible; the first is in $(4,3,1)$ (\texttt{gapexact.py}).
+\begin{conjecture}\label{gapconj}\Cj For every $\lambda$ some order of the corners has gap at most $1$ and is good.
+\end{conjecture}
+\noindent The least-gap rule needs all orders. We have no rule that reads the order from the shape without computing the $X_i$.
+
 
 \subsection{What the Neggers--Stanley literature covers}\label{literature}
 The Ferrers poset with its natural labelling is \emph{not} graded in general. It is graded if and only if all corners have the same height $i+j$. These are the rectangles and the shapes with several corners on one antidiagonal, such as $(3,2,1)$ or $(4,4,2,2)$. \Cm $15$ of the $135$ shapes with $14$ cells are graded.
@@ -761,7 +836,7 @@ The Ferrers poset with its natural labelling is \emph{not} graded in general. It
 \item \emph{Wagner} \cite{wagh}. The Hadamard product of two such sequences belongs to the disjoint union of the posets. With ordinal sums this proves real-rootedness for series-parallel posets, and he also treats labelled forests. A Ferrers poset is connected, and it is series-parallel only for hooks and for $(2,2)$: \Pv every other shape contains $(3,2)$ or $(2,2,1)$, and the cells $(1,2),(1,3),(2,1),(2,2)$ of $(3,2)$ form an induced $N$, also in every larger shape. So this gives natural descents exactly for hooks and $(2,2)$.
 \item \emph{Br\"and\'en's interlacing theorems} \cite{bra}: column-strict Ferrers posets and series-parallel posets; see Section~\ref{manycorners}.
 \end{itemize}
-None of these covers two rows, three rows, near-rectangles or arithmetic progressions with natural descents, and none contains Theorem~\ref{threecor}.
+None of these covers two rows, three rows, near-rectangles or arithmetic progressions with natural descents, and none contains Theorem~\ref{threecor} or Theorem~\ref{nearthm}.
 
 \subsection{Two further results}
 \begin{proposition}\label{tworow}\Pv For $a\ge b\ge1$, $[t^i]N_{(a,b)}=\binom ai\binom bi\frac{a+(a-b-1)i}{a(i+1)}$, and $N_{(a,b)}$ is real-rooted.

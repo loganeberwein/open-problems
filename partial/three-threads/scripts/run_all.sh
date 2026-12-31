@@ -43,3 +43,7 @@ r 3_corner_compat python3 compat.py 21; r 3_corner_order_all python3 order.py 17
 r 3_three_alphas python3 alphas.py; r 3_three_symbolic python3 sym8.py; r 3_three_check python3 check_identities.py 44; r 3_three_row2 python3 row2.py 60; r 3_three_quadratic python3 quad.py
 r 3_three_extremes python3 abbtest.py; r 3_three_open_gap python3 hold2.py; r 3_three_open_search python3 hold3.py; r 3_three_pointwise python3 fib4.py 36; r 3_families python3 families.py
 r 3_order_staircases python3 stair.py; r 3_order_rules python3 rules.py 21; r 3_order_rules2 python3 rules2.py; r 3_order_first_failures python3 firstfail.py; r 3_order_three_corners python3 mono3.py 32
+# Section 3.13 (row 2), 3.14 near-rectangles with any number of rows, 3.15 least-gap rule
+r 3_near_row2_uniform python3 check_row2.py; r 3_near_row2_symbolic python3 sym9.py; r 3_near_row2_cone python3 zero.py; r 3_near_ratios python3 look.py; r 3_near_recursions python3 recur.py; r 3_near_rowK python3 rowKproof.py
+r 3_near_rowK_coefficients python3 lookK.py; r 3_near_rowK_lp python3 lpK.py; r 3_near_last_corner python3 delta2.py
+r 3_order_least_gap python3 spread2.py 27 24 21; r 3_order_gap_exact python3 gapexact.py 24 20 18; r 3_order_least_gap_random python3 spread3.py

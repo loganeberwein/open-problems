@@ -1,6 +1,14 @@
-# three-threads, version 6 (29 December 2026)
+# three-threads, version 7 (30 December 2026)
 
-Changes since version 5 (Sections 3.13 to 3.15):
+Changes since version 6:
+* Proved: (a,a,b), corner in row 2, every b (Theorem 3.30). One identity, equation (15), with a product containing the factor m works for all t < 0; no separate argument near t = 0. So all three-row shapes with two corners are done.
+* Proved: removing any corner interlaces for all near-rectangles (a,b^K), (a^K,b) and transposes, any number of rows (Theorem 3.32), by a ratio criterion (Lemma 3.31). The text before Theorem 3.32 says where the middle products enter for four rows.
+* Orders of the corners: compatible pieces have |tX'/X - tY'/Y| <= 1 for all t > 0 (Proposition 3.33, Proved). The order with the least gap is good for every shape tested (Computed); the height rule fails exactly where this gap was not visible to it. The gap condition is necessary, not sufficient (Computed).
+* Lean: `lean/NearRectangles.lean`, written for Lean 4.37.1. Not formalized: the determinant evaluations for general K, two 3F2 transformations, and every interlacing argument.
+
+Lean and Mathlib versions: every file listed in `lean/build.sh` and all 199 files in `lean/five_rows/` compile unchanged with Lean 4.37.1 (commit 6be762c4573d467cf3159beda61a8e74cc269a36), logs `lean_files_4.37.1.log` and `lean_five_rows_4.37.1.log`. They use the core library only and do not import Mathlib. The long-cycle certificates in `lean-cert/` were checked with 4.36.0 only. `MathlibStatements.lean` holds statements only (with sorry) and has not been compiled.
+
+Version 6, changes since version 5 (Sections 3.13 to 3.15):
 * Proved: for three rows with two corners, removing a corner interlaces in three of the four cases: both corners of (a,b,b), and row 3 of (a,a,b); also row 2 of (a,a,1). It follows from four explicit identities (Theorem 3.29), without induction.
 * Open: row 2 of (a,a,b), b >= 2. Proved only at zeros with |t| >= 4/(a s(s-1)), s = a-b. Computed: all 280 shapes with at most 60 cells interlace.
 * Negative: no quadratic (determinant) relation among K, A, B with coefficients of degree <= 2 in t.
@@ -8,7 +16,7 @@ Changes since version 5 (Sections 3.13 to 3.15):
 * Literature: what the Neggers-Stanley results give for natural descents (Section 3.15). A naturally labelled Ferrers poset is graded only if all corners have the same height.
 * Lean: `lean/ThreeRowCorners.lean` (the four identities, for all integers b, s, m).
 
-Lean and Mathlib versions: every file listed in `lean/build.sh` and `lean/five_rows/`, including `TwoCorner.lean` and `ThreeRowCorners.lean`, compiles with Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and also, with no source change, with Lean 4.37.1, and uses the core library only. They do not import Mathlib, so there is no Mathlib version. `BoxLemma.lean` (box lemma), `Shapes.lean`, `ThreeRows.lean` (Theorem 3.5), `ChainBox.lean` (Lemma 3.9) and `MathlibStatements.lean` (target statements with `sorry`) compile with Lean 4.37.1 and Mathlib v4.37.1, the versions pinned in `../../square-covering/lean`.
+Lean and Mathlib versions: see version 7 above. In this repository, `BoxLemma.lean`, `Shapes.lean`, `ThreeRows.lean`, `ChainBox.lean` and `MathlibStatements.lean` also compile with Lean 4.37.1 and Mathlib v4.37.1.
 
 Version 5, changes since version 4 (Sections 3.11 and 3.12):
 * Proved: for hooks, -Q is an explicit count of pairs of semistandard tableaux with at most two columns (Theorem 3.21). Proved: removing a corner interlaces for hooks and for two rows or columns (Theorem 3.22; for hooks this also follows from Braenden 2004). Proved: (KH-AB)/(1-t)^(2n+4) has nonnegative coefficients for every finite poset (Proposition 3.24).
@@ -60,8 +68,11 @@ Nothing here is refereed.
 | 3.27 | some corner order gives compatible pieces | Conjecture; Computed: size <= 17 (3 corners, monotone orders: size <= 32) | `order.py`, `order3.py`, `mono.py`, `someorder.py` |
 | 3.28 | extreme products P, R on both sides of N_lambda | Proved | - |
 | 3.29 | four identities for (1-t) N_{lambda-c} | Proved | `lean/ThreeRowCorners.lean`; `check_identities.py` (446 shapes, <= 44 cells) |
-| 3.30 | removing a corner interlaces: (a,b,b) both corners, (a,a,b) row 3, (a,a,1) row 2; partial result for (a,a,b) row 2 | Proved | algebra in Lean; `row2.py` (<= 60 cells) |
-| 3.14 (section) | rules for the order of the corners | Computed | `stair.py`, `rules.py`, `rules2.py`, `firstfail.py`, `mono3.py` |
+| 3.30 | removing a corner interlaces: all three-row shapes with two corners | Proved | algebra: `ThreeRowCorners.lean`, `NearRectangles.lean`; `check_row2.py` |
+| 3.31, 3.32 | ratio criterion; near-rectangles with any number of rows | Proved | algebra partly in `NearRectangles.lean`; `recur.py`, `rowKproof.py` |
+| 3.33 | compatible implies gap <= 1 | Proved | - |
+| 3.34 | some order has gap <= 1 and is good | Conjecture; least-gap rule Computed | `spread2.py`, `spread3.py`, `gapexact.py` |
+| 3.15 (section) | rules for the order of the corners | Computed | `stair.py`, `rules.py`, `rules2.py`, `firstfail.py`, `mono3.py` |
 | 4.1, 4.2 | balanced arrays, sums of parallel extensions of uniform matroids | Proved | - |
 | 4.3, 4.4 | "contraction interleaves deletion" forces the Rayleigh inequality; false for S8 (rank 4) | Proved | `scripts/s8_final.py` |
 | 4.5 | Rayleigh inequality for independent sets, rank <= 3 (known) | Proved | `scripts/ray3_steps.py` |
@@ -90,8 +101,8 @@ Not formalized: that the listed rows are the descent polynomials, and the interm
 
 ## Lean files
 
-Lean 4.36.0 core, no Mathlib: `cd lean && LEAN=/path/to/lean ./build.sh` compiles all nine files (about 12 minutes), log in `logs/lean_files.log`. The four `FourRow{Chain,Signs,Wide,Families}` files import `PolyCheck` and are generated by `scripts/gen_lean_four_rows.py`.
-`MathlibStatements.lean` holds the remaining target statements with `sorry`; they are not results. `BoxLemma.lean` and `ThreeRows.lean` (which imports `Shapes`, `ThreeRow`, `BoxLemma`) have no `sorry` and print their axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Lean 4.37.1 core, no Mathlib: `cd lean && LEAN=/path/to/lean ./build.sh` compiles all files (about 5 minutes), log in `logs/lean_files_4.37.1.log`. The four `FourRow{Chain,Signs,Wide,Families}` files import `PolyCheck` and are generated by `scripts/gen_lean_four_rows.py`.
+`MathlibStatements.lean` holds the remaining target statements with `sorry`; they are not results (in this repository it does compile, against Mathlib v4.37.1). `BoxLemma.lean` and `ThreeRows.lean` (which imports `Shapes`, `ThreeRow`, `BoxLemma`) have no `sorry` and print their axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Five rows
 
@@ -102,7 +113,7 @@ python3 check5.py 8 five-row-cells.json    # independent: coverage identity, 3,4
 python3 onerow.py                          # shapes with l2 <= 3, all l1
 python3 lean5.py five-row-cells.json ../../lean/five_rows 6000 4 45   # writes the Lean certificates
 python3 fresh5.py 550 1                    # continues the search on the open cells (state in state/), then collectn.py rewrites the json
-cd ../../lean/five_rows && cp ../PolyCheck.lean . && LEAN=/path/to/lean-4.36.0/bin/lean ./build5.sh 2   # about 12 min on one core
+cd ../../lean/five_rows && cp ../PolyCheck.lean . && LEAN=/path/to/lean-4.37.1/bin/lean ./build5.sh 2   # about 12 min on one core
 ```
 Format of `five-row-cells.json`: `cell` = five rows [c0,c1,...] meaning l_i = c0 + c1 x_1 + ...; `forced`, `base`, `terms` = elements, an integer, ["L",i,s] for l_(i+1)+s, or "p","q" with `par` = [i,j,k,e,c] meaning c + k l_(j+1)/(l_(i+1)-l_(j+1)+e). `open` = cells without a proof.
 Not in Lean (for the five-row theorem): the application of the box lemma, the box conditions (ii), (iii), coverage, Sturm counts, and 229 cells (too large for the present limits or with more than four variables).
