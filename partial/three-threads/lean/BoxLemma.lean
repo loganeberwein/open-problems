@@ -1008,15 +1008,18 @@ theorem base_le_of_mem {L : ℕ} {b : Multiset ℝ} (h : ∀ a : ℕ, 1 ≤ a �
     exact this
   exact Multiset.le_iff_exists_add.1 this
 
-/-- **box lemma** (Theorem 3.3), for real multisets -/
-theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset (Multiset ℝ))
-    (c : Multiset ℝ → ℝ) (hc : ∀ b ∈ B, 0 ≤ c b)
-    (hB : ∀ b ∈ insert b₀ B, b.card = n ∧ (∀ a ∈ b, 1 ≤ a ∧ a ≤ L + 1) ∧
-      ∀ a : ℕ, 1 ≤ a → a ≤ L → (a : ℝ) ∈ b)
-    (hlow : ∀ b ∈ B, Dom b₀ b) (hup : ∀ b ∈ B, Dom b (b₀.map (· + 1)))
-    (W : Multiset ℝ → ℝ[X]) (hW : ∀ b ∈ B, IsW b (W b)) : (∑ b ∈ B, C (c b) * W b).Splits := by
+/-- admissible for the box lemma with parameter `L` -/
+def Adm (L n : ℕ) (b : Multiset ℝ) : Prop :=
+  b.card = n ∧ (∀ a ∈ b, 1 ≤ a ∧ a ≤ L + 1) ∧ ∀ a : ℕ, 1 ≤ a → a ≤ L → (a : ℝ) ∈ b
+
+/-- **box lemma** (Theorem 3.3), for an indexed family of real multisets -/
+theorem box_family {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset ι)
+    (β : ι → Multiset ℝ) (c : ι → ℝ) (hc : ∀ b ∈ B, 0 ≤ c b) (h₀ : Adm L n b₀)
+    (hB : ∀ b ∈ B, Adm L n (β b))
+    (hlow : ∀ b ∈ B, Dom b₀ (β b)) (hup : ∀ b ∈ B, Dom (β b) (b₀.map (· + 1)))
+    (W : ι → ℝ[X]) (hW : ∀ b ∈ B, IsW (β b) (W b)) : (∑ b ∈ B, C (c b) * W b).Splits := by
   obtain ⟨K, rfl⟩ : ∃ K, L = K + 1 := ⟨L - 1, by omega⟩
-  obtain ⟨-, hb0r, hb0m⟩ := hB b₀ (mem_insert_self _ _)
+  obtain ⟨-, hb0r, hb0m⟩ := h₀
   obtain ⟨V, hV⟩ := base_le_of_mem hb0m
   have hVr : ∀ a ∈ V, 0 ≤ a ∧ a ≤ ((K+1 : ℕ):ℝ) + 1 := fun a ha => by
     have := hb0r a (by rw [hV]; exact Multiset.mem_add.2 (Or.inr ha))
@@ -1026,20 +1029,25 @@ theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset (Multis
   -- each `W b` has almost the same zeros as `W₀`
   have main : ∀ b ∈ B, Good (W b) ∧ (W b).natDegree ≤ W₀.natDegree ∧
       ∀ x < 0, N (W b) x ≤ N W₀ x ∧ N W₀ x ≤ N (W b) x + 1 := by
-    intro b hb
-    obtain ⟨-, hbr, hbm⟩ := hB b (mem_insert_of_mem hb)
+    intro i hi
+    obtain ⟨-, hbr, hbm⟩ := hB i hi
+    have hlo := hlow i hi
+    have hhi := hup i hi
+    have hWi := hW i hi
+    generalize W i = Wi at hWi ⊢
+    generalize β i = b at hbr hbm hlo hhi hWi
     obtain ⟨V', hV'⟩ := base_le_of_mem hbm
     have hV'r : ∀ a ∈ V', 0 ≤ a ∧ a ≤ ((K+1 : ℕ):ℝ) + 1 := fun a ha => by
       have := hbr a (by rw [hV']; exact Multiset.mem_add.2 (Or.inr ha))
       exact ⟨by linarith [this.1], this.2⟩
     obtain ⟨P, hP, g, hPd⟩ := class_good (K+1) V' hV'r
     rw [← hV'] at hP
-    have eP : W b = P := (hW b hb).unique hP
+    have eP : Wi = P := hWi.unique hP
     rw [eP]
     have upper : ∀ x < 0, N P x ≤ N W₀ x := by
       intro x hx
       have hd : Dom V V' := by
-        have := hlow b hb
+        have := hlo
         rw [hV, hV'] at this
         refine ⟨by have := this.1; simpa using this, fun y => ?_⟩
         have := this.2 y
@@ -1097,7 +1105,7 @@ theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset (Multis
         rw [hV, base_succ, Multiset.cons_add, Multiset.add_cons]
       have hdom : Dom U (((K:ℝ)+1) ::ₘ V) := by
         have h1 : Dom b' b₀ := by
-          have h2 := hup b hb
+          have h2 := hhi
           refine ⟨by have := h2.1; simpa [hb'] using this, fun y => ?_⟩
           have := h2.2 (y + 1)
           rw [Multiset.countP_map] at this
@@ -1273,7 +1281,8 @@ theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset (Multis
     (hW : ∀ b ∈ B, (W b : PowerSeries ℝ) =
       (1 - PowerSeries.X) ^ (n + 1) * PowerSeries.mk (fval b)) :
     (∑ b ∈ B, C (c b) * W b).Splits := by
-  refine BoxProof.box L n hL b₀ B c hc hB (fun b hb => ?_) (fun b hb => ?_) W (fun b hb => ?_)
+  refine BoxProof.box_family L n hL b₀ B id c hc (hB b₀ (mem_insert_self _ _))
+    (fun b hb => hB b (mem_insert_of_mem hb)) (fun b hb => ?_) (fun b hb => ?_) W (fun b hb => ?_)
   · exact BoxProof.dom_of_sorted ((hbox b hb).imp fun _ _ h => h.1)
   · have h : List.Forall₂ (fun x y => x ≤ y) (b.sort (· ≤ ·))
         ((b₀.sort (· ≤ ·)).map (· + 1)) :=
@@ -1296,4 +1305,5 @@ end NaturalDescents
 #print axioms BoxProof.step_good
 #print axioms BoxProof.step_mono
 #print axioms BoxProof.raise_interlace
+#print axioms BoxProof.box_family
 #print axioms NaturalDescents.box
