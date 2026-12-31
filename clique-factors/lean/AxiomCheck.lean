@@ -164,3 +164,5 @@ import CliqueFactors
 #print axioms CliqueFactors.Three.ac_reach
 #print axioms CliqueFactors.Three.Rt.star
 #print axioms CliqueFactors.Three.Reach.restrict
+#print axioms CliqueFactors.Three.Rt.swap2
+#print axioms CliqueFactors.Three.Rt.swap3
