@@ -160,3 +160,7 @@ import CliqueFactors
 #print axioms CliqueFactors.AllM.One.no_second
 #print axioms CliqueFactors.AllM.finish_delete
 #print axioms CliqueFactors.AllM.a_one_impossible
+#print axioms CliqueFactors.Three.exists_min_cut
+#print axioms CliqueFactors.Three.ac_reach
+#print axioms CliqueFactors.Three.Rt.star
+#print axioms CliqueFactors.Three.Reach.restrict

@@ -20,6 +20,7 @@ import CliqueFactors.Three.Moves
 import CliqueFactors.Three.Throw
 import CliqueFactors.Three.Clean
 import CliqueFactors.Three.Gap
+import CliqueFactors.Three.Cut
 import CliqueFactors.AllM.Insertion
 import CliqueFactors.AllM.AOne
 import CliqueFactors.AllM.AOneMain
