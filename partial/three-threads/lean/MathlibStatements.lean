@@ -1,12 +1,18 @@
 /-
 Target statements for Sections 2, 3 and 4 of three-threads.pdf, for Lean 4 + Mathlib.
-NOT COMPILED: Mathlib was not available where this file was written. Expect small elaboration fixes.
+Compiles with Lean 4.37.1 and Mathlib v4.37.1. Every theorem here that ends in `sorry` is a target,
+not a result. The box lemma (target 3a) is proved in `BoxLemma.lean`.
 `Stembridge` targets are in StembridgeStatements.lean, which does compile (core Lean 4.36.0).
 The algebra behind Section 3 is proved in ThreeRow, FourRowOne, FourRowTwo, FourRowChain, FourRowSigns,
 FourRowWide and FourRowFamilies (core Lean 4.36.0).
 Proposed home for Section 4: a file on top of RealRooted/BalancedArrays (Board.claims).
 -/
-import Mathlib
+import BoxLemma
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.GroupTheory.Perm.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Finset.Powerset
 
 open Polynomial Finset
 
@@ -66,18 +72,8 @@ def omega {r : ℕ} (l : Fin r → ℕ) (m : ℕ) : ℤ :=
 def IsNumerator (n : ℕ) (w : ℕ → ℤ) (P : ℤ[X]) : Prop :=
   (P : PowerSeries ℤ) = (1 - PowerSeries.X) ^ (n + 1) * PowerSeries.mk w
 
-/-- values `∏ (m + b)` for a multiset of real numbers -/
-def fval (b : Multiset ℝ) (m : ℕ) : ℝ := (b.map fun a => (m : ℝ) + a).prod
-
-/-- TARGET 3a (Theorem 3.3, box lemma), for real multisets. Domination of sorted multisets is `List.Forall₂`. -/
-theorem box (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset (Multiset ℝ)) (c : Multiset ℝ → ℝ)
-    (hc : ∀ b ∈ B, 0 ≤ c b)
-    (hB : ∀ b ∈ insert b₀ B, b.card = n ∧ (∀ a ∈ b, 1 ≤ a ∧ a ≤ L + 1) ∧ ∀ a : ℕ, 1 ≤ a → a ≤ L → (a : ℝ) ∈ b)
-    (hbox : ∀ b ∈ B, List.Forall₂ (fun x y => x ≤ y ∧ y ≤ x + 1) (b₀.sort (· ≤ ·)) (b.sort (· ≤ ·)))
-    (W : Multiset ℝ → ℝ[X])
-    (hW : ∀ b ∈ B, (W b : PowerSeries ℝ) = (1 - PowerSeries.X) ^ (n + 1) * PowerSeries.mk (fval b)) :
-    (∑ b ∈ B, C (c b) * W b).Splits := by
-  sorry
+/- TARGET 3a (Theorem 3.3, box lemma) is PROVED: `NaturalDescents.box` in `BoxLemma.lean`, with the
+statement that stood here; Lemmas 3.1 and 3.2 are there too. -/
 
 /-- TARGET 3b (Theorem 3.5): at most three rows. -/
 theorem three_rows (l : Fin 3 → ℕ) (hl : Antitone l) (P : ℤ[X])
@@ -173,10 +169,10 @@ theorem interleave (hd : 0 < d) (M : Fin (n + 1) → Blocks d) (x : ℝ) (hx : x
 `cls` has exactly `s` values on `K`, and admissible sets have at most one element in each class. -/
 theorem class_average {ι : Type*} [DecidableEq ι] (K : Finset ι) (cls : ι → ℕ) (φ : Finset ι → ℝ) (j : ℕ)
     (hj : j ≤ (K.image cls).card) :
-    ∑ a ∈ K.image cls, ∑ S ∈ (K.powersetCard j).filter (fun S =>
+    ∑ a ∈ K.image cls, ∑ S ∈ (K.powersetCard j).filter (fun S : Finset ι =>
         Set.InjOn cls (S : Set ι) ∧ ∀ i ∈ S, cls i ≠ a), φ S
       = (((K.image cls).card - j : ℕ) : ℝ) *
-        ∑ S ∈ (K.powersetCard j).filter (fun S => Set.InjOn cls (S : Set ι)), φ S := by
+        ∑ S ∈ (K.powersetCard j).filter (fun S : Finset ι => Set.InjOn cls (S : Set ι)), φ S := by
   sorry
 
 /-- TARGET 4d (Proposition 4.4): the Rayleigh inequality for independent sets fails for `S8`. -/
