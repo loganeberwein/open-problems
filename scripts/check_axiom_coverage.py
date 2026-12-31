@@ -22,6 +22,7 @@ PROJECTS = {
     '1139': ['papers/erdos-1139'],
     'partial/book-ramsey-3-11': [],
     'partial/erdos-sos-alternative-proof': [],
+    'partial/three-threads': [],
 }
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec)\s+)*'
                   r'(?:theorem|lemma)\s+([^\s({\[:]+)', re.M)
