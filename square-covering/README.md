@@ -45,12 +45,13 @@ two inequalities it needs, `CornerInequality`, is checked only outside Lean.
 | Statement | Range | Status |
 |---|---|---|
 | 12 unit squares cover a square of side 3.007, so `S(12) > 3` (`SquareCover.C3.S12_gt_three`) | k = 3 | [Proved] in Lean |
-| `S(k² + 3) = k` | k ≥ 5 | [Computed]: exact integer checks in [`certificates-c3/`](certificates-c3/), too large for the Lean kernel as they stand |
+| `S(28) = 5`, `S(39) = 6`, `S(52) = 7`, `S(67) = 8`, `S(84) = 9` (`SquareCover.S28`, `S39`, `S52`, `S67`, `S84`) | k = 5–9 | [Proved] in Lean |
+| `S(k² + 3) = k` | k ≥ 10 | [Computed]: exact integer checks in [`certificates-c3/`](certificates-c3/). **Not proved in Lean:** it depends on the open statements boxR_sound, boxS_sound, side_tiny and cover_bound_large, stated with `sorry` in `lean/SquareCover/Sound/AffStatements.lean` |
 | `S(19) = 4` | k = 4 | Open |
 
-A cover of a square of side `3.01362…` by 12 unit squares, larger than ours, was found earlier by
-R. Chi and is reported on [MathWorld](https://mathworld.wolfram.com/SquareCovering.html) (citing Pegg,
-2026). The `certificates-c3` checks were not run again here. The principles used with them
+The counterexample to `S(12) = 3` is not ours first: a cover of a square of side `3.01362…` by 12 unit
+squares, larger than our 3.007, was found earlier by R. Chi and is reported on
+[MathWorld](https://mathworld.wolfram.com/SquareCovering.html) (citing Pegg, 2026). The `certificates-c3` checks were not run again here. The principles used with them
 (`SquareCover.C3.uniform_principle`, `count_patches`, `tolerant_principle`, `no_two_sides`) are proved
 in Lean, and `lean/C3AxiomCheck.lean` lists their axioms.
 
@@ -58,7 +59,25 @@ The case k = 2 (`S(6) = 2`) is not part of this work: it was conjectured by Dós
 ([arXiv:2601.16535](https://arxiv.org/abs/2601.16535), Conjecture 1.1) and proved, partly by computer,
 in a preprint of Chao Xu and Yajie Zhao ([arXiv:2612.22711](https://arxiv.org/abs/2612.22711)).
 
-The axioms of these theorems are listed by `lean/LayerAxiomCheck.lean` and `lean/Grid12AxiomCheck.lean`.
+For k = 5–9 the upper bound is a certificate of 742 kernel-checked files in `lean/SquareCover/Lines/`
+(generators in `lean/gen/lines/`, untrusted); the lower bound is the k × k grid. Each file needs up
+to about 4 GB of memory, so build them a few at a time:
+
+```
+cd lean
+lake build SquareCover.K5to9
+lake env lean K5to9AxiomCheck.lean
+```
+
+For this check the files were compiled one by one with `lean` (Lean 4.37.1, Mathlib v4.37.1) rather
+than through `lake build`. All ten theorems listed by `K5to9AxiomCheck.lean` use only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+Unfinished work for k ≥ 10 is in `lean/SquareCover/Sound/` and `lean/SquareCover/Aff/` (see the README
+there for the certificate, which is not generated or checked here). `lean/SquareCover/Sound/Nineteen.lean`
+and [`certificates-19-squares/`](certificates-19-squares/) are partial work on `S(19)`, which stays open.
+
+The axioms of the k² + 2 theorems are listed by `lean/LayerAxiomCheck.lean` and `lean/Grid12AxiomCheck.lean`.
 
 ## What has been checked, and how
 
@@ -127,8 +146,9 @@ Squares are closed, placed by a centre and a unit direction; the covered square 
 
 ## Verification
 
-[`lean/`](lean/): Lean 4.37.1, Mathlib v4.37.1. No `sorry`, `admit`, new axioms, `unsafe` or
-`native_decide`. `lean/axioms.txt` lists the axioms of the final theorems: only `propext`,
+[`lean/`](lean/): Lean 4.37.1, Mathlib v4.37.1. No `admit`, new axioms, `unsafe` or `native_decide`;
+the only `sorry`s are the four open k ≥ 10 statements in `SquareCover/Sound/AffStatements.lean`, on
+which no result marked [Proved] depends. `lean/axioms.txt` lists the axioms of the final theorems: only `propext`,
 `Classical.choice`, `Quot.sound`.
 
 ```
