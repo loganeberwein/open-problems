@@ -1,0 +1,2 @@
+{"r": 0, "items": 505, "survivors": 914, "nonleaf": 845, "seconds": 72}
+SUMMARY {"k": 8, "table": {"5": 14, "7": 13, "9": 15, "('r', 0)": 15, "('r', 1)": 16, "('r', 2)": 14, "1": 16, "3": 12}, "filters": {"HALL": true, "PAIR": true, "LEAF": true, "THREE": true, "REAL": true, "TRIPLE": false, "REAL_MAX_M": 5, "EXCH": true}, "rmax": 0, "per_r": {"0": {"items": 505, "survivors": 914, "nonleaf": 845, "seconds": 72}}, "seconds": 72}

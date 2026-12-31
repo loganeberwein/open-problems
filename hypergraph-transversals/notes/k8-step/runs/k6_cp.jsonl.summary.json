@@ -1,0 +1,46 @@
+{
+ "k": 6,
+ "table": {
+  "5": 12,
+  "7": 12,
+  "9": 12,
+  "('r', 0)": 12,
+  "('r', 1)": 12,
+  "('r', 2)": 12,
+  "1": 12,
+  "3": 9
+ },
+ "filters": {
+  "HALL": true,
+  "PAIR": true,
+  "LEAF": true,
+  "THREE": true,
+  "REAL": true,
+  "TRIPLE": false,
+  "REAL_MAX_M": 5,
+  "EXCH": true,
+  "CP": true
+ },
+ "rmax": 2,
+ "per_r": {
+  "0": {
+   "items": 87,
+   "survivors": 5,
+   "nonleaf": 0,
+   "seconds": 1
+  },
+  "1": {
+   "items": 15,
+   "survivors": 0,
+   "nonleaf": 0,
+   "seconds": 2
+  },
+  "2": {
+   "items": 1,
+   "survivors": 0,
+   "nonleaf": 0,
+   "seconds": 6
+  }
+ },
+ "seconds": 6
+}
