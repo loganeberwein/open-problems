@@ -12,6 +12,7 @@ import Hypergraph5.Target4Sup
 import Hypergraph5.Theta3
 import Hypergraph5.PairGadget
 import Hypergraph5.Theta6Base
+import Hypergraph5.Greedy5
 
 open Hypergraph
 
@@ -604,3 +605,61 @@ end
 #print axioms Hypergraph.noTwelve_N5
 #print axioms Hypergraph.noTwelve_N6
 #print axioms Hypergraph.noTwelve_N7
+#print axioms Hypergraph.Greedy5.T_antitone
+#print axioms Hypergraph.Greedy5.A_fixed
+#print axioms Hypergraph.Greedy5.Ak_sandwich
+#print axioms Hypergraph.Greedy5.Ak_mono
+#print axioms Hypergraph.Greedy5.ball_mono
+#print axioms Hypergraph.Greedy5.mem_ball_succ
+#print axioms Hypergraph.Greedy5.Ak_local
+#print axioms Hypergraph.Greedy5.rejected_isTransversal
+#print axioms Hypergraph.Greedy5.τ_le_rejected
+#print axioms Hypergraph.Greedy5.τ_le_truncation
+#print axioms Hypergraph.Greedy5.mem_V_of_deg_pos
+#print axioms Hypergraph.Greedy5.degree_drop
+#print axioms Hypergraph.Greedy5.deg_le_four_of_minimal
+#print axioms Hypergraph.Greedy5.blockF_maximal_free
+#print axioms Hypergraph.Greedy5.blockF'_maximal_free
+#print axioms Hypergraph.Greedy5.hall_of_discharging
+#print axioms Hypergraph.Greedy5.layer_cake
+#print axioms Hypergraph.Greedy5.discharging_of_hall
+#print axioms Hypergraph.Greedy5.discharging_iff_hall
+#print axioms Hypergraph.Greedy5.val_of_mem
+#print axioms Hypergraph.Greedy5.rank_lt_iff
+#print axioms Hypergraph.Greedy5.exists_edge_below_of_rejected
+#print axioms Hypergraph.Greedy5.ν_Iio
+#print axioms Hypergraph.Greedy5.μ_coord_lt
+#print axioms Hypergraph.Greedy5.μ_all_lt
+#print axioms Hypergraph.Greedy5.μ_no_block
+#print axioms Hypergraph.Greedy5.integral_ν
+#print axioms Hypergraph.Greedy5.rejection_bound
+#print axioms Hypergraph.Greedy5.integral_one_edge
+#print axioms Hypergraph.Greedy5.integral_two_edges
+#print axioms Hypergraph.Greedy5.rejection_bound_small
+#print axioms Hypergraph.Greedy5.bT_continuous
+#print axioms Hypergraph.Greedy5.cT_continuous
+#print axioms Hypergraph.Greedy5.base_mem
+#print axioms Hypergraph.Greedy5.integral_unit_bounds
+#print axioms Hypergraph.Greedy5.bT_mem
+#print axioms Hypergraph.Greedy5.cT_mem
+#print axioms Hypergraph.Greedy5.PT_mono_d₂
+#print axioms Hypergraph.Greedy5.PT_anti_d₁
+#print axioms Hypergraph.Greedy5.meas_section
+#print axioms Hypergraph.Greedy5.prob_open
+#print axioms Hypergraph.Greedy5.meas_open
+#print axioms Hypergraph.Greedy5.cond_open
+#print axioms Hypergraph.Greedy5.prob_root
+#print axioms Hypergraph.Greedy5.prob_node
+#print axioms Hypergraph.Greedy5.dep_node
+#print axioms Hypergraph.Greedy5.meas_node
+#print axioms Hypergraph.Greedy5.T_of_edges
+#print axioms Hypergraph.Greedy5.TreeBall.co_inj
+#print axioms Hypergraph.Greedy5.TreeBall.mem_S₂
+#print axioms Hypergraph.Greedy5.TreeBall.mem_S₁
+#print axioms Hypergraph.Greedy5.TreeBall.S₂_disj
+#print axioms Hypergraph.Greedy5.TreeBall.S₁_disj
+#print axioms Hypergraph.Greedy5.TreeBall.children₃
+#print axioms Hypergraph.Greedy5.TreeBall.children₂
+#print axioms Hypergraph.Greedy5.TreeBall.children₁
+#print axioms Hypergraph.Greedy5.TreeBall.Ak_three
+#print axioms Hypergraph.Greedy5.TreeBall.prob_A₃

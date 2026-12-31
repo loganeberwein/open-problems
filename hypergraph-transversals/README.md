@@ -34,6 +34,11 @@ Papers: [degree three](../papers/degree-three-hypergraphs/paper.pdf),
 | 12/65 ≤ q(5) ≤ 46/243 and q(5) ≤ c₅ | `q5_lower`, `q5_upper`, `q5_le_c5` |
 | 66τ ≤ 12n + 13m when the vertices of degree ≥ 4 form no triangle | `theoremB` |
 | 16τ ≤ 3(n + m) when they span no Berge cycle of length 2 to 10 | `theoremC_girth` |
+| random greedy truncated at any odd depth: τ ≤ number of rejected vertices | `Greedy5.τ_le_truncation` |
+| a minimal counterexample to 16τ ≤ 3(n + m) has maximum degree ≤ 4 (does not prove the inequality) | `Greedy5.deg_le_four_of_minimal` |
+| greedy rejects a vertex of degree d with probability ≤ 1 − ∫₀¹(1 − t⁴)ᵈ | `Greedy5.rejection_bound` |
+| on a tree-like radius-3 ball, the depth-3 rejection probability is given by the tree recursion, monotone in the outer degrees | `Greedy5.TreeBall.prob_A₃`, `Greedy5.PT_mono_d₂`, `Greedy5.PT_anti_d₁` |
+| discharging weights exist iff a Hall-type condition holds, when every vertex lies on an edge | `Greedy5.discharging_iff_hall` |
 
 The Lean project also states some theorems with unproved hypotheses as explicit arguments; see
 [`lean/README.md`](lean/README.md). They are not listed here and not used in the papers.
