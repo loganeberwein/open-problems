@@ -8,7 +8,7 @@ Changes since version 5 (Sections 3.13 to 3.15):
 * Literature: what the Neggers-Stanley results give for natural descents (Section 3.15). A naturally labelled Ferrers poset is graded only if all corners have the same height.
 * Lean: `lean/ThreeRowCorners.lean` (the four identities, for all integers b, s, m).
 
-Lean and Mathlib versions: every file listed in `lean/build.sh` and `lean/five_rows/`, including `TwoCorner.lean` and `ThreeRowCorners.lean`, compiles with Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and also, with no source change, with Lean 4.37.1, and uses the core library only. They do not import Mathlib, so there is no Mathlib version. `BoxLemma.lean` (box lemma), `Shapes.lean`, `ThreeRows.lean` (Theorem 3.5) and `MathlibStatements.lean` (target statements with `sorry`) compile with Lean 4.37.1 and Mathlib v4.37.1, the versions pinned in `../../square-covering/lean`.
+Lean and Mathlib versions: every file listed in `lean/build.sh` and `lean/five_rows/`, including `TwoCorner.lean` and `ThreeRowCorners.lean`, compiles with Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and also, with no source change, with Lean 4.37.1, and uses the core library only. They do not import Mathlib, so there is no Mathlib version. `BoxLemma.lean` (box lemma), `Shapes.lean`, `ThreeRows.lean` (Theorem 3.5), `ChainBox.lean` (Lemma 3.9) and `MathlibStatements.lean` (target statements with `sorry`) compile with Lean 4.37.1 and Mathlib v4.37.1, the versions pinned in `../../square-covering/lean`.
 
 Version 5, changes since version 4 (Sections 3.11 and 3.12):
 * Proved: for hooks, -Q is an explicit count of pairs of semistandard tableaux with at most two columns (Theorem 3.21). Proved: removing a corner interlaces for hooks and for two rows or columns (Theorem 3.22; for hooks this also follows from Braenden 2004). Proved: (KH-AB)/(1-t)^(2n+4) has nonnegative coefficients for every finite poset (Proposition 3.24).
@@ -42,7 +42,7 @@ Nothing here is refereed.
 | 3.6 | N_lambda real-rooted, (a,b,c,1) and transposes | Proved | algebra: `lean/FourRowOne.lean` |
 | 3.7 | N_lambda real-rooted, (a,b,c,2) and transposes | Proved | algebra: `lean/FourRowTwo.lean`; 14 small shapes by exact Sturm counts, `scripts/four2_verify.py` |
 | 3.8 | N_lambda real-rooted, every shape with at most 4 rows or columns | Proved | algebra: `FourRowChain`, `FourRowSigns`, `FourRowWide`, `FourRowFamilies` (+ `PolyCheck`); 5 shapes by exact Sturm counts; independent check `scripts/four_all_verify.py` |
-| 3.9 | box condition for the chain with a real interior point | Proved | on paper |
+| 3.9 | box condition for the chain with a real interior point | Proved | `lean/ChainBox.lean` (`chain_box`) |
 | 3.10 | every straight shape lies in a box | Conjecture | - |
 | 3.11, 3.12 | certificate lemma; N_lambda real-rooted for five rows (or columns), cases (a)-(d) and all cells listed in `five-row-cells.json` | Proved (computer-assisted, exact) | `scripts/five_rows/replay5.py`, independent `check5.py`; identities and signs for 199 of 428 cells in Lean (`lean/five_rows`) |
 | 3.12 | the 105 open cells of five-row shapes | open; 1,013 shapes tested | `scripts/five_rows/open_sample.py` |
