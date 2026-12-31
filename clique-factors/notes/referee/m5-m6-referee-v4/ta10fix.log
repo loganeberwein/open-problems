@@ -1,0 +1,11 @@
+0 88380 1 {'r>=5 impossible': 1}
+8000 88380 84 {'r>=5 impossible': 4041, 'no near-equitable 2-colouring': 3960}
+16000 88380 154 {'r>=5 impossible': 7979, 'no near-equitable 2-colouring': 8022}
+24000 88380 221 {'r>=5 impossible': 11943, 'no near-equitable 2-colouring': 12058}
+48000 88380 432 {'r>=5 impossible': 23790, 'no near-equitable 2-colouring': 24211}
+56000 88380 488 {'r>=5 impossible': 27811, 'no near-equitable 2-colouring': 28190}
+64000 88380 540 {'r>=5 impossible': 31833, 'no near-equitable 2-colouring': 32168}
+80000 88380 631 {'r>=5 impossible': 39785, 'no near-equitable 2-colouring': 40216}
+88000 88380 673 {'r>=5 impossible': 43748, 'no near-equitable 2-colouring': 44253}
+structures 43940 {'r>=5 impossible': 43940, 'no near-equitable 2-colouring': 44440} CAP 1000 675
+[]

@@ -1,0 +1,173 @@
+"""As ta2.py, but the neighbourhood in B of every accessible high vertex x is restricted by an exact table.
+Neighbourhood type of x: (k1s,k1m,sh,en, (leaf_h, st_h) for h in HB): numbers of K1-neighbours that are solo / not solo, of K2 with both ends adjacent, of K2 with one end adjacent
+(ends of pairs are always solo), of leaves of h adjacent (always solo), st_h = 0 not adjacent, 1 adjacent not solo, 2 adjacent and solo.
+Type forbidden if two non-adjacent y1,y2 in S_x exist such that H[B-y1-y2+x] has a 2-colouring with equal classes: exchange x and the outlet vertex for y1,y2 (exact exchange, no goodness needed).
+The same test for a normal vertex solo for two vertices."""
+import itertools,sys,functools
+from ortools.sat.python import cp_model
+import ta2
+from ta2 import comps,sums,structures,status,imb
+D={2:7,3:6,4:5,5:5}
+def balanced(adj,free1):
+    """graph adj (dict), plus free1 further isolated vertices: 2-colouring with equal classes?"""
+    col={};ds=[]
+    for u in adj:
+        if u in col: continue
+        col[u]=1;st=[u];t=1
+        while st:
+            a=st.pop()
+            for b in adj[a]:
+                if b not in col: col[b]=-col[a];t+=col[b];st.append(b)
+                elif col[b]==col[a]: return False
+        ds.append(abs(t))
+    return 0 in sums(ds+[1]*free1)
+def hgraph(HB,E,leaf):
+    g={}
+    for x in HB: g[x]=set()
+    for a,b in E: g[a].add(b);g[b].add(a)
+    for x in HB:
+        for i in range(leaf[x]): g[x].add(('l',x,i));g[('l',x,i)]={x}
+    return g
+def finishes(HB,E,leaf,s,t):
+    """is there a finishing pair for type t"""
+    k1s,k1m,sh,en,hh=t;g=hgraph(HB,E,leaf);z='z';g[z]=set();S=[]
+    def con(v): g[z].add(v);g[v].add(z)
+    for i in range(k1s): g['s',i]=set();con(('s',i));S.append(('s',i))
+    for i in range(k1m): g['m',i]=set();con(('m',i))
+    for i in range(sh): g['p',i,0]={('p',i,1)};g['p',i,1]={('p',i,0)};con(('p',i,0));con(('p',i,1));S+=[('p',i,0),('p',i,1)]
+    for i in range(en): g['e',i,0]={('e',i,1)};g['e',i,1]={('e',i,0)};con(('e',i,0));S.append(('e',i,0))
+    for x,(l,st) in zip(HB,hh):
+        for i in range(l): con(('l',x,i));S.append(('l',x,i))
+        if st: con(x)
+        if st==2: S.append(x)
+    f=s-k1s-k1m;red=[]
+    for a,b in itertools.combinations(S,2):
+        ty=lambda v:v if v in HB else (v[0] if v[0] in 'se' else v[:2] if v[0]=='p' else v[:2]);k=(ty(a),ty(b))
+        if b in g[a] or k in red: continue
+        red.append(k);h={u:g[u]-{a,b} for u in g if u not in (a,b)}
+        if balanced(h,f): return True
+    return False
+@functools.lru_cache(None)
+def table(HB,E,leafs,s,cap):
+    leaf=dict(zip(HB,leafs));out=[]
+    for k1s in range(min(cap,s)+1):
+        for k1m in range(min(cap,s)-k1s+1):
+            for sh in range((cap-k1s-k1m)//2+1):
+                for en in range(cap-k1s-k1m-2*sh+1):
+                    rest=cap-k1s-k1m-2*sh-en
+                    for hh in itertools.product(*[[(l,st) for l in range(leaf[x]+1) for st in (0,1,2)] for x in HB]):
+                        if sum(l+(st>0) for l,st in hh)>rest: continue
+                        t=(k1s,k1m,sh,en,hh)
+                        if finishes(HB,E,leaf,s,t): continue
+                        out.append((k1s,k1m,sh,en)+tuple(v for h in hh for v in h))
+    return out
+def twobad(HB,E,leaf,s,cap):
+    """may a normal vertex with at most cap neighbours be solo for two non-adjacent vertices?"""
+    for t in table(HB,E,tuple(leaf[x] for x in HB),s,cap):
+        n=t[0]+2*t[2]+t[3];h=t[4:];n+=sum(h[i]+(h[i+1]==2) for i in range(0,len(h),2))
+        edge=any(h[2*i]>=1 and h[2*i+1]==2 for i in range(len(HB)))
+        if n>2 or (n==2 and t[2]==0 and not edge and not any(True for a,b in E if h[2*HB.index(a)+1]==2==h[2*HB.index(b)+1])): return True
+    return False
+def model(loc,conf,E,leaf,s,big,bad,cap=60):
+    M=cp_model.CpModel();N=lambda hi=4*cap:M.NewIntVar(0,hi,'')
+    r=M.NewIntVar(2,cap,'r');HV={c:[x for x in loc if loc[x]==c] for c in 'VW'};HB=tuple(x for x in loc if loc[x]=='B')
+    one={c:['n']+HV[c] for c in 'VW'};A=HV['V']+HV['W'];K={x:{'k1s':[],'k1m':[],'sh':[],'en':[],**{('l',h):[] for h in HB}} for x in A};sts={}
+    slots={c:[] for c in 'VW'};share={c:[] for c in 'VW'};car={c:[] for c in 'VW'};badcar={c:[] for c in 'VW'};miss={c:[] for c in 'VW'};soloTop={x:[] for x in A}
+    dl={'n':1,**{x:D[x]-3 for x in D}}
+    def put(c,w,v,kind,isbad=False,om=False):
+        if w=='n':
+            car[c].append(v)
+            if isbad: badcar[c].append(v)
+            if om: miss[c].append(v)
+        else:
+            K[w][kind].append(v)
+            if not om: soloTop[w].append(v)
+    def multi(c,t,v):
+        for w in t:
+            if w=='n': slots[c].append(v)
+            else: K[w]['k1m'].append(v)
+    side={c:[('sh',a) for a in one[c]]+[('sp',a,b) for a,b in itertools.combinations_with_replacement(one[c],2) if not(a==b!='n')] for c in 'VW'};q=[]
+    for a in side['V']:
+        for b in side['W']:
+            if a[0]=='sh' and b[0]=='sh' and dl[a[1]]+dl[b[1]]<=4: continue
+            v=N();q.append(v)
+            for c,t in (('V',a),('W',b)):
+                if t[0]=='sh':
+                    if t[1]=='n': share[c].append(v)
+                    else: K[t[1]]['sh'].append(v);soloTop[t[1]].append(v)
+                else:
+                    for w in t[1:]: put(c,w,v,'en')
+    mult={c:[t for t in itertools.combinations_with_replacement(one[c],2) if not(t[0]==t[1]!='n')] for c in 'VW'};sg=[];bk=bad.get('K1',False)
+    for a in one['V']:
+        for b in one['W']: v=N();sg.append(v);put('V',a,v,'k1s',bk);put('W',b,v,'k1s',bk)
+        for t in mult['W']: v=N();sg.append(v);put('V',a,v,'k1s',bk,True);multi('W',t,v)
+    for b in one['W']:
+        for t in mult['V']: v=N();sg.append(v);put('W',b,v,'k1s',bk,True);multi('V',t,v)
+    for x in HB:
+        bl=bad.get(('l',x),False);L=[]
+        for a in one['V']:
+            for b in one['W']: v=N(8);L.append(v);put('V',a,v,('l',x),bl);put('W',b,v,('l',x),bl)
+        M.Add(sum(L)==leaf[x]);k={};isn={};ism={}
+        for c in 'VW':
+            pr={w:M.NewBoolVar('') for w in HV[c]};kn=N(7);k[c]=kn+sum(pr.values());M.Add(k[c]>=1)
+            m=M.NewBoolVar('');M.Add(k[c]>=2).OnlyEnforceIf(m);M.Add(k[c]==1).OnlyEnforceIf(m.Not());ism[c]=m
+            z=M.NewBoolVar('');M.Add(kn==1).OnlyEnforceIf(z);M.AddImplication(z,m.Not());M.Add(kn==0).OnlyEnforceIf([z.Not(),m.Not()]);isn[c]=z
+            sl=N(7);M.Add(sl==kn).OnlyEnforceIf(m);M.Add(sl==0).OnlyEnforceIf(m.Not());slots[c].append(sl);car[c].append(z)
+            if bad[x]: badcar[c].append(z)
+            for w in pr:
+                st=M.NewIntVar(0,2,'');sts[w,x]=st;M.Add(st==0).OnlyEnforceIf(pr[w].Not());M.Add(st==1).OnlyEnforceIf([pr[w],m]);M.Add(st==2).OnlyEnforceIf([pr[w],m.Not()])
+        if not bad[x]:
+            for c,o in (('V','W'),('W','V')):
+                if conf!='star' and c=='V': M.AddImplication(isn[c],ism[o])
+                else: M.Add(isn[c]==0)
+        t=M.NewBoolVar('');M.AddBoolAnd([isn['V'],ism['W']]).OnlyEnforceIf(t);miss['V'].append(t)
+        M.Add(1+k['V']+k['W']+leaf[x]+sum(x in e for e in E)<=D[x])
+    S=sum(sg);M.Add(S>=s) if big else M.Add(S==s)
+    M.Add(S+2*sum(q)+sum(leaf[x]+1 for x in HB)==2*r+1)
+    lf=tuple(leaf[x] for x in HB);anybad=any(bad.values())
+    for c in 'VW':
+        top=conf=='star' or c=='V';up=conf!='star' and c=='V';P=N();one1=N();ns=N();two=N();e2=N();e3=N()
+        tb=anybad and twobad(HB,E,leaf,s,4 if top else 3)
+        M.Add(P==(sum(share[c]) if share[c] else 0));M.Add(2*two<=(sum(badcar[c]) if badcar[c] and tb else 0));M.Add(one1==sum(car[c])-two)
+        M.Add(P+one1+ns+len(HV[c])==r);M.Add(e2<=(sum(miss[c]) if up else 0));M.Add(e3<=(sum(badcar[c]) if badcar[c] else 0))
+        M.Add(sum(slots[c])<=one1+e2+3*e3+(4 if top else 3)*ns);M.Add(ns+len(HV[c])>=1)
+        for x in HV[c]:
+            capx=D[x]-(0 if top else 1);T=table(HB,E,lf,s,capx);vec=[]
+            for kk in ('k1s','k1m','sh','en'):
+                v=N(capx);M.Add(v==(sum(K[x][kk]) if K[x][kk] else 0));vec.append(v)
+            for h in HB:
+                v=N(capx);M.Add(v==(sum(K[x]['l',h]) if K[x]['l',h] else 0));vec+=[v,sts[x,h]]
+            M.AddAllowedAssignments(vec,T);U=vec[0]+vec[1]+2*vec[2]+vec[3]+sum(vec[4::2])
+            for h in HB:
+                p=M.NewBoolVar('');M.Add(sts[x,h]>=1).OnlyEnforceIf(p);M.Add(sts[x,h]==0).OnlyEnforceIf(p.Not());U=U+p
+            M.Add(U<=capx)
+            if not anybad:
+                anyS=vec[0]+vec[2]+vec[3]+sum(vec[4::2])
+                b0=M.NewBoolVar('');M.Add(anyS==0).OnlyEnforceIf(b0.Not());M.Add(U<=D[x]-(1 if up else 2)).OnlyEnforceIf(b0)
+                for h in HB: M.Add(sts[x,h]<=1).OnlyEnforceIf(b0.Not())
+                if up and soloTop[x]:   # solo for a y that is solo below: hits W too
+                    b1=M.NewBoolVar('');M.Add(sum(soloTop[x])==0).OnlyEnforceIf(b1.Not());M.Add(U<=D[x]-2).OnlyEnforceIf(b1)
+    return M,r
+def solve(*a,tl=60,cap=60):
+    M,r=model(*a,cap=cap);M.Maximize(r);S=cp_model.CpSolver();S.parameters.num_workers=1;S.parameters.max_time_in_seconds=tl
+    st=S.Solve(M);return 0 if st==3 else int(S.BestObjectiveBound())
+SMAX=16
+def job(t):
+    conf,tt=t[:2];loc=dict(zip(sorted(D),tt));HB=tuple(x for x in loc if loc[x]=='B');res={}
+    for E,leaf in structures(HB):
+        for s in range(0,SMAX+1):
+            st=status(HB,E,leaf,s)
+            if st is None: continue
+            big=s>=SMAX-1
+            if big: assert not any(st.values())
+            res[(E,tuple(leaf.values()),s,tuple(k for k in st if st[k]))]=solve(loc,conf,E,leaf,s,big,st)
+    return conf,''.join(tt),max(res.values()) if res else 0,len(res),[z for z in sorted(res.items(),key=lambda z:-z[1])[:3] if z[1]]
+if __name__=="__main__":
+    from multiprocessing import Pool
+    if sys.argv[1]=='ctl':
+        for DD in ({2:7,3:7},{2:8,3:7},{2:8,3:6}):
+            D.clear();D.update(DD);print(DD,[job((c,t))[:3] for c in ('star','WV') for t in (('V','W'),('W','V'))],flush=True)
+        sys.exit()
+    J=[(c,t) for c in ('star','WV') for t in itertools.product('VWB',repeat=4) if t[2]<=t[3] and t.count('B')==int(sys.argv[1])]
+    with Pool(2) as P:
+        for x in P.imap(job,J): print(*x,flush=True)

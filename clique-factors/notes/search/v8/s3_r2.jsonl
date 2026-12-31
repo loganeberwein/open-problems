@@ -1,0 +1,248 @@
+{"case": "P_2_2_0000", "impossible": true}
+{"case": "P_2_2_0002", "card": true, "k": 4, "lazy": 0, "core": 35, "steps": 26, "hints": 83, "lits": 25, "lrat_check": true, "cake": true, "core_sha": "72a352a4b02dcdd4c9dfb06c1546c0584fdb93313a86da4d53005dac9172e135", "sec": 0.0}
+{"case": "P_2_2_0001", "card": true, "k": 4, "lazy": 0, "core": 79, "steps": 22, "hints": 145, "lits": 26, "lrat_check": true, "cake": true, "core_sha": "96319e182c147413011795b170775142e69788fa3cee12a5bb9a5efac590dfb9", "sec": 0.0}
+{"case": "P_2_2_0011", "card": true, "k": 4, "lazy": 0, "core": 80, "steps": 25, "hints": 131, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "e47341c4aadc0199896ca756eb791824791b70b457cfb2d91101b0ec7cb8806d", "sec": 0.0}
+{"case": "P_2_2_0003", "card": true, "k": 4, "lazy": 0, "core": 45, "steps": 32, "hints": 102, "lits": 31, "lrat_check": true, "cake": true, "core_sha": "740e7d2338c87439e7e558ff05965d0162e8ba06b131df3e07f829a618cc7f4a", "sec": 0.0}
+{"case": "P_2_2_0012", "card": true, "k": 4, "lazy": 0, "core": 79, "steps": 23, "hints": 144, "lits": 27, "lrat_check": true, "cake": true, "core_sha": "a3f09307954e755880842d745b9ad8bbd6095c9b66c51c13a4b59d7a5e744325", "sec": 0.0}
+{"case": "P_2_2_0013", "card": true, "k": 4, "lazy": 0, "core": 79, "steps": 22, "hints": 133, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "7585ef735c2823d7a658919bd6a82795390dde107365115ec3d9e48d5bbd618c", "sec": 0.0}
+{"case": "P_2_2_0022", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 42, "hints": 130, "lits": 41, "lrat_check": true, "cake": true, "core_sha": "2ac7cef6f3beaac224c76f4a7604b80b86c85f456d90c859ec7191031d2f46f9", "sec": 0.0}
+{"case": "P_2_2_0023", "card": true, "k": 4, "lazy": 0, "core": 54, "steps": 38, "hints": 119, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "c9cb853e77cf06a5f462e0e92a38fa22764754e185a8a5dfc32bc38c79edd70e", "sec": 0.0}
+{"case": "P_2_2_0033", "card": true, "k": 4, "lazy": 0, "core": 58, "steps": 37, "hints": 140, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "a36e546c11866d8c9dc6d30006d060e9e2eb07735eb8995a6165366ed9558c27", "sec": 0.0}
+{"case": "P_2_2_0100", "card": true, "k": 4, "lazy": 0, "core": 135, "steps": 63, "hints": 339, "lits": 77, "lrat_check": true, "cake": true, "core_sha": "3c03a96052188a701ef2cd180e8966c34d6682cce19266173c3ca990b5767e39", "sec": 0.0}
+{"case": "P_2_2_0101", "card": true, "k": 4, "lazy": 0, "core": 140, "steps": 52, "hints": 412, "lits": 93, "lrat_check": true, "cake": true, "core_sha": "dfa4e31868581ec2d4581d339ce5a39a5997dc2b880b5944240b8db9564d8e3a", "sec": 0.0}
+{"case": "P_2_2_0102", "card": true, "k": 4, "lazy": 0, "core": 119, "steps": 30, "hints": 281, "lits": 51, "lrat_check": true, "cake": true, "core_sha": "db087a2fd942802f9692e6819ae47f99e348aa0515bf15e90ecf6f919b9d855e", "sec": 0.0}
+{"case": "P_2_2_0111", "impossible": true}
+{"case": "P_2_2_0103", "card": true, "k": 4, "lazy": 0, "core": 110, "steps": 26, "hints": 225, "lits": 49, "lrat_check": true, "cake": true, "core_sha": "6ade1ee7548fc7403bfffc502970105e6664614443aa7feee9233e4ae32339c2", "sec": 0.0}
+{"case": "P_2_2_0112", "card": true, "k": 4, "lazy": 0, "core": 137, "steps": 41, "hints": 348, "lits": 72, "lrat_check": true, "cake": true, "core_sha": "e2eb2cfc3c70db5ba8147ea80124cc147b8cba501f6fdb8a5fe27b5685c37997", "sec": 0.0}
+{"case": "P_2_2_0113", "card": true, "k": 4, "lazy": 0, "core": 146, "steps": 60, "hints": 348, "lits": 79, "lrat_check": true, "cake": true, "core_sha": "ea9f991e80ab63701f08e9d9837fd7c686289c7ff7d5223bc0506529bcfc9b0d", "sec": 0.0}
+{"case": "P_2_2_0122", "card": true, "k": 4, "lazy": 0, "core": 123, "steps": 49, "hints": 322, "lits": 73, "lrat_check": true, "cake": true, "core_sha": "16024b6bf21507eddb6076c9ec1157ddd88239c42dc2a8d77f76ff144e63f4fa", "sec": 0.0}
+{"case": "P_2_2_0123", "card": true, "k": 4, "lazy": 0, "core": 99, "steps": 51, "hints": 205, "lits": 55, "lrat_check": true, "cake": true, "core_sha": "539e985f53cf82d2cb78c0df35cd81afaefee79fca4455489ed94ee283eb2b8c", "sec": 0.0}
+{"case": "P_2_2_0133", "card": true, "k": 4, "lazy": 0, "core": 142, "steps": 51, "hints": 388, "lits": 86, "lrat_check": true, "cake": true, "core_sha": "c1f294476bb92afb6d4a930f4ace113c77ddd8cb119b280ae0200223236cff94", "sec": 0.0}
+{"case": "P_2_2_0200", "card": true, "k": 4, "lazy": 0, "core": 39, "steps": 27, "hints": 81, "lits": 26, "lrat_check": true, "cake": true, "core_sha": "265199eb49d34c693f087c60b972b9266f49e8b6fd6692e17e65fdd395bee6c3", "sec": 0.0}
+{"case": "P_2_2_0201", "card": true, "k": 4, "lazy": 0, "core": 80, "steps": 22, "hints": 145, "lits": 26, "lrat_check": true, "cake": true, "core_sha": "27979476028cb8bf61b8919b17c7e217a2475a8fa93d4fac73450cf22814c53c", "sec": 0.0}
+{"case": "P_2_2_0202", "card": true, "k": 4, "lazy": 0, "core": 37, "steps": 30, "hints": 102, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "9453c7c392a63c262db43d72af63ac1a05b37d01c597878b94a746ff139a117f", "sec": 0.0}
+{"case": "P_2_2_0203", "card": true, "k": 4, "lazy": 0, "core": 54, "steps": 38, "hints": 119, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "2f869ae72a5362cd9290dd199936b8a9b6f026b2e1d273c4c19c862107c7baea", "sec": 0.0}
+{"case": "P_2_2_0211", "card": true, "k": 4, "lazy": 0, "core": 77, "steps": 24, "hints": 129, "lits": 32, "lrat_check": true, "cake": true, "core_sha": "c56edbc0fbd9d3cffeea5cc7f44d0821be6feda9670323fc10c1321b0cf1820e", "sec": 0.0}
+{"case": "P_2_2_0212", "card": true, "k": 4, "lazy": 0, "core": 85, "steps": 32, "hints": 148, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "5740fee8d6cd0cba0168d6a5cbbcf49f73fdf5cc2f66cb5c3aa3aec0b46f38e4", "sec": 0.0}
+{"case": "P_2_2_0222", "impossible": true}
+{"case": "P_2_2_0213", "card": true, "k": 4, "lazy": 0, "core": 91, "steps": 42, "hints": 190, "lits": 44, "lrat_check": true, "cake": true, "core_sha": "5e1e83daf721e8a8a0641ec498eb01a718ec3001bba685092936b28e0bf1c818", "sec": 0.0}
+{"case": "P_2_2_0223", "card": true, "k": 4, "lazy": 0, "core": 37, "steps": 30, "hints": 102, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "d23ec95753072c05727417c0ee7991739d311e8bf7229fe0c40d8527af0e59a6", "sec": 0.0}
+{"case": "P_2_2_0233", "card": true, "k": 4, "lazy": 0, "core": 54, "steps": 38, "hints": 119, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "d42a07f4668679a9a8f32f58a7a939cd888e6fe42e55b0fd0a55bbfd44d23275", "sec": 0.0}
+{"case": "P_2_2_0300", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 42, "hints": 134, "lits": 41, "lrat_check": true, "cake": true, "core_sha": "d0fc1c2ca2e92c79383d8d26a35405a37770302787abc5470703b59cb64e7580", "sec": 0.0}
+{"case": "P_2_2_0301", "card": true, "k": 4, "lazy": 0, "core": 125, "steps": 41, "hints": 260, "lits": 48, "lrat_check": true, "cake": true, "core_sha": "bd55fd660d10529d2c77f1a5fd772548c69c7e2d6aec505e997594ecfd4ab33c", "sec": 0.0}
+{"case": "P_2_2_0302", "card": true, "k": 4, "lazy": 0, "core": 46, "steps": 32, "hints": 110, "lits": 31, "lrat_check": true, "cake": true, "core_sha": "fe023493aad7c5546b15e75918faf1fe7b1bc36ce7003ca83a8ca1abc6517ab0", "sec": 0.0}
+{"case": "P_2_2_0303", "card": true, "k": 4, "lazy": 0, "core": 68, "steps": 37, "hints": 143, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "f0943e12ba8206c3ab89f0c42ebfc96719f241d08a404c37118b8ff9c64f12e5", "sec": 0.0}
+{"case": "P_2_2_0311", "card": true, "k": 4, "lazy": 0, "core": 124, "steps": 42, "hints": 312, "lits": 57, "lrat_check": true, "cake": true, "core_sha": "4de1615d8cb204f1ebadbf185bfc81c0b4343e2925abce29040265747060f817", "sec": 0.0}
+{"case": "P_2_2_0312", "card": true, "k": 4, "lazy": 0, "core": 104, "steps": 49, "hints": 242, "lits": 54, "lrat_check": true, "cake": true, "core_sha": "130db081419dedd1d41d17b73ffad38cb88c67716ca152506dc7176ce2de298c", "sec": 0.0}
+{"case": "P_2_2_0313", "card": true, "k": 4, "lazy": 0, "core": 76, "steps": 18, "hints": 148, "lits": 24, "lrat_check": true, "cake": true, "core_sha": "35231184bb6cdc9171af3f585c4390cf218f11399451b145c2077a77bcccc695", "sec": 0.0}
+{"case": "P_2_2_0322", "card": true, "k": 4, "lazy": 0, "core": 46, "steps": 32, "hints": 110, "lits": 31, "lrat_check": true, "cake": true, "core_sha": "bdec0d335d0b20766b162bc7a9a7b047ebec50a21a8fb36375c57ed635a079f1", "sec": 0.0}
+{"case": "P_2_2_0333", "impossible": true}
+{"case": "P_2_2_0323", "card": true, "k": 4, "lazy": 0, "core": 49, "steps": 37, "hints": 123, "lits": 36, "lrat_check": true, "cake": true, "core_sha": "b58e61f1bc4bd685a2f2207906f1775ff7ff647dc510559454eee0420d05c675", "sec": 0.0}
+{"case": "P_2_2_1000", "card": true, "k": 4, "lazy": 0, "core": 135, "steps": 43, "hints": 271, "lits": 59, "lrat_check": true, "cake": true, "core_sha": "341d00a6380e4426e1c8752db7a3f35764393e30746aa3e0f4c985fef97c391b", "sec": 0.0}
+{"case": "P_2_2_1001", "card": true, "k": 4, "lazy": 0, "core": 161, "steps": 40, "hints": 359, "lits": 94, "lrat_check": true, "cake": true, "core_sha": "ea3e02e1e804a16d91abb2e2452bc8d0219d9c3edb0ed903c86038db6ff74ac1", "sec": 0.0}
+{"case": "P_2_2_1002", "card": true, "k": 4, "lazy": 0, "core": 214, "steps": 68, "hints": 882, "lits": 177, "lrat_check": true, "cake": true, "core_sha": "8f7db592d94efd1b0f70a85b60635ec260ade03d1fbee2944db739f0367117dc", "sec": 0.0}
+{"case": "P_2_2_1011", "impossible": true}
+{"case": "P_2_2_1003", "card": true, "k": 4, "lazy": 0, "core": 114, "steps": 38, "hints": 269, "lits": 63, "lrat_check": true, "cake": true, "core_sha": "f28ffe9761a8edfcfa523d34f73dff2cc3c511394007726a0a8db98df4375c1b", "sec": 0.0}
+{"case": "P_2_2_1012", "card": true, "k": 4, "lazy": 0, "core": 180, "steps": 63, "hints": 754, "lits": 149, "lrat_check": true, "cake": true, "core_sha": "cc8464ab93274e4be7a52aada79e81aa2c3653678c815e244a9d066419b5bb88", "sec": 0.0}
+{"case": "P_2_2_1013", "card": true, "k": 4, "lazy": 0, "core": 181, "steps": 54, "hints": 435, "lits": 104, "lrat_check": true, "cake": true, "core_sha": "eab2dbaf4b02ab6cdd559fc85a9b9d64273845963f3773b31355feedbd2e839b", "sec": 0.0}
+{"case": "P_2_2_1022", "card": true, "k": 4, "lazy": 0, "core": 189, "steps": 67, "hints": 796, "lits": 146, "lrat_check": true, "cake": true, "core_sha": "1f32c0812996e316afc64d7476bf16792e96845f6ef5bffa802238c596f0c20e", "sec": 0.0}
+{"case": "P_2_2_1023", "card": true, "k": 4, "lazy": 0, "core": 142, "steps": 32, "hints": 310, "lits": 49, "lrat_check": true, "cake": true, "core_sha": "8e1e32bd766a80e8fc802716f6624ca8185966db03387f66c723df4dd8f74730", "sec": 0.0}
+{"case": "P_2_2_1033", "card": true, "k": 4, "lazy": 0, "core": 166, "steps": 41, "hints": 368, "lits": 74, "lrat_check": true, "cake": true, "core_sha": "7b47bc46c8575a222958bf2d925c8d26d0b85964c66ad2f68a4697ba8abdf7ea", "sec": 0.0}
+{"case": "P_2_2_1101", "impossible": true}
+{"case": "P_2_2_1100", "card": true, "k": 4, "lazy": 0, "core": 165, "steps": 55, "hints": 404, "lits": 110, "lrat_check": true, "cake": true, "core_sha": "b2050bb38890bdbd6759f70b827651f21fc35c0f7ffbed6e0312644a9cd98970", "sec": 0.0}
+{"case": "P_2_2_1102", "card": true, "k": 4, "lazy": 0, "core": 222, "steps": 90, "hints": 1017, "lits": 213, "lrat_check": true, "cake": true, "core_sha": "0c75bb893b1234185834390543895b4d7a365b2226d70aeb5d99e6636178dccd", "sec": 0.0}
+{"case": "P_2_2_1111", "impossible": true}
+{"case": "P_2_2_1112", "impossible": true}
+{"case": "P_2_2_1113", "impossible": true}
+{"case": "P_2_2_1103", "card": true, "k": 4, "lazy": 0, "core": 156, "steps": 54, "hints": 378, "lits": 88, "lrat_check": true, "cake": true, "core_sha": "22bf789d9d9f68dcaf111efe86ab6d5ecf0d253b649a3f36ad10c643ac28cece", "sec": 0.0}
+{"case": "P_2_2_1122", "card": true, "k": 4, "lazy": 0, "core": 220, "steps": 71, "hints": 764, "lits": 126, "lrat_check": true, "cake": true, "core_sha": "262057b178d150e75a9ca2783088e83e1c0de2c7d861cb23074aa1d22bc6dbea", "sec": 0.0}
+{"case": "P_2_2_1123", "card": true, "k": 4, "lazy": 0, "core": 265, "steps": 80, "hints": 969, "lits": 177, "lrat_check": true, "cake": true, "core_sha": "755bff80b2b3a66167e4c0301872ce5a4c3994ae0056081115655281bd0d38e7", "sec": 0.0}
+{"case": "P_2_2_1133", "card": true, "k": 4, "lazy": 0, "core": 139, "steps": 53, "hints": 387, "lits": 100, "lrat_check": true, "cake": true, "core_sha": "cd4f71b309efcd0aec8504325641f70014cbef2c9fd2dd6c2cbbe2ea8126fd59", "sec": 0.0}
+{"case": "P_2_2_1200", "card": true, "k": 4, "lazy": 0, "core": 146, "steps": 65, "hints": 314, "lits": 80, "lrat_check": true, "cake": true, "core_sha": "c7333ecc580c07ecb55bbb9bc9fcf1975fab457b24e6f1cc2863b8a4d707e5f3", "sec": 0.0}
+{"case": "P_2_2_1201", "card": true, "k": 4, "lazy": 0, "core": 159, "steps": 47, "hints": 638, "lits": 149, "lrat_check": true, "cake": true, "core_sha": "7279f4edaba1d5643c16710df3cac502a194ce231b3143d2e7be39e8d35a0d8a", "sec": 0.0}
+{"case": "P_2_2_1202", "card": true, "k": 4, "lazy": 0, "core": 160, "steps": 66, "hints": 812, "lits": 161, "lrat_check": true, "cake": true, "core_sha": "ba9eded53bed905947320a7db654813d52b19f3b5c1414c6282b09326ff58ae8", "sec": 0.0}
+{"case": "P_2_2_1211", "impossible": true}
+{"case": "P_2_2_1203", "card": true, "k": 4, "lazy": 0, "core": 134, "steps": 47, "hints": 341, "lits": 65, "lrat_check": true, "cake": true, "core_sha": "d50c9e043140b5a23af0be9e2757a0251bcf686c23337d077c7671f11a49b7fd", "sec": 0.0}
+{"case": "P_2_2_1212", "card": true, "k": 4, "lazy": 0, "core": 141, "steps": 72, "hints": 719, "lits": 144, "lrat_check": true, "cake": true, "core_sha": "fe1b25441f8520b997fd5ab62ec9b8bf2f0ab285fc1e4e82174c93405ce448b2", "sec": 0.0}
+{"case": "P_2_2_1222", "impossible": true}
+{"case": "P_2_2_1213", "card": true, "k": 4, "lazy": 0, "core": 144, "steps": 52, "hints": 413, "lits": 81, "lrat_check": true, "cake": true, "core_sha": "bed869b88ed76118e24e5e409b23d98a84132abacd43bf648ceae2b20993c9f2", "sec": 0.0}
+{"case": "P_2_2_1223", "card": true, "k": 4, "lazy": 0, "core": 159, "steps": 57, "hints": 491, "lits": 95, "lrat_check": true, "cake": true, "core_sha": "70b016c7845e62c5c73600758ce9616c3742792593fa6d9220ee093294f9dc49", "sec": 0.0}
+{"case": "P_2_2_1233", "card": true, "k": 4, "lazy": 0, "core": 175, "steps": 72, "hints": 715, "lits": 179, "lrat_check": true, "cake": true, "core_sha": "a552b67c9c27d069dfc666838d9c7b723d0d735d2a4f20801c74cad88c5114f3", "sec": 0.0}
+{"case": "P_2_2_1300", "card": true, "k": 4, "lazy": 0, "core": 138, "steps": 48, "hints": 366, "lits": 94, "lrat_check": true, "cake": true, "core_sha": "5967a0d67282c0907424ef00f2e11a93df14df70c0b655697d77767c0b3cf54e", "sec": 0.0}
+{"case": "P_2_2_1301", "card": true, "k": 4, "lazy": 0, "core": 167, "steps": 66, "hints": 378, "lits": 103, "lrat_check": true, "cake": true, "core_sha": "205ad58f64ccb55511dc83da8dcb412c538820606667c350d85f804dbe933b3c", "sec": 0.0}
+{"case": "P_2_2_1302", "card": true, "k": 4, "lazy": 0, "core": 159, "steps": 64, "hints": 432, "lits": 87, "lrat_check": true, "cake": true, "core_sha": "64094848ea5bbb72609cd20413f12aab7f3bbe886a1417abac3bab11ac7f88f1", "sec": 0.0}
+{"case": "P_2_2_1311", "impossible": true}
+{"case": "P_2_2_1303", "card": true, "k": 4, "lazy": 0, "core": 158, "steps": 60, "hints": 450, "lits": 107, "lrat_check": true, "cake": true, "core_sha": "41b41690d4c1a315f0999740dc0e81026a15981b1ab838fe4cea8be625480325", "sec": 0.0}
+{"case": "P_2_2_1312", "card": true, "k": 4, "lazy": 0, "core": 150, "steps": 48, "hints": 361, "lits": 68, "lrat_check": true, "cake": true, "core_sha": "e9a08571154849fffb248d7f5cd74e04cc73e4e0f6a575b586114d5a34b541ec", "sec": 0.0}
+{"case": "P_2_2_1313", "card": true, "k": 4, "lazy": 0, "core": 193, "steps": 63, "hints": 572, "lits": 143, "lrat_check": true, "cake": true, "core_sha": "d684f0cd121e018c7a154bb887088d675d25879314e6d081d0bde2eb1d1cc210", "sec": 0.0}
+{"case": "P_2_2_1322", "card": true, "k": 4, "lazy": 0, "core": 154, "steps": 51, "hints": 420, "lits": 65, "lrat_check": true, "cake": true, "core_sha": "9a7bf58dc7828a4dda8cafe687a1c850250a2c62cd79d2453bc97fb821aba829", "sec": 0.0}
+{"case": "P_2_2_1333", "impossible": true}
+{"case": "P_2_2_1323", "card": true, "k": 4, "lazy": 0, "core": 154, "steps": 67, "hints": 477, "lits": 122, "lrat_check": true, "cake": true, "core_sha": "69f7c940e4d37a0838362124d336083d911aa525ef6f733448c46ec9c4ee6705", "sec": 0.0}
+{"case": "P_2_2_2000", "card": true, "k": 4, "lazy": 0, "core": 84, "steps": 34, "hints": 156, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "b53519cb3b7a05800a750ddf645cd2ac0d917a53b4cdb1f4fd30726a8c89c0ec", "sec": 0.0}
+{"case": "P_2_2_2001", "card": true, "k": 4, "lazy": 0, "core": 79, "steps": 22, "hints": 146, "lits": 26, "lrat_check": true, "cake": true, "core_sha": "4b1530606bac5829e872350ac72a05e4ef2ed0571cefc3ee46b3d638f467e174", "sec": 0.0}
+{"case": "P_2_2_2002", "card": true, "k": 4, "lazy": 0, "core": 37, "steps": 30, "hints": 102, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "14c56327171fa5d8cb0892d359db001900c3ce58c69ad4165e829ad3ef96666a", "sec": 0.0}
+{"case": "P_2_2_2003", "card": true, "k": 4, "lazy": 0, "core": 86, "steps": 40, "hints": 177, "lits": 39, "lrat_check": true, "cake": true, "core_sha": "6ddeb5bb1c50fa27bfd31806bbaa36b8a94b698530d8dae6d02679a47abecbad", "sec": 0.0}
+{"case": "P_2_2_2011", "card": true, "k": 4, "lazy": 0, "core": 77, "steps": 24, "hints": 129, "lits": 32, "lrat_check": true, "cake": true, "core_sha": "0ac050a477f40b7af2f6430b87bf1e10a37c2d4a384769fbbe8b43579fc5944c", "sec": 0.0}
+{"case": "P_2_2_2012", "card": true, "k": 4, "lazy": 0, "core": 82, "steps": 39, "hints": 171, "lits": 45, "lrat_check": true, "cake": true, "core_sha": "ff8f4e5cdf82a95fc6f64c605b98bcb4b795bae16416558530fe6c79a791248f", "sec": 0.0}
+{"case": "P_2_2_2022", "impossible": true}
+{"case": "P_2_2_2013", "card": true, "k": 4, "lazy": 0, "core": 82, "steps": 31, "hints": 166, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "5ea41272f021d000756505ff438e5f38090248c24ca13fe457d4545b82657c13", "sec": 0.0}
+{"case": "P_2_2_2023", "card": true, "k": 4, "lazy": 0, "core": 37, "steps": 30, "hints": 102, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "5fd7557bd69f8d26591b9481164814b4567541defad32056b2b9a6f40023a790", "sec": 0.0}
+{"case": "P_2_2_2033", "card": true, "k": 4, "lazy": 0, "core": 83, "steps": 41, "hints": 178, "lits": 40, "lrat_check": true, "cake": true, "core_sha": "0e4b9df1b154e4f46be19a32a7c0aa4a69a73420f19f2544ca4955f0a617fc65", "sec": 0.0}
+{"case": "P_2_2_2100", "card": true, "k": 4, "lazy": 0, "core": 109, "steps": 26, "hints": 202, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "70f26305ab77368e9b69f573e3a933c681063ea102f4b53736c6c6a0e656a069", "sec": 0.0}
+{"case": "P_2_2_2101", "card": true, "k": 4, "lazy": 0, "core": 143, "steps": 42, "hints": 473, "lits": 89, "lrat_check": true, "cake": true, "core_sha": "8a7b8bbd52a9d2bbeac851e59e078a93d512a5c17e46465f54f4dff5ed75421f", "sec": 0.0}
+{"case": "P_2_2_2102", "card": true, "k": 4, "lazy": 0, "core": 120, "steps": 45, "hints": 258, "lits": 59, "lrat_check": true, "cake": true, "core_sha": "1483db277746efbed6c4e3e80eea0cadb999b0f113eddeae6326146b97d897df", "sec": 0.0}
+{"case": "P_2_2_2111", "impossible": true}
+{"case": "P_2_2_2103", "card": true, "k": 4, "lazy": 0, "core": 110, "steps": 44, "hints": 252, "lits": 58, "lrat_check": true, "cake": true, "core_sha": "0c68fbda19e8d8fe72fc1e1b795313ebde299452943f3f058a1a11438a7c36db", "sec": 0.0}
+{"case": "P_2_2_2112", "card": true, "k": 4, "lazy": 0, "core": 145, "steps": 67, "hints": 379, "lits": 98, "lrat_check": true, "cake": true, "core_sha": "42f328c553b11029b7b37e86c2ecf7a33a4b8739f3e2fb5c04e688a3ec27bc12", "sec": 0.0}
+{"case": "P_2_2_2122", "impossible": true}
+{"case": "P_2_2_2113", "card": true, "k": 4, "lazy": 0, "core": 124, "steps": 49, "hints": 283, "lits": 56, "lrat_check": true, "cake": true, "core_sha": "e5c4e1ac755f345b1dd182ad79ee6af30424474e6fd9dbcfd6796a20acc8e96e", "sec": 0.0}
+{"case": "P_2_2_2123", "card": true, "k": 4, "lazy": 0, "core": 130, "steps": 31, "hints": 283, "lits": 40, "lrat_check": true, "cake": true, "core_sha": "a2cbdea69249039b3da4e14ec85cb3dabb925b8fc6e2872c54fb688d274743c3", "sec": 0.0}
+{"case": "P_2_2_2133", "card": true, "k": 4, "lazy": 0, "core": 109, "steps": 41, "hints": 231, "lits": 48, "lrat_check": true, "cake": true, "core_sha": "c33b5eff4ea15b7396c61fdb8c230671d6776fc7ae3c9bef24d2ab332976f566", "sec": 0.0}
+{"case": "P_2_2_2200", "card": true, "k": 4, "lazy": 0, "core": 45, "steps": 30, "hints": 126, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "1687ea5ad92a43c068fb9f856b9765def9b171a7a270f4f5192b9c710b1690b5", "sec": 0.0}
+{"case": "P_2_2_2202", "impossible": true}
+{"case": "P_2_2_2201", "card": true, "k": 4, "lazy": 0, "core": 85, "steps": 39, "hints": 174, "lits": 45, "lrat_check": true, "cake": true, "core_sha": "ac761ae80f24ca724866c9735cf1f5599b8f7aea412f0942e0ca16b811fc33ad", "sec": 0.0}
+{"case": "P_2_2_2203", "card": true, "k": 4, "lazy": 0, "core": 45, "steps": 30, "hints": 126, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "c0b30d87456b0adb5a701931669e4380ac4e383dec1dd76af20c04c882501ab7", "sec": 0.0}
+{"case": "P_2_2_2212", "impossible": true}
+{"case": "P_2_2_2211", "card": true, "k": 4, "lazy": 0, "core": 93, "steps": 31, "hints": 191, "lits": 51, "lrat_check": true, "cake": true, "core_sha": "5d168114d04eb63776bde15b136ae830122c48be63794177698bf5b64881b5f0", "sec": 0.0}
+{"case": "P_2_2_2222", "impossible": true}
+{"case": "P_2_2_2223", "impossible": true}
+{"case": "P_2_2_2213", "card": true, "k": 4, "lazy": 0, "core": 109, "steps": 31, "hints": 245, "lits": 40, "lrat_check": true, "cake": true, "core_sha": "b5040410f4089e949989e8b481f2d01a9490676a8fc28f90c74232c94cd083dc", "sec": 0.0}
+{"case": "P_2_2_2233", "card": true, "k": 4, "lazy": 0, "core": 43, "steps": 26, "hints": 98, "lits": 25, "lrat_check": true, "cake": true, "core_sha": "ba753fb8df3c758d86fe7f10c3ea305cbdbab357f1dc9765de7ef7d2e1423d10", "sec": 0.0}
+{"case": "P_2_2_2300", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 30, "hints": 127, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "5857f17a230117a189e2cb34bf7448097b7338125a1854f93e2c2ba293a803ad", "sec": 0.0}
+{"case": "P_2_2_2301", "card": true, "k": 4, "lazy": 0, "core": 91, "steps": 40, "hints": 187, "lits": 43, "lrat_check": true, "cake": true, "core_sha": "3a876e5276a15188141146fa390f3647330cd631505c57937280f9076554ca3d", "sec": 0.0}
+{"case": "P_2_2_2302", "card": true, "k": 4, "lazy": 0, "core": 45, "steps": 30, "hints": 126, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "0d2411b6d05745d8a73218c31d79182fc595658d2e4c0568f5284823b7f614b7", "sec": 0.0}
+{"case": "P_2_2_2303", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 30, "hints": 127, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "d3320c882f1e7d162e087b036977ae5dd5ee2551ea3f308c52e1fe763631b29d", "sec": 0.0}
+{"case": "P_2_2_2311", "card": true, "k": 4, "lazy": 0, "core": 100, "steps": 25, "hints": 213, "lits": 34, "lrat_check": true, "cake": true, "core_sha": "9a5b457a2638c93b7860095289e8d01fe1b4e49fb67907a69f5d18b56a91a806", "sec": 0.0}
+{"case": "P_2_2_2312", "card": true, "k": 4, "lazy": 0, "core": 111, "steps": 42, "hints": 364, "lits": 65, "lrat_check": true, "cake": true, "core_sha": "d52451aad68bd9be810ad87dcd0c1c967189987a387916fc36e214a09c2a88b6", "sec": 0.0}
+{"case": "P_2_2_2322", "impossible": true}
+{"case": "P_2_2_2313", "card": true, "k": 4, "lazy": 0, "core": 81, "steps": 36, "hints": 180, "lits": 41, "lrat_check": true, "cake": true, "core_sha": "69b7c6bb5e58df05a3169455b29964a216cc36425c18ad9d721cc93cc2365c33", "sec": 0.0}
+{"case": "P_2_2_2333", "impossible": true}
+{"case": "P_2_2_2323", "card": true, "k": 4, "lazy": 0, "core": 43, "steps": 26, "hints": 98, "lits": 25, "lrat_check": true, "cake": true, "core_sha": "5fb2ba90bcce6b8ad7923d2d92967958c6d6e472c7693b267caffd8b289eb3a3", "sec": 0.0}
+{"case": "P_2_2_3000", "card": true, "k": 4, "lazy": 0, "core": 85, "steps": 43, "hints": 177, "lits": 42, "lrat_check": true, "cake": true, "core_sha": "416873fee67aaefbbdec5d6a19fadb02a40da597f26b1c5d372dfbd139339fff", "sec": 0.0}
+{"case": "P_2_2_3001", "card": true, "k": 4, "lazy": 0, "core": 111, "steps": 44, "hints": 205, "lits": 47, "lrat_check": true, "cake": true, "core_sha": "76da4d328a03399681223a2dc0deb0c0f4809940f523e0140e8247925135bc97", "sec": 0.0}
+{"case": "P_2_2_3002", "card": true, "k": 4, "lazy": 0, "core": 79, "steps": 37, "hints": 171, "lits": 36, "lrat_check": true, "cake": true, "core_sha": "ae7bda14e723b16e372c0888d23ae90789e91221512f8caf4a71c6dc5d7bdf4d", "sec": 0.0}
+{"case": "P_2_2_3003", "card": true, "k": 4, "lazy": 0, "core": 86, "steps": 40, "hints": 175, "lits": 39, "lrat_check": true, "cake": true, "core_sha": "a548e94e5a9393184884e86a0242c2ac34c1ae61c506e2f12ee477c0818bd995", "sec": 0.0}
+{"case": "P_2_2_3011", "card": true, "k": 4, "lazy": 0, "core": 83, "steps": 42, "hints": 230, "lits": 47, "lrat_check": true, "cake": true, "core_sha": "d58ee7188ffc433181bb9d34baf82c17471c5dc5e8db377e253888c2e602446f", "sec": 0.0}
+{"case": "P_2_2_3012", "card": true, "k": 4, "lazy": 0, "core": 78, "steps": 30, "hints": 164, "lits": 32, "lrat_check": true, "cake": true, "core_sha": "efc0fd22fc3d06d432d5005576e5ac1ead58eee9dcda3b9b4b23f3545ced049f", "sec": 0.0}
+{"case": "P_2_2_3013", "card": true, "k": 4, "lazy": 0, "core": 109, "steps": 42, "hints": 364, "lits": 69, "lrat_check": true, "cake": true, "core_sha": "9b73e11a64ce1b14e6f210d805390845ecda51d938b47b6cb90f0d0cb521fa46", "sec": 0.0}
+{"case": "P_2_2_3022", "card": true, "k": 4, "lazy": 0, "core": 72, "steps": 44, "hints": 181, "lits": 43, "lrat_check": true, "cake": true, "core_sha": "296b1e40362bcbee342d6ee93fc5edc9dabcd365c4f7b3cfa79b7adc59989add", "sec": 0.0}
+{"case": "P_2_2_3033", "impossible": true}
+{"case": "P_2_2_3023", "card": true, "k": 4, "lazy": 0, "core": 72, "steps": 37, "hints": 170, "lits": 36, "lrat_check": true, "cake": true, "core_sha": "cd096445040e9906a4676e9a1e06aa24dbca4f1921dac3b5b7c9896d7e1dc461", "sec": 0.0}
+{"case": "P_2_2_3100", "card": true, "k": 4, "lazy": 0, "core": 129, "steps": 50, "hints": 304, "lits": 60, "lrat_check": true, "cake": true, "core_sha": "c00f5852d11aa9fdf0c729aa46f3de9efdea6f58c863df66f85031ea94f5c08e", "sec": 0.0}
+{"case": "P_2_2_3101", "card": true, "k": 4, "lazy": 0, "core": 110, "steps": 39, "hints": 279, "lits": 73, "lrat_check": true, "cake": true, "core_sha": "d1fe55eaddd7e4316e355857f3bd41ddcff3249b819979ae182f74a3527c5fa4", "sec": 0.0}
+{"case": "P_2_2_3102", "card": true, "k": 4, "lazy": 0, "core": 152, "steps": 54, "hints": 432, "lits": 89, "lrat_check": true, "cake": true, "core_sha": "fdbf85bf231cd82ad58f388f2d927b0b4399f57d132da57cc20ed1456585ec4f", "sec": 0.0}
+{"case": "P_2_2_3111", "impossible": true}
+{"case": "P_2_2_3103", "card": true, "k": 4, "lazy": 0, "core": 123, "steps": 43, "hints": 304, "lits": 57, "lrat_check": true, "cake": true, "core_sha": "e548780496ba0eaa8d4753bfd5e9929aa5db4f40ce972af56116c6d5a162fe94", "sec": 0.0}
+{"case": "P_2_2_3112", "card": true, "k": 4, "lazy": 0, "core": 135, "steps": 47, "hints": 321, "lits": 65, "lrat_check": true, "cake": true, "core_sha": "d3d7ab9f9abb89e12a6728e50667772bf79330fdcfac05518d986d04531e912a", "sec": 0.0}
+{"case": "P_2_2_3122", "card": true, "k": 4, "lazy": 0, "core": 119, "steps": 37, "hints": 256, "lits": 43, "lrat_check": true, "cake": true, "core_sha": "d6112d0210d8d192c86bc55bbc66df9f868e727891bfb9cbe45ec039b9de7a9a", "sec": 0.0}
+{"case": "P_2_2_3113", "card": true, "k": 4, "lazy": 0, "core": 156, "steps": 64, "hints": 569, "lits": 132, "lrat_check": true, "cake": true, "core_sha": "3f7c3df6dcb85141ab34a17402bc00542410188f44fdd07bd58f1b36f7d68f26", "sec": 0.0}
+{"case": "P_2_2_3133", "impossible": true}
+{"case": "P_2_2_3200", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 30, "hints": 127, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "b95c77e654610167c01bdfd8bd36888ad921965f094ae791ccc800ad5d48f08b", "sec": 0.0}
+{"case": "P_2_2_3123", "card": true, "k": 4, "lazy": 0, "core": 117, "steps": 34, "hints": 265, "lits": 54, "lrat_check": true, "cake": true, "core_sha": "400ff0c9e28acec2bf809c2be98a7750a5ac86dfb4e828e6fdb65729829e7aea", "sec": 0.0}
+{"case": "P_2_2_3202", "card": true, "k": 4, "lazy": 0, "core": 45, "steps": 30, "hints": 126, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "5e12832d053f6b7fa0746b4e091b3b66a8bce976146844e4b90d8086550743ff", "sec": 0.0}
+{"case": "P_2_2_3201", "card": true, "k": 4, "lazy": 0, "core": 87, "steps": 30, "hints": 173, "lits": 32, "lrat_check": true, "cake": true, "core_sha": "e5d304b8e67a255785e5930f77231df151ed6e6ca4ad59c7376efa985cd2f255", "sec": 0.0}
+{"case": "P_2_2_3203", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 30, "hints": 127, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "e147e01b3f3cf8ba871dda9f3084300f63bad122018daeb4af912287f931f380", "sec": 0.0}
+{"case": "P_2_2_3211", "card": true, "k": 4, "lazy": 0, "core": 110, "steps": 33, "hints": 210, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "8af32491f6059af049f2ec8d005eeb217d46d157dc67f70a80fde93bf1e3bb08", "sec": 0.0}
+{"case": "P_2_2_3212", "card": true, "k": 4, "lazy": 0, "core": 88, "steps": 36, "hints": 197, "lits": 39, "lrat_check": true, "cake": true, "core_sha": "a24ab634b055c9027f70a99c85c99cd5065e9f78f470e41c1bc69afbfe803e13", "sec": 0.0}
+{"case": "P_2_2_3222", "impossible": true}
+{"case": "P_2_2_3213", "card": true, "k": 4, "lazy": 0, "core": 81, "steps": 36, "hints": 180, "lits": 41, "lrat_check": true, "cake": true, "core_sha": "1c1ab853553174c9ca7f8b90fb13e8401633f7aa3a0490e1dfa81923c9085a0d", "sec": 0.0}
+{"case": "P_2_2_3233", "impossible": true}
+{"case": "P_2_2_3300", "card": true, "k": 4, "lazy": 0, "core": 66, "steps": 27, "hints": 124, "lits": 26, "lrat_check": true, "cake": true, "core_sha": "08687a87acfc333c5f7b67c375a783fa62e6d8ee26f06271d42287fe616ad7f5", "sec": 0.0}
+{"case": "P_2_2_3223", "card": true, "k": 4, "lazy": 0, "core": 43, "steps": 26, "hints": 98, "lits": 25, "lrat_check": true, "cake": true, "core_sha": "b4c0aafd03b09c1c27f1100e32e0db05eb24277d48add923a2b29c9395a0716c", "sec": 0.0}
+{"case": "P_2_2_3301", "card": true, "k": 4, "lazy": 0, "core": 111, "steps": 41, "hints": 243, "lits": 51, "lrat_check": true, "cake": true, "core_sha": "d2839f043d4a183dbe0cf884a8c3fc269cac361622094df3eadce298bce30b2e", "sec": 0.0}
+{"case": "P_2_2_3303", "impossible": true}
+{"case": "P_2_2_3302", "card": true, "k": 4, "lazy": 0, "core": 57, "steps": 30, "hints": 127, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "5dfdadad21f6180cadcbc0f4bfd22dfa60f191c7360838089612299f698aae53", "sec": 0.0}
+{"case": "P_2_2_3312", "card": true, "k": 4, "lazy": 0, "core": 84, "steps": 25, "hints": 212, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "6fc2c2e74d4e40d30f8fbb5ca332b194c71add9d9faef767b79574fcd9814e58", "sec": 0.0}
+{"case": "P_2_2_3313", "impossible": true}
+{"case": "P_2_2_3311", "card": true, "k": 4, "lazy": 0, "core": 86, "steps": 44, "hints": 267, "lits": 55, "lrat_check": true, "cake": true, "core_sha": "b1e7aa3d717433be3a6eb1567739766a8caaddf1807c5df1204c22f2928d581f", "sec": 0.0}
+{"case": "P_2_2_3323", "impossible": true}
+{"case": "P_2_2_3333", "impossible": true}
+{"case": "P_2_1_0000", "impossible": true}
+{"case": "P_2_2_3322", "card": true, "k": 4, "lazy": 0, "core": 43, "steps": 26, "hints": 98, "lits": 25, "lrat_check": true, "cake": true, "core_sha": "f6a7b14fcc1b78b8e1672b7c750201432ddaee374e05d4f679ae97b0bfa87a36", "sec": 0.0}
+{"case": "P_2_1_0001", "card": true, "k": 4, "lazy": 0, "core": 85, "steps": 31, "hints": 137, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "86093eb1caf620580ec0d17045b0c12161d4a64239e6277d1c7283661e25d3d0", "sec": 0.0}
+{"case": "P_2_1_0002", "card": true, "k": 4, "lazy": 0, "core": 59, "steps": 41, "hints": 125, "lits": 40, "lrat_check": true, "cake": true, "core_sha": "f0b6971d5b561bb03a83215aea1445407df4f399eb1c41d47de79d299c31cca0", "sec": 0.0}
+{"case": "P_2_1_0011", "card": true, "k": 4, "lazy": 0, "core": 70, "steps": 35, "hints": 125, "lits": 39, "lrat_check": true, "cake": true, "core_sha": "5cc79682e54ef9477d43625cc718ad068d5b6023c27a82c06e049862e869c979", "sec": 0.0}
+{"case": "P_2_1_0012", "card": true, "k": 4, "lazy": 0, "core": 78, "steps": 29, "hints": 133, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "af1f6f0e5cb547f638919b9ea94ac123abde447463ee3338ab695dc5543addc9", "sec": 0.0}
+{"case": "P_2_1_0022", "card": true, "k": 4, "lazy": 0, "core": 47, "steps": 31, "hints": 101, "lits": 30, "lrat_check": true, "cake": true, "core_sha": "1c2fc9c9e3bf2ec65b9ab47f13851b52b0af1c43dda4d63cde8d64c0ffe9a281", "sec": 0.0}
+{"case": "P_2_1_0023", "card": true, "k": 4, "lazy": 0, "core": 48, "steps": 31, "hints": 95, "lits": 30, "lrat_check": true, "cake": true, "core_sha": "50ad0f1650da2cbabbb75149a1c51727bf7e5f98fc00871e294775cee5055fd3", "sec": 0.0}
+{"case": "P_2_1_0100", "card": true, "k": 4, "lazy": 0, "core": 106, "steps": 51, "hints": 260, "lits": 79, "lrat_check": true, "cake": true, "core_sha": "43512f3978ed68c31d273dcb2476c931ad2d6e4708650ee41416739c13d87e4d", "sec": 0.0}
+{"case": "P_2_1_0101", "card": true, "k": 4, "lazy": 0, "core": 76, "steps": 35, "hints": 144, "lits": 45, "lrat_check": true, "cake": true, "core_sha": "87fe92a1d3b1f5f09adf456087f898999b65ae31b3cbd81a58da1244a43ce154", "sec": 0.0}
+{"case": "P_2_1_0111", "impossible": true}
+{"case": "P_2_1_0102", "card": true, "k": 4, "lazy": 0, "core": 110, "steps": 49, "hints": 273, "lits": 79, "lrat_check": true, "cake": true, "core_sha": "b564b2f3dcca14038d912129bcc6730d7abd26668fa861776913fa876c3b0946", "sec": 0.0}
+{"case": "P_2_1_0112", "card": true, "k": 4, "lazy": 0, "core": 83, "steps": 49, "hints": 169, "lits": 55, "lrat_check": true, "cake": true, "core_sha": "4ed14fc623cebd0995f0e0818eb6c8f39a7b53d66c66963e002620f53073e552", "sec": 0.0}
+{"case": "P_2_1_0122", "card": true, "k": 4, "lazy": 0, "core": 88, "steps": 33, "hints": 148, "lits": 39, "lrat_check": true, "cake": true, "core_sha": "5182013fe56c57046baa02c3386369d3f86469d4c33bbe1543425bdc99ff293f", "sec": 0.0}
+{"case": "P_2_1_0123", "card": true, "k": 4, "lazy": 0, "core": 91, "steps": 37, "hints": 211, "lits": 47, "lrat_check": true, "cake": true, "core_sha": "8816467f2a8639e5b2d3d77a7c89eba025c9c28ca195ebe39deaaf91e6004d43", "sec": 0.0}
+{"case": "P_2_1_0200", "card": true, "k": 4, "lazy": 0, "core": 81, "steps": 44, "hints": 164, "lits": 44, "lrat_check": true, "cake": true, "core_sha": "a4f50babe9b8d9cf5b0e16a0e0b0623c87a82abfa74e9b35bb7c9cdd9168e8ea", "sec": 0.0}
+{"case": "P_2_1_0201", "card": true, "k": 4, "lazy": 0, "core": 78, "steps": 29, "hints": 133, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "c47411497aa9402cff8044786bf33769162beb6351be871dcc1b300287519ca6", "sec": 0.0}
+{"case": "P_2_1_0202", "card": true, "k": 4, "lazy": 0, "core": 46, "steps": 35, "hints": 117, "lits": 34, "lrat_check": true, "cake": true, "core_sha": "62a78ad61dabc39f9f6c359666b5072e44785b49956e9220f9915cbc1c18d5f2", "sec": 0.0}
+{"case": "P_2_1_0203", "card": true, "k": 4, "lazy": 0, "core": 40, "steps": 28, "hints": 90, "lits": 27, "lrat_check": true, "cake": true, "core_sha": "730f17caa62f74e0d7df05a25202265431c7e21ce11d5c7df955b408eddbe559", "sec": 0.0}
+{"case": "P_2_1_0211", "card": true, "k": 4, "lazy": 0, "core": 80, "steps": 34, "hints": 176, "lits": 47, "lrat_check": true, "cake": true, "core_sha": "efe2da41449d3ed691748911e35e0bb01edcd9b004b52971f7f971a63ff5e591", "sec": 0.0}
+{"case": "P_2_1_0212", "card": true, "k": 4, "lazy": 0, "core": 80, "steps": 41, "hints": 150, "lits": 46, "lrat_check": true, "cake": true, "core_sha": "7e8f4475c46f6939606d67791e43c1a731387acf7fbc3b55f84079946604a176", "sec": 0.0}
+{"case": "P_2_1_0222", "impossible": true}
+{"case": "P_2_1_0213", "card": true, "k": 4, "lazy": 0, "core": 86, "steps": 38, "hints": 193, "lits": 42, "lrat_check": true, "cake": true, "core_sha": "fd57ac24a985c589adabe348a847d4d7976559c8af88ae55f832b07e6e3cc8e8", "sec": 0.0}
+{"case": "P_2_1_0223", "card": true, "k": 4, "lazy": 0, "core": 48, "steps": 36, "hints": 118, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "be466fca6af0741dd4309b28abeb19b6a50c4596767b3638a20352b9d93e8fa0", "sec": 0.0}
+{"case": "P_2_1_0233", "card": true, "k": 4, "lazy": 0, "core": 40, "steps": 28, "hints": 90, "lits": 27, "lrat_check": true, "cake": true, "core_sha": "f27aaf88be68023214faeeca8dcdf9bcf3a032c86a8b4909eecd3119f3b57d39", "sec": 0.0}
+{"case": "P_2_1_1000", "card": true, "k": 4, "lazy": 0, "core": 97, "steps": 45, "hints": 190, "lits": 48, "lrat_check": true, "cake": true, "core_sha": "9b23dbb96192c990b15af52202c2212ae85cee955fbe456fbc38eebb42e5899c", "sec": 0.1}
+{"case": "P_2_1_1001", "card": true, "k": 4, "lazy": 0, "core": 111, "steps": 55, "hints": 241, "lits": 64, "lrat_check": true, "cake": true, "core_sha": "e5ff60a7bd2affefa5646672b62863c21372d7d9b618e5dd2f413114e9f476ab", "sec": 0.1}
+{"case": "P_2_1_1011", "impossible": true}
+{"case": "P_2_1_1002", "card": true, "k": 4, "lazy": 0, "core": 104, "steps": 42, "hints": 226, "lits": 46, "lrat_check": true, "cake": true, "core_sha": "18885dd31934e8abeb85f1ffb86ca5e4f419bedb0af31dfca74cbe042b67f71a", "sec": 0.0}
+{"case": "P_2_1_1012", "card": true, "k": 4, "lazy": 0, "core": 134, "steps": 50, "hints": 320, "lits": 74, "lrat_check": true, "cake": true, "core_sha": "539054c657ec77c1b5f87fb7f7708cd506cc8872ac981a022ece0d6ebf8a4751", "sec": 0.0}
+{"case": "P_2_1_1022", "card": true, "k": 4, "lazy": 0, "core": 130, "steps": 55, "hints": 291, "lits": 64, "lrat_check": true, "cake": true, "core_sha": "4b2b6721726d8a91d3d37edad1176ac5550d4fba40f66f5d6b7951858c002ac6", "sec": 0.0}
+{"case": "P_2_1_1023", "card": true, "k": 4, "lazy": 0, "core": 166, "steps": 73, "hints": 604, "lits": 144, "lrat_check": true, "cake": true, "core_sha": "db83ab486f0ad595d1e39ed568fa24d57c49637bdc61651e2ee8e2cb6d7ec97d", "sec": 0.0}
+{"case": "P_2_1_1101", "impossible": true}
+{"case": "P_2_1_1100", "card": true, "k": 4, "lazy": 0, "core": 114, "steps": 40, "hints": 230, "lits": 61, "lrat_check": true, "cake": true, "core_sha": "1c24a71f4940a791fd9492f93b8eae21a27a9c31ce0320054b996e60ee4fff73", "sec": 0.0}
+{"case": "P_2_1_1111", "impossible": true}
+{"case": "P_2_1_1112", "impossible": true}
+{"case": "P_2_1_1102", "card": true, "k": 4, "lazy": 0, "core": 147, "steps": 57, "hints": 374, "lits": 90, "lrat_check": true, "cake": true, "core_sha": "b12ce7034ce28fca4f63cc76e3da4b9787a46e1d017213a6da9a03bec4cde690", "sec": 0.0}
+{"case": "P_2_1_1122", "card": true, "k": 4, "lazy": 0, "core": 175, "steps": 69, "hints": 484, "lits": 111, "lrat_check": true, "cake": true, "core_sha": "413bca74e64f025ee65c78e727e394caaceafc8c1555705cdfabce379bcc90e7", "sec": 0.0}
+{"case": "P_2_1_1123", "card": true, "k": 4, "lazy": 0, "core": 210, "steps": 92, "hints": 961, "lits": 239, "lrat_check": true, "cake": true, "core_sha": "027dce7e5a4ea58e433126df4b85205d58e31a0ace165a1d551d81f147fa63bc", "sec": 0.0}
+{"case": "P_2_1_1200", "card": true, "k": 4, "lazy": 0, "core": 103, "steps": 49, "hints": 273, "lits": 55, "lrat_check": true, "cake": true, "core_sha": "1565e41abf451527b7e209351a699f0196577c1a3a46d34583936656ef93fb97", "sec": 0.0}
+{"case": "P_2_1_1201", "card": true, "k": 4, "lazy": 0, "core": 102, "steps": 42, "hints": 193, "lits": 56, "lrat_check": true, "cake": true, "core_sha": "8e39565959dd5e7e58f0120601e027a42f0e48b6e2f4f6ffcaed87f6561842ce", "sec": 0.0}
+{"case": "P_2_1_1202", "card": true, "k": 4, "lazy": 0, "core": 146, "steps": 67, "hints": 423, "lits": 91, "lrat_check": true, "cake": true, "core_sha": "38bef5d83609066bf233085b4ba2786343cf0a3d0aa28bc2d739421173ed9153", "sec": 0.0}
+{"case": "P_2_1_1211", "impossible": true}
+{"case": "P_2_1_1203", "card": true, "k": 4, "lazy": 0, "core": 184, "steps": 65, "hints": 581, "lits": 129, "lrat_check": true, "cake": true, "core_sha": "2204b4a324bba80d20ce44164cad35f8547a36e5a345d2b9fae05c887f1d8763", "sec": 0.0}
+{"case": "P_2_1_1212", "card": true, "k": 4, "lazy": 0, "core": 103, "steps": 30, "hints": 163, "lits": 50, "lrat_check": true, "cake": true, "core_sha": "fd03b845c8b9f6bd7f9de4932d880aa0563ea0d19b0f7ae76276edab7bd05f30", "sec": 0.0}
+{"case": "P_2_1_1222", "impossible": true}
+{"case": "P_2_1_1213", "card": true, "k": 4, "lazy": 0, "core": 137, "steps": 33, "hints": 273, "lits": 54, "lrat_check": true, "cake": true, "core_sha": "ffd2dac4e2ee3574ed3cf798a5081e710fa97bd531d0e8ddbe3229186bc7f388", "sec": 0.0}
+{"case": "P_2_1_1223", "card": true, "k": 4, "lazy": 0, "core": 181, "steps": 85, "hints": 694, "lits": 147, "lrat_check": true, "cake": true, "core_sha": "285b889083e11472f95e54fc90cd6007262918f81cf944d73c91e279d95ef952", "sec": 0.0}
+{"case": "P_2_1_1233", "card": true, "k": 4, "lazy": 0, "core": 183, "steps": 91, "hints": 930, "lits": 214, "lrat_check": true, "cake": true, "core_sha": "cef20fcee7685387d495fee2d52c8107065855721dd311664ec9e7dedc341021", "sec": 0.0}
+{"case": "P_2_1_2000", "card": true, "k": 4, "lazy": 0, "core": 74, "steps": 38, "hints": 155, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "8b710fefd6f7efd7ab6f5791260b84c184bd130bb0d717576d857ed0456ce8a8", "sec": 0.0}
+{"case": "P_2_1_2001", "card": true, "k": 4, "lazy": 0, "core": 78, "steps": 29, "hints": 133, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "0148ba3e7b9658f60eb2b010600455c1602f5cddc0b9f73f5f7d091b9a23650f", "sec": 0.0}
+{"case": "P_2_1_2002", "card": true, "k": 4, "lazy": 0, "core": 46, "steps": 35, "hints": 117, "lits": 34, "lrat_check": true, "cake": true, "core_sha": "1db1f045b22553ace8325a581f8a4d183adc4841e25e2be9521c5984da4aefdd", "sec": 0.0}
+{"case": "P_2_1_2003", "card": true, "k": 4, "lazy": 0, "core": 40, "steps": 28, "hints": 90, "lits": 27, "lrat_check": true, "cake": true, "core_sha": "4bc92bd76dcda46abebc8179b7c81565a3a596198b6c37111dbf8274b698e9fa", "sec": 0.0}
+{"case": "P_2_1_2011", "card": true, "k": 4, "lazy": 0, "core": 93, "steps": 47, "hints": 226, "lits": 62, "lrat_check": true, "cake": true, "core_sha": "d9aabdeb11d66eef0719dbf7242b220c38e12e180a150835b2330a20ae41f0ad", "sec": 0.0}
+{"case": "P_2_1_2012", "card": true, "k": 4, "lazy": 0, "core": 77, "steps": 28, "hints": 135, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "0460415ec51f4ee03de564b655114e93aac1e4ce36fe39456e2c402031e65ed0", "sec": 0.0}
+{"case": "P_2_1_2022", "impossible": true}
+{"case": "P_2_1_2013", "card": true, "k": 4, "lazy": 0, "core": 145, "steps": 59, "hints": 413, "lits": 97, "lrat_check": true, "cake": true, "core_sha": "165c5599a16aa8735338022eb4d3bf67ae00791378df6c4a52ab73dba009a6b5", "sec": 0.0}
+{"case": "P_2_1_2023", "card": true, "k": 4, "lazy": 0, "core": 48, "steps": 36, "hints": 118, "lits": 35, "lrat_check": true, "cake": true, "core_sha": "912af3b0d77966416e0df518f4157ba1340bbb336eefffdcd1afec2366d535b8", "sec": 0.0}
+{"case": "P_2_1_2033", "card": true, "k": 4, "lazy": 0, "core": 40, "steps": 28, "hints": 90, "lits": 27, "lrat_check": true, "cake": true, "core_sha": "7bbff32ee91e57881dafe6948b879e962631cf30abeb8348928479495a9c5e82", "sec": 0.0}
+{"case": "P_2_1_2100", "card": true, "k": 4, "lazy": 0, "core": 95, "steps": 30, "hints": 177, "lits": 34, "lrat_check": true, "cake": true, "core_sha": "5cf6f2d3fec4229d862052c03b3c93ecbd851833078a98b370d590bfd12dbd11", "sec": 0.0}
+{"case": "P_2_1_2102", "card": true, "k": 4, "lazy": 0, "core": 101, "steps": 35, "hints": 175, "lits": 41, "lrat_check": true, "cake": true, "core_sha": "24752ec1d0b9d522af07a54aa5eb0f5928ef8a9133cce08c180cbefb0c697f65", "sec": 0.0}
+{"case": "P_2_1_2101", "card": true, "k": 4, "lazy": 0, "core": 116, "steps": 52, "hints": 281, "lits": 68, "lrat_check": true, "cake": true, "core_sha": "461b34d5f2407cf9f2272c8c4422a78853df25942cf9ae733c23fcfc09a4ed46", "sec": 0.0}
+{"case": "P_2_1_2111", "impossible": true}
+{"case": "P_2_1_2103", "card": true, "k": 4, "lazy": 0, "core": 136, "steps": 35, "hints": 351, "lits": 64, "lrat_check": true, "cake": true, "core_sha": "cac3a6448df72ad76c213e08bdcdb6b06e648fa4ded491b08b360fb6b9c1820e", "sec": 0.0}
+{"case": "P_2_1_2112", "card": true, "k": 4, "lazy": 0, "core": 143, "steps": 53, "hints": 432, "lits": 103, "lrat_check": true, "cake": true, "core_sha": "4f82daaa3db1338cc8557104d804b0ecd95796b3917e37fdbcab07780bd9a2e2", "sec": 0.0}
+{"case": "P_2_1_2122", "impossible": true}
+{"case": "P_2_1_2113", "card": true, "k": 4, "lazy": 0, "core": 109, "steps": 41, "hints": 256, "lits": 58, "lrat_check": true, "cake": true, "core_sha": "d244bebfb09f50f651a082e3e6dd3f7afbba75eaa419a66feb4ffba02366415d", "sec": 0.0}
+{"case": "P_2_1_2123", "card": true, "k": 4, "lazy": 0, "core": 121, "steps": 55, "hints": 278, "lits": 60, "lrat_check": true, "cake": true, "core_sha": "1195ab8eb5a0b03a1cad570b75fcbde74f5ccc4017264c00a8a45b6c0297cf3c", "sec": 0.0}
+{"case": "P_2_1_2200", "card": true, "k": 4, "lazy": 0, "core": 52, "steps": 34, "hints": 132, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "78bf6144c531c4d4c2bb6240ae50256baed57ce1899c5311e7ea7c9df75e1f25", "sec": 0.0}
+{"case": "P_2_1_2133", "card": true, "k": 4, "lazy": 0, "core": 165, "steps": 70, "hints": 844, "lits": 168, "lrat_check": true, "cake": true, "core_sha": "e49f21a547c78514e8d8282ae158fc0819d84badb13c02db89c08339340e0214", "sec": 0.0}
+{"case": "P_2_1_2202", "impossible": true}
+{"case": "P_2_1_2201", "card": true, "k": 4, "lazy": 0, "core": 84, "steps": 30, "hints": 136, "lits": 37, "lrat_check": true, "cake": true, "core_sha": "6dde9f6e2c71376db8404dc119b7ddd2e5c422d3c36e492d44abdfaaf255e1ad", "sec": 0.0}
+{"case": "P_2_1_2203", "card": true, "k": 4, "lazy": 0, "core": 52, "steps": 34, "hints": 132, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "f95407f85e08acc75d468d02542965e1f3b2f2c6a1549e76d48a45290f2b848e", "sec": 0.0}
+{"case": "P_2_1_2212", "impossible": true}
+{"case": "P_2_1_2211", "card": true, "k": 4, "lazy": 0, "core": 75, "steps": 21, "hints": 116, "lits": 28, "lrat_check": true, "cake": true, "core_sha": "8d41dff58f22cac1e41a50ac87071090cb7991e549ab10725b9c97d083d9c116", "sec": 0.0}
+{"case": "P_2_1_2222", "impossible": true}
+{"case": "P_2_1_2223", "impossible": true}
+{"case": "P_2_1_2213", "card": true, "k": 4, "lazy": 0, "core": 93, "steps": 31, "hints": 205, "lits": 39, "lrat_check": true, "cake": true, "core_sha": "f50cb2d13372d8735d62405b49631828cf59c8011a3346f9c3dec5a53fef3c46", "sec": 0.0}
+{"case": "P_2_1_2233", "card": true, "k": 4, "lazy": 0, "core": 50, "steps": 30, "hints": 107, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "46f0763afb60cd790ae247fbf908725fb87df6a0a095a521e6eb5645180fff3b", "sec": 0.0}
+{"case": "P_2_1_2300", "card": true, "k": 4, "lazy": 0, "core": 47, "steps": 30, "hints": 117, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "c1abbb40843a5a6ae8f39e16bc633c4025811127494cb2e7c74a6480c16fbace", "sec": 0.0}
+{"case": "P_2_1_2301", "card": true, "k": 4, "lazy": 0, "core": 132, "steps": 51, "hints": 388, "lits": 85, "lrat_check": true, "cake": true, "core_sha": "48638c070260d8a8fb5defaaa2b132e8b188323b244e6c4e6b27ad087bbb066b", "sec": 0.0}
+{"case": "P_2_1_2302", "card": true, "k": 4, "lazy": 0, "core": 52, "steps": 34, "hints": 132, "lits": 33, "lrat_check": true, "cake": true, "core_sha": "f95407f85e08acc75d468d02542965e1f3b2f2c6a1549e76d48a45290f2b848e", "sec": 0.0}
+{"case": "P_2_1_2303", "card": true, "k": 4, "lazy": 0, "core": 47, "steps": 30, "hints": 117, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "4f5d4b333793221e80300652eb51e41b38e969d2a086c7c52efa2f97409d6626", "sec": 0.0}
+{"case": "P_2_1_2311", "card": true, "k": 4, "lazy": 0, "core": 137, "steps": 53, "hints": 432, "lits": 98, "lrat_check": true, "cake": true, "core_sha": "d7d9d9a5f3de52bc77da6b49dac744e7ed2a5dbd2e7ba41366c60598cd4272b5", "sec": 0.0}
+{"case": "P_2_1_2312", "card": true, "k": 4, "lazy": 0, "core": 121, "steps": 49, "hints": 383, "lits": 67, "lrat_check": true, "cake": true, "core_sha": "b2ab6cc4e31a3d8cd1fafa2398a0b62ab00c097f06eaa1e804482c498636c425", "sec": 0.0}
+{"case": "P_2_1_2322", "impossible": true}
+{"case": "P_2_1_2313", "card": true, "k": 4, "lazy": 0, "core": 153, "steps": 69, "hints": 532, "lits": 106, "lrat_check": true, "cake": true, "core_sha": "15cf970b9d2ace9fc2bf557777492bb84d703a1b98678717d880feda2302bd8a", "sec": 0.0}
+{"case": "P_2_1_2333", "impossible": true}
+{"case": "P_2_1_2323", "card": true, "k": 4, "lazy": 0, "core": 50, "steps": 30, "hints": 107, "lits": 29, "lrat_check": true, "cake": true, "core_sha": "46f0763afb60cd790ae247fbf908725fb87df6a0a095a521e6eb5645180fff3b", "sec": 0.0}

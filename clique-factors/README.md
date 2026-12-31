@@ -33,6 +33,16 @@ Theorem B is the case of the Balogh–Kostochka–Treglown conjecture (Electron.
 
 We found no earlier formalization of the Hajnal–Szemerédi theorem in Lean, Isabelle or Coq; Mathlib v4.37.1 lists only its title.
 
+## A conditional step for general m (not a result about BKT by itself)
+
+`AllM.a_one_impossible` (in `lean/CliqueFactors/AllM/`) says that, for every m ≥ 5, a counterexample to the rooted statement cannot have only one accessible class in every state. It is **conditional** on three hypotheses that are not proved here:
+
+- BKT(·, m−1),
+- BKT(·, m−2),
+- the rooted statement for classes of size r−1.
+
+An induction on m and r is meant to discharge them. That induction is not finished, so the theorem proves no new case of the conjecture. In the Lean statement `n` is m−1, `k` is r, the first two hypotheses are `BKTq α n` and `BKTq α (n - 1)`, and the third is `Rooted F Z H ι n (k - 1)`.
+
 ## Paper statements and Lean statements
 
 [`lean/Statement.lean`](lean/Statement.lean) restates the definitions and these theorems.

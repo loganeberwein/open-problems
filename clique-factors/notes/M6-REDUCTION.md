@@ -1,6 +1,6 @@
 # m = 6: reduction, and the cases a = 4 (closed) and a = 1; uniform statements for all m ≥ 5
 
-Status: written proofs, not refereed, not in Lean. a = 2 and a = 3 for m = 6 are open, so BKT(r,6) with four or more deficient vertices is **not** proved here.
+Status: written proofs. The referee confirmed 1.1–1.5 for m = 6 and their extension to every m (1.1, 1.2, 1.4: m ≥ 4; 1.5: m ≥ 5), with the additions marked below. The rest is not refereed. Not in Lean, except what the repository README names. a = 2 and a = 3 for m = 6 are open, so BKT(r,6) with four or more deficient vertices is **not** proved here.
 
 ## 0. Rooted_m and the reduction
 Let m ≥ 5. High vertices x_2,…,x_m with d⁺(x_i) ≤ D_i := max(m, 2m−1−i), all others (normal) d⁺ ≤ m−1; d⁺(v) = d_H(v)+[v ∉ Z]. m = 6: D = 9, 8, 7, 6, 6; normal 5. So outside Z: d_H ≤ 8,7,6,5,5 and 4.
@@ -17,23 +17,25 @@ For m = 6 the four cases are a = 1,2,3,4.
 B = X_0 is independent; every y ∈ X_0 is good; a normal y ∈ X_0 has d_H(y) ≤ m−2, so exactly one neighbour (partner) in each of V_1,…,V_{m−2}, and is solo everywhere.
 
 **1.1.** *A partner z ∈ V_i of a normal y ∈ X_0 is not in Z, is not an outlet vertex, and hits every other V_j. If z is normal: N_B(z) = {y} and z has exactly one neighbour in each V_j, j ≠ i.*
-z ∈ Z or z outlet: (0.2). If z misses V_j: y → V_i, z → V_j, shift along a shortest path from V_j to Z; a vertex w entering V_i on this path is an outlet vertex, so y is not solo at w, so w ≁ y. Last sentence: d_H(z) ≤ m−2 = 1+(m−3).
+z ∈ Z or z outlet: (0.2). If z misses V_j: y → V_i, z → V_j, shift along a shortest path from V_j to Z; a vertex w entering V_i on this path is an outlet vertex, so y is not solo at w, so w ≁ y. (Referee.) The shifting path from V_j may pass through V_i. Take it simple. A vertex moving into V_i is an outlet of its class, so it is not adjacent to y. The vertex leaving V_i is an outlet, so it is not z. Last sentence: d_H(z) ≤ m−2 = 1+(m−3).
 
 **1.2 (exchange).** *Let y ∈ X_0 be normal, z ∈ V_i a normal partner of y, u ∈ V_j the neighbour of z, u normal and not a partner of y. Then u ∉ Z, N_B(u) = ∅, u has exactly two neighbours in V_i and exactly one in every V_k, k ≠ i,j; and that one is not a normal partner of a normal vertex of X_0.* (u is *of type (j,i)*.)
-Exchange y and z. V_i−z+y and X_0−y+z are independent (1.1); outlet vertices are not adjacent to y and z is none, so all classes stay accessible. z is a normal vertex of the new X_0 with partner u. By 1.1 the only neighbour of u in X_0−y+z is z, so N_B(u) ⊆ {y}, so N_B(u) = ∅; u has exactly one neighbour in V_i−z+y, so two in V_i; and exactly one in V_k. If that one were a normal partner of a normal y', the same argument with (y',k) gives two neighbours in V_k. ∎
+Exchange y and z. V_i−z+y and X_0−y+z are independent (1.1); outlet vertices are not adjacent to y and z is none, so all classes stay accessible. (Referee.) Fix a tree of outlet moves leading every class to Z. Each move into V_i is made by an outlet, which is not adjacent to y. The move out of V_i, or the Z-vertex in V_i, is not z. So the tree survives the exchange. z is a normal vertex of the new X_0 with partner u. By 1.1 the only neighbour of u in X_0−y+z is z, so N_B(u) ⊆ {y}, so N_B(u) = ∅; u has exactly one neighbour in V_i−z+y, so two in V_i; and exactly one in V_k. If that one were a normal partner of a normal y', the same argument with (y',k) gives two neighbours in V_k. ∎
 
 **1.3.** *Let y be normal, all its partners z_1,…,z_{m−2} normal, Γ the graph they induce in H. Then for some k with 3 ≤ k ≤ m−2 at least k of the z_i have degree ≤ k−3 in Γ. For m = 5: Γ has no edge. For m = 6: Γ has maximum degree ≤ 1.*
 Lemma K for {y,z_1,…,z_{m−2}}: y has m−1 free colours, z_i has ≥ (m−1)−(m−3−deg_Γ z_i) = 2+deg_Γ z_i. If the k-th smallest of these is ≥ k for all k ≤ m−2, finish. If partners of y with high ones among them are considered, a high partner x_i has ≥ m−1−(D_i−2) free colours; this gives the analogous restriction used in the program.
-*Corollary.* The z_i have together at least k(m−k) ≥ 2(m−2) neighbours (counted with multiplicity) in V_1∪…∪V_{m−2} that are not partners of y.
+*Corollary (final form, referee).* Let n = m−2. The partners send n(m−3) − Σdeg_Γ edges to non-partners. If k partners have degree ≤ k−3, then Σdeg_Γ ≤ k(k−3) + (n−k)(n−1), convex in k and at most n(n−3) at k = 3 and k = n, so at least 2n edges leave. (Γ of maximum degree ≤ 1 is special to m = 6; for general m only the k-form is used.)
+*General Lemma K for high partners (referee).* If x is a high partner of y, it has at least max(0, m+1−D_x+(number of partners of y adjacent to x)) free colours; finish if the sorted free colours of y and its partners are ≥ 1, 2, …, m−1. [x ∉ Z by 1.1, so d_H(x) ≤ D_x−1; one edge goes to y.]
 
 **1.4.** *A high x ∈ V_i solo for exactly two normal vertices of X_0 has N(x) ≥ 3.* (Exchange.)
 
 **1.5 Theorem (all m ≥ 5).** *If a = m−2 then*
  r ≤ ((m²−m+2)/2)·(2m−3)/(2m−4) + (3m−5)/4 − 2.
-(m = 5: 13, m = 6: 19.)
+(m = 5: 13, m = 6: 19; improved below.)
 Proof. Y = normal vertices of X_0, h_B = |X_0∖Y|, A = high vertices outside X_0, s_x = number of y ∈ Y solo at x, S = Σ_A s_x, q = number of y ∈ Y with all partners normal, U = vertices of some type (j,i). r+1 = |Y|+h_B, |Y| ≤ q+S. In V_i there are |Y|−Σ_{x∈V_i}s_x normal partners, so |U| ≤ Σ_i(r−|Y|+Σ s_x−#high) = (m−2)(h_B−1)+S−|A|. By 1.2 and 1.3 the q vertices give ≥ (2m−4)q pairs (normal partner, neighbour) whose neighbour is in U or high; a vertex of U is in ≤ 2 of them, a high x in ≤ D_x−s_x. So (2m−4)q ≤ 2(m−2)(h_B−1)+2S−2|A|+Σ_A D_x−S, and
  r ≤ 2h_B−2+Σ_{x∈A}[s_x(2m−3)+D_x−2]/(2m−4).
 If s_x > 0 then x ∉ Z hits m−3 other classes: s_x ≤ D_x−m+2. With that every x ∈ A contributes more than 2, so the bound is largest for h_B = 0; sum up. ∎
+*Improvement (referee).* The bound improves by 1 + (m−1)/(2m−4): every V_i has an outlet, and a high x with s_x > 0 lies outside Z. (m = 5: 11, m = 6: 17.)
 
 **1.6 Exact values.** The integer program with all of 1.1–1.4 (`cntm.py`; m = 5: the same optimum 7 as the separate program `b1cnt.py`): **m = 5: r ≤ 7; m = 6: r ≤ 9**, and r = 9 only for x_2,x_3,x_4 in one class V_i and x_5,x_6 ∈ X_0.
 
@@ -68,7 +70,7 @@ Proof. val(z) = N(z)+|S_z|; 2(br+1) ≤ Σ_{z∈V}val(z), so r+2 ≤ Σ_{z∈V}e
 |---|---|---|
 | 4 | 1 | impossible (1.8) |
 | 3 | 2 | open; B = two classes, normal e ≤ 1, H[B] as in (R1); the rules (R1)–(R8) have to be stated for three accessible classes |
-| 2 | 3 | open; H[B] normal vertices have e ≤ 2 |
+| 2 | 3 | r ≤ 102 if every high vertex of B has a smaller accessible one (`UNIFORM-M.md`, U4, U5); otherwise open |
 | 1 | 4 | impossible (`UNIFORM-M.md`, U1) |
 
 2.1 was tested on 400,000 random insertions (`inslemma.py`). The count and the encoding of §1 were tested with states of genuine counterexamples for raised degree bounds (`ctlpat.py`): 37 with m = 5 and 39 with m = 6, all accepted.
