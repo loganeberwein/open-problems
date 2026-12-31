@@ -138,7 +138,7 @@ Source:~\cite{sris}. The target has side $k+\eps$. The \emph{grid} is the $2(k+1
 \renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
 The Lean~4 project (with Mathlib) accompanying this paper proves, without \texttt{sorry}, new axioms or \texttt{native\_decide}; all names are in the namespace \texttt{SquareCover}: Theorem~\ref{main} and $S(k^2+1)=k$ for $k\ge3$ (\texttt{square\_cover\_sq\_add\_one}, \texttt{no\_cover\_sq\_add\_one}); (S) and (C) at every tilt (\texttt{Final.localS}, \texttt{Final.localC}); Lemma~\ref{dual} with the scaling step (\texttt{weight\_principle}, \texttt{covers\_box\_of\_covers\_closedSq}); and the statements cited by name above.
 
-\paragraph{Use of AI.} The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+\paragraph{Use of AI.} The proofs were found and checked with Claude Opus (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 \begin{thebibliography}{9}
 \bibitem{dlt} G.~D\'osa, Z.~L\'angi and Zs.~Tuza, Covering a square by congruent squares, arXiv:2601.16535 (2026).

@@ -6,7 +6,7 @@
 
 Notation: rad(N) is the product of the distinct primes dividing N; v_p(N) is the exponent of p in N; R = rad(x(x+1)(x+2)). Throughout, (x, y) denotes a hypothetical solution with x < y.
 
-Labels follow the repository convention: [Proved], [Reduction], [Computed], [Heuristic], [Conjecture]. Results 1–4 were posted 2026-11-25. Results 5–22 come from a session of 2026-12-08/09 (Claude Opus 5.5 plus Sonnet 5.5 subagents). Proofs marked "sketch" give every step but compress routine case checks; the case checks were done in the session.
+Labels follow the repository convention: [Proved], [Reduction], [Computed], [Heuristic], [Conjecture]. Results 1–4 were posted 2026-11-25. Results 5–22 come from a session of 2026-12-08/09 (Claude Opus plus Sonnet subagents). Proofs marked "sketch" give every step but compress routine case checks; the case checks were done in the session.
 
 ## Results
 

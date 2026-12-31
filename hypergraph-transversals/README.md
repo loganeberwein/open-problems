@@ -96,7 +96,7 @@ lake env lean AxiomCheck.lean
 
 ## AI use
 
-The proofs were found with Claude Opus 5.6 and checked with Claude Opus 5.5 (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+The proofs were found and checked with Claude Opus (Anthropic), and formalized in Lean with Claude Code; the text was drafted with Claude Sonnet. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 ## References
 

@@ -78,8 +78,9 @@ Differences:
 
 [`lean/Erdos1139Official.lean`](lean/Erdos1139Official.lean) restates the formal-conjectures
 theorem verbatim (only imports adapted) and proves it by `exact Erdos1139Sketch.erdos_1139`.
-CI checks all four Lean files for `sorry`, `admit`, `native_decide` and `axiom`, and checks
+CI checks all five Lean files for `sorry`, `admit`, `native_decide` and `axiom`, and checks
 that each main theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+`lean/Challenge.lean` is OpenAI's Comparator reference statement, deliberately left with `sorry`; nothing the main theorem depends on imports it.
 
 What was changed relative to OpenAI's repository, with the exact Lean statements and the
 axiom output, is in [`lean/CHANGES.md`](lean/CHANGES.md). The diff is
@@ -96,14 +97,17 @@ lake exe cache get
 lake build
 ```
 
-A local build should take a few minutes after the Mathlib cache is downloaded. The
+A local build takes about an hour after the Mathlib cache is downloaded: about 51 minutes for
+`LongGapsBetweenPrimes.lean`, plus about 14 minutes for `Erdos1139Cover.lean` and about 21 minutes
+for `Erdos1139Sketch.lean` (see [`lean/CHANGES.md`](lean/CHANGES.md)). The
 GitHub Actions workflow [`lean-1139.yml`](../.github/workflows/lean-1139.yml) runs the same
-build on GitHub's runners and finishes in about 3 minutes. It fails if `sorry`, `admit` or
-`native_decide` appears in `LongGapsBetweenPrimes.lean`.
+build on GitHub's runners. It fails if `sorry`, `admit` or `native_decide` appears in
+`LongGapsBetweenPrimes.lean`, `Erdos1139Cover.lean`, `Erdos1139Sketch.lean`,
+`Erdos1139Official.lean` or `Statement.lean`.
 
 ## AI assistance
 
-The proofs were found with Claude Opus 5.5 (Anthropic) and checked with ChatGPT (OpenAI), and formalized in Lean with Claude Code; the text was drafted with Claude Opus 5.5 and ChatGPT. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
+The proofs were found with Claude Opus (Anthropic) and checked with ChatGPT (OpenAI), and formalized in Lean with Claude Code; the text was drafted with Claude and ChatGPT. Problem selection, direction and all verification decisions are the author's. Claude is not an author.
 
 The key input is OpenAI's Proposition 1.2 (*Short translates*) and its Lean formalization in
 [openai/LongGapsBetweenPrimes](https://github.com/openai/LongGapsBetweenPrimes), released in

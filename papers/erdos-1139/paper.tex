@@ -38,7 +38,7 @@ development.
 \section{The problem}
 
 Problem \#1139 on the Erd\H{o}s Problems website \cite{EP}, where its source is given as
-[Va99, 1.4], reads:
+\cite[1.4]{Va99}, reads:
 \begin{quote}
 Let $1\leq u_1 < u_2 < \cdots$ be the sequence of integers with at most $2$ prime factors.
 Is it true that $$\limsup_{k \to \infty} \frac{u_{k+1}-u_k}{\log k}=\infty?$$
@@ -55,6 +55,8 @@ Here $\Omega(n)$ is the number of prime factors of $n$ counted with multiplicity
 sequence is that of the $n\ge1$ with $\Omega(n)\le2$: the integer $1$, the primes, and the
 products of two primes, squares of primes included. The statement counts prime factors with
 multiplicity, as in OEIS A037143 \cite{OEIS} (linked from the problem page).
+The reading with distinct prime factors, $\omega(n)\le2$, is a different question and is not
+treated here.
 
 \begin{theorem}\label{thm:main}
 $\displaystyle\limsup_{k\to\infty}\frac{u_{k+1}-u_k}{\log k}=\infty.$
@@ -264,7 +266,9 @@ definitions. None of the files imported by \lean{Erdos1139Official.lean} other t
 contains \lean{sorry}, \lean{axiom} or \lean{native_decide}, and
 \lean{erdos_1139} depends only on the axioms \lean{propext}, \lean{Classical.choice} and
 \lean{Quot.sound}. Erd\H{o}s Problem a Day rebuilt release 1139-v2.0 on 16 November 2026 and
-confirmed those axioms \cite{EPAD}.
+confirmed those axioms \cite{EPAD}. The file \lean{Challenge.lean} is OpenAI's Comparator
+reference statement and is deliberately left with \lean{sorry}; nothing that the main theorem
+depends on imports it.
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
 \toprule
@@ -293,8 +297,8 @@ $\delta\in(0,1/2)$ exists and omits the bounds on $p$ from $x^6$ and the exponen
 
 \section*{Statement on AI use}
 
-The proofs were found with Claude Opus 5.5 (Anthropic) and checked with ChatGPT (OpenAI), and
-formalized in Lean with Claude Code; the text was drafted with Claude Sonnet 5.6. Problem
+The proofs were found with Claude Opus (Anthropic) and checked with ChatGPT (OpenAI), and
+formalized in Lean with Claude Code; the text was drafted with Claude and ChatGPT. Problem
 selection, direction and all verification decisions are the author's. Claude is not an author.
 
 The key input is OpenAI's Proposition~1.2 and its Lean formalization. That paper's abstract
@@ -303,6 +307,9 @@ says ``The proof is due to GPT 6 Astra.''
 \begin{thebibliography}{99}
 \bibitem{EP} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#1139},
 \url{https://www.erdosproblems.com/1139}, accessed 2026-12-25.
+\bibitem{Va99} Various, \emph{Some of Paul's favorite problems}, booklet produced for the
+conference ``Paul Erd\H{o}s and his mathematics'', Budapest, July 1999; the reference [Va99] of
+\cite{EP}, listed at \url{https://www.erdosproblems.com/bibs/Va99}.
 \bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
 sequence A037143, ``Numbers with at most 2 prime factors (counted with multiplicity)'',
 \url{https://oeis.org/A037143}.
