@@ -177,18 +177,18 @@ theorem eval_step (d : ℕ) (a : ℝ) (P : ℝ[X]) (x : ℝ) :
 
 variable {d : ℕ} {a : ℝ} {P : ℝ[X]}
 
-theorem step_nonneg (h : Good P) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ d + 1) (i : ℕ) :
+theorem step_nonneg (hn : ∀ i, 0 ≤ P.coeff i) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ d + 1) (i : ℕ) :
     0 ≤ (step d a P).coeff i := by
   cases i with
   | zero =>
     rw [coeff_step_zero]
-    exact mul_nonneg ha (h.nonneg 0)
+    exact mul_nonneg ha (hn 0)
   | succ i =>
     rw [coeff_step_succ]
-    refine add_nonneg (mul_nonneg (by positivity) (h.nonneg _)) ?_
+    refine add_nonneg (mul_nonneg (by positivity) (hn _)) ?_
     by_cases hi : i ≤ P.natDegree
     · have : (i:ℝ) ≤ P.natDegree := by exact_mod_cast hi
-      exact mul_nonneg (by linarith) (h.nonneg _)
+      exact mul_nonneg (by linarith) (hn _)
     · rw [coeff_eq_zero_of_natDegree_lt (not_le.1 hi), mul_zero]
 
 theorem step_natDegree_le (h : Good P) : (step d a P).natDegree ≤ P.natDegree + 1 := by
@@ -198,10 +198,11 @@ theorem step_natDegree_le (h : Good P) : (step d a P).natDegree ≤ P.natDegree 
     coeff_eq_zero_of_natDegree_lt (show P.natDegree < j by omega)]
   ring
 
-theorem step_ne (h : Good P) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ d + 1) :
+theorem step_ne (hn : ∀ i, 0 ≤ P.coeff i) (hP : P ≠ 0) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ d + 1) :
     step d a P ≠ 0 := by
   intro h0
-  have hP0 := h.lc_pos
+  have hP0 : 0 < P.leadingCoeff :=
+    lt_of_le_of_ne (hn _) (Ne.symm (leadingCoeff_ne_zero.2 hP))
   rw [leadingCoeff] at hP0
   by_cases hδ : P.natDegree = 0
   · have := congrArg (fun Q : ℝ[X] => Q.coeff 1) h0
@@ -228,7 +229,7 @@ theorem step_ne (h : Good P) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ d 
         rw [hj] at this
         push_cast at this
         linarith
-      exact mul_nonneg (by linarith) (h.nonneg _)
+      exact mul_nonneg (by linarith) (hn _)
     linarith
 
 /-- at a negative zero of `P` the sign of `step` is opposite to the number of zeros above -/
@@ -404,7 +405,7 @@ theorem exists_next (h : Good P) (ha : 0 ≤ a) {ρ : ℝ} (hρ : ρ ∈ P.roots
 theorem step_good (h : Good P) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ d + 1) :
     Good (step d a P) ∧ ∀ x, N P x ≤ N (step d a P) x ∧ N (step d a P) x ≤ N P x + 1 := by
   set Z := step d a P with hZ
-  have hZne : Z ≠ 0 := step_ne h ha hd
+  have hZne : Z ≠ 0 := step_ne h.nonneg h.ne ha hd
   set S := P.roots.toFinset with hS
   have hSv : S.val = P.roots := by rw [hS, Multiset.toFinset_val, h.nodup.dedup]
   have hScard : S.card = P.natDegree := by rw [← h.card, ← hSv]; rfl
@@ -492,7 +493,7 @@ theorem step_good (h : Good P) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ 
           linarith [show Z.eval c < 0 from hcZ]
     have hZs : Z.Splits := splits_iff_card_roots.2 hcard
     have hZl : 0 < Z.leadingCoeff :=
-      lt_of_le_of_ne (step_nonneg h ha hd _) (Ne.symm (leadingCoeff_ne_zero.2 hZne))
+      lt_of_le_of_ne (step_nonneg h.nonneg ha hd _) (Ne.symm (leadingCoeff_ne_zero.2 hZne))
     have hZp : Z.eval p ≠ 0 := fun e => by rw [e, mul_zero] at hps; exact lt_irrefl _ hps
     have hsign := sign_eval hZs hZl hZp
     have hNW : Multiset.countP (p < ·) W.val = P.natDegree := by
@@ -529,7 +530,7 @@ theorem step_good (h : Good P) (ha : 0 ≤ a) (hd : (P.natDegree : ℝ) + a ≤ 
         (by rw [hcard, ← heq, ← card_def, hWcard])
       rw [← this]
       exact W.nodup
-  have hgood : Good Z := ⟨hZne, step_nonneg h ha hd, hcard, hnodup⟩
+  have hgood : Good Z := ⟨hZne, step_nonneg h.nonneg ha hd, hcard, hnodup⟩
   refine ⟨hgood, fun x => ?_⟩
   have hNP : N P x = (S.filter (x < ·)).card := by
     rw [N, Multiset.countP_eq_card_filter, ← hSv, ← filter_val]
@@ -1012,12 +1013,16 @@ theorem base_le_of_mem {L : ℕ} {b : Multiset ℝ} (h : ∀ a : ℕ, 1 ≤ a �
 def Adm (L n : ℕ) (b : Multiset ℝ) : Prop :=
   b.card = n ∧ (∀ a ∈ b, 1 ≤ a ∧ a ≤ L + 1) ∧ ∀ a : ℕ, 1 ≤ a → a ≤ L → (a : ℝ) ∈ b
 
-/-- **box lemma** (Theorem 3.3), for an indexed family of real multisets -/
-theorem box_family {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset ι)
+/-- the facts behind the box lemma: the common multiset has a good polynomial `W₀`, and every
+nonnegative combination has weakly alternating signs at the zeros of `W₀` -/
+theorem box_data {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset ι)
     (β : ι → Multiset ℝ) (c : ι → ℝ) (hc : ∀ b ∈ B, 0 ≤ c b) (h₀ : Adm L n b₀)
     (hB : ∀ b ∈ B, Adm L n (β b))
     (hlow : ∀ b ∈ B, Dom b₀ (β b)) (hup : ∀ b ∈ B, Dom (β b) (b₀.map (· + 1)))
-    (W : ι → ℝ[X]) (hW : ∀ b ∈ B, IsW (β b) (W b)) : (∑ b ∈ B, C (c b) * W b).Splits := by
+    (W : ι → ℝ[X]) (hW : ∀ b ∈ B, IsW (β b) (W b)) :
+    ∃ W₀ : ℝ[X], IsW b₀ W₀ ∧ Good W₀ ∧ (∀ b ∈ B, Good (W b)) ∧
+      (∑ b ∈ B, C (c b) * W b).natDegree ≤ W₀.natDegree ∧
+      ∀ r ∈ W₀.roots, 0 ≤ (-1 : ℝ) ^ (N W₀ r) * (∑ b ∈ B, C (c b) * W b).eval r := by
   obtain ⟨K, rfl⟩ : ∃ K, L = K + 1 := ⟨L - 1, by omega⟩
   obtain ⟨-, hb0r, hb0m⟩ := h₀
   obtain ⟨V, hV⟩ := base_le_of_mem hb0m
@@ -1170,9 +1175,10 @@ theorem box_family {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ)
   set S := W₀.roots.toFinset with hS
   have hSv : S.val = W₀.roots := by rw [hS, Multiset.toFinset_val, g₀.nodup.dedup]
   have hScard : S.card = W₀.natDegree := by rw [← g₀.card, ← hSv]; rfl
-  refine splits_of_alternating S _ ?_ fun r hr => ?_
+  refine ⟨W₀, hW₀, g₀, fun b hb => (main b hb).1, ?_, fun r hr0 => ?_⟩
   · refine natDegree_sum_le_of_forall_le _ _ fun b hb => ?_
-    exact (natDegree_C_mul_le _ _).trans (hScard ▸ (main b hb).2.1)
+    exact (natDegree_C_mul_le _ _).trans (main b hb).2.1
+  have hr : r ∈ S := Multiset.mem_toFinset.2 hr0
   rw [eval_finsetSum, mul_sum]
   refine sum_nonneg fun b hb => ?_
   rw [eval_mul, eval_C, mul_left_comm]
@@ -1180,11 +1186,6 @@ theorem box_family {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ)
   obtain ⟨g, -, hN⟩ := main b hb
   by_cases he : (W b).eval r = 0
   · rw [he, mul_zero]
-  have hr0 : r ∈ W₀.roots := Multiset.mem_toFinset.1 hr
-  have hMr : (S.filter (r < ·)).card = N W₀ r := by
-    rw [N, Multiset.countP_eq_card_filter, ← hSv, ← filter_val]
-    rfl
-  rw [hMr]
   have hkey : N (W b) r = N W₀ r := by
     have r0 : r ≤ 0 := g₀.root_nonpos hr0
     have rne : r ≠ 0 := by
@@ -1259,6 +1260,24 @@ theorem box_family {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ)
   have := sign_eval g.splits g.lc_pos he
   rw [hkey] at this
   exact this.le
+
+/-- **box lemma** (Theorem 3.3), for an indexed family of real multisets -/
+theorem box_family {ι : Type*} (L n : ℕ) (hL : 1 ≤ L) (b₀ : Multiset ℝ) (B : Finset ι)
+    (β : ι → Multiset ℝ) (c : ι → ℝ) (hc : ∀ b ∈ B, 0 ≤ c b) (h₀ : Adm L n b₀)
+    (hB : ∀ b ∈ B, Adm L n (β b))
+    (hlow : ∀ b ∈ B, Dom b₀ (β b)) (hup : ∀ b ∈ B, Dom (β b) (b₀.map (· + 1)))
+    (W : ι → ℝ[X]) (hW : ∀ b ∈ B, IsW (β b) (W b)) : (∑ b ∈ B, C (c b) * W b).Splits  := by
+  obtain ⟨W₀, -, g₀, -, hdeg, halt⟩ := box_data L n hL b₀ B β c hc h₀ hB hlow hup W hW
+  set S := W₀.roots.toFinset with hS
+  have hSv : S.val = W₀.roots := by rw [hS, Multiset.toFinset_val, g₀.nodup.dedup]
+  have hScard : S.card = W₀.natDegree := by rw [← g₀.card, ← hSv]; rfl
+  refine splits_of_alternating S _ (hScard ▸ hdeg) fun r hr => ?_
+  have hr0 : r ∈ W₀.roots := Multiset.mem_toFinset.1 hr
+  have hMr : (S.filter (r < ·)).card = N W₀ r := by
+    rw [N, Multiset.countP_eq_card_filter, ← hSv, ← filter_val]
+    rfl
+  rw [hMr]
+  exact halt r hr0
 
 end BoxProof
 

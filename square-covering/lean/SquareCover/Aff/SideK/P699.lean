@@ -1,0 +1,6 @@
+import SquareCover.Aff.Side
+namespace SquareCover.Aff.Side
+set_option maxRecDepth 1000000
+theorem p2015 : run (boxR T) 60 851968 1376256 65536 65536 65536 69632 0x421e1020900782787082407201079c82108270c82409e41072090107272007824041e09c041c9013279e (fun c => Nat.beq c 0) = true := by decide +kernel
+theorem p2016 : run (boxR T) 60 851968 1376256 65536 65536 69632 73728 0x209007827024041c9e001e09013827901078240704e01079c04c9382108701c8041e4107201079e700c93241e (fun c => Nat.beq c 0) = true := by decide +kernel
+end SquareCover.Aff.Side

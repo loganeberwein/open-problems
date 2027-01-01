@@ -70,22 +70,28 @@ def addC (w : Nat) (c : Int) (p n : Nat) (k : Nat → Nat → Bool) : Bool := ma
 /-- Lower end of the quarter of `z`, counted from `-1`. -/
 def qt (z : Int) : Nat := (Int.add z 16777216).toNat / 4194304
 
-/-- Adds the packed mass below the form `f` (upper end) or subtracts it (`up = false`); constant bound `z` if `cst`. -/
+/-- Adds the packed mass below the form `f` (upper end) or subtracts it (`up = false`); constant bound `z` if `cst`.
+Range test: all values lie in one quarter `[Q j, Q (j + 1)]`, `j ≤ 9`, counted from `-2^24`. -/
 def endp (C W mi mj i : Nat) (up cst : Bool) (f : Fm) (z : Int) (A : Acc) (k : Acc → Bool) : Bool :=
-  force (Int.add (cond cst z f.a) 16777216).toNat fun zn =>
-  force (qt (cond cst z (Int.sub f.a (.ofNat f.S)))) fun j =>
-  force (48 * (i * mi + j * mj)) fun s =>
-  force (W >>> s) fun w =>
-  force (cond up A.p0 A.n0 + (C >>> s) + w * (zn - 4194304 * j)) fun b =>
-  match cst with
-  | true => match up with
-    | true => k { A with p0 := b }
-    | false => k { A with n0 := b }
-  | false => match up with
-    | true => addC w f.x A.px A.nx fun px nx => addC w f.y A.py A.ny fun py ny => addC w f.t A.pt A.nt fun pt nt =>
-        k ⟨b, A.n0, px, nx, py, ny, pt, nt⟩
-    | false => addC w f.x A.nx A.px fun nx px => addC w f.y A.ny A.py fun ny py => addC w f.t A.nt A.pt fun nt pt =>
-        k ⟨A.p0, b, px, nx, py, ny, pt, nt⟩
+  force (cond cst 0 f.S) fun S =>
+  forceI (Int.sub (Int.add (cond cst z f.a) 16777216) (.ofNat S)) fun lo => match lo with
+  | .negSucc _ => false
+  | .ofNat lo =>
+    force (lo / 4194304) fun j => match Nat.ble (lo + 2 * S) (4194304 * (j + 1)) && Nat.ble j 9 with
+    | false => false
+    | true =>
+      force (48 * (i * mi + j * mj)) fun s =>
+      force (W >>> s) fun w =>
+      force (cond up A.p0 A.n0 + ((C >>> s) + w * (lo + S - 4194304 * j))) fun b =>
+      match cst with
+      | true => match up with
+        | true => k { A with p0 := b }
+        | false => k { A with n0 := b }
+      | false => match up with
+        | true => addC w f.x A.px A.nx fun px nx => addC w f.y A.py A.ny fun py ny => addC w f.t A.pt A.nt fun pt nt =>
+            k ⟨b, A.n0, px, nx, py, ny, pt, nt⟩
+        | false => addC w f.x A.nx A.px fun nx px => addC w f.y A.ny A.py fun ny py => addC w f.t A.nt A.pt fun nt pt =>
+            k ⟨A.p0, b, px, nx, py, ny, pt, nt⟩
 
 def imin (a b : Int) : Int := match Int.sub b a with
   | .ofNat _ => a
@@ -213,8 +219,10 @@ def rowc (den : Nat) : List (Nat × Nat) → List Nat → List Nat → List Nat 
   | (P, M) :: r, a0 :: a1 :: a, b0 :: b1 :: b, c0 :: c1 :: c, d0 :: d1 :: d, p, n, k =>
     match (b1 + a0) - (a1 + b0) with
     | 0 => rowc den r (a1 :: a) (b1 :: b) (c1 :: c) (d1 :: d) p n k
-    | u + 1 => force (p + P * ((u + den) / den)) fun p =>
-      force (n + M * (((d1 + c0) - (c1 + d0)) / den)) fun n => rowc den r (a1 :: a) (b1 :: b) (c1 :: c) (d1 :: d) p n k
+    | u + 1 => force ((u + den) / den) fun q => force (((d1 + c0) - (c1 + d0)) / den) fun q' =>
+      match Nat.ble q 2097152 && Nat.ble q' 2097152 with
+      | true => force (p + P * q) fun p => force (n + M * q') fun n => rowc den r (a1 :: a) (b1 :: b) (c1 :: c) (d1 :: d) p n k
+      | false => false
   | _, _, _, _, _, p, n, k => k p n
 
 def cellsum (R R' : Rect) (den st Y0 : Nat) : List (List (Nat × Nat)) → Nat → List Nat → List Nat → Nat → Nat → (Nat → Nat → Bool) → Bool
@@ -234,7 +242,11 @@ def areas (T : Tab) (tm : Nat) (xc yc : Int) (ex ey dt : Nat) (p n : Nat) (k : N
   force (1099511627776 - tm * tm) fun C => force (2097152 * tm) fun S => force (1099511627776 + tm * tm) fun D =>
   force (D * D) fun D2 =>
   force (dt + (C * ex + S * ey) / D + 4) fun eu => force (dt + (S * ex + C * ey) / D + 4) fun ev =>
-  force ((Int.add xc 67108864).toNat * D) fun X => force ((Int.add yc 67108864).toNat * D) fun Y =>
+  force (Int.add xc 67108864).toNat fun X0 => force (Int.add yc 67108864).toNat fun Y0 =>
+  match Nat.ble 33554432 X0 && (Nat.ble 33554432 Y0 && (Nat.ble eu 8388608 && Nat.ble ev 8388608)) with
+  | false => false
+  | true =>
+  force (X0 * D) fun X => force (Y0 * D) fun Y =>
   rect C S D2 X Y (8388608 + eu) (8388608 + ev) fun R => rect C S D2 X Y (8388608 - eu) (8388608 - ev) fun R' =>
   force (4194304 * D) fun st => force (13 * st) fun Y0 => force (2 * S * C * D2 * 16777216) fun den =>
   rowq R st Y0 8 Y0 fun a => rowq R' st Y0 8 Y0 fun c => cellsum R R' den st Y0 T.cells Y0 a c p n k

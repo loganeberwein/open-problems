@@ -1,0 +1,6 @@
+import SquareCover.Aff.Corner
+namespace SquareCover.Aff.Corner
+set_option maxRecDepth 1000000
+theorem p2557 : run (boxR T) 60 1769472 851968 65536 65536 131072 139264 0x4e041c209082790209c0c87810702409e702409c10781070e409027041e04c39e08421c3830e4210870e0c39c32090c879 (fun c => Nat.beq c 0) = true := by decide +kernel
+theorem p2558 : run (boxR T) 60 1769472 983040 65536 65536 131072 139264 0x41e041c20908279010781070824209e702409c10781070e409027041e041c39e08421c3830e4210870e0c39c3210c8279 (fun c => Nat.beq c 0) = true := by decide +kernel
+end SquareCover.Aff.Corner

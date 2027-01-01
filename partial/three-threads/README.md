@@ -18,6 +18,12 @@ Version 6, changes since version 5 (Sections 3.13 to 3.15):
 
 Lean and Mathlib versions: see version 7 above. In this repository, `BoxLemma.lean`, `Shapes.lean`, `ThreeRows.lean`, `ChainBox.lean` and `MathlibStatements.lean` also compile with Lean 4.37.1 and Mathlib v4.37.1.
 
+**Not yet compiled, not counted as proved.** `lean/Lemma31.lean` (Lemma 3.1 with multiplicities, the
+interleaving part of Theorem 3.3), `lean/Columns.lean` and `lean/Determinant.lean` (Theorem 3.5 for
+columns, through the determinant formula) have never been compiled. `lean/BoxLemma.lean` has since been
+refactored and the new version is not compiled either; statements above and in the table that cite
+`BoxLemma.lean` refer to its version at commit `0908d77`.
+
 Version 5, changes since version 4 (Sections 3.11 and 3.12):
 * Proved: for hooks, -Q is an explicit count of pairs of semistandard tableaux with at most two columns (Theorem 3.21). Proved: removing a corner interlaces for hooks and for two rows or columns (Theorem 3.22; for hooks this also follows from Braenden 2004). Proved: (KH-AB)/(1-t)^(2n+4) has nonnegative coefficients for every finite poset (Proposition 3.24).
 * Not proved: -Q >= 0 coefficientwise for a general two-corner shape, including two rows (Conjecture 3.25; computed). The interlacing step for two corners beyond hooks and two rows, and for three or more corners.

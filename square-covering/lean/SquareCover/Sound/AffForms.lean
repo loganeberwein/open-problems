@@ -29,12 +29,11 @@ theorem half_floor (E : ℤ) : 2 * halfZ E ≤ E ∧ E ≤ 2 * halfZ E + 1 := by
   | negSucc n => simp only [halfZ, Int.negSucc_eq]; omega
 
 /-- Rounded enclosure of a function that lies between its secant and the parallel through the midpoint. -/
-theorem enc_sound {a b m : ℕ} {k : ℕ → ℤ → ℕ → Bool} (h : Aff.enc a b m k = true) {fa fb fm φ τ : ℝ}
-    (ha : (a : ℝ) ≤ fa ∧ fa < a + 1) (hb : (b : ℝ) ≤ fb ∧ fb < b + 1) (hm : (m : ℝ) ≤ fm ∧ fm < m + 1) (hτ : |τ| ≤ 1)
-    (hφ : |φ - (fm + (fb - fa) / 2 * τ)| ≤ |(fa + fb) / 2 - fm|) :
-    ∃ (H : ℤ) (d : ℕ), k m H d = true ∧ |φ - m - H * τ| ≤ d := by
+theorem enc_sound {a b m : ℕ} {k : ℕ → ℤ → ℕ → Bool} (h : Aff.enc a b m k = true) {fa fb fm : ℝ}
+    (ha : (a : ℝ) ≤ fa ∧ fa < a + 1) (hb : (b : ℝ) ≤ fb ∧ fb < b + 1) (hm : (m : ℝ) ≤ fm ∧ fm < m + 1) :
+    ∃ (H : ℤ) (d : ℕ), k m H d = true ∧ ∀ φ τ : ℝ, |τ| ≤ 1 → |φ - (fm + (fb - fa) / 2 * τ)| ≤ |(fa + fb) / 2 - fm| → |φ - m - H * τ| ≤ d := by
   simp only [Aff.enc, aforce_eq, aforceI_eq] at h
-  refine ⟨_, _, h, ?_⟩
+  refine ⟨_, _, h, fun φ τ hτ hφ => ?_⟩
   have e0 : Int.subNatNat b a = (b : ℤ) - a := Int.subNatNat_eq_coe
   have e1 : Int.subNatNat (a + b) (2 * m) = ((a + b : ℕ) : ℤ) - ((2 * m : ℕ) : ℤ) := Int.subNatNat_eq_coe
   rw [e0, e1]
@@ -60,11 +59,11 @@ theorem enc_sound {a b m : ℕ} {k : ℕ → ℤ → ℕ → Bool} (h : Aff.enc 
   constructor <;> nlinarith [hm.1, hm.2, t.1, t.2, s.1, s.2]
 
 /-- Rounded product `φ (e + w ξ)`; `φ` is in units `2^-24`. -/
-theorem prod_sound {m d w : ℕ} {H e : ℤ} {k : ℤ → ℤ → ℤ → ℕ → Bool} (h : Aff.prod m H d e w k = true) {φ ξ τ : ℝ}
-    (hφ : |φ - m - H * τ| ≤ d) (hξ : |ξ| ≤ 1) (hτ : |τ| ≤ 1) :
-    ∃ (a x t : ℤ) (r : ℕ), k a x t r = true ∧ |φ * (e + w * ξ) / 16777216 - (a + x * ξ + t * τ)| ≤ r := by
+theorem prod_sound {m d w : ℕ} {H e : ℤ} {k : ℤ → ℤ → ℤ → ℕ → Bool} (h : Aff.prod m H d e w k = true) :
+    ∃ (a x t : ℤ) (r : ℕ), k a x t r = true ∧ ∀ φ ξ τ : ℝ, |φ - m - H * τ| ≤ d → |ξ| ≤ 1 → |τ| ≤ 1 →
+      |φ * (e + w * ξ) / 16777216 - (a + x * ξ + t * τ)| ≤ r := by
   simp only [Aff.prod, aforce_eq, aforceI_eq] at h
-  refine ⟨_, _, _, _, h, ?_⟩
+  refine ⟨_, _, _, _, h, fun φ ξ τ hφ hξ hτ => ?_⟩
   have key := lemmaH2 (e₀ := (e : ℝ)) (w := (w : ℝ)) hφ (Nat.cast_nonneg w) hξ hτ
   obtain ⟨a1, a2⟩ := fl_bounds (Int.mul (.ofNat m) e)
   obtain ⟨t1, t2⟩ := fl_bounds (Int.mul H e)
