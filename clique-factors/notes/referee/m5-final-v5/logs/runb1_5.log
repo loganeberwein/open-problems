@@ -1,0 +1,3 @@
+m 5 patterns by r [(2, 15), (3, 17), (4, 22), (5, 17), (6, 8), (7, 4)] 0
+0 1 11053
+m 5 patterns 83 certificates {('any', 2): 42, ('any', 3): 41} by r [(2, 15), (3, 17), (4, 22), (5, 17), (6, 8), (7, 4)] open 0 total hints 275610 max 70152 time 5

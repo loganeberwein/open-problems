@@ -159,7 +159,7 @@ def model(loc,conf,E,leaf,s,big,bad,cap=60):
         M.Add(2*mg<=sum(solN[c])+sum(lfn[c]))                                                                   # (iii)
         oh=[]
         M.Add(P+one1+ns+len(HV[c])==r);M.Add(e2<=(sum(miss[c]) if up else 0));M.Add(e3<=(sum(badcar[c]) if badcar[c] else 0))
-        outs=N();bc=sum(badcar[c]) if badcar[c] else 0;bo=N();M.Add(bo<=bc);M.Add(bo<=one1-NE);M.Add(3*(one1-NE-bo)>=sum(gm[c]));M.Add(outs<=ns+bo);M.Add(e2+e3<=one1);M.Add(sum(slots[c])+two+mg<=one1+e2+(2*e3 if top else 0)+(4*ns if top else 2*ns+outs))   # (iv),(vi): bo = outlets among the hosts of bad solos; a host of a good solo is none, and it hosts at most 3
+        outs=N();bc=sum(badcar[c]) if badcar[c] else 0;bo=N();M.Add(bo<=bc);M.Add(bo<=one1-NE);M.Add(3*(one1-NE-bo)+mg>=sum(gm[c]));M.Add(outs<=ns+bo);M.Add(e2+e3<=one1);M.Add(sum(slots[c])+two+mg<=one1+e2+(2*e3 if top else 0)+(4*ns if top else 2*ns+outs))   # (iv),(vi): bo = outlets among the hosts of bad solos; a host of a good solo is none, and it hosts at most 3
         info[c]=[P,one1,ns,sum(car[c]) if car[c] else 0,outs,[],[],bc,[]]
         for x in HV[c]:
             capx=D[x]-(0 if top else 1);T=table(HB,E,lf,s,capx);vec=[]

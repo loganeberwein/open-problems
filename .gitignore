@@ -32,3 +32,5 @@ hypergraph-transversals/lean/Hypergraph5/TH/Data/
 __pycache__/
 clique-factors/certificates/cert/
 clique-factors/lean/certificates/
+# generated NoTwelve certificates
+hypergraph-transversals/lean/Hypergraph5/NT/Data/

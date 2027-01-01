@@ -1,0 +1,16 @@
+name = "Erdos1141Analytic"
+defaultTargets = ["Erdos1141Analytic"]
+
+[leanOptions]
+autoImplicit = false
+maxHeartbeats = 400000
+
+# Pulls Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0 and TauCeti v4.38.0-rc2 (234714a1)
+# transitively; both pins come from riemann-hypothesis' own lake-manifest.json.
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "cd181234705059a5719c24808d66945e79a23cab"
+
+[[lean_lib]]
+name = "Erdos1141Analytic"
