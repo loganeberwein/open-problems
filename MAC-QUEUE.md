@@ -19,7 +19,7 @@ python3 build_serial.py --list
 python3 build_serial.py
 ```
 
-Use `build_serial.py`, not `lake build`: Lake has no job limit and starts many Lean processes. The script itself has only been dry-run.
+Use `build_serial.py`, not `lake build`: Lake has no job limit and starts many Lean processes. The script has been tested only on a toy module tree, never on this project: its `--list` step did not finish on the Windows hard disk.
 
 Then:
 - Fix compile errors without weakening any statement.

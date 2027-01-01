@@ -6,6 +6,7 @@ after everything it imports has been built. Run it in this folder, after `lake e
     python3 build_serial.py --list    show what is left to build
     python3 build_serial.py           build it
 """
+import functools
 import glob
 import os
 import re
@@ -16,6 +17,7 @@ ROOTS = ['.'] + sorted(glob.glob('.lake/packages/*'))
 IMPORT = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([^\s]+)', re.M)
 
 
+@functools.lru_cache(maxsize=None)
 def find(mod):
     rel = mod.replace('«', '').replace('»', '').replace('.', os.sep)
     for root in ROOTS:
@@ -25,14 +27,17 @@ def find(mod):
 
 
 def closure(top):
-    """The modules `top` depends on, dependencies first."""
+    """The unbuilt modules `top` depends on, dependencies first.
+
+    A built module is not opened: everything it imports is already built.
+    """
     seen, order, stack = set(), [], [(top, False)]
     while stack:
         mod, ready = stack.pop()
         if ready:
             order.append(mod)
             continue
-        if mod in seen or not find(mod):
+        if mod in seen or not find(mod) or built(mod):
             continue
         seen.add(mod)
         root, rel = find(mod)
@@ -48,7 +53,7 @@ def built(mod):
     return os.path.exists(os.path.join(root, '.lake', 'build', 'lib', 'lean', rel + '.olean'))
 
 
-todo = [m for m in closure('Erdos1141Analytic') if not built(m)]
+todo = closure('Erdos1141Analytic')
 print(len(todo), 'modules to build', flush=True)
 if '--list' in sys.argv:
     print('\n'.join(todo))
