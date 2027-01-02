@@ -58,3 +58,12 @@ Build machine: Mac, 8 GB RAM, 2 cores, macOS 12 Intel. Newest entries at the bot
 - No Lean builds or axiom checks since the last entry. Failures: none (a "proof exceeds the limit" line in the generator log is a normal split).
 - Free disk 14 GB. Swap used 1.5 GB. Memory pressure normal. Nothing deleted since the last entry.
 - Next: finish generation, kernel-check, final module. Then the v3 #1141 paper check, then item 3.
+
+## 2027-01-02 09:25 CST, item 2: generation stopped, split rule is wrong
+
+- Stopped `nt_gen.py` after about 15 h (108 sub-cases finished, 9.0 GB of data, all kept). No Lean builds or axiom checks.
+- Failure: recent splits made no progress. One half was solved in 1 step and the other was as hard as its parent (proofs of 87 to 282 MB against a 50 MB limit). Words are limited to 10 letters, so the run was heading for `INCOMPLETE`.
+- Cause, checked by unit propagation on `C16ababbbbb`: the symmetry-breaking clauses already force most points of the fourth set, and `POINTS` keeps splitting on those.
+- Fix being tested: for stuck sub-cases, split on an open variable (for example of the fifth set) chosen by how much it propagates.
+- Free disk 14 GB. Swap used: under 2 GB. Nothing deleted.
+- Next: test the new split, finish generation, kernel-check, final module.
