@@ -19,3 +19,11 @@ Build machine: Mac, 8 GB RAM, 2 cores, macOS 12 Intel. Newest entries at the bot
 - Failures: none so far.
 - Free disk 18 GB (after removing the unused v4.38.0-rc2 toolchain). Swap used 0.4 GB. Memory pressure normal.
 - Next: finish item 2, then item 3 (#1141 covering chunks).
+
+## 2027-01-01 23:25 CST, item 2: still generating
+
+- `nt_gen.py` has run about 5 h. 81 sub-cases generated; the split list now has 83 (it grows as large sub-cases are split). Data is 4.5 GB.
+- Built since the last entry: no Lean builds. Axiom checks: none yet.
+- Failures: none.
+- Free disk 16 GB. Swap used 1.4 GB. Memory pressure normal.
+- Next: finish generation, kernel-check the pieces, build the final module. Then the v3 #1141 paper check, then item 3.
