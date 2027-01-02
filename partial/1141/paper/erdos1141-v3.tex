@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The largest $n$ with $n-k^2$ prime for all $k$ coprime to $n$\\
+(Erd\H{o}s Problem \#1141)}
+\author{Logan Eberwein\\ Independent Researcher\\ ORCID 0009-0004-5650-9313}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Call $n\ge2$ \emph{good} if $n-k^2$ is prime for every $k\ge1$ with $k^2<n$ and $\gcd(k,n)=1$.
+Alexeev, Putterman, Sawhney, Sellke and Valiant proved that there are finitely many good $n$, but
+their argument is ineffective. Using the generalized Riemann hypothesis for the Dirichlet
+$L$-functions $L(s,\chi_D)$ of real primitive characters with $D>0$, as proved in Lean by
+Alp\"oge, we show that no $n\ge1{,}245{,}325{,}849$ is good. Together with an exhaustive search, this shows that the good $n$ are exactly the
+$41$ terms of OEIS A214583, the largest being $1722$. The Riemann hypothesis for $\zeta$ is not
+used. Every numerical estimate is checked in exact rational arithmetic. This version replaces an
+earlier one whose explicit input contained two errors, described in Section~\ref{sec:erratum}.
+\end{abstract}
+
+\section{Statement}
+
+Erd\H{o}s asked whether $968$ is the largest good $n$. It is not good ($968-9=7\cdot137$), and the
+known good numbers (A214583) end at $1722$. Finiteness was proved in \cite{APSSV} using a
+theorem of Pollack \cite{Po17}, which rests on Siegel's theorem.
+
+\begin{theorem}\label{thm:main}
+No $n\ge 1{,}245{,}325{,}849$ is good. Consequently the set of good $n$ is
+\[\{3,4,6,8,12,14,18,20,24,30,32,38,42,48,54,60,62,68,72,80,84,90,98,108,110,132,138,140,\]
+\[150,180,182,198,252,318,360,398,468,570,572,930,1722\}.\]
+\end{theorem}
+
+The second sentence follows from the first and an exhaustive search of all $n<1.18\cdot10^{12}$
+(Section~\ref{sec:search}).
+
+\medskip\noindent\textbf{The GRH input.} The proof uses one analytic fact: for every fundamental
+discriminant $D>0$, every zero of $L(s,\chi_D)$ with $0<\Re s<1$ has real part $1/2$. Here
+$\chi_D=(D/\cdot)$ is the Kronecker character, primitive and even of conductor $D$. This is a
+special case of the theorem \texttt{LFunction\_eq\_zero\_re} (GRH for all Dirichlet $L$-functions)
+in the Lean development of Alp\"oge's proof \cite{Al26}, at commit \texttt{cd181234} of
+\texttt{leanprover-community/riemann-hypothesis} (Lean v4.38.0-rc2, Mathlib \texttt{3b556f81}).
+Status of that proof: it is machine-checked in Lean; the joint statement of the Lean FRO and the
+Mathlib Initiative expresses confidence in the proof of the Riemann hypothesis; the Dirichlet case
+is supported by Sutherland's independent checks; neither the proof nor these checks has been
+refereed. The explicit bound we derive from it (Proposition~\ref{prop:EF}) does not use
+\cite{LM}; its proof is formalized in Lean on top of \cite{Al26} (directory
+\texttt{analytic/}). At the time of writing that formalization has been written but not yet
+compiled.
+
+Throughout, $\Lambda$ is the von Mangoldt function, $\omega(n)$ the number of distinct prime
+factors of $n$, $\log$ the natural logarithm, and $\lfloor\cdot\rfloor$, $\lceil\cdot\rceil$ the
+floor and ceiling.
+
+\section{Reduction}
+
+Since $\gcd(1,n)=1$, a good $n$ has $n-1$ prime. If $n\ge5$ is odd then $n-1>2$ is even, and if
+$n=u^2$ with $u\ge3$ then $n-1=(u-1)(u+1)$. So every good $n>4$ is even and not a square.
+
+For such $n$ write $n=u^2d$ with $d>1$ squarefree, let $D\in\{d,4d\}$ be the discriminant of
+$\mathbb{Q}(\sqrt d)$ and $\chi=\chi_D$. Then $D>0$, $D\mid 4n$, and for every odd prime
+$p\nmid n$ we have $\chi(p)=(d/p)=(n/p)$. Thus $n$ is a nonzero square modulo $p$ if and only if
+$\chi(p)=1$.
+
+\section{A small split prime}
+
+\begin{proposition}\label{prop:EF}
+Let $\chi$ be an even, real, primitive, nonprincipal Dirichlet character of conductor $f$, and
+assume every zero of $L(s,\chi)$ in $0<\Re s<1$ lies on $\Re s=1/2$. Then for every $x>1$,
+\[\sum_{m\le x}\Lambda(m)\chi(m)\Bigl(1-\frac mx\Bigr)\ \ge\
+-\Bigl(\sqrt x+\frac1x\Bigr)\Bigl(\tfrac23\log f+\tfrac{13}{10}\Bigr)-\log x .\]
+\end{proposition}
+
+\begin{proof}[Proof sketch; formalized as \texttt{fejer\_lower\_bound}]
+Write $s=2+it$ and $K(t)=x^s/(s(s+1))$. Since $1/(s(s+1))$ is the Mellin transform of
+$\max(0,1-u)$, Mellin inversion gives $\frac1{2\pi}\int y^sK\,dt=\max(0,1-1/y)$, so
+$2\pi\sum_{m\le x}\Lambda(m)\chi(m)(1-m/x)=\int(-L'/L)(s)K(t)\,dt$. Let
+$\Lambda(s,\chi)=(f/\pi)^{s/2}\Gamma(s/2)L(s,\chi)$. Then
+$-L'/L=-\Lambda'/\Lambda+\tfrac12\log(f/\pi)+\tfrac12\psi(s/2)$. Hadamard's factorization (order
+one) gives $\Lambda'/\Lambda(s)=B+\sum_\rho m_\rho\bigl(\frac1{s-\rho}+\frac1\rho\bigr)$. The
+$\rho$-term of the integrand is $O(m_\rho\|\rho\|^{-3/2})$ in $L^1$, so the sum and the
+integral can be exchanged, and each term is evaluated by Mellin inversion of
+$[u^{-a}/(a(a+1))-1/a+u/(a+1)]\mathbf 1_{(0,1]}$. The digamma term is treated the same way
+through the Hadamard factorization of $1/\Gamma(s/2+1)$ and the Mellin transform
+$1/(s^2(s+1))$ of $(u-1-\log u)\mathbf 1_{(0,1]}$. The result is
+\[\sum_{m\le x}\Lambda(m)\chi(m)\Bigl(1-\frac mx\Bigr)=-B\Bigl(1-\frac1x\Bigr)
+-\sum_\rho m_\rho\frac{x^\rho-1/x}{\rho(\rho+1)}+\tfrac12\log\frac f\pi\Bigl(1-\frac1x\Bigr)
+-\frac\gamma2\Bigl(1-\frac1x\Bigr)-\sum_{k}\frac{x^{-2k}-1/x}{2k(2k-1)}-\log x+1-\frac1x .\]
+For real $\chi$, $-\Re B=\sum_\rho m_\rho\Re(1/\rho)\ge0$. Each term of the sum over $k$ is
+$\le0$. Under the hypothesis $|x^\rho|=\sqrt x$, and
+$\sum_\rho m_\rho/|\rho(\rho+1)|\le\frac43\Re\frac{\Lambda'}{\Lambda}(\tfrac32)
+=\frac43\bigl(\tfrac12\log f+\tfrac12\psi(\tfrac34)-\tfrac12\log\pi+\Re\tfrac{L'}{L}(\tfrac32)\bigr)$,
+using $1/|\rho(\rho+1)|\le\frac43\Re\frac1{3/2-\rho}$ on the critical line. With
+$\psi(\frac34)\le-1$, $\log\pi\ge\frac{57}{50}$ and
+$|L'/L(\frac32)|\le\sum\Lambda(n)n^{-3/2}\le2$ this is $\le\frac23\log f+\frac{31}{25}$. Finally
+$1-\frac\gamma2-\frac12\log\pi\ge0$ because $\gamma<\frac23$ and $\log\pi\le\frac43$.
+\end{proof}
+
+The numerical inputs are elementary: $\sum\Lambda(n)n^{-3/2}=L(\log,\frac32)/\zeta(\frac32)$
+with $\zeta(\frac32)\ge\frac{12}5$ and $\sum\log n\cdot n^{-3/2}\le\frac{23}5$ by comparison with
+integrals; $\psi(\frac34)=\psi(\frac34+19)-\sum_{k<19}(k+\frac34)^{-1}\le\log\frac{79}4-4\le-1$.
+
+\begin{lemma}[Lemma A]\label{lem:A}
+Let $n>4$ be even and not a square, $\omega=\omega(n)$, $s\ge5$ an integer and
+$x=s^2$. Put
+\[T_0(x)=\sum_{m\le x}\Lambda(m)\Bigl(1-\frac mx\Bigr),\qquad
+E(s)=2\sum_{m\le s}\Lambda(m)\Bigl(1-\frac{m^2}{s^2}\Bigr),\]
+\[B'=\Bigl(s+\frac1{s^2}\Bigr)\Bigl(\tfrac23\log4n+\tfrac{13}{10}\Bigr)+\log x .\]
+If $T_0(x)-2\omega\log x-B'-E(s)>0$, then there is an odd prime $p\le x$ with $p\nmid n$ and
+$(n/p)=1$.
+\end{lemma}
+
+\begin{proof}
+Suppose not: every prime $p\le x$ with $p\nmid 2n$ has $\chi(p)\ne1$, hence $\chi(p)=-1$, because
+$\chi(p)=0$ only for $p\mid D\mid4n$. Let $\chi_0$ be the principal character modulo $2n$ and
+\[T=\sum_{m\le x}\Lambda(m)\bigl(\chi_0(m)+\chi(m)\bigr)\Bigl(1-\frac mx\Bigr).\]
+\emph{Upper bound.} For $m=p^a$ with $p\nmid 2n$ the factor $\chi_0(m)+\chi(m)=1+(-1)^a$ vanishes
+for odd $a$ and equals $2$ for even $a$. The even powers $p^{2b}\le x$ contribute at most
+$2\sum_{p^b\le s}\log p\,(1-p^{2b}/s^2)=E(s)$. Each of the $\omega$ primes $p\mid 2n$ contributes
+at most $\sum_{p^a\le x}\log p\le\log x$. So $T\le E(s)+\omega\log x$.
+
+\emph{Lower bound.} Removing the prime powers of primes dividing $2n$ from $T_0(x)$ costs at most
+$\omega\log x$. By the GRH input, Proposition~\ref{prop:EF} applies to $\chi=\chi_D$ with
+$f=D\le4n$ and $x=s^2>1$, so $T\ge T_0(x)-\omega\log x-B'$.
+
+Combining the two bounds gives $T_0(x)-2\omega\log x-B'-E(s)\le0$.
+\end{proof}
+
+No hypothesis on $\zeta$ enters: $T_0(x)$ is a finite sum, computed exactly from below in the
+finite range, and bounded in the tail by Chebyshev's
+$\psi(t)\ge(t-2)\log2-\log(t+1)$ (from $\binom{N}{\lfloor N/2\rfloor}\mid\operatorname{lcm}(1,\dots,N)$),
+which gives
+\begin{equation}\label{eq:T0}
+T_0(x)=\frac1x\int_0^x\psi(t)\,dt\ \ge\ \frac{(\log 2)(x-2)^2}{2x}-\log(x+1).
+\end{equation}
+
+For the two conductors $f\in\{5,8\}$ there is an elementary alternative, which we also use:
+every prime $p\equiv\pm1\pmod 5$, resp.\ $\pmod 8$, has $\chi(p)=1$, and $n$ has at most
+$\omega-1$ odd prime factors, so one of the first $\omega$ such primes does not divide $n$.
+
+\section{Counting admissible $k$}
+
+\begin{lemma}[Lemma B]\label{lem:B}
+Let $n$ be even, $X\ge 3$, and $p\le X$ an odd prime with $p\nmid n$ and $n\equiv r^2\pmod p$.
+Let $K'=\lfloor\sqrt{n-X-1}\rfloor$ and let $r_1$ be the odd residue modulo $2p$ with
+$r_1\equiv r\pmod p$. If some $t\in[-K',K']$ with $t\equiv r_1\pmod{2p}$ has $\gcd(t,n)=1$,
+then $n$ is not good. The set of such $t$ is an arithmetic progression of difference $2p$ with
+at least $\lfloor(2K'+1)/(2X)\rfloor$ terms.
+\end{lemma}
+
+\begin{proof}
+Put $k=|t|$. Then $k$ is odd, so $k\ne0$; $\gcd(k,n)=1$; $k^2\le n-X-1<n$; and
+$k\equiv\pm r\pmod p$, so $p\mid n-k^2$. Since $n-k^2\ge X+1>p$, the number $n-k^2$ is composite.
+The count holds because $2K'+1$ consecutive integers contain at least
+$\lfloor(2K'+1)/(2p)\rfloor$ terms of any class modulo $2p$.
+\end{proof}
+
+Two features distinguish this from the earlier version. The classes $k\equiv r$ and
+$k\equiv-r\pmod p$ are treated as one progression in $t\in[-K',K']$, since $t\mapsto-t$ swaps
+them and $\gcd(t,n)=\gcd(-t,n)$. And the restriction $k\le K'$ makes $n-k^2>p$ automatic, so one
+admissible $k$ suffices instead of two.
+
+\begin{lemma}[Lemma C]\label{lem:C}
+For $c\ge0$ let $J_1(c)$ be the least $L$ such that, for every set $S$ of at most $c$ odd primes
+and every arithmetic progression of $L$ terms whose difference is coprime to $\prod S$, some term
+is coprime to $\prod S$. Then
+\begin{center}
+\begin{tabular}{c|cccccccccccccc}
+$c$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
+$J_1(c)$ & 1&2&3&5&7&11&13&17&20&23&29&33&37&45
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+Index the terms by $j\in\{0,\dots,L-1\}$. Since the difference is invertible modulo each
+$\ell\in S$, the terms divisible by $\ell$ are those $j$ in one residue class modulo $\ell$. So
+$J_1(c)$ is the least $L$ such that no choice of one class modulo each of $\le c$ odd primes
+covers $\{0,\dots,L-1\}$. A prime $\ell\ge L$ covers at most one point. If a choice of classes for
+a set $T$ of primes $<L$ leaves a point uncovered, adding a further prime $\ell<L$ with the class of
+that point increases the maximal cover by at least one. Hence it suffices to check, for each $L$,
+the sets $T$ of exactly $\min(c,\pi_{\mathrm{odd}}(L))$ odd primes below $L$, requiring that the
+maximal cover of $T$ plus $c-|T|$ is at most $L-1$. The maximal covers were computed by exhaustive
+branch and bound (\texttt{maxcov.c}) and cross-checked against brute-force enumeration.
+\end{proof}
+
+For larger $c$ we use Legendre's sieve: if $L$ terms are given and $S$ consists of $j$ primes
+$\le y$ and $c-j$ primes $>y$, at least
+$L\prod_{\ell\le y}(1-1/\ell)-2^j-\sum_{\ell>y}(L/\ell+1)$ terms survive, and the worst case is
+when the primes are the smallest odd primes in each range.
+
+\section{The range $n\ge1{,}245{,}325{,}849$}\label{sec:range}
+
+Let $n$ be even and not a square, and $n\in[N_1,N_2]$. Let $w=\omega_{\max}(N_2)$ be the largest
+$\omega$ of an integer $\le N_2$, so the number $c$ of odd primes of $n$, which excludes $p$
+itself, satisfies $c\le w-1$. Let $s$ be the least integer $\ge5$ for which Lemma~\ref{lem:A}
+holds with $\log 4n$ replaced by an upper bound for $\log4N_2$ and $\omega$ by $w$, let
+$X=\max(s^2,X_{5,8})$ where $X_{5,8}$ is the bound from the conductors $5,8$, and put
+$K'=\lfloor\sqrt{N_1-X-1}\rfloor$ and $L_1=\lfloor(2K'+1)/(2X)\rfloor$. If $L_1\ge J_1(w-1)$, or
+the Legendre bound is $\ge1$ for $c=w-1>13$, then by Lemmas~\ref{lem:A}--\ref{lem:C} no $n$ in
+$[N_1,N_2]$ is good.
+
+\subsection*{Exact arithmetic} All quantities are computed in exact rational arithmetic. Each
+logarithm is replaced by a rational upper or lower bound, as the direction of the inequality
+requires, from $\log z=2\sum_{i\ge0}u^{2i+1}/(2i+1)$, $u=(z-1)/(z+1)$, after reducing to
+$z\in[1,2]$ by powers of $2$. The tail after $m$ terms is at most
+$u^{2m+1}/((2m+1)(1-u^2))$. The sums $T_0(x)$ and $E(s)$ are evaluated exactly, with
+$\log p$ bounded below in $T_0$ and above in $E$.
+
+\subsection*{Finite ranges}
+One exact sweep covers $[5\cdot10^8,10^{500}]$: $8050$ intervals of ratio $1.001$
+(up to $10^{11}$), $1.01$ (up to $10^{20}$), $2$ (up to $10^{100}$) and $10$. $T_0$ and $E(s)$
+are exact for $s\le170$ and bounded by \eqref{eq:T0} and the elementary bound below otherwise.
+Every interval starting at or above $1{,}245{,}325{,}849$ passes; the $913$ failing intervals all
+lie in $[5\cdot10^8,\,1{,}245{,}325{,}849]$.
+
+\subsection*{Tail $n\ge10^{500}$} Let $\lambda=\log4n\ge1152.67$, $s=\lceil2.3\lambda\rceil\ge2652$ and
+$x=s^2$. Let $W=\max\{w:w!\le n\}$. Since the $\omega$ smallest primes have product
+$\ge(\omega+1)!$, we get $\omega(n)\le W$. Also $W!\ge(W/e)^W$ gives $W(\log W-1)\le\lambda$, and
+$W\ge253$, so $\omega\le W\le0.2206\lambda$.
+
+\emph{Lemma A.} From $\theta(y)\le y\log4$ we get
+$E(s)\le2\psi(s)\le4\log2\,\bigl(s+(\sqrt s+1)\log_2 s\bigr)$. With $1/(s-1)\le1/2651$,
+since $\tfrac23\lambda\le\tfrac{2}{3\cdot2.3}s$,
+\[B'\le\Bigl(s+\frac1{s^2}\Bigr)\Bigl(\frac{2s}{6.9}+\frac{13}{10}\Bigr)+2\log s
+\le0.28986\,s^2+1.3\,s+1+2\log s,\]
+and $2\omega\log x\le(4\cdot0.2206/2.3)\,s\log s$. With \eqref{eq:T0},
+\[T_0-2\omega\log x-B'-E\ \ge\ 0.05671\,s^2-(1.3+4\log2)\,s-0.3837\,s\log s
+-4(\sqrt s+1)\log s-2\log s-1-2\log2-\log(s^2+1),\]
+which is $3.79\cdot10^5$ at $s=2652$. Divided by $s$, the right side is increasing for
+$s\ge2652$, so it stays positive.
+
+\emph{Count.} Let $c\le W-1$. Since the $i$-th prime satisfies $p_i\ge2i-1$,
+\[\prod_{i=2}^{c+1}\Bigl(1-\frac1{p_i}\Bigr)\ge\prod_{i=2}^{c+1}\frac{2i-2}{2i-1}
+\ge\prod_{i=2}^{c+1}\frac{2i-1}{2i+1}=\frac3{2c+3}\ge\frac1{2c+1},\]
+so by Legendre at least $L_1/(2c+1)-2^c$ terms survive. Here $L_1\ge\sqrt n/x-2$. It suffices
+that $\tfrac12(\lambda-\log4)-2\log s-\log(2c+1)-c\log2-\log 2>0$. Using $c\log2\le0.1529\lambda$,
+this follows from $0.3471\lambda>2\log(2.3\lambda+1)+\log(0.4412\lambda+1)+1.4$, which holds with
+margin $376$ at $\lambda=1152.67$ and has the larger derivative on the left.
+
+\section{The range $n<1{,}245{,}325{,}849$}\label{sec:search}
+
+The earlier search (\texttt{../code/s.c}) tested every $n<1.18\cdot10^{12}$ with $n-1$ prime,
+using a segmented sieve for $n-k^2$ with $k<200$ and deterministic Miller--Rabin with the first
+$12$ prime bases, valid below $3.18\cdot10^{23}$, for larger $k$. It finds exactly the $41$ numbers of
+Theorem~\ref{thm:main}, all below $10^9$. Only the part below $1{,}245{,}325{,}849$ is now needed.
+
+\section{Erratum to the earlier version}\label{sec:erratum}
+
+The version of 24 November 2026 used two values from \cite{LM} that it read incorrectly.
+\begin{enumerate}
+\item It used $C_1(2^{11})=0.047$ from Table~1 of \cite{LM}. That table entry does not match the
+paper's own formula (1), $C_1=\gamma+2-\log4\pi+1.84/\sqrt{X_0}$, which gives
+$C_1(2^{11})=0.0869$. The table agrees with formula (1) only for $X_0\in\{10,16\}$. Since the
+earlier proof used the smaller value, its Lemma A was not justified as stated. The present
+version avoids $C_1$ altogether by computing $T_0(x)$ exactly, so it does not rely on RH for
+$\zeta$.
+\item Its list of $C_2$ values ($1.541,1.381,\dots,0.874$) is the column $m_0=2^{11}$ of Table~3
+of \cite{LM}, read down the $X_0$ rows, but was used as if it were indexed by $m_0$ at
+$X_0=2^{11}$. Table~3 has rows $X_0$ and columns $m_0$. This error went in the safe direction.
+The present version uses formula (5) with $m_0=f$ directly.
+\end{enumerate}
+The earlier threshold $1.165\cdot10^{12}$ is superseded by $1{,}245{,}325{,}849$. The present version
+does not use \cite{LM} at all: Proposition~\ref{prop:EF} replaces its Proposition~1(2). The search
+results are unchanged.
+
+\section{Code}
+
+The directory \texttt{exact/} contains \texttt{exact1141.py} (rational logarithms and Lemma A),
+\texttt{maxcov.c} and \texttt{jm.py} (Lemma C), \texttt{bf.py} (brute-force check of
+\texttt{maxcov}), \texttt{final\_sweep.py} (range 1), \texttt{block\_sweep.py} (range 2), and the
+interval log \texttt{intervals.txt}.
+
+\section*{Use of AI tools}
+The proofs were found and checked with Claude (Anthropic); the text was drafted with Claude.
+Problem selection, direction and all verification decisions are the author's. Claude is not an
+author.
+
+\begin{thebibliography}{99}
+\bibitem{Al26} L. Alp\"oge, Lean proof of the Riemann hypothesis and of GRH for Dirichlet
+$L$-functions (2026), \url{https://alpo.ge/remark.pdf}; maintained at
+\url{https://github.com/leanprover-community/riemann-hypothesis}.
+\bibitem{APSSV} B. Alexeev, M. Putterman, M. Sawhney, M. Sellke, G. Valiant, Short proofs in
+combinatorics, probability and number theory II, arXiv:2604.06609 (2026).
+\bibitem{LM} M. E. Lippmann, K. J. McGown, The counting function for Elkies primes,
+arXiv:2311.17231 (2023).
+\bibitem{Po17} P. Pollack, Bounds for the first several prime character nonresidues, Proc. Amer.
+Math. Soc. 145 (2017), 2815--2826.
+\end{thebibliography}
+\end{document}
