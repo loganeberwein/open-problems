@@ -51,3 +51,10 @@ Build machine: Mac, 8 GB RAM, 2 cores, macOS 12 Intel. Newest entries at the bot
 - No Lean builds or axiom checks since the last entry. Failures: none.
 - Free disk 16 GB. Swap used 1.9 GB. Memory pressure normal. Nothing deleted since the last entry.
 - Next: finish generation, kernel-check, final module. Then the v3 #1141 paper check, then item 3.
+
+## 2027-01-02 07:13 CST, item 2: still generating
+
+- `nt_gen.py` has run about 13 h. 98 sub-cases finished, 23 left in the current split list. The ones left are the deepest splits (words of 7 or more letters). Data is 9.0 GB and may reach 11 to 12 GB.
+- No Lean builds or axiom checks since the last entry. Failures: none (a "proof exceeds the limit" line in the generator log is a normal split).
+- Free disk 14 GB. Swap used 1.5 GB. Memory pressure normal. Nothing deleted since the last entry.
+- Next: finish generation, kernel-check, final module. Then the v3 #1141 paper check, then item 3.
