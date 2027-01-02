@@ -36,3 +36,11 @@ Build machine: Mac, 8 GB RAM, 2 cores, macOS 12 Intel. Newest entries at the bot
 - Free disk 14 GB. Swap used 1.3 GB. Memory pressure normal.
 - Disk: expect about 7 GB of data at the end. If the kernel check needs more room than is left above the 10 GB stop line, the item 1 build outputs (`erdos-1141/analytic/.lake`, 5.1 GB) can be deleted; rebuilding GRH takes about 12 h.
 - Next: finish generation, kernel-check, final module. Then the v3 #1141 paper check, then item 3.
+
+## 2027-01-02 03:19 CST, item 2: still generating
+
+- `nt_gen.py` has run about 9 h. 79 sub-cases finished, 24 left in the current split list (it can still grow). Data is 6.5 GB.
+- Pace over the last 2 h: 6 sub-cases. At that pace about 8 h more, which is a rough figure.
+- No Lean builds or axiom checks since the last entry. Failures: none.
+- Free disk 16 GB. Swap used 1.4 GB. Memory pressure normal. Nothing deleted since the last entry.
+- Next: finish generation, kernel-check, final module. Then the v3 #1141 paper check, then item 3.
