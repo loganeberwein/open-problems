@@ -23,7 +23,7 @@ jobs:
 
       - name: Forbid sorry / admit / native_decide / axiom in the Lean files
         run: |
-          FILES="LongGapsBetweenPrimes.lean Erdos1139Cover.lean Erdos1139Sketch.lean Erdos1139Official.lean"
+          FILES="LongGapsBetweenPrimes.lean Erdos1139Cover.lean Erdos1139Sketch.lean Erdos1139Official.lean Statement.lean"
           status=0
           for f in $FILES; do
             test -f "$f" || { echo "::error::missing $f"; status=1; continue; }
