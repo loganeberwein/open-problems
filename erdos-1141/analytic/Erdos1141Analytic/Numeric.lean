@@ -1,5 +1,5 @@
 /-
-Erdős #1141 — numerical inputs. UNCHECKED (written against Mathlib 3b556f81 / TauCeti 234714a1).
+Erdős #1141 — numerical inputs. Built against Mathlib 3b556f81 / TauCeti 234714a1.
 No `sorry`.
 
   log_pi_ge          57/50 ≤ log π                    (Real.pi_gt_d2, Real.log_two_gt_d9)
@@ -13,6 +13,7 @@ import Mathlib
 import TauCeti.Analysis.SpecialFunctions.Gamma.Real
 
 open Complex Real Set Filter MeasureTheory intervalIntegral LSeries
+open scoped LSeries.notation
 
 namespace Erdos1141
 
@@ -76,8 +77,9 @@ theorem zeta_three_halves_ge : (12 / 5 : ℝ) ≤ ∑' n : ℕ, ((n : ℝ) ^ (3 
   have hsq2 : (1.4142 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
   have ha : (1.4142 : ℝ) / 2 ≤ (2 : ℝ) ^ (-(1 / 2 : ℝ)) := by
     rw [Real.rpow_neg (by norm_num), ← Real.sqrt_eq_rpow]
-    rw [div_le_iff₀ (by norm_num), ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
-    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg 2]
+    rw [inv_eq_one_div (Real.sqrt 2), div_le_div_iff₀ (by norm_num) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_right hsq2 (Real.sqrt_nonneg 2),
+      Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
   have hb : (40002 : ℝ) ^ (-(1 / 2 : ℝ)) ≤ 1 / 200 := by
     calc (40002 : ℝ) ^ (-(1 / 2 : ℝ)) ≤ (40000 : ℝ) ^ (-(1 / 2 : ℝ)) :=
           Real.rpow_le_rpow_of_nonpos (by norm_num) (by norm_num) (by norm_num)
@@ -88,42 +90,45 @@ theorem zeta_three_halves_ge : (12 / 5 : ℝ) ≤ ∑' n : ℕ, ((n : ℝ) ^ (3 
   -- partial sum over n < 40002 dominates 1 + ∑_{i<40000} f(2+i)
   have hpart : 1 + ∑ i ∈ Finset.range 40000, f (2 + i) ≤
       ∑ n ∈ Finset.range (40000 + 2), ((n : ℝ) ^ (3 / 2 : ℝ))⁻¹ := by
-    rw [Finset.sum_range_succ', Finset.sum_range_succ']
+    conv_rhs => rw [Finset.sum_range_succ', Finset.sum_range_succ']
     simp only [f]
     have : ∀ i ∈ Finset.range 40000, (2 + (i : ℝ)) ^ (-(3 / 2 : ℝ)) =
         (((i + 1 + 1 : ℕ) : ℝ) ^ (3 / 2 : ℝ))⁻¹ := fun i _ => by
       rw [Real.rpow_neg (by positivity)]; push_cast; ring_nf
     rw [Finset.sum_congr rfl this]
     simp
-  have htsum := sum_le_tsum (Finset.range (40000 + 2)) (fun n _ => by positivity)
-    summable_inv_rpow_three_halves
-  push_cast at hint
+    exact (add_comm _ _).le
+  have htsum := summable_inv_rpow_three_halves.sum_le_tsum (Finset.range (40000 + 2))
+    (fun n _ => by positivity)
+  have hlow : (7 / 5 : ℝ) ≤ ∫ t in (2 : ℝ)..(2 + (40000 : ℕ)), f t := by
+    rw [hval]; linarith
+  have hsum := hlow.trans hint
   linarith
 
 /-! ### ∑ log n · n^(-3/2) ≤ 23/5 -/
 
-/-- `g t = log t · t^(-3/2)`, antiderivative `G t = -2 (log t + 2) t^(-1/2)`. -/
-noncomputable def gL (t : ℝ) : ℝ := Real.log t * t ^ (-(3 / 2 : ℝ))
-noncomputable def GL (t : ℝ) : ℝ := -2 * (Real.log t + 2) * t ^ (-(1 / 2 : ℝ))
+/-- `logTerm t = log t · t^(-3/2)`, antiderivative `logAntideriv t = -2 (log t + 2) t^(-1/2)`. -/
+noncomputable def logTerm (t : ℝ) : ℝ := Real.log t * t ^ (-(3 / 2 : ℝ))
+noncomputable def logAntideriv (t : ℝ) : ℝ := -2 * (Real.log t + 2) * t ^ (-(1 / 2 : ℝ))
 
-lemma hasDerivAt_GL {t : ℝ} (ht : 0 < t) : HasDerivAt GL (gL t) t := by
+lemma hasDerivAt_logAntideriv {t : ℝ} (ht : 0 < t) : HasDerivAt logAntideriv (logTerm t) t := by
   have h1 : HasDerivAt (fun u : ℝ => Real.log u + 2) t⁻¹ t :=
     (Real.hasDerivAt_log ht.ne').add_const 2
   have h2 : HasDerivAt (fun u : ℝ => u ^ (-(1 / 2 : ℝ))) ((-(1 / 2 : ℝ)) * t ^ (-(1 / 2 : ℝ) - 1)) t :=
     Real.hasDerivAt_rpow_const (Or.inl ht.ne')
   have h := (h1.mul h2).const_mul (-2 : ℝ)
-  unfold GL gL
+  unfold logAntideriv logTerm
   convert h using 1
-  · ext u; ring
+  · ext u; simp only [Pi.mul_apply]; ring
   · have e1 : t ^ (-(1 / 2 : ℝ) - 1) = t ^ (-(3 / 2 : ℝ)) := by norm_num
     have e2 : t⁻¹ * t ^ (-(1 / 2 : ℝ)) = t ^ (-(3 / 2 : ℝ)) := by
       rw [← Real.rpow_neg_one, ← Real.rpow_add ht]; norm_num
     rw [e1]
     have : -2 * (t⁻¹ * t ^ (-(1 / 2 : ℝ)) + (Real.log t + 2) * (-(1 / 2) * t ^ (-(3 / 2 : ℝ)))) =
         Real.log t * t ^ (-(3 / 2 : ℝ)) := by rw [e2]; ring
-    rw [← this]; ring
+    rw [← this]
 
-lemma gL_antitone : AntitoneOn gL (Ici 2) := by
+lemma logTerm_antitone : AntitoneOn logTerm (Ici 2) := by
   have hconv : Convex ℝ (Ici (2 : ℝ)) := convex_Ici 2
   refine antitoneOn_of_deriv_nonpos hconv ?_ ?_ ?_
   · intro t ht
@@ -138,7 +143,7 @@ lemma gL_antitone : AntitoneOn gL (Ici 2) := by
   · intro t ht
     rw [interior_Ici] at ht
     have ht0 : 0 < t := by linarith [mem_Ioi.mp ht]
-    have hd : HasDerivAt gL (t⁻¹ * t ^ (-(3 / 2 : ℝ)) +
+    have hd : HasDerivAt logTerm (t⁻¹ * t ^ (-(3 / 2 : ℝ)) +
         Real.log t * ((-(3 / 2 : ℝ)) * t ^ (-(3 / 2 : ℝ) - 1))) t :=
       (Real.hasDerivAt_log ht0.ne').mul (Real.hasDerivAt_rpow_const (Or.inl ht0.ne'))
     rw [hd.deriv]
@@ -165,27 +170,29 @@ theorem log_sum_three_halves_le :
   refine hmono.trans ?_
   rw [Finset.sum_range_succ', Finset.sum_range_succ', Finset.sum_range_succ']
   have htail : ∑ i ∈ Finset.range K, Real.log ((i + 1 + 1 + 1 : ℕ) : ℝ) *
-      ((((i + 1 + 1 + 1 : ℕ) : ℝ)) ^ (3 / 2 : ℝ))⁻¹ ≤ -GL 2 := by
-    have hanti : AntitoneOn gL (Icc (2 : ℝ) (2 + K)) := gL_antitone.mono (fun t ht => ht.1)
+      ((((i + 1 + 1 + 1 : ℕ) : ℝ)) ^ (3 / 2 : ℝ))⁻¹ ≤ -logAntideriv 2 := by
+    have hanti : AntitoneOn logTerm (Icc (2 : ℝ) (2 + K)) := logTerm_antitone.mono (fun t ht => ht.1)
     have hs := hanti.sum_le_integral
-    have hI : ∫ t in (2 : ℝ)..(2 + K), gL t = GL (2 + K) - GL 2 :=
-      integral_eq_sub_of_hasDerivAt (fun t ht => hasDerivAt_GL (by
+    have hI : ∫ t in (2 : ℝ)..(2 + K), logTerm t = logAntideriv (2 + K) - logAntideriv 2 :=
+      integral_eq_sub_of_hasDerivAt (fun t ht => hasDerivAt_logAntideriv (by
         rw [Set.uIcc_of_le (by linarith)] at ht; linarith [ht.1]))
-        (((gL_antitone.mono (fun t ht => ht.1) : AntitoneOn gL (Icc 2 (2 + K))).intervalIntegrable))
-    have hGneg : GL (2 + K) ≤ 0 := by
-      unfold GL
+        ((logTerm_antitone.mono (show uIcc (2 : ℝ) (2 + K) ⊆ Ici 2 by
+          rw [Set.uIcc_of_le (by linarith [(Nat.cast_nonneg K : (0 : ℝ) ≤ K)])]
+          exact fun t ht => ht.1)).intervalIntegrable)
+    have hGneg : logAntideriv (2 + K) ≤ 0 := by
+      unfold logAntideriv
       have : 0 ≤ Real.log (2 + K) := Real.log_nonneg (by linarith [(Nat.cast_nonneg K : (0:ℝ) ≤ K)])
       have : 0 ≤ ((2 : ℝ) + K) ^ (-(1 / 2 : ℝ)) := by positivity
       nlinarith
-    have heq : ∀ i ∈ Finset.range K, gL (2 + ((i + 1 : ℕ) : ℝ)) =
+    have heq : ∀ i ∈ Finset.range K, logTerm (2 + ((i + 1 : ℕ) : ℝ)) =
         Real.log ((i + 1 + 1 + 1 : ℕ) : ℝ) * ((((i + 1 + 1 + 1 : ℕ) : ℝ)) ^ (3 / 2 : ℝ))⁻¹ :=
       fun i _ => by
-        unfold gL
+        unfold logTerm
         rw [Real.rpow_neg (by positivity)]; push_cast; ring_nf
     rw [← Finset.sum_congr rfl heq]
     linarith [hs, hI, hGneg]
-  have hG2 : -GL 2 ≤ 3.82 := by
-    unfold GL
+  have hG2 : -logAntideriv 2 ≤ 3.82 := by
+    unfold logAntideriv
     have hl := Real.log_two_lt_d9
     have hsq : (2 : ℝ) ^ (-(1 / 2 : ℝ)) ≤ 0.7072 := by
       rw [Real.rpow_neg (by norm_num), ← Real.sqrt_eq_rpow, inv_le_comm₀ (by positivity)
@@ -237,7 +244,7 @@ theorem vonMangoldt_three_halves_le :
     ∑' n : ℕ, ‖LSeries.term (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) (3 / 2) n‖ ≤ 2 := by
   have hs : 1 < (3 / 2 : ℂ).re := by norm_num
   have habs : LSeries.abscissaOfAbsConv 1 < (3 / 2 : ℂ).re := by
-    rw [LSeries.abscissaOfAbsConv_one]; norm_num
+    rw [LSeries.abscissaOfAbsConv_one]; exact_mod_cast hs
   -- the three series have nonnegative real terms
   have hΛ : ‖L (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) (3 / 2)‖ =
       ∑' n : ℕ, ‖LSeries.term (fun n => (ArithmeticFunction.vonMangoldt n : ℂ)) (3 / 2) n‖ :=
@@ -246,11 +253,11 @@ theorem vonMangoldt_three_halves_le :
   have hlog : ‖L (LSeries.logMul 1) (3 / 2)‖ =
       ∑' n : ℕ, Real.log n * ((n : ℝ) ^ (3 / 2 : ℝ))⁻¹ := by
     rw [norm_LSeries_of_nonneg fun n => by
-      simp only [LSeries.logMul, Pi.one_apply, mul_one]
+      simp only [LSeries.logMul, Pi.one_apply, mul_one, ← Complex.natCast_log]
       rw [Complex.norm_real, Real.norm_of_nonneg (Real.log_natCast_nonneg n)]]
     congr 1; ext n
     rw [term_norm_three_halves]
-    simp only [LSeries.logMul, Pi.one_apply, mul_one]
+    simp only [LSeries.logMul, Pi.one_apply, mul_one, ← Complex.natCast_log]
     rw [Complex.norm_real, Real.norm_of_nonneg (Real.log_natCast_nonneg n)]
   have hone : ‖L 1 (3 / 2)‖ = ∑' n : ℕ, ((n : ℝ) ^ (3 / 2 : ℝ))⁻¹ := by
     rw [norm_LSeries_of_nonneg fun n => by simp]

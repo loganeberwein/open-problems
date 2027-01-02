@@ -1,7 +1,7 @@
 /-
 Erdős #1141 — Perron integrals for the Fejér weight, by Mellin inversion (no contour argument).
 
-UNCHECKED: written against Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0 sources, not compiled.
+Compiled on macOS 12 on 2027-01-01.
 Status per declaration: see the docstrings. No `sorry` in this file.
 
 Mathlib lemmas used:
@@ -108,7 +108,7 @@ lemma hasMellin_fejerF {s : ℂ} (hs : 0 < s.re) : HasMellin fejerF s (1 / (s * 
     unfold MellinConvergent at this ⊢
     exact this.congr_fun hEq.symm measurableSet_Ioi
   · rw [mellin, setIntegral_congr_fun measurableSet_Ioi hEq, ← mellin, hd.2, h0.2, h1.2]
-    field_simp
+    rw [add_zero, div_sub_div _ _ hs0 hs1]
     ring
 
 lemma verticalIntegrable_fejer {c : ℝ} (hc : 0 < c) :
@@ -121,7 +121,7 @@ lemma verticalIntegrable_fejer {c : ℝ} (hc : 0 < c) :
   · intro h; have h2 := (c_le_norm_vertical c t).trans (norm_vertical_le_succ hc t)
     rw [h, norm_zero] at h2; linarith
 
-/-- **Perron formula for the Fejér weight** (complete proof, unchecked).
+/-- **Perron formula for the Fejér weight** (complete proof).
 For `y > 0`, `c > 0`: `(1/2π) ∫ y^{c+it} / ((c+it)(c+it+1)) dt = max 0 (1 - 1/y)`.
 Proof: Mellin inversion (`mellinInv_mellin_eq`) for `fejerF` at `x = y⁻¹`. -/
 theorem perron_fejer (y c : ℝ) (hy : 0 < y) (hc : 0 < c) :
@@ -185,7 +185,22 @@ lemma poleF_eq_near {a : ℂ} {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
   have hm : u ∈ Ioc (0 : ℝ) 1 := ⟨hu.1, hu.2.le⟩
   simp only [poleF, indicator_of_mem hm, cpow_zero, cpow_one, smul_eq_mul, mul_one]
 
-/-- **Perron formula with an extra simple pole** (complete proof, unchecked).
+/-- The kernel with one extra pole to the left of the line is integrable on `Re s = c`. -/
+lemma integrable_poleKernel {c : ℝ} (hc0 : 0 < c) {a : ℂ} (hca : a.re < c) :
+    Integrable (fun t : ℝ => 1 / (((c : ℂ) + t * I) * ((c : ℂ) + t * I + 1) *
+      ((c : ℂ) + t * I - a))) := by
+  have hδ : 0 < c - a.re := by linarith
+  refine Integrable.mono' ((verticalIntegrable_fejer hc0).norm.const_mul (1 / (c - a.re)))
+    ?_ (Eventually.of_forall fun t => ?_)
+  · exact Measurable.aestronglyMeasurable (by fun_prop)
+  · have hsa : c - a.re ≤ ‖(c : ℂ) + t * I - a‖ := by
+      have := Complex.re_le_norm ((c : ℂ) + t * I - a); simpa using this
+    rw [← one_div_mul_one_div, norm_mul, mul_comm]
+    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    rw [norm_div, norm_one]
+    exact one_div_le_one_div_of_le hδ hsa
+
+/-- **Perron formula with an extra simple pole** (complete proof).
 For `y > 1`, `c > max 0 (Re a)`, `a ∉ {0, -1}`:
 `(1/2π) ∫ y^s / (s(s+1)(s-a)) dt = y^a/(a(a+1)) - 1/a + 1/(y(a+1))`, `s = c + it`.
 STATEMENT CHANGE: hypothesis `1 < y` instead of `1 ≤ y` (continuity of `poleF` at `y⁻¹` is then
@@ -208,26 +223,7 @@ theorem perron_pole (y c : ℝ) (hy : 1 < y) (a : ℂ) (hc : max 0 a.re < c) (ha
   have hVI : VerticalIntegrable (mellin (poleF a)) c := by
     unfold VerticalIntegrable
     simp_rw [hM]
-    have hδ : 0 < c - a.re := by linarith
-    refine Integrable.mono' ((verticalIntegrable_fejer hc0).norm.const_mul (1 / (c - a.re)))
-      ?_ (Eventually.of_forall fun t => ?_)
-    · refine Continuous.aestronglyMeasurable (continuous_const.div (by fun_prop) fun t => ?_)
-      refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
-      · intro h; have := c_le_norm_vertical c t; rw [h, norm_zero] at this; linarith
-      · intro h; have h2 := (c_le_norm_vertical c t).trans (norm_vertical_le_succ hc0 t)
-        rw [h, norm_zero] at h2; linarith
-      · intro h; have := congrArg Complex.re h; simp at this; linarith
-    · have hsa : c - a.re ≤ ‖(c : ℂ) + t * I - a‖ := by
-        have := Complex.re_le_norm ((c : ℂ) + t * I - a); simpa using this
-      rw [mul_assoc, one_div_mul_eq_div, norm_div, norm_div, norm_one, norm_mul, norm_one,
-        norm_mul, mul_comm (‖(c : ℂ) + t * I‖ * ‖(c : ℂ) + t * I + 1‖), ← div_div,
-        one_div_div, div_div]
-      have hpos : 0 < ‖(c : ℂ) + t * I‖ * ‖(c : ℂ) + t * I + 1‖ := by
-        have := c_le_norm_vertical c t
-        have := (c_le_norm_vertical c t).trans (norm_vertical_le_succ hc0 t)
-        positivity
-      rw [div_le_div_iff₀ (by nlinarith [hsa]) (by positivity)]
-      nlinarith [hsa]
+    exact integrable_poleKernel hc0 hca
   have hxy0 : 0 < y⁻¹ := inv_pos.mpr hy0
   have hxy1 : y⁻¹ < 1 := inv_lt_one_of_one_lt₀ hy
   have hcont : ContinuousAt (poleF a) y⁻¹ := by
@@ -242,6 +238,5 @@ theorem perron_pole (y c : ℝ) (hy : 1 < y) (a : ℂ) (hc : max 0 a.re < c) (ha
   push_cast at key ⊢
   rw [key]
   field_simp
-  ring
 
 end Erdos1141

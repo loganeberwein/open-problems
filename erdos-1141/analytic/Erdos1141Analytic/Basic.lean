@@ -7,8 +7,7 @@ as proved in leanprover-community/riemann-hypothesis (`LFunction_eq_zero_re`).
 Status of each declaration is recorded in its docstring:
   [upstream]  proved in TauCeti v4.38.0-rc2 (234714a1); re-exported here unchanged.
   [new]       proved here. This file has no `sorry`.
-UNCHECKED: nothing in this file has been compiled (the Mathlib cache hosts were unreachable from
-the machine where it was written). Names of upstream declarations were copied from the TauCeti sources at 234714a1.
+Compiled on macOS 12 on 2027-01-01; every named declaration uses only propext, Classical.choice, Quot.sound.
 
 Lean 4.38.0-rc2, Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0 (both via riemann-hypothesis cd181234).
 -/
@@ -21,6 +20,7 @@ import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Growth
 import TauCeti.NumberTheory.LFunctions.Zeros.Completion.Dirichlet.Zeros
 
 open Complex TauCeti.LFunctions
+open scoped LSeries.notation
 
 namespace Erdos1141
 
@@ -34,7 +34,7 @@ noncomputable abbrev mult (ρ : ℂ) : ℝ :=
   ((MeromorphicOn.divisor (L0 χ hχ) Set.univ ρ).toNat : ℝ)
 
 /-- The zero set of Λ₀ (support of its divisor). -/
-abbrev Zeros : Set ℂ := (MeromorphicOn.divisor (L0 χ hχ) Set.univ).support
+noncomputable abbrev Zeros : Set ℂ := (MeromorphicOn.divisor (L0 χ hχ) Set.univ).support
 
 /-! ## Step 4: order-one growth [upstream] -/
 
@@ -59,7 +59,7 @@ alias step6_re_logDeriv := re_logDeriv_dirichletData_entireCompletion_eq_tsum
 
 /-! ## GRH transfer -/
 
-/-- [new, complete proof, unchecked] Every zero of the entire completion lies on Re s = 1/2.
+/-- [new, complete proof] Every zero of the entire completion lies on Re s = 1/2.
 Uses: `AnalyticAt.apply_eq_zero_of_divisor_ne_zero`, `re_mem_Ioo_of_dirichletData_entireCompletion_eq_zero`,
 `dirichletData_entireCompletion_eq_zero_iff` (TauCeti), `LFunction_eq_zero_re` (riemann-hypothesis).
 STATEMENT CHANGE: the hypothesis `χ ≠ 1` is not needed and was dropped. -/
@@ -73,7 +73,7 @@ theorem zeros_re_eq_half {ρ : ℂ} (hρ : ρ ∈ Zeros χ hχ) : ρ.re = 1 / 2 
 
 /-! ## Step 7: Bach's bound -/
 
-/-- [new, complete proof, unchecked] On the critical line, 1/‖ρ(ρ+1)‖ ≤ (4/3)·Re(1/(3/2 - ρ)).
+/-- [new, complete proof] On the critical line, 1/‖ρ(ρ+1)‖ ≤ (4/3)·Re(1/(3/2 - ρ)).
 With ρ = 1/2 + iγ: Re(1/(3/2-ρ)) = 1/(1+γ²), ‖ρ‖²‖ρ+1‖² = (1/4+γ²)(9/4+γ²) ≥ (9/16)(1+γ²)².
 Uses: `Complex.sq_norm`, `Complex.normSq_add_mul_I`, `Complex.inv_re`, `pow_le_pow_iff_left₀`. -/
 theorem inv_norm_mul_le {ρ : ℂ} (hρ : ρ.re = 1 / 2) :
@@ -87,19 +87,19 @@ theorem inv_norm_mul_le {ρ : ℂ} (hρ : ρ.re = 1 / 2) :
     rw [show ρ + 1 = ((3 / 2 : ℝ) : ℂ) + γ * I by rw [hρ']; push_cast; ring,
       Complex.sq_norm, normSq_add_mul_I]; norm_num
   have hre : (1 / ((3 / 2 : ℂ) - ρ)).re = 1 / (1 + γ ^ 2) := by
-    rw [show (3 / 2 : ℂ) - ρ = ((1 : ℝ) : ℂ) + (-γ) * I by rw [hρ']; push_cast; ring,
+    rw [show (3 / 2 : ℂ) - ρ = ((1 : ℝ) : ℂ) + ((-γ : ℝ) : ℂ) * I by rw [hρ']; push_cast; ring,
       one_div, inv_re, normSq_add_mul_I]
     simp
   rw [hre, norm_mul]
   have hprod : (3 / 4) * (1 + γ ^ 2) ≤ ‖ρ‖ * ‖ρ + 1‖ := by
     have hsq : ((3 / 4) * (1 + γ ^ 2)) ^ 2 ≤ (‖ρ‖ * ‖ρ + 1‖) ^ 2 := by
-      rw [mul_pow, hn1, hn2]; nlinarith [sq_nonneg γ, sq_nonneg (γ ^ 2)]
+      rw [mul_pow ‖ρ‖, hn1, hn2]; nlinarith [sq_nonneg γ, sq_nonneg (γ ^ 2)]
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hsq
   have hpos : 0 < (3 / 4) * (1 + γ ^ 2) := by positivity
   calc 1 / (‖ρ‖ * ‖ρ + 1‖) ≤ 1 / ((3 / 4) * (1 + γ ^ 2)) := one_div_le_one_div_of_le hpos hprod
     _ = 4 / 3 * (1 / (1 + γ ^ 2)) := by field_simp
 
-/-- [new, complete proof, unchecked] |Re L'/L(3/2, χ)| ≤ ∑ Λ(n) n^{-3/2}.
+/-- [new, complete proof] |Re L'/L(3/2, χ)| ≤ ∑ Λ(n) n^{-3/2}.
 -L'/L = L(χΛ) on Re s > 1 (`DirichletCharacter.LSeries_twist_vonMangoldt_eq`), and
 ‖term (χΛ)‖ ≤ ‖term Λ‖ termwise (`LSeries.norm_term_le`, `DirichletCharacter.norm_le_one`). -/
 theorem abs_re_logDeriv_LFunction_three_halves_le :
@@ -140,7 +140,7 @@ theorem summable_bach :
     _ ≤ mult χ hχ ρ * ((4 / 3) * (1 / ((3 / 2 : ℂ) - ρ)).re) := mul_le_mul_of_nonneg_left h hm
     _ = (4 / 3) * (mult χ hχ ρ * (1 / ((3 / 2 : ℂ) - ρ)).re) := by ring
 
-/-- [new, complete proof, unchecked] **Bach-type bound** for even primitive χ ≠ 1 mod N, under GRH:
+/-- [new, complete proof] **Bach-type bound** for even primitive χ ≠ 1 mod N, under GRH:
   ∑_ρ m_ρ / ‖ρ(ρ+1)‖ ≤ (2/3) log N + 13/10.
 STATEMENT CHANGE (v3): constant 13/10 instead of Lippmann–McGown's 10/9; it needs only
 ∑ Λ(n) n^{-3/2} ≤ 2 (`vonMangoldt_three_halves_le`), and the threshold sweep was redone with it.
@@ -171,7 +171,7 @@ theorem bach_bound (hne : χ ≠ 1) (heven : χ.Even) :
   have hre : (logDeriv (L0 χ hχ) (3 / 2)).re = Real.log N / 2 +
       ((digamma (3 / 4 : ℂ)).re / 2 - Real.log Real.pi / 2) +
       (logDeriv χ.LFunction (3 / 2)).re := by
-    rw [hdig]; simp [div_ofNat_re]
+    rw [hdig]; simp [div_ofNat_re, Complex.log_re]
   have hψ := digamma_three_quarters_le
   have hπ := log_pi_ge
   have hLL : (logDeriv χ.LFunction (3 / 2 : ℂ)).re ≤ 2 :=

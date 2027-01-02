@@ -8,6 +8,8 @@ Setup once: install `elan`, clone this repo, `pip3 install psutil`. Each Lean pr
 
 ### 1. #1141 analytic chain (`erdos-1141/analytic/`), never compiled
 
+**Status (2027-01-01): built and checked.** All four files compile; 91 named declarations and `LFunction_eq_zero_re` use only `propext`, `Classical.choice`, `Quot.sound`. GRH compiled from source; Mathlib and TauCeti compiled files from their published caches. **Paper threshold not changed:** `partial/1141/paper/erdos1141.tex` proves 1,499,758,878 by its own argument (Lippmann–McGown), and the `sweepC.py`/`sweepD.py` scripts and the paper that give 1,245,325,849 are not in this repository. That edit needs those files.
+
 Peak about 2.5 GB (about 2 GB per Lean process, measured on Windows). The TauCeti dependency is not in the Mathlib cache: about 1,160 of its modules compile locally, which takes hours.
 
 ```sh

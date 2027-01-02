@@ -1,11 +1,15 @@
 # Erdős #1141 — analytic chain in Lean, v3
 
-> **Status 2026-12-31: not compiled.** No declaration in this folder has been elaborated by Lean, so nothing here is a verified result. A first build on Windows stopped for lack of memory while compiling the TauCeti dependency, before reaching these files. Build with one Lean process at a time (see `MAC-QUEUE.md`). The sweep scripts and paper named below are in the package archive, not in this folder.
+> **Status 2027-01-01: compiles and is machine-checked.** All four files build with Lean v4.38.0-rc2 on macOS 12 (Intel). `#print axioms` on each of the 91 named declarations, and on GRH's `LFunction_eq_zero_re`, reports exactly `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `native_decide` or extra axiom.
 
-**Everything here is UNCHECKED** until Claude Code builds it against Lean v4.38.0-rc2 and Mathlib 3b556f815b813d7d43e156c4ffc2c07abb413ce0 (both via riemann-hypothesis cd181234). The machine where it was written cannot reach the Mathlib cache (HTTP 403). Every lemma name was looked up in the Mathlib sources at 3b556f81 and the TauCeti sources at 234714a1, but no file has been elaborated. Expect compile errors to fix; the proofs are complete arguments, not stubs.
+What this does **not** cover: the exact sweeps, the threshold 1,245,325,849, Lemmas B and C and the exhaustive search are not in Lean, so #1141 as a whole is not Lean-verified.
+
+Trust note: the GRH library (riemann-hypothesis cd181234) was compiled from source on the checking machine. The Mathlib and TauCeti compiled files came from their publishers' caches, so they were kernel-checked there and not re-checked here.
+
+Build with one Lean process at a time (about 12 hours on 2 cores, mostly GRH):
 
 ```
-lake update && lake exe cache get && lake build
+lake exe mathlib/cache get && python3 build_serial.py
 ```
 
 **No `sorry` remains in any file** (each `grep sorry` hit is a comment).
@@ -38,10 +42,10 @@ For entire f of order ≤ 1 with f(0) ≠ 0 and every zero satisfying Re ρ + 1 
 - `bach_bound`: constant (2/3) log N + 13/10 (was (2/3)(log N + 5/3)). It needs only Σ Λ(n)n^{−3/2} ≤ 2, and the threshold sweep was redone with it.
 - `gamma_term`: the zero sum of 1/Γ(s/2+1) stays an abstract tsum. Each of its terms has real part ≤ 0 (`re_gamma_zero_term_nonpos`), so no multiplicities are computed.
 - `constant_part_nonneg` is gone; the constants close by γ < 2/3 and log π ≤ 4/3.
-- `fejer_lower_bound` and `lemmaA_input` hold for all x > 1 and s ≥ 2.
+- `fejer_lower_bound` and `lemmaA_input` hold for all x > 1 and s ≥ 2, for χ even, real, primitive and nonprincipal. Primitivity (`hχ`) is kept with `include hχ in`; without that line the proofs do not compile.
 - New file `Numeric.lean`; root module `Erdos1141Analytic.lean`.
 
-## Numerical inputs (stated and proved in `Numeric.lean`, not yet compiled)
+## Numerical inputs (stated and proved in `Numeric.lean`, compiled)
 | Fact | Margin |
 |---|---|
 | log π ≥ 57/50 | true 1.1447 |

@@ -16,7 +16,7 @@
 3. Then $p$ divides $n-k^2$ for $k$ in two residue classes mod $p$. A count (Lemmas B and C of the paper) shows that for every $n\ge1{,}499{,}758{,}878$ some such $k<\sqrt n$ coprime to $n$ has $n-k^2$ composite. The range up to $10^{500}$ is covered by exact computer sweeps and the rest by a hand argument (see [`exact/README.md`](exact/README.md)).
 4. The computer search of every $n<1.18\cdot10^{12}$ (`code/s.c`) finds only the 41 known terms.
 
-**Status.** **No part of our derivation is verified in Lean yet**: Lippmann–McGown Prop. 1(2) is not in current Mathlib. Formalizing the implication from that explicit bound would be a first step and would not by itself verify the result. The written argument is `paper/erdos1141.pdf`, with `exact/README.md`. The numerical parts are computer verifications.
+**Status.** **The derivation in the paper is not verified in Lean.** A replacement for Lippmann–McGown Prop. 1(2), with different constants, is now proved in Lean from GRH ([`erdos-1141/analytic/`](../../erdos-1141/analytic/): `fejer_lower_bound`, `lemmaA_input`). The paper does not use it yet, and the sweeps, Lemmas B and C and the search are not in Lean, so the result is not Lean-verified. The written argument is `paper/erdos1141.pdf`, with `exact/README.md`. The numerical parts are computer verifications.
 
 **Files** (`exact/`, current)
 - `exact1141.py`, `sweep3.py`, `final_sweep.py`, `block_sweep.py`: the exact sweeps (need `sympy`).
