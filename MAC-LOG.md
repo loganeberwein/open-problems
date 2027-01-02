@@ -1,0 +1,21 @@
+# Mac build log
+
+Build machine: Mac, 8 GB RAM, 2 cores, macOS 12 Intel. Newest entries at the bottom.
+
+## 2027-01-01, item 1 (`erdos-1141/analytic`): done
+
+- Ran: GRH compiled from source with `build_serial.py` (44,356 s, about 12.3 h), then `Basic`, `Explicit`, `Numeric`, `Perron` and the root. Mathlib and TauCeti compiled files came from their publishers' caches.
+- Built: all four files, after fixing compile errors. The one change to a hypothesis list: `fejer_lower_bound` and `lemmaA_input` now `include hχ`.
+- Axioms: 91 named declarations and `LFunction_eq_zero_re` use only `propext`, `Classical.choice`, `Quot.sound`.
+- Problem: the last verification rebuild ran two Lean processes at once (Lake parallelism). Later builds use a serial script.
+- Not done: the paper threshold is unchanged (see the status note in `MAC-QUEUE.md`).
+- GRH build: max swap 2.73 GB, minimum free disk 10.9 GB.
+
+## 2027-01-01 21:34 CST, item 2 (degree-5 `NoTwelve` certificate): in progress
+
+- Ran so far: `NT.Run`, `NT.Reduce` and their dependencies (14 modules) built without errors on Lean v4.37.1. `scripts/nt_gen.py` is still generating certificate data.
+- Progress: 64 of 78 sub-cases generated (the total has grown from 75 as large ones are split). Data is 3.1 GB.
+- Not yet done: kernel check (`nt_check.py`), the final module (`scripts/nt_final.py` writes it; never compiled), axiom checks.
+- Failures: none so far.
+- Free disk 18 GB (after removing the unused v4.38.0-rc2 toolchain). Swap used 0.4 GB. Memory pressure normal.
+- Next: finish item 2, then item 3 (#1141 covering chunks).
